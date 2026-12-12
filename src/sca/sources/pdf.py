@@ -37,6 +37,10 @@ def check_header(text, meeting_date):
         )
 
 
+def garbled(text):
+    return bool(re.search(r"(?:\b[A-Za-z]{1,2}\s+){7,}", text[:450]) or "(cid:" in text)
+
+
 def extract(content, meeting):
     if not content.startswith(b"%PDF-"):
         raise ValueError("Expected a PDF")
@@ -44,6 +48,11 @@ def extract(content, meeting):
     with pdfplumber.open(BytesIO(content)) as document:
         for page in document.pages:
             text = page.extract_text(x_tolerance=1, y_tolerance=2).strip()
+            if garbled(text):
+                # Overprinted lines can still have intact PDF content order.
+                text = page.extract_text(use_text_flow=True).strip()
+                if garbled(text) or not text:
+                    raise ValueError(f"Garbled PDF text on page {page.page_number}")
             if not text and page.images:
                 raise ValueError(
                     f"Page {page.page_number} has images without readable text"
@@ -54,7 +63,5 @@ def extract(content, meeting):
     text = "\n\n".join(parts)
     if len(re.findall(r"[A-Za-z]{3,}", text)) < 8:
         raise ValueError("Insufficient readable PDF text")
-    if re.search(r"(?:\b[A-Za-z]{1,2}\s+){7,}", text[:450]) or "(cid:" in text:
-        raise ValueError("Garbled PDF text")
     check_header(text, meeting["date"])
     return text

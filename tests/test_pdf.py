@@ -21,3 +21,10 @@ def test_header_precedes_minutes():
 def test_error_page():
     with pytest.raises(ValueError, match="Expected"):
         extract(b"<html>Error</html>", {})
+
+
+def test_overprinted_pdf_preserves_content_order():
+    data = (Path(__file__).parent / "fixtures/ashaway.pdf").read_bytes()
+    text = extract(data, {"date": "2026-12-15"})
+    assert "BOARD OF FIRE COMMISSIONERS" in text
+    assert "Motion to Adjourn" in text
