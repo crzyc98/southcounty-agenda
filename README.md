@@ -18,7 +18,7 @@ Not affiliated with, endorsed by or run by any town, school district or the Stat
 ## Status
 
 - `index.html` is the first preview, built by hand from the real agendas for December 14 to 18, 2026.
-- Weekly listings, agenda extraction and summaries are available. The site is not published yet.
+- Weekly listings, agenda extraction and summaries are available. [Read the latest issue](https://southcounty-agenda.pages.dev/).
 
 ## Run the weekly list
 
