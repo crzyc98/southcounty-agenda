@@ -1,10 +1,8 @@
 import json
-from functools import partial
 
-import httpx
 import pytest
 
-from sca.summaries import build, claude, validate
+from sca.summaries import build, validate
 
 DRAFT = {
     "bullets": [
@@ -66,24 +64,9 @@ def test_invalid_content(change):
         validate(DRAFT | change, meeting(1)["agenda_text"])
 
 
-def test_mock_claude_continues_after_failure(monkeypatch, tmp_path):
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-only")
-    monkeypatch.setenv("ANTHROPIC_MODEL", "test-model")
-    (tmp_path / "meetings.json").write_text(
-        json.dumps([meeting(1, "different"), meeting(2)])
-    )
-
-    def respond(request):
-        payload = json.loads(request.content)
-        if payload["messages"][0]["content"] == "different":
-            return httpx.Response(503)
-        return httpx.Response(
-            200,
-            json={"stop_reason": "end_turn", "content": [{"text": json.dumps(DRAFT)}]},
-        )
-
-    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
-        assert build(tmp_path, partial(claude, client)) == (1, 1)
-    result = (tmp_path / "summaries.json").read_text()
-    assert "test-only" not in result
-    assert json.loads(result)["worth_watching"] == ["2"]
+def test_missing_summary_keeps_notice(tmp_path):
+    (tmp_path / "meetings.json").write_text(json.dumps([meeting(1)]))
+    assert build(tmp_path) == (0, 1)
+    result = json.loads((tmp_path / "summaries.json").read_text())
+    assert result["meetings"]["1"]["status"] == "review"
+    assert result["worth_watching"] == []

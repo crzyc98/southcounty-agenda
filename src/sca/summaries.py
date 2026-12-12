@@ -1,7 +1,6 @@
 """Build an editable weekly digest from saved filings."""
 
 import json
-import os
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -32,34 +31,6 @@ hearing (public hearing at this meeting), money (spending or fees), zoning (land
 use rules or appeals), budget (budget decisions or review), contract (significant
 contracts), major_project (major infrastructure). Ignore procedural votes,
 routine payments and accessibility boilerplate. Do not include markup."""
-
-
-def claude(client, meeting):
-    key = os.getenv("ANTHROPIC_API_KEY")
-    model = os.getenv("ANTHROPIC_MODEL")
-    if not key or not model:
-        raise ValueError("Set ANTHROPIC_API_KEY and ANTHROPIC_MODEL for new summaries")
-    response = client.post(
-        "https://api.anthropic.com/v1/messages",
-        headers={"x-api-key": key, "anthropic-version": "2023-06-01"},
-        json={
-            "model": model,
-            "max_tokens": 1500,
-            "system": PROMPT,
-            "messages": [{"role": "user", "content": meeting["agenda_text"]}],
-        },
-        timeout=90,
-    )
-    response.raise_for_status()
-    payload = response.json()
-    if payload["stop_reason"] != "end_turn":
-        raise ValueError("Incomplete summary")
-    text = "".join(
-        block["text"]
-        for block in payload["content"]
-        if block.get("type", "text") == "text"
-    )
-    return json.loads(text)
 
 
 def validate(draft, text):
@@ -114,7 +85,7 @@ def summarize(meeting, previous, generate):
         elif generate:
             draft = generate(meeting)
         else:
-            raise ValueError("No saved draft. Supply a draft or enable Claude.")
+            raise ValueError("Summary pending editorial review.")
         content = validate(draft, text)
     except (ValueError, KeyError, TypeError, IndexError, httpx.HTTPError) as exc:
         return {**(previous or {}), "status": "review", "error": str(exc)}

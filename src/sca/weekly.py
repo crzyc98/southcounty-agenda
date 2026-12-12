@@ -3,7 +3,6 @@
 import json
 import os
 from datetime import date, datetime, timedelta
-from functools import partial
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -12,7 +11,7 @@ import httpx
 from sca.__main__ import collect
 from sca.agendas import enrich
 from sca.build.site import build_site
-from sca.summaries import build, claude
+from sca.summaries import build
 
 
 def next_monday(today: date) -> date:
@@ -54,11 +53,7 @@ def refresh(folder, client):
             "No meetings collected. Check the state portal before publishing."
         )
     enrich(folder, client)
-    ready, _ = build(folder, partial(claude, client))
-    if not ready:
-        raise RuntimeError(
-            "No verified summaries. Check the agenda sources and Claude settings."
-        )
+    build(folder)
     return warnings(folder)
 
 
@@ -66,8 +61,6 @@ def main():
     mode = os.environ["MODE"]
     data = Path("data")
     if mode == "weekly":
-        if not os.getenv("ANTHROPIC_API_KEY"):
-            raise RuntimeError("Missing ANTHROPIC_API_KEY")
         monday = next_monday(datetime.now(ZoneInfo("America/New_York")).date())
         folder = data / monday.isoformat()
         with httpx.Client(follow_redirects=True, timeout=25) as client:

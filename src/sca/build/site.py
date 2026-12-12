@@ -71,6 +71,7 @@ def load_week(path):
             "day": offset,
             "time": when.strftime("%-I:%M %p"),
             "when": when.strftime("%a, %b %-d · %-I:%M %p"),
+            "pending": entry["status"] == "review",
             "bullets": entry["bullets"] if ready else [],
             "hot": ready and key in digest["worth_watching"],
         }

@@ -13,6 +13,8 @@
 <p class="when">{{ m.when }}{% if m.location %} · {{ m.location }}{% endif %}</p>
 {% if m.bullets %}
 <ul>{% for bullet in m.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
+{% elif m.pending %}
+<p class="none">Summary pending review. Read the agenda for details.</p>
 {% else %}
 <p class="none">We couldn’t verify this agenda. Check the posting for details and confirm the meeting date.</p>
 {% endif %}
