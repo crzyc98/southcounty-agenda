@@ -14,11 +14,11 @@ Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Clau
 - [x] Add ruff, pytest and a basic CI workflow
 
 ## 2. Weekly meeting list (the backbone)
-- [ ] Scrape the RI Secretary of State Open Meetings upcoming list, filtered to the nine towns
-- [ ] Parse body name, date, time and the meeting dashboard link for each entry
-- [ ] Map each meeting to the right town even when the body name doesn't include the town
-- [ ] Resolve the agenda file link from each meeting's dashboard page (it loads on click, so check the network calls it makes)
-- [ ] Save the week's list to `data/<week>/meetings.json`
+- [x] Scrape the RI Secretary of State Open Meetings upcoming list, filtered to the nine towns
+- [x] Parse body name, date, time and the meeting dashboard link for each entry
+- [x] Map each meeting to the right town even when the body name doesn't include the town
+- [x] Resolve the agenda file link from each meeting's dashboard page (it loads on click, so check the network calls it makes)
+- [x] Save the week's list to `data/<week>/meetings.json`
 
 ## 3. Agenda text, per platform
 - [ ] ClerkBase HTML agendas (South Kingstown, Narragansett, Westerly, Richmond, Exeter, New Shoreham): build the URL from the meeting date, fetch and clean the text
