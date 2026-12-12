@@ -96,3 +96,22 @@ The December 14 sample was drafted from saved text without a live API call.
 Spot checks included the Quonset advisory opinion, the distinction between
 a hearing and scheduling one in Charlestown, the South Kingstown school
 change orders, the two Westerly council sessions and Hopkinton’s zoning request.
+
+## Build the static site
+
+Run `uv run python -m sca --site` from the repository root. Open
+`site/index.html` locally. The original root preview stays separate.
+The builder uses the newest saved digest for the home page and creates
+`site/archive/YYYY-MM-DD/index.html` for every saved issue, including the
+newest one. It reads all weeks with a summaries file, regardless of
+`--week`. No network requests are needed to generate the files.
+
+The board links to the meeting details, where readers can open the filed
+agenda. Unverified notices retain their links without draft text. Duplicate
+filings share one listing. A changed agenda with an outdated summary stops
+the build so the summary review step can run again.
+
+The RSS feed at `site/feed.xml` contains one entry per week. Canonical URLs
+and feed links default to `https://crzyc98.github.io/southcounty-agenda/`.
+Use `--site --base-url https://example.org/path/` to build for another
+address. This only writes files. Publishing and email signup are separate steps.

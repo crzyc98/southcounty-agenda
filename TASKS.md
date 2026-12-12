@@ -37,11 +37,11 @@ Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Clau
 - [x] Spot-check a week by hand against the real agendas before launch
 
 ## 5. Site build
-- [ ] Turn the current `index.html` preview into Jinja2 templates (week board, worth watching, town by town, about)
-- [ ] Generate `site/index.html` for the current week and `site/archive/<week>/` for past weeks
-- [ ] Link every item to its official agenda
-- [ ] Add RSS for the digest, plus basic SEO tags and a favicon
-- [ ] Keep the unofficial disclaimer in the footer and the About section
+- [x] Turn the current `index.html` preview into Jinja2 templates (week board, worth watching, town by town, about)
+- [x] Generate `site/index.html` for the current week and `site/archive/<week>/` for past weeks
+- [x] Link every item to its official agenda
+- [x] Add RSS for the digest, plus basic SEO tags and a favicon
+- [x] Keep the unofficial disclaimer in the footer and the About section
 
 ## 6. Weekly automation
 - [ ] GitHub Actions workflow on a Saturday morning schedule plus a manual trigger
