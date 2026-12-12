@@ -64,7 +64,18 @@ def collect(monday, folder, client):
                     )
                 )
             )
-        save(folder / "meetings.json", meetings)
+        output = folder / "meetings.json"
+        if output.exists():
+            # Replaying the list should not erase text for unchanged filings.
+            previous = json.loads(output.read_text())
+            existing = {row["source"]: row for row in previous}
+            for row in meetings:
+                old = existing.get(row["source"])
+                if old and {**old, "agenda_text": None} == row:
+                    row["agenda_text"] = old["agenda_text"]
+            if previous != meetings:
+                (folder / "agendas.json").unlink(missing_ok=True)
+        save(output, meetings)
     save(folder / "failures.json", errors)
     return len(meetings), len(errors)
 
@@ -83,12 +94,24 @@ def main():
         type=date.fromisoformat,
         default=today + timedelta(days=7 - today.weekday()),
     )
+    parser.add_argument(
+        "--agendas",
+        action="store_true",
+        help="Extract agendas from an existing weekly list",
+    )
     args = parser.parse_args()
     if args.week.weekday():
         parser.error("--week must be a Monday")
     folder = Path("data") / args.week.isoformat()
     with httpx.Client(timeout=20, follow_redirects=True) as client:
-        total, failures = collect(args.week, folder, client)
+        if args.agendas:
+            from sca.agendas import enrich
+
+            if not (folder / "meetings.json").exists():
+                parser.error("Run the weekly list first")
+            total, failures = enrich(folder, client)
+        else:
+            total, failures = collect(args.week, folder, client)
     print(f"{folder}: {total} meetings, {failures} failures")
     if failures:
         raise SystemExit(1)

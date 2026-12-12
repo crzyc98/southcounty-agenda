@@ -52,10 +52,18 @@ def test_partial_week_retries_and_cache(tmp_path, monkeypatch):
     with httpx.Client(transport=httpx.MockTransport(respond)) as client:
         assert collect(MONDAY, tmp_path, client) == (7, 5)
         assert waits[:2] == [1, 2]
+        path = tmp_path / "meetings.json"
+        previous = json.loads(path.read_text())
+        previous[0]["agenda_text"] = "saved"
+        previous[1]["agenda_text"] = "outdated"
+        previous[1]["agenda_url"] = "old"
+        path.write_text(json.dumps(previous))
         requests.clear()
         assert collect(MONDAY, tmp_path, client) == (7, 5)
         assert len(requests) == 5
     rows = json.loads((tmp_path / "meetings.json").read_text())
+    assert rows[0]["agenda_text"] == "saved"
+    assert rows[1]["agenda_text"] is None
     assert rows[0]["time"] == "10:00"
     assert rows[0]["date"] == "2026-12-14"
     assert "MeetingID=1096973" in rows[0]["source"]

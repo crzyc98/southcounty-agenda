@@ -1,0 +1,83 @@
+"""Enrich a saved weekly list without replacing the state's filing links."""
+
+import json
+from functools import partial
+from pathlib import Path
+from xml.etree.ElementTree import ParseError
+
+import httpx
+import yaml
+
+from sca.download import download
+from sca.sources import civic, clerk, iqm, pdf
+
+
+def resolve(meeting, config, get):
+    errors = []
+    platform = config["platform"]
+    provider = {"ClerkBase": clerk, "CivicPlus": civic, "PDF": civic, "IQM2": iqm}[
+        platform
+    ]
+    try:
+        urls = provider.candidates(meeting, config, get)
+    except (httpx.HTTPError, ValueError, ParseError) as exc:
+        # An unavailable index must not prevent trying the state's copy.
+        errors.append({"url": config["agenda_url"], "error": str(exc)})
+        urls = []
+    attempts = [(platform, url) for url in urls]
+    if meeting["agenda_url"]:
+        attempts.append(("state", meeting["agenda_url"]))
+    for source, url in attempts:
+        try:
+            content = get(url)
+            if source == "ClerkBase" and not content.startswith(b"%PDF"):
+                text = clerk.extract(content, meeting)
+            else:
+                text = pdf.extract(content, meeting)
+            if not text.strip():
+                raise ValueError("No agenda text")
+            return text, source, url, errors
+        except Exception as exc:  # noqa: BLE001
+            # PDF parsers can raise several different exceptions on damaged files.
+            errors.append({"url": url, "error": str(exc) or type(exc).__name__})
+    if not errors:
+        errors.append({"url": meeting["source"], "error": "No agenda link"})
+    return None, None, None, errors
+
+
+def enrich(folder, client):
+    towns = yaml.safe_load(Path("config/towns.yaml").read_text())
+    path = folder / "meetings.json"
+    rows = json.loads(path.read_text())
+    raw = folder / "raw"
+    raw.mkdir(exist_ok=True)
+    get = partial(download, client, raw)
+    report = []
+    seen = {}
+    for meeting in rows:
+        text, platform, url, errors = resolve(meeting, towns[meeting["town"]], get)
+        meeting["agenda_text"] = text
+        result = {
+            key: meeting[key] for key in ("town", "body", "date", "time", "source")
+        }
+        result.update(platform=platform, text_url=url, errors=errors)
+        if text:
+            key = (
+                meeting["town"],
+                meeting["body"],
+                meeting["date"],
+                meeting["time"],
+                text,
+            )
+            if key in seen:
+                result["duplicate_of"] = seen[key]
+            else:
+                seen[key] = meeting["source"]
+        report.append(result)
+    for output, data in [(folder / "agendas.json", report), (path, rows)]:
+        temp = output.with_suffix(".tmp")
+        temp.write_text(
+            json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        temp.replace(output)
+    return len(rows), sum(row["agenda_text"] is None for row in rows)
