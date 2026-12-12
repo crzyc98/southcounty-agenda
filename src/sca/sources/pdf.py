@@ -1,0 +1,60 @@
+"""Read text layers only. Never infer text from an empty scan."""
+
+import calendar
+import re
+from datetime import date
+from io import BytesIO
+
+import pdfplumber
+
+
+def check_header(text, meeting_date):
+    # A filing date in the portal can disagree with the actual document.
+    # Only inspect the header, since minutes frequently mention older dates.
+    day = date.fromisoformat(meeting_date)
+    header = text[:650]
+    names = "|".join(calendar.month_name[1:]) + "|" + "|".join(calendar.month_abbr[1:])
+    found = re.search(
+        rf"\b({names})\.?\s*(\d{{1,2}})(?:st|nd|rd|th)?\b(?:,?\s+(20\d{{2}})\b)?"
+        r"|\b(\d{1,2})/(\d{1,2})/(20\d{2})\b",
+        header,
+        re.IGNORECASE,
+    )
+    if not found:
+        return
+    month, number, year, mm, dd, yyyy = found.groups()
+    if month:
+        month_num = [s.lower() for s in calendar.month_abbr].index(month[:3].lower())
+    else:
+        month_num, number, year = int(mm), dd, yyyy
+    if (int(year or day.year), month_num, int(number)) != (
+        day.year,
+        day.month,
+        day.day,
+    ):
+        raise ValueError(
+            f"First date in document {found[0]!r} differs from {meeting_date}"
+        )
+
+
+def extract(content, meeting):
+    if not content.startswith(b"%PDF-"):
+        raise ValueError("Expected a PDF")
+    parts = []
+    with pdfplumber.open(BytesIO(content)) as document:
+        for page in document.pages:
+            text = page.extract_text(x_tolerance=1, y_tolerance=2).strip()
+            if not text and page.images:
+                raise ValueError(
+                    f"Page {page.page_number} has images without readable text"
+                )
+            if text:
+                parts.append(text)
+            page.close()
+    text = "\n\n".join(parts)
+    if len(re.findall(r"[A-Za-z]{3,}", text)) < 8:
+        raise ValueError("Insufficient readable PDF text")
+    if re.search(r"(?:\b[A-Za-z]{1,2}\s+){7,}", text[:450]) or "(cid:" in text:
+        raise ValueError("Garbled PDF text")
+    check_header(text, meeting["date"])
+    return text
