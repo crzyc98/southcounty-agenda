@@ -147,3 +147,26 @@ and `CLOUDFLARE_API_TOKEN` (Cloudflare Pages Edit for this account only).
 The default project is `southcounty-agenda`. For another project or a custom
 domain set the Actions variables `CLOUDFLARE_PROJECT` and `SITE_URL` to the
 project name and the full public base URL respectively. Keep the repo private.
+
+## Council pilot replay
+
+The public weekly build and its schedule continue separately. The pilot
+uses no model API and never writes to the live site. The first four
+overview drafts are in `pilot/2026-12-14/drafts.json`. Compare the
+corresponding `review.json` entries with the linked town documents and
+state notices. These are working examples, not accepted reviews.
+
+With the original weekly raw cache available, run
+`uv run python -m sca.pilot --week 2026-12-14`. The command matches
+saved council rows against cached municipal indexes, hashes the downloaded
+bytes, checks extracted text and validates dated drafts. Missing sources,
+revisions, mismatched text and disabled previews produce source-only entries.
+The command never downloads documents. A fresh clone can run the offline
+tests, but cannot replay the full week without the ignored raw cache.
+
+The screening rules are conservative heuristics. They cannot establish
+whether a named person is a private resident, or whether an excerpt supports
+the whole sentence. Review every draft manually against the PRD. Keep the
+pilot separate until the twenty-agenda review gate is met. See TASKS.md
+for remaining work, including daily collection, item-level extraction,
+OCR, and the complete validation and corrections process.

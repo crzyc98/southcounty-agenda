@@ -1,0 +1,20 @@
+# These switches affect the isolated JSON pilot, never the legacy site.
+content:
+  preview: true
+  recap: false
+towns:
+  Charlestown:
+    enabled: true
+    places: [South County Trail, Hungry Haven]
+    boards: [Town Council, Planning Commission]
+    staff: []
+  North Kingstown:
+    enabled: true
+    places: [Boston Neck Road, West Davisville]
+    boards: [Town Council, School Committee]
+    staff: [Gregory A. Mancini, Linnea M. Drew]
+  Westerly:
+    enabled: true
+    places: [Council Chambers]
+    boards: [Town Council, School Committee]
+    staff: [Michael T. Niemeyer, Mary E. Scialabba, Shawn M. Lacey]
