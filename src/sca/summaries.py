@@ -54,7 +54,12 @@ def claude(client, meeting):
     payload = response.json()
     if payload["stop_reason"] != "end_turn":
         raise ValueError("Incomplete summary")
-    return json.loads(payload["content"][0]["text"])
+    text = "".join(
+        block["text"]
+        for block in payload["content"]
+        if block.get("type", "text") == "text"
+    )
+    return json.loads(text)
 
 
 def validate(draft, text):
