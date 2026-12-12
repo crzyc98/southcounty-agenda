@@ -46,8 +46,8 @@ Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, editor-r
 ## 6. Weekly automation
 - [x] GitHub Actions workflow on a Saturday morning schedule plus a manual trigger
 - [x] Use saved editorial summaries without a paid AI API key
-- [ ] Store the Cloudflare account ID and Pages token as repository secrets
-- [ ] Commit the week's data and deploy the generated site to Cloudflare Pages
+- [x] Store the Cloudflare account ID and Pages token as repository secrets
+- [x] Commit the week's data and deploy the generated site to Cloudflare Pages
 - [x] Fail loudly when a town's source breaks (open an issue or send an alert)
 
 ## 7. Email
