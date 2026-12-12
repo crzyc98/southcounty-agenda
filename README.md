@@ -18,5 +18,28 @@ Not affiliated with, endorsed by or run by any town, school district or the Stat
 ## Status
 
 - `index.html` is the first preview, built by hand from the real agendas for December 14 to 18, 2026.
-- The automated build script is next.
+- The weekly list is available. Agenda text and the site build are still pending.
+
+## Run the weekly list
+
+From the repository root with uv and Python 3.12, run `uv sync --locked`
+then `uv run python -m sca`. The default is next Monday through Sunday
+in Rhode Island. Use `--week 2026-12-14` to select a Monday explicitly.
+The state list is for upcoming meetings only. Replaying a past week needs
+its saved raw files.
+
+Each folder under `data/` uses the Monday date. Successful HTML responses
+are reused from `raw/`. Move that directory aside to refresh the snapshot.
+`meetings.json` preserves separate state filings, uses local 24-hour times
+and UTC fetch timestamps, and links to the dashboard in `source`.
+The date click requests `ViewMeetingDetailByID` using the meeting ID.
+The first agenda filing in the returned panel is the newest. Its
+`DownloadMeetingFiles` path supplies the agenda link. Text stays null.
+Inspect `failures.json` on a nonzero exit. A failed detail request leaves
+the listing in place. A failed list request preserves any previous list.
+
+Town names and state entity IDs in `config/towns.yaml` control coverage.
+Review new village and regional bodies when updating this mapping.
+Run `uv run pytest`, `uv run ruff check .` and `uv run ruff format --check .`
+locally. Tests use saved portal excerpts and mock HTTP responses.
 - The site is not published yet.

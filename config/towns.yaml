@@ -10,6 +10,7 @@ Hopkinton:
   agenda_url: https://www.hopkintonri.gov/AgendaCenter
   entities: [148, 152] # Ashaway Fire District and Free Library
 Narragansett:
+  exclude_entities: [2060] # Narragansett Bay Commission
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Narragansett-RI
   entities: [284] # Bonnet Shores Fire District Council
@@ -25,6 +26,7 @@ Richmond:
   agenda_url: https://clerkshq.com/Richmond-RI
   entities: [547] # Clark Memorial Library
 South Kingstown:
+  entities: [1710] # Kingston Fire District
   platform: ClerkBase
   agenda_url: https://clerkshq.com/SouthKingstown-RI
 Westerly:
