@@ -4,7 +4,7 @@ Goal: every Saturday, publish a plain-English preview of the coming week's publi
 
 Unofficial site: no state or town seals, no "official", no .gov address, and a disclaimer on every page.
 
-Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Claude API for summaries, GitHub Actions for the weekly run, GitHub Pages for hosting.
+Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, editor-reviewed summaries, GitHub Actions for the weekly run, Cloudflare Pages for hosting.
 
 ## 1. Project setup
 - [x] Add `pyproject.toml` (uv or pip) and a `src/sca/` package
@@ -44,18 +44,19 @@ Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Clau
 - [x] Keep the unofficial disclaimer in the footer and the About section
 
 ## 6. Weekly automation
-- [ ] GitHub Actions workflow on a Saturday morning schedule plus a manual trigger
-- [ ] Store the Claude API key as a repository secret
-- [ ] Commit the week's data and deploy `site/` to GitHub Pages
-- [ ] Fail loudly when a town's source breaks (open an issue or send an alert)
+- [x] GitHub Actions workflow on a Saturday morning schedule plus a manual trigger
+- [x] Use saved editorial summaries without a paid AI API key
+- [ ] Store the Cloudflare account ID and Pages token as repository secrets
+- [ ] Commit the week's data and deploy the generated site to Cloudflare Pages
+- [x] Fail loudly when a town's source breaks (open an issue or send an alert)
 
 ## 7. Email
 - [ ] Pick a newsletter service (Buttondown or similar) and connect the signup form
 - [ ] Send the digest by email after each build, or paste it in by hand at first
 
 ## 8. Launch
-- [ ] Make the repository public, or upgrade the plan, so Pages can host it
-- [ ] Buy southcountyagenda.com and point it at Pages
+- [x] Keep the repository private and use Cloudflare Pages Direct Upload
+- [ ] Buy southcountyagenda.com and point it at Cloudflare Pages
 - [ ] Check any employer outside-activity rules before the site ever makes money
 
 ## 9. Weekend picks (after the meeting digest works)
