@@ -1,0 +1,64 @@
+{
+  "1097107": {
+    "sha256": "929f5d9cd8e0bb132ceca5b9f4eb204dfa30a52e4f89ac5799ff0c6164529409",
+    "generated_on": "2026-12-12",
+    "bullets": [
+      "The council has a special meeting at 5:30 p.m.",
+      "The council and School Committee will discuss the budget together."
+    ],
+    "evidence": [
+      "SPECIAL MEETING WESTERLY TOWN COUNCIL COUNCIL CHAMBERS MONDAY DECEMBER 14, 2026 5:30 P.M.",
+      "Joint Pre-Budget Meeting with School Committee"
+    ],
+    "flags": [
+      "budget"
+    ]
+  },
+  "1097106": {
+    "sha256": "1a27ddec93a7924b4302d6dc43eb53df5c48e9eca6ec915bcaa717920676a16b",
+    "generated_on": "2026-12-12",
+    "bullets": [
+      "The council will consider a change to tax exemptions for older residents and people with total disabilities.",
+      "Two proposals would remove $19,108.35 from the tax rolls and add $29,476.11 to the prorated rolls."
+    ],
+    "evidence": [
+      "Exemption for Elderly and Totally Disabled Persons",
+      "Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35) 2. Resolution Authorizing the Addition to the Pro-Rated Tax Rolls ($29,476.11)"
+    ],
+    "flags": [
+      "money"
+    ]
+  },
+  "1097146": {
+    "sha256": "66e10345c7a7fb2bae6e54fd1cacd9487b5e369522d5dc7bb5dda1e6b77c5f70",
+    "generated_on": "2026-12-12",
+    "bullets": [
+      "A public hearing covers changes to zoning definitions and the land use table for data centers.",
+      "The council and School Committee will meet before budget preparation."
+    ],
+    "evidence": [
+      "Section 21-22, entitled, \"Definitions\", and Article III, entitled, \"Land Use Table\" (relative to Data Centers)",
+      "Pre-budget Consultation - requires a joint pre-budget meeting between the School Committee and the City or Town Council(s)"
+    ],
+    "flags": [
+      "hearing",
+      "zoning",
+      "budget"
+    ]
+  },
+  "1097053": {
+    "sha256": "e31dfec2efd43e2d2fc1076a16c4ebd0568167bb66d49233d9f3e86933251484",
+    "generated_on": "2026-12-12",
+    "bullets": [
+      "The council may introduce zoning rules for battery storage and seek advice from the Planning Commission.",
+      "Members may advertise a January 11 hearing on Hungry Haven’s entertainment license application."
+    ],
+    "evidence": [
+      "Zoning (Battery Energy Storage Systems), to Include Potentially Forwarding to the Planning Commission for an Advisory Opinion",
+      "Public Hearing on January 11, 2027, at 7:00 P.M., the Following Application Received for General Entertainment Licenses for the Following Beverage License Holder: HUNGRY HAVEN"
+    ],
+    "flags": [
+      "zoning"
+    ]
+  }
+}
