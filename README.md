@@ -18,7 +18,7 @@ Not affiliated with, endorsed by or run by any town, school district or the Stat
 ## Status
 
 - `index.html` is the first preview, built by hand from the real agendas for December 14 to 18, 2026.
-- Weekly listings and agenda extraction are available. The site is not published yet.
+- Weekly listings, agenda extraction and summaries are available. The site is not published yet.
 
 ## Run the weekly list
 
@@ -62,4 +62,37 @@ cache aside will force fresh requests, including for previously failed parses.
 PDF extraction uses the embedded text layer. It retries overprinted text
 in content order and flags unreadable scans and conflicting header dates
 for review. These are heuristics. Check the source links before publishing.
-No summaries are generated.
+Extraction alone does not generate summaries.
+
+## Build and review summaries
+
+Run `uv run python -m sca --summaries --week 2026-12-14` after extraction.
+This works offline with saved drafts. Add `--claude` to send only missing
+drafts with readable agenda text to Claude. Set `ANTHROPIC_API_KEY` and
+`ANTHROPIC_MODEL` in the environment for that option. Never commit the key.
+
+In `summaries.json`, `meetings` is keyed by the state MeetingID. Edit
+`bullets`, `flags` and `evidence` together. Each bullet needs a verbatim
+excerpt from the agenda in the same position. A matching excerpt checks
+provenance, not the accuracy of every claim. Check drafts against the linked
+agenda before publication. To replace a draft, remove its entry and rerun
+with Claude, or supply a new entry with just the three arrays.
+
+Only `ready` entries are eligible for the digest. Changed agendas retain their
+old draft under `review`. A missing text layer or date conflict can leave an
+entry `unavailable`. These cases produce a nonzero exit after saving the week.
+Identical text for the same town, body, date and time gets one summary and
+a separate `duplicate_of` pointer.
+
+Scores add 5 for major projects, 4 for public hearings, 3 each for contracts,
+budgets and zoning, and 1 each for money and votes. The first four qualifying
+meetings by score (minimum 3, one per town, ties in listing order) supply
+`worth_watching`. Each ID links to its lead bullet and agenda. Town intros
+default to the top local bullet. Edit intros and the shortlist directly.
+The builder preserves these edits while meeting fingerprints, statuses
+and scores remain unchanged.
+
+The December 14 sample was drafted from saved text without a live API call.
+Spot checks included the Quonset advisory opinion, the distinction between
+a hearing and scheduling one in Charlestown, the South Kingstown school
+change orders, the two Westerly council sessions and Hopkinton’s zoning request.
