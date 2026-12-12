@@ -1,0 +1,202 @@
+# South County Agenda PRD
+
+Dec 12, 2026 · @crzyc98
+
+## Summary
+
+South County Agenda is an unofficial, automated website that tells residents of Washington County, Rhode Island what their local governments are about to decide, what they decided, and what is happening around town. It is run by one person, updates itself daily, and links every claim to an official source.
+
+## Problem
+
+Nine towns each publish agendas, minutes, and meeting video in different places and formats. A resident who wants to follow a zoning change, a school budget, or a road project has to check several portals and read long PDFs. Local news coverage of routine board business is thin. Existing AI summary sites cover single towns or a national footprint, and none give a county-wide view that combines meetings with events and local news.
+
+## Goals
+
+- Publish a plain-language preview of every upcoming council, school committee, planning, and zoning meeting within 24 hours of the agenda posting.
+- Publish a recap of what was decided once minutes or video are available.
+- Give each town one page and the county one weekly digest, on the site and by email.
+- Run unattended. Target under 1 hour of owner time per week after launch.
+- Keep running costs under $30 per month.
+
+## Non-goals
+
+- Original reporting, interviews, or opinion.
+- Endorsements or commentary on candidates, officials, or ballot questions.
+- Comment sections or user accounts in the first release.
+- Coverage of state government or towns outside Washington County.
+- Replacing official records. The site points to them.
+
+## Audience
+
+| Reader | What they want | How they use the site |
+| --- | --- | --- |
+| Resident who follows one issue | To know when their street, school, or tax rate is on an agenda | Topic or keyword alert, town page |
+| Engaged resident | A weekly read on what all boards did | Weekly email digest |
+| Town official or staff | To see how their meeting was summarized and correct errors | Meeting page, correction link |
+| Local reporter | Leads and a searchable record across towns | Search, RSS |
+| Newcomer or seasonal resident | What is happening this week | Events page |
+
+## Landscape
+
+Single-town meeting summaries already exist in parts of the county. The gap is a county-wide digest that also carries events and local news.
+
+| Project | Covers | What to take from it |
+| --- | --- | --- |
+| [OpenRhodeIsland](https://northkingstown.openrhodeisland.org/about) | North Kingstown meetings, transcripts synced to video | Direct overlap in one town. Link to it rather than duplicate transcripts. |
+| [MyTownView](https://mytownview.com/rhode-island/washington/charlestown/government/meetings) | Charlestown meeting summaries | "What passed, how each member voted, what it costs" page structure. |
+| [CouncilNotes](https://councilnotes.ai/) | Newport, Middletown, Portsmouth; statewide planned | Likely future overlap. Search with cited records. |
+| [Citizen Portal](https://citizenportal.ai/articles/8447330/Rhode-Island/Washington-County/Hopkinton/Residents-push-for-community-building-access-and-raise-school-repair-and-performance-concerns) | National, includes Hopkinton | Article-per-item format. |
+| [City Hall Votes](https://github.com/AndyKwiat/citycouncil) | Five Ontario councils | Multi-town static site on Cloudflare. Votes taken from minutes, never from the summary. |
+| [council-watch](https://github.com/brooksmcmillin/council-watch) | Campbell, CA | Content-hash PDFs to detect revised agendas. |
+| [grandview-zoning](https://github.com/uxandyphil/grandview-zoning/pull/9) | One city's agendas | Prompt rules: stick to the agenda, never say passed or failed, omit private names. |
+| [MeetingWatch](https://meetingwatch.org/ma/sudbury/) | Sudbury, MA | Weekly digest across all boards with per-board follows. |
+| [community-calendar](https://github.com/judell/community-calendar/blob/main/docs/curator-guide.md) | Citywide event calendars | Feeds first, scrapers last. Cheap model classifies events daily. |
+| [Inside Arlington](https://ai-literacy.northeastern.edu/2023/11/06/local-news-unleashed-how-inside-arlington-is-using-ai-to-cover-town-government) | Arlington, MA | Topic lists instead of news-style stories. Supply a list of local names. |
+
+## Coverage and sources
+
+The site covers the nine Washington County towns: Charlestown, Exeter, Hopkinton, Narragansett, New Shoreham, North Kingstown, Richmond, South Kingstown, and Westerly. Launch with three towns, then add the rest once the pipeline is stable.
+
+| Content type | Bodies or sources | Where it comes from |
+| --- | --- | --- |
+| Meeting previews | Town council, school committee, planning board, zoning board | Each town's agenda portal; the RI Secretary of State open meetings listings as a cross-check |
+| Meeting recaps | Same bodies | Posted minutes first; meeting video captions where minutes lag |
+| Events | Libraries, recreation departments, chambers, land trusts, venues | Calendar feeds (ICS, RSS) first; scrapers only for high-value sources |
+| Local news links | Area news outlets, town announcements | RSS headlines with a link out. No article text reproduced. |
+| Public notices | Hearings, road closures, bid notices | Town notice pages |
+
+Open item: audit each town's agenda platform and video host before building scrapers. The platform decides whether one connector covers several towns.
+
+## Features
+
+### MVP
+
+| Feature | Requirement |
+| --- | --- |
+| Home page | This week across the county: upcoming meetings, recent decisions, events. |
+| Town page | One per town. Upcoming meetings, past meetings, events, notices. |
+| Meeting page | Preview before the meeting, recap after. Overview in 2 to 4 sentences, one line per agenda item, terms explained, links to agenda, packet, minutes, and video. |
+| AI label | Every summary is marked as AI-generated and possibly wrong, with the official wording available below it. |
+| Correction link | "Spot a mistake?" on every meeting page, routed to one inbox. Corrections are logged on the page. |
+| Events list | Chronological, filterable by town and category. |
+| Weekly digest | County-wide email every Sunday, generated from the week's pages. |
+| RSS | One feed per town and one county feed. |
+| About and methodology | Who runs it, how summaries are made, what the site does not do. |
+
+### Later
+
+| Feature | Why it waits |
+| --- | --- |
+| Keyword and address alerts | Needs subscriber storage and a stable archive. |
+| Search across all meetings | Needs a search index; static search may be enough. |
+| Vote records per member | Only reliable from minutes, which vary in format by town. |
+| Topic pages (housing, schools, coastal) | Needs several months of tagged items. |
+| Event submission form | Needs a moderation queue. |
+| Per-board email follows | Follows the digest once subscriber counts justify it. |
+
+## Content rules
+
+Trust is the product. One wrong vote or fabricated quote in a small community ends the site's credibility, so these rules are requirements, not style preferences.
+
+1. **Source-bound.** A summary may only state what is in the document it was generated from. Every page links that document.
+2. **Previews never report outcomes.** An agenda preview says what is scheduled. It never says an item passed, failed, or was approved.
+3. **Outcomes come from the record.** Votes and tallies are extracted from minutes and shown as extracted data. They are never taken from a model's prose summary.
+4. **No quotes.** Summaries paraphrase. Direct quotation of speakers is out of scope until transcripts are verified.
+5. **Names.** Officials and staff acting in their roles are named. Private individuals, including public commenters and applicants who are private residents, are not named.
+6. **Flat tone.** Topic lists and plain statements. No headlines that characterize, no adjectives about people, no speculation about motives.
+7. **Local names list.** The model is given a maintained list of officials, boards, streets, and place names per town so it does not misspell or invent them.
+8. **Labeling.** Every AI-written block is labeled, with the date generated and the source document version.
+9. **Corrections.** A reported error is fixed within 48 hours and the correction is noted on the page.
+10. **Elections.** No candidate coverage beyond official notices such as dates, polling places, and filing deadlines.
+11. **News links.** Headlines and links only. No reproduction or rewriting of another outlet's article text.
+12. **Sensitive items.** Personnel matters, litigation, executive session items, and items involving minors are listed by agenda title only, with no added summary.
+
+## Architecture and pipeline
+
+The site is a static site rebuilt by a scheduled pipeline. There is no server and no database to operate; state lives in files in the repository.
+
+1. **Discover.** A scheduled job checks each town's agenda portal, minutes pages, calendar feeds, and news feeds for new or changed items.
+2. **Fetch and hash.** New documents are downloaded and content-hashed. An unchanged hash is skipped. A changed hash marks the item as revised.
+3. **Extract.** Text is pulled from PDFs, with OCR as a fallback for scanned documents. Agenda items are split deterministically where the format allows.
+4. **Summarize.** One model call per new or revised document returns structured JSON: overview, per-item lines, terms explained, and tags. Refused or malformed responses are skipped and retried on the next run.
+5. **Validate.** Automated checks reject a summary that names a person not in the source, states an outcome on a preview, or exceeds length limits. Rejected items publish with the official agenda text only.
+6. **Build.** A static site generator renders town pages, meeting pages, the events list, feeds, and the weekly digest from the JSON.
+7. **Deploy.** A push to the main branch triggers the host to build and publish.
+8. **Notify.** The weekly digest is sent through an email service from the same generated content.
+
+| Component | Choice | Reason |
+| --- | --- | --- |
+| Language | Python | Scraping and PDF tooling. |
+| Scheduler | GitHub Actions, daily plus a midday run | Free within the private-repo minutes quota at this volume. |
+| State | JSON files and document hashes in the repo | No database to run; full history in git. |
+| Summaries | Claude, structured JSON output | Long PDF handling; prompts versioned in the repo. |
+| Event classification | Small, cheap model | High volume, low stakes. |
+| Site generator | Astro or Eleventy | Static output, fast builds. Open decision. |
+| Search | Static index (Pagefind) | No backend. |
+| Email | Buttondown or similar | Handles subscribe, unsubscribe, and compliance. Open decision. |
+
+## Hosting, privacy, and operations
+
+- **Repository.** Private. It stays private permanently.
+- **Hosting.** Cloudflare, deployed from the private repository to a custom domain. Access is granted to this one repository only.
+- **No repository traces in the built site.** No source links, account handles, or author fields in footers, meta tags, or generated files. Source maps are off in production. The default host subdomain uses the site name.
+- **Secrets.** The model API key and email service key live in the scheduler's encrypted secrets, never in the repository.
+- **Reader data.** Email addresses for the digest are the only personal data collected, held by the email service. No analytics that track individuals; aggregate page counts only.
+- **Scraping conduct.** Identify the bot in the user agent, respect robots rules, cache aggressively, and fetch each source at most a few times per day.
+- **Monitoring.** Each run writes a status file. A failed source or a town with no new items for 14 days raises an alert to the owner.
+- **Kill switch.** One config flag per town and per content type turns AI summaries off and falls back to official text and links.
+
+## Success metrics
+
+| Metric | Target at 6 months |
+| --- | --- |
+| Towns covered | 9 of 9 |
+| Agenda previews published within 24 hours of posting | 95% |
+| Reported factual errors per 100 meeting pages | Under 2 |
+| Corrections fixed within 48 hours | 100% |
+| Weekly digest subscribers | 500 |
+| Digest open rate | 50% |
+| Owner time per week | Under 1 hour |
+| Monthly running cost | Under $30 |
+
+The subscriber and open-rate targets are placeholders to revisit after the first month of real data.
+
+## Cost
+
+Hosting and the scheduler are free at this scale. The recurring costs are the domain, the model API, and the email service once the list passes its free tier. Model spend scales with documents processed, so the hash check that skips unchanged documents is the main cost control. Measure actual spend during the three-town pilot before adding towns.
+
+## Milestones
+
+Each phase ends at a gate. The next phase does not start until the gate is met.
+
+| Phase | Work | Gate |
+| --- | --- | --- |
+| 0. Source audit | Inventory agenda portals, minutes, video hosts, and calendar feeds for all nine towns. Pick the three pilot towns. | Source list complete; pilot towns chosen. |
+| 1. Pipeline | Discover, fetch, hash, extract, summarize, and validate for town council agendas in the pilot towns. Output JSON only. | 20 consecutive agendas summarized with zero rule violations on manual review. |
+| 2. Site | Static site with home, town, and meeting pages, AI labels, correction link, about page. Private preview. | Five outside readers can find a meeting and its source in under a minute. |
+| 3. Soft launch | Public for pilot towns. Add school committee, planning, and zoning. Add recaps from minutes. | Four weeks live with no uncorrected errors. |
+| 4. Digest and events | Weekly email, events list, RSS. | Digest sent four weeks running without manual edits. |
+| 5. Full county | Add the remaining six towns. | All nine towns publishing previews within 24 hours. |
+| 6. Later features | Alerts, search, vote records, topic pages. | Prioritize from reader requests. |
+
+## Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| A summary states something false about a person or a vote | Content rules 1 to 5, automated validation, visible correction path, kill switch. |
+| Pushback that AI recaps undercut local journalism | Link to local outlets, publish no article-style stories, state the method openly, free to read. |
+| A town changes its agenda platform and the scraper breaks silently | Per-source status file and a 14-day silence alert. |
+| Overlap with existing single-town sites | Position as the county digest; link to them for transcripts and search. |
+| Scanned or image-only PDFs | OCR fallback; publish title and link only when text quality is low. |
+| Owner time creeps up | Hold the feature list at MVP until the one-hour-per-week target is met. |
+| Summaries read as endorsing or criticizing officials | Flat tone rule, no characterizing headlines, no election coverage. |
+
+## Open questions
+
+- [ ] Which three towns pilot first?
+- [ ] Does the About page name the person who runs the site, and how are corrections and press inquiries addressed?
+- [ ] Does every summary get a human read before publishing during the pilot, or only flagged ones?
+- [ ] Which static site generator and email service?
+- [ ] Is the news-links section in the MVP, or does it wait for the digest?
+- [ ] What disclaimer and terms language is needed? Worth a short review by a lawyer before public launch.
+- [ ] Domain name.

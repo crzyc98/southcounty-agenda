@@ -4,7 +4,11 @@ An unofficial, independent weekly digest of public meeting agendas for the nine 
 
 Not affiliated with, endorsed by or run by any town, school district or the State of Rhode Island. No state or town seals are used.
 
-## How the weekly build works (plan)
+## Product direction
+
+Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site stays public and the repository private. The existing nine-town weekly service continues while the three-council pipeline is evaluated separately. Email is deferred to phase 4.
+
+## Existing weekly implementation
 
 1. **List the week's meetings** from the Rhode Island Secretary of State's Open Meetings portal, where every public body must post its notice. Filter to the nine towns and their school, fire and library boards.
 2. **Pull each agenda** from the town's own system:
