@@ -1,0 +1,32 @@
+Charlestown:
+  platform: IQM2
+  agenda_url: https://charlestownri.gov/agendasandminutes
+  entities: [765] # Cross Mills Public Library
+Exeter:
+  platform: ClerkBase
+  agenda_url: https://clerkshq.com/Exeter-RI
+Hopkinton:
+  platform: PDF
+  agenda_url: https://www.hopkintonri.gov/AgendaCenter
+  entities: [148, 152] # Ashaway Fire District and Free Library
+Narragansett:
+  platform: ClerkBase
+  agenda_url: https://clerkshq.com/Narragansett-RI
+  entities: [284] # Bonnet Shores Fire District Council
+New Shoreham:
+  platform: ClerkBase
+  agenda_url: https://clerkshq.com/NewShoreham-RI
+  entities: [280] # Block Island Recreation Board
+North Kingstown:
+  platform: CivicPlus
+  agenda_url: https://www.northkingstownri.gov/AgendaCenter
+Richmond:
+  platform: ClerkBase
+  agenda_url: https://clerkshq.com/Richmond-RI
+  entities: [547] # Clark Memorial Library
+South Kingstown:
+  platform: ClerkBase
+  agenda_url: https://clerkshq.com/SouthKingstown-RI
+Westerly:
+  platform: ClerkBase
+  agenda_url: https://clerkshq.com/Westerly-RI

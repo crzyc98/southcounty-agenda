@@ -2,3 +2,8 @@
 __pycache__/
 .venv/
 *.pyc
+
+.pytest_cache/
+.ruff_cache/
+data/*/raw/
+.env
