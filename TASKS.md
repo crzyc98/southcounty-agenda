@@ -21,13 +21,13 @@ Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Clau
 - [x] Save the week's list to `data/<week>/meetings.json`
 
 ## 3. Agenda text, per platform
-- [ ] ClerkBase HTML agendas (South Kingstown, Narragansett, Westerly, Richmond, Exeter, New Shoreham): build the URL from the meeting date, fetch and clean the text
-- [ ] North Kingstown: CivicPlus AgendaCenter (it has an RSS feed)
-- [ ] Charlestown: IQM2 portal (it has a calendar RSS feed)
-- [ ] Hopkinton: PDF agendas on the town site
-- [ ] Fallback for anything else: the agenda PDF from the state portal, read with pdfplumber
-- [ ] Cache raw downloads in `data/<week>/raw/` so reruns don't refetch
-- [ ] Polite fetching: a real User-Agent, rate limits, retries with backoff
+- [x] ClerkBase HTML agendas (South Kingstown, Narragansett, Westerly, Richmond, Exeter, New Shoreham): build the URL from the meeting date, fetch and clean the text
+- [x] North Kingstown: CivicPlus AgendaCenter (it has an RSS feed)
+- [x] Charlestown: IQM2 portal (it has a calendar RSS feed)
+- [x] Hopkinton: PDF agendas on the town site
+- [x] Fallback for anything else: the agenda PDF from the state portal, read with pdfplumber
+- [x] Cache raw downloads in `data/<week>/raw/` so reruns don't refetch
+- [x] Polite fetching: a real User-Agent, rate limits, retries with backoff
 
 ## 4. Summaries
 - [ ] Prompt that turns one agenda into 2 to 4 plain-English bullets, flags votes, public hearings and money items, and never invents anything not in the agenda

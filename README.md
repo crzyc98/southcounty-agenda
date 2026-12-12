@@ -18,7 +18,7 @@ Not affiliated with, endorsed by or run by any town, school district or the Stat
 ## Status
 
 - `index.html` is the first preview, built by hand from the real agendas for December 14 to 18, 2026.
-- The weekly list is available. Agenda text and the site build are still pending.
+- Weekly listings and agenda extraction are available. The site is not published yet.
 
 ## Run the weekly list
 
@@ -34,7 +34,7 @@ are reused from `raw/`. Move that directory aside to refresh the snapshot.
 and UTC fetch timestamps, and links to the dashboard in `source`.
 The date click requests `ViewMeetingDetailByID` using the meeting ID.
 The first agenda filing in the returned panel is the newest. Its
-`DownloadMeetingFiles` path supplies the agenda link. Text stays null.
+`DownloadMeetingFiles` path supplies the agenda link. New rows start with null text.
 Inspect `failures.json` on a nonzero exit. A failed detail request leaves
 the listing in place. A failed list request preserves any previous list.
 
@@ -42,4 +42,24 @@ Town names and state entity IDs in `config/towns.yaml` control coverage.
 Review new village and regional bodies when updating this mapping.
 Run `uv run pytest`, `uv run ruff check .` and `uv run ruff format --check .`
 locally. Tests use saved portal excerpts and mock HTTP responses.
-- The site is not published yet.
+
+## Extract agendas
+
+After collecting the list, run `uv run python -m sca --agendas` with the same
+optional `--week YYYY-MM-DD`. The command processes an existing week and
+writes `agenda_text` in `meetings.json`. The state `agenda_url` is preserved.
+`agendas.json` records the actual text source, rejected candidates, failures
+and exact duplicate text for the same body and start time. Both state
+records survive a duplicate. A nonzero exit means some rows still need review.
+
+ClerkBase council folders are matched by date and start time. Stale folders,
+non-council bodies and unmatched town listings fall back to the state PDF.
+North Kingstown RSS IDs are matched to dated Agenda Center links. Hopkinton
+uses town PDFs and excludes full packets. Charlestown uses the IQM2 calendar.
+Agenda downloads are cached under `raw/` by SHA-256 of the URL. Moving the
+cache aside will force fresh requests, including for previously failed parses.
+
+PDF extraction uses the embedded text layer. It retries overprinted text
+in content order and flags unreadable scans and conflicting header dates
+for review. These are heuristics. Check the source links before publishing.
+No summaries are generated.
