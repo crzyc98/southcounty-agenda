@@ -9,3 +9,5 @@ data/*/raw/
 .env
 
 output/playwright/
+
+pilot/raw/
