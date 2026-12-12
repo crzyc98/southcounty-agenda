@@ -67,16 +67,16 @@ Extraction alone does not generate summaries.
 ## Build and review summaries
 
 Run `uv run python -m sca --summaries --week 2026-12-14` after extraction.
-This works offline with saved drafts. Add `--claude` to send only missing
-drafts with readable agenda text to Claude. Set `ANTHROPIC_API_KEY` and
-`ANTHROPIC_MODEL` in the environment for that option. Never commit the key.
+This works offline. The workflow makes no calls to paid AI services. Draft
+new summaries by hand or in your existing coding assistant session using
+`PROMPT` in `src/sca/summaries.py` and the saved agenda text.
 
 In `summaries.json`, `meetings` is keyed by the state MeetingID. Edit
 `bullets`, `flags` and `evidence` together. Each bullet needs a verbatim
 excerpt from the agenda in the same position. A matching excerpt checks
 provenance, not the accuracy of every claim. Check drafts against the linked
-agenda before publication. To replace a draft, remove its entry and rerun
-with Claude, or supply a new entry with just the three arrays.
+agenda before publication. To replace a draft, supply a new entry with just the three arrays and rerun
+the summary command.
 
 Only `ready` entries are eligible for the digest. Changed agendas retain their
 old draft under `review`. A missing text layer or date conflict can leave an
@@ -112,6 +112,34 @@ filings share one listing. A changed agenda with an outdated summary stops
 the build so the summary review step can run again.
 
 The RSS feed at `site/feed.xml` contains one entry per week. Canonical URLs
-and feed links default to `https://crzyc98.github.io/southcounty-agenda/`.
+and feed links default to `https://southcounty-agenda.pages.dev/`.
 Use `--site --base-url https://example.org/path/` to build for another
 address. This only writes files. Publishing and email signup are separate steps.
+
+## Saturday publishing
+
+The private repository runs **Weekly digest** at 8:17 a.m. Rhode Island
+time each Saturday. GitHub Actions may start a scheduled job late.
+From Actions → Weekly digest → Run workflow on main, choose one mode.
+
+- `test` uses saved data to build a downloadable public-site artifact. It skips
+  collection, commits, deployment and issue creation.
+- `weekly` fetches the next Monday through Sunday, extracts agendas and checks
+  saved summaries. New meetings appear with agenda links pending editorial
+  review. The workflow commits only four weekly JSON files and publishes a
+  fresh site from the runner's temporary directory.
+- `publish_saved` rebuilds the latest saved issue and archives without
+  fetching or committing data. Use this after pushing reviewed edits.
+
+The workflow opens a private issue for a failed publishing run, incomplete
+coverage or pending reviews. Check the run summary and the week's
+`failures.json`, `agendas.json` and `summaries.json`. An empty collection
+stops the run before deployment. The tracked site is a sample snapshot.
+Only newly rendered public files are uploaded to Cloudflare.
+
+Use a Cloudflare Pages Direct Upload project with production branch
+`main`. Configure GitHub Actions repository secrets `CLOUDFLARE_ACCOUNT_ID`
+and `CLOUDFLARE_API_TOKEN` (Cloudflare Pages Edit for this account only).
+The default project is `southcounty-agenda`. For another project or a custom
+domain set the Actions variables `CLOUDFLARE_PROJECT` and `SITE_URL` to the
+project name and the full public base URL respectively. Keep the repo private.
