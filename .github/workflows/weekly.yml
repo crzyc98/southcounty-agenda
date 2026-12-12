@@ -37,8 +37,6 @@ jobs:
       - name: Build weekly digest
         id: build
         env:
-          ANTHROPIC_API_KEY: ${{ (inputs.mode || 'weekly') == 'weekly' && secrets.ANTHROPIC_API_KEY || '' }}
-          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-haiku-5-5' }}
           PUBLISH_DIR: ${{ runner.temp }}/public
         run: uv run python -m sca.weekly
       - name: Commit weekly data
