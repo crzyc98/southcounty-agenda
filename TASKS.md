@@ -30,11 +30,11 @@ Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Clau
 - [x] Polite fetching: a real User-Agent, rate limits, retries with backoff
 
 ## 4. Summaries
-- [ ] Prompt that turns one agenda into 2 to 4 plain-English bullets, flags votes, public hearings and money items, and never invents anything not in the agenda
-- [ ] Score each meeting for "worth watching" (zoning, budgets, big contracts, public hearings)
-- [ ] Write a short intro for each town and a "Worth watching" top section for the week
-- [ ] Store summaries in `data/<week>/summaries.json`, keyed by meeting, so edits survive reruns
-- [ ] Spot-check a week by hand against the real agendas before launch
+- [x] Prompt that turns one agenda into 2 to 4 plain-English bullets, flags votes, public hearings and money items, and never invents anything not in the agenda
+- [x] Score each meeting for "worth watching" (zoning, budgets, big contracts, public hearings)
+- [x] Write a short intro for each town and a "Worth watching" top section for the week
+- [x] Store summaries in `data/<week>/summaries.json`, keyed by meeting, so edits survive reruns
+- [x] Spot-check a week by hand against the real agendas before launch
 
 ## 5. Site build
 - [ ] Turn the current `index.html` preview into Jinja2 templates (week board, worth watching, town by town, about)
