@@ -1,0 +1,18 @@
+<section id="how">
+<h2>How it works</h2>
+<div class="how">
+<div><h3>One list for nine towns</h3><p>We start with notices on Rhode Island’s <a href="https://opengov.sos.ri.gov/openmeetings">Open Meetings portal</a>. Late postings may be missing.</p></div>
+<div><h3>Read the real agenda</h3><p>We use AI to help summarize town agendas and state filings. Follow the link under each meeting to check the full text.</p></div>
+<div><h3>Know what’s coming up</h3><p>We highlight public hearings, zoning changes, budgets and big projects. These are previews. A proposal can change before a vote.</p></div>
+</div></section>
+<section><div class="sign">
+<div><h2>Follow the weekly digest</h2><p>Add the feed to your RSS reader. Email signup is coming later.</p></div>
+<a href="{{ root }}feed.xml">Get the RSS feed</a>
+</div></section>
+<section id="archive"><h2>Archive</h2><div class="archive">
+{% for issue in weeks %}<a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a>{% endfor %}
+</div></section>
+<section id="about" style="border:0">
+<h2>About</h2>
+<p style="max-width:68ch">South County Agenda is an unofficial, independent community project for {{ colors.keys()|list|join(', ') }}. It is not affiliated with, endorsed by or run by any town, school district or the State of Rhode Island. Agendas can change after we publish, so always check the original posting before a meeting.</p>
+</section>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>South County Agenda</title>
+<link>{{ base }}</link>
+<atom:link href="{{ base }}feed.xml" rel="self" type="application/rss+xml"/>
+<description>Unofficial weekly previews of public meetings across nine South County, Rhode Island towns.</description>
+<language>en-us</language>
+{% for issue in weeks %}
+<item>
+<title>South County Agenda · {{ issue.label }}</title>
+<link>{{ base }}archive/{{ issue.week }}/</link>
+<guid>{{ base }}archive/{{ issue.week }}/</guid>
+<description>{{ issue.meetings|length }} meetings listed.
+{% for m in issue.watch %}
+{{ m.town }} · {{ m.when }} — {{ m.bullets[0] }}
+{% endfor %}
+</description>
+</item>
+{% endfor %}
+</channel></rss>

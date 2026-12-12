@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South County Agenda · {{ label }}</title>
+<meta name="description" content="Public meetings in nine South County, Rhode Island towns for {{ label }}. Find meeting times, plain-English previews and links to the agendas.">
+<meta property="og:title" content="South County Agenda · {{ label }}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="{{ base }}archive/{{ week }}/">
+<link rel="alternate" type="application/rss+xml" title="South County Agenda" href="{{ root }}feed.xml">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>{% include 'style.css' %}</style>
+</head>
+<body>
+<div class="preview"><div class="wrap">{{ 'Archive' if archive else 'Weekly preview' }} · {{ label }}{% if archive %} · <a href="{{ root }}index.html">Latest issue</a>{% endif %}</div></div>
+<header><div class="wrap">
+<nav><b>South County Agenda</b><a href="#week">This week</a><a href="#watch">Worth watching</a><a href="#towns">By town</a><a href="#how">How it works</a><a href="#archive">Archive</a><a href="#about">About</a></nav>
+<h1>What your town boards decide this week</h1>
+<p class="lede">Public meetings in nine South County towns, explained in plain English. Unofficial and independent. No town or state agency runs this site.</p>
+</div></header>
+{% include 'week.html' %}
+<main class="wrap">
+<section id="watch">
+<h2>Worth watching</h2>
+<div class="cards">
+{% for m in watch %}
+<article class="card" style="--c:{{ m.color }}">
+<span class="tag">{{ m.town }}</span>
+<h3><a href="#meeting-{{ m.id }}">{{ m.body }}</a></h3>
+<p>{{ m.bullets[0] }}</p>
+<p class="when">{{ m.when }} · <a href="{{ m.url }}">{{ m.link }}</a></p>
+</article>
+{% else %}<p>No highlights selected for this week.</p>{% endfor %}
+</div></section>
+{% include 'towns.html' %}
+{% include 'about.html' %}
+</main>
+<footer><div class="wrap">Unofficial community site. Summaries are written from public meeting agendas and may leave out details. Always check the original posting before attending.</div></footer>
+</body></html>

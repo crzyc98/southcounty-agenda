@@ -96,6 +96,14 @@ def main():
     )
     stages = parser.add_mutually_exclusive_group()
     stages.add_argument(
+        "--site",
+        action="store_true",
+        help="Build the latest saved digest and all archives",
+    )
+    parser.add_argument(
+        "--base-url", help="Public site root for canonical and RSS links"
+    )
+    stages.add_argument(
         "--summaries",
         action="store_true",
         help="Build or recheck the saved weekly digest",
@@ -111,6 +119,12 @@ def main():
     args = parser.parse_args()
     if args.claude and not args.summaries:
         parser.error("--claude requires --summaries")
+    if args.site:
+        from sca.build.site import DEFAULT_BASE, build_site
+
+        count = build_site(base=args.base_url or DEFAULT_BASE)
+        print(f"Built site/index.html and {count} archived issues")
+        return
     if args.week.weekday():
         parser.error("--week must be a Monday")
     folder = Path("data") / args.week.isoformat()

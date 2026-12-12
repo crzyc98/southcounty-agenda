@@ -1,0 +1,24 @@
+<section id="towns">
+<h2>Town by town</h2>
+{% for town,color in colors.items() %}
+{% set local = meetings|selectattr('town','equalto',town)|list %}
+<div class="town" style="--c:{{ color }}">
+<div><h3>{{ town }}</h3>
+<div class="when">{{ local|length }} meeting{{ '' if local|length == 1 else 's' }} listed</div>
+<p>{{ towns[town] }}</p></div>
+<div>
+{% for m in local %}
+<article id="meeting-{{ m.id }}">
+<h4>{{ m.body }}</h4>
+<p class="when">{{ m.when }}{% if m.location %} · {{ m.location }}{% endif %}</p>
+{% if m.bullets %}
+<ul>{% for bullet in m.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
+{% else %}
+<p class="none">We couldn’t verify this agenda. Check the posting for details and confirm the meeting date.</p>
+{% endif %}
+<div class="src"><a href="{{ m.url }}">{{ m.link }}</a> · <a href="#week">Back to week</a></div>
+</article>
+{% endfor %}
+</div></div>
+{% endfor %}
+</section>
