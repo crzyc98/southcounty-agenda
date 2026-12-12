@@ -7,11 +7,11 @@ Unofficial site: no state or town seals, no "official", no .gov address, and a d
 Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Claude API for summaries, GitHub Actions for the weekly run, GitHub Pages for hosting.
 
 ## 1. Project setup
-- [ ] Add `pyproject.toml` (uv or pip) and a `src/sca/` package
-- [ ] Lay out folders: `src/sca/sources/`, `src/sca/build/`, `templates/`, `data/`, `site/`
-- [ ] Add `config/towns.yaml` with each town, its platform and its agenda URLs
-- [ ] Add a `Meeting` model: town, body, date, time, location, agenda_url, agenda_text, source, fetched_at
-- [ ] Add ruff, pytest and a basic CI workflow
+- [x] Add `pyproject.toml` (uv or pip) and a `src/sca/` package
+- [x] Lay out folders: `src/sca/sources/`, `src/sca/build/`, `templates/`, `data/`, `site/`
+- [x] Add `config/towns.yaml` with each town, its platform and its agenda URLs
+- [x] Add a `Meeting` model: town, body, date, time, location, agenda_url, agenda_text, source, fetched_at
+- [x] Add ruff, pytest and a basic CI workflow
 
 ## 2. Weekly meeting list (the backbone)
 - [ ] Scrape the RI Secretary of State Open Meetings upcoming list, filtered to the nine towns
