@@ -35,7 +35,7 @@ def test_week_and_entity_mapping():
 
 def test_partial_week_retries_and_cache(tmp_path, monkeypatch):
     waits = []
-    monkeypatch.setattr("sca.sources.ri.time.sleep", waits.append)
+    monkeypatch.setattr("sca.download.time.sleep", waits.append)
     requests = []
 
     def respond(request):
