@@ -1,0 +1,59 @@
+# South County Agenda: build task list
+
+Goal: every Saturday, publish a plain-English preview of the coming week's public meetings in all nine South County towns (Charlestown, Exeter, Hopkinton, Narragansett, New Shoreham, North Kingstown, Richmond, South Kingstown, Westerly), as a static site plus an email.
+
+Unofficial site: no state or town seals, no "official", no .gov address, and a disclaimer on every page.
+
+Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Claude API for summaries, GitHub Actions for the weekly run, GitHub Pages for hosting.
+
+## 1. Project setup
+- [ ] Add `pyproject.toml` (uv or pip) and a `src/sca/` package
+- [ ] Lay out folders: `src/sca/sources/`, `src/sca/build/`, `templates/`, `data/`, `site/`
+- [ ] Add `config/towns.yaml` with each town, its platform and its agenda URLs
+- [ ] Add a `Meeting` model: town, body, date, time, location, agenda_url, agenda_text, source, fetched_at
+- [ ] Add ruff, pytest and a basic CI workflow
+
+## 2. Weekly meeting list (the backbone)
+- [ ] Scrape the RI Secretary of State Open Meetings upcoming list, filtered to the nine towns
+- [ ] Parse body name, date, time and the meeting dashboard link for each entry
+- [ ] Map each meeting to the right town even when the body name doesn't include the town
+- [ ] Resolve the agenda file link from each meeting's dashboard page (it loads on click, so check the network calls it makes)
+- [ ] Save the week's list to `data/<week>/meetings.json`
+
+## 3. Agenda text, per platform
+- [ ] ClerkBase HTML agendas (South Kingstown, Narragansett, Westerly, Richmond, Exeter, New Shoreham): build the URL from the meeting date, fetch and clean the text
+- [ ] North Kingstown: CivicPlus AgendaCenter (it has an RSS feed)
+- [ ] Charlestown: IQM2 portal (it has a calendar RSS feed)
+- [ ] Hopkinton: PDF agendas on the town site
+- [ ] Fallback for anything else: the agenda PDF from the state portal, read with pdfplumber
+- [ ] Cache raw downloads in `data/<week>/raw/` so reruns don't refetch
+- [ ] Polite fetching: a real User-Agent, rate limits, retries with backoff
+
+## 4. Summaries
+- [ ] Prompt that turns one agenda into 2 to 4 plain-English bullets, flags votes, public hearings and money items, and never invents anything not in the agenda
+- [ ] Score each meeting for "worth watching" (zoning, budgets, big contracts, public hearings)
+- [ ] Write a short intro for each town and a "Worth watching" top section for the week
+- [ ] Store summaries in `data/<week>/summaries.json`, keyed by meeting, so edits survive reruns
+- [ ] Spot-check a week by hand against the real agendas before launch
+
+## 5. Site build
+- [ ] Turn the current `index.html` preview into Jinja2 templates (week board, worth watching, town by town, about)
+- [ ] Generate `site/index.html` for the current week and `site/archive/<week>/` for past weeks
+- [ ] Link every item to its official agenda
+- [ ] Add RSS for the digest, plus basic SEO tags and a favicon
+- [ ] Keep the unofficial disclaimer in the footer and the About section
+
+## 6. Weekly automation
+- [ ] GitHub Actions workflow on a Saturday morning schedule plus a manual trigger
+- [ ] Store the Claude API key as a repository secret
+- [ ] Commit the week's data and deploy `site/` to GitHub Pages
+- [ ] Fail loudly when a town's source breaks (open an issue or send an alert)
+
+## 7. Email
+- [ ] Pick a newsletter service (Buttondown or similar) and connect the signup form
+- [ ] Send the digest by email after each build, or paste it in by hand at first
+
+## 8. Launch
+- [ ] Make the repository public, or upgrade the plan, so Pages can host it
+- [ ] Buy southcountyagenda.com and point it at Pages
+- [ ] Check any employer outside-activity rules before the site ever makes money
