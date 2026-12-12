@@ -20,6 +20,7 @@ New Shoreham:
   entities: [280] # Block Island Recreation Board
 North Kingstown:
   platform: CivicPlus
+  rss: https://www.northkingstownri.gov/RSSFeed.aspx?ModID=65&CID=All-0
   agenda_url: https://www.northkingstownri.gov/AgendaCenter
 Richmond:
   platform: ClerkBase
