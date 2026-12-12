@@ -9,7 +9,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from sca.summaries import fingerprint, meeting_id
 
-DEFAULT_BASE = "https://crzyc98.github.io/southcounty-agenda/"
+DEFAULT_BASE = "https://southcounty-agenda.pages.dev/"
 COLORS = {
     "Charlestown": "#2e7d4f",
     "Exeter": "#5b6b2a",
