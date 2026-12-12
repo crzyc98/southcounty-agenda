@@ -57,3 +57,11 @@ Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, the Clau
 - [ ] Make the repository public, or upgrade the plan, so Pages can host it
 - [ ] Buy southcountyagenda.com and point it at Pages
 - [ ] Check any employer outside-activity rules before the site ever makes money
+
+## 9. Weekend picks (after the meeting digest works)
+- [ ] Add a short "This weekend" section: five to eight picks, not a full calendar
+- [ ] Sources: town library event calendars, town recreation departments, URI public events, farmers markets and the regional tourism calendar
+- [ ] Prefer feeds (iCal, RSS) over scraping; record each source's terms and link back to the original listing
+- [ ] Tag each pick by town and type (family, outdoors, music, food) so the email can mix them
+- [ ] Add a seasonal block for the big recurring events (holiday strolls, summer concerts, festivals)
+- [ ] Let readers suggest an event through a simple form, reviewed by hand
