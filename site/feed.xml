@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>South County Agenda</title>
+<link>https://crzyc98.github.io/southcounty-agenda/</link>
+<atom:link href="https://crzyc98.github.io/southcounty-agenda/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Unofficial weekly previews of public meetings across nine South County, Rhode Island towns.</description>
+<language>en-us</language>
+<item>
+<title>South County Agenda · December 14–20, 2026</title>
+<link>https://crzyc98.github.io/southcounty-agenda/archive/2026-12-14/</link>
+<guid>https://crzyc98.github.io/southcounty-agenda/archive/2026-12-14/</guid>
+<description>49 meetings listed.
+North Kingstown · Mon, Dec 14 · 6:00 PM — A public hearing covers proposed changes to where data centers would fit in the town’s zoning rules.
+Westerly · Tue, Dec 15 · 6:00 PM — The board will hold a public hearing on revised plans for Champlin Woods at 0 Shore Road, facing Newbury Drive.
+South Kingstown · Mon, Dec 14 · 7:00 PM — The council will consider another $114,832.64 for the high school replacement project, including design changes and help managing the move.
+Charlestown · Tue, Dec 15 · 6:00 PM — A public hearing and possible vote concern Nordic Realty’s request to build a replacement home closer to the property lines than normally allowed.
+</description>
+</item>
+</channel></rss>
