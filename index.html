@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South County Agenda</title>
+<meta name="claude:search" content="A preview of an unofficial community website that turns the week's town board meeting agendas across nine South County, Rhode Island towns into a plain-English digest. Visitors see a week-at-a-glance board of every meeting, filter by town, and read short summaries of what each council and planning board will decide. It looks like a local newspaper's civic page with a coastal palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a1f);--ink:light-dark(#102127,#e8f0f2);--soft:light-dark(#4a5c62,#a9bcc1);
+--sea:light-dark(#0f4c5c,#0f4c5c);--seaink:#f3f8f9;--line:light-dark(#d9e3e6,#22363d);
+--card:light-dark(#f2f7f8,#12262d);--buoy:light-dark(#d9461f,#ff6a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,36px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.preview{background:var(--buoy);color:#fff;font-size:14px;padding:8px 0}
+header{background:var(--sea);color:var(--seaink);padding:26px 0 34px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:15px;margin-bottom:26px;align-items:baseline}
+nav b{font-family:Archivo;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;opacity:.9}nav a:hover{text-decoration:underline}
+.lede{font-size:19px;max-width:62ch;margin:12px 0 0;opacity:.92}
+.week{background:var(--sea);color:var(--seaink);padding-bottom:36px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{background:#fff;color:#0f4c5c;border-color:#fff}
+.filters button:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.day{background:rgba(255,255,255,.08);border-radius:10px;padding:12px}
+.day h3{font-size:16px;margin-bottom:10px}
+.m{display:block;background:#fff;color:#102127;border-radius:7px;padding:7px 9px;margin-bottom:7px;font-size:14px;line-height:1.3;border-left:5px solid var(--c)}
+.m b{display:block;font-size:13px;color:#4a5c62;font-weight:600}
+.m.hot{box-shadow:0 0 0 2px var(--buoy)}
+.count{font-size:15px;opacity:.85;margin-top:12px}
+@media(max-width:860px){.board{grid-template-columns:minmax(0,1fr)}.day{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+.card p{margin:0 0 8px}
+.when{font-size:14px;color:var(--soft)}
+.town{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.town:first-of-type{border-top:0}
+.town ul{margin:0;padding-left:20px}.town li{margin-bottom:6px}
+.town .src{font-size:14px;color:var(--soft);margin-top:8px}
+.none{color:var(--soft)}
+@media(max-width:760px){.town{grid-template-columns:minmax(0,1fr);gap:8px}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;counter-reset:s}
+.how div{border-top:4px solid var(--sea);padding-top:12px}
+.sign{background:var(--sea);color:var(--seaink);border-radius:14px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px;align-items:center}
+.sign form{display:flex;gap:8px;flex-wrap:wrap}
+.sign input{flex:1 1 200px;font:16px "Source Sans 3",sans-serif;min-height:46px;border-radius:8px;border:0;padding:0 12px}
+.sign button{font:700 16px Archivo,sans-serif;min-height:46px;padding:0 18px;border-radius:8px;border:0;background:var(--buoy);color:#fff;cursor:pointer}
+.sign p{margin:6px 0 0}
+@media(max-width:760px){.sign{grid-template-columns:minmax(0,1fr)}}
+footer{padding:30px 0 50px;font-size:15px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="preview"><div class="wrap">Preview with real agendas for the week of December 14, 2026. Not public. Name and domain still to be chosen.</div></div>
+
+<header>
+<div class="wrap">
+<nav><b>South County Agenda</b><a href="#week">This week</a><a href="#watch">Worth watching</a><a href="#towns">By town</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+<h1>What your town boards decide this week</h1>
+<p class="lede">Every public meeting in the nine South County towns, in one place, explained in plain English before it happens. Unofficial and independent: not run by any town or the State of Rhode Island.</p>
+</div>
+</header>
+
+<div class="week" id="week">
+<div class="wrap">
+<div class="filters" id="filters" role="group" aria-label="Filter by town"></div>
+<div class="board" id="board"></div>
+<p class="count" id="count"></p>
+</div>
+</div>
+
+<main class="wrap">
+<section id="watch">
+<h2>Worth watching</h2>
+<div class="cards">
+<div class="card" style="--c:#7a3fa0"><span class="tag">North Kingstown + Charlestown</span>
+<h3>Two towns write battery storage rules</h3>
+<p>North Kingstown's Planning Commission gives its opinion on a 208-megawatt battery storage plant proposed for the Quonset Business Park, which the state's Energy Facility Siting Board will decide. The same week, Charlestown's council takes a first look at zoning rules for battery storage systems.</p>
+<p class="when">NK Planning, Tue Dec 15, 6:30 PM · Charlestown Council, Mon Dec 14, 7 PM</p></div>
+<div class="card" style="--c:#0a7f8c"><span class="tag">North Kingstown</span>
+<h3>Data center zoning comes up for a final vote</h3>
+<p>The council holds a public hearing and second reading on a zoning change that defines data centers and says where in town they're allowed. Residents can speak before the vote.</p>
+<p class="when">Town Council, Mon Dec 14, 6:30 PM</p></div>
+<div class="card" style="--c:#0a7f8c"><span class="tag">North Kingstown</span>
+<h3>$1.1 million in public safety IT, on the consent list</h3>
+<p>Two contracts, about $573,000 for network gear and $554,000 for servers, are on the consent agenda. Consent items pass together in one vote unless a councilor pulls one out for discussion.</p>
+<p class="when">Town Council, Mon Dec 14, 6:30 PM</p></div>
+<div class="card" style="--c:#c9721b"><span class="tag">Richmond</span>
+<h3>A request to almost double industrial land on Tefft Hill Road</h3>
+<p>A landowner asks to grow and move a light-industrial zone from about 2 to 4 acres. Tuesday's step is to send it to the Planning Board and set up a public hearing, so this is early notice, not a final vote.</p>
+<p class="when">Town Council, Tue Dec 15, 6 PM</p></div>
+</div>
+</section>
+
+<section id="towns">
+<h2>Town by town</h2>
+<div id="towns-list"></div>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+<div class="how">
+<div><h3>One source for all nine towns</h3><p>Rhode Island law says every public body must post its meeting notice on the Secretary of State's Open Meetings portal. We start there, so no meeting is missed.</p></div>
+<div><h3>Read the real agenda</h3><p>We pull each agenda from the town's own system and turn it into short, plain sentences. Every summary will link straight to the official agenda.</p></div>
+<div><h3>Out before the meeting</h3><p>The digest arrives Friday or Saturday, before the week's meetings, so you still have time to show up, call in or send a comment.</p></div>
+</div>
+</section>
+
+<section>
+<div class="sign">
+<div><h2 style="margin:0">Get it every Saturday</h2><p>One email, all nine towns, about a five-minute read.</p></div>
+<div><form id="f"><label for="em" class="sr" style="position:absolute;left:-9999px">Email address</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email"><button>Sign up</button></form><p id="fmsg" aria-live="polite"></p></div>
+</div>
+</section>
+
+<section id="about" style="border:0">
+<h2>About</h2>
+<p style="max-width:68ch">South County Agenda is an independent community project for Charlestown, Exeter, Hopkinton, Narragansett, New Shoreham, North Kingstown, Richmond, South Kingstown and Westerly. It is not affiliated with, endorsed by or run by any town, school district or the State of Rhode Island. Agendas can change after we publish, so always check the official posting before a meeting.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Unofficial community site. Summaries are written from public meeting agendas and may leave out details. Sample week: December 14 to 18, 2026.</div></footer>
+
+<script>
+{
+const T={
+"Charlestown":"#2e7d4f","Exeter":"#5b6b2a","Hopkinton":"#8a5a2b","Narragansett":"#1f6fb2",
+"New Shoreham":"#b23a6b","North Kingstown":"#0a7f8c","Richmond":"#c9721b","South Kingstown":"#3d4fa8","Westerly":"#a33b2b"};
+const M=[
+["Mon","Narragansett","Library Board","10:00 AM"],
+["Mon","North Kingstown","School Committee budget subcommittee","4:30 PM"],
+["Mon","Westerly","Town Council","5:30 PM"],
+["Mon","Westerly","School Committee","5:30 PM"],
+["Mon","Narragansett","Recreation Advisory Board","5:30 PM"],
+["Mon","Narragansett","Land Conservancy Trust","6:00 PM"],
+["Mon","South Kingstown","Union Fire District","6:00 PM"],
+["Mon","North Kingstown","Town Council","6:30 PM",1],
+["Mon","North Kingstown","School Committee","6:30 PM"],
+["Mon","Richmond","Conservation Commission","6:30 PM"],
+["Mon","Charlestown","Town Council","7:00 PM",1],
+["Mon","North Kingstown","Library Board of Trustees","7:00 PM"],
+["Mon","South Kingstown","Town Council","7:00 PM"],
+["Tue","New Shoreham","Recreation Board","8:15 AM"],
+["Tue","New Shoreham","Senior Advisory Committee","9:00 AM"],
+["Tue","New Shoreham","Island Free Library Board","1:00 PM"],
+["Tue","Westerly","Library board","4:30 PM"],
+["Tue","Narragansett","Economic Development Committee","5:30 PM"],
+["Tue","Charlestown","Zoning Board of Review","6:00 PM"],
+["Tue","Richmond","Economic Development Commission","6:00 PM"],
+["Tue","Narragansett","Planning Board","6:00 PM"],
+["Tue","Richmond","Town Council","6:00 PM",1],
+["Tue","Westerly","Planning Board","6:00 PM"],
+["Tue","North Kingstown","Planning Commission","6:30 PM",1],
+["Tue","North Kingstown","School Committee","7:00 PM"],
+["Wed","Narragansett","Pension Board","9:00 AM"],
+["Wed","New Shoreham","Town Council","1:00 PM"],
+["Wed","Westerly","Board of Canvassers","1:00 PM"],
+["Wed","Westerly","School Committee","5:30 PM"],
+["Wed","Narragansett","School Committee","7:00 PM"],
+["Wed","Charlestown","Planning Commission","7:00 PM",1],
+["Wed","South Kingstown","Zoning Board of Review","7:00 PM"],
+["Wed","South Kingstown","Affordable Housing Collaborative","7:00 PM"],
+["Wed","Hopkinton","Planning Board","7:00 PM"],
+["Thu","New Shoreham","Public Safety Complex Building Committee","9:00 AM"],
+["Thu","Narragansett","Prevention Partnership","9:30 AM"],
+["Thu","Narragansett","Land Conservancy Trust","5:30 PM"],
+["Thu","Narragansett","Zoning Board","6:30 PM"],
+["Thu","Richmond","Recreation Commission","6:30 PM"],
+["Thu","Hopkinton","Zoning Board of Review","7:00 PM"],
+["Fri","Narragansett","Assessment Board of Review","10:00 AM"]];
+const D={Mon:"Mon Dec 14",Tue:"Tue Dec 15",Wed:"Wed Dec 16",Thu:"Thu Dec 17",Fri:"Fri Dec 18"};
+const S={
+"North Kingstown":{src:"Agendas from the town's Agenda Center, which has an RSS feed",items:[
+"<b>Town Council, Mon 6:30 PM.</b> Public hearing and second reading, usually the final vote, on zoning rules for data centers. New stop signs for Park Place and streets off Esker Lane also get hearings.",
+"About $1.1 million in public safety network and server upgrades, plus a $78,000 fiber relocation for the Fire Department, sit on the consent list.",
+"First reading of a new \"Municipal Immigrant Protection\" ordinance, and a $300,000 state loan for the community septic repair program. First readings are introductions; votes come later.",
+"Joint budget talk with the School Committee, and an update on asphalt odor complaints in West Davisville.",
+"Openings on 12 boards, including seven seats on the Charter Review Commission. Good week to apply if you want to serve.",
+"<b>Planning Commission, Tue 6:30 PM.</b> Advice to the state on the 208-megawatt battery plant at Quonset, changes to Quonset Business Park rules, a commercial building on Dry Bridge Road, and an early look at \"Precision Park,\" a possible mixed-use project on Frenchtown Road."]},
+"Charlestown":{src:"Agendas from the town's meeting portal, which has an RSS feed",items:[
+"<b>Town Council, Mon 7 PM.</b> First reading of Ordinance 438, zoning rules for battery energy storage. It may go to the Planning Commission for advice and get a hearing date.",
+"Updates on the red light camera program, and whether to back a West Greenwich resolution asking towns to work together on the 2025 state affordable housing laws.",
+"The council sets its 2027 meeting calendar, revisits its own rules and revives four committees, including the bikeway and Wild and Scenic Rivers groups.",
+"<b>Planning Commission, Wed 7 PM.</b> Public hearing on changes to the approved Shoreline Plaza redevelopment on Old Post Road. New members join and officers are elected."]},
+"Richmond":{src:"Agenda filed on the state Open Meetings portal",items:[
+"<b>Town Council, Tue 6 PM.</b> A request to rezone land on Tefft Hill Road for more light industry goes to the Planning Board, with a public hearing to be scheduled.",
+"Proposed rule changes would move public comment to the start of meetings and allow show-of-hands votes.",
+"Reappointments of the probate judge, town solicitors, municipal judge and town moderator, and a renewal hearing for the Wawaloam campground's licenses.",
+"Talks on renewing the RICH task force and on West Greenwich resolutions about housing laws and dam safety rules."]},
+};
+const NOW="Agenda posted on the state portal. Full summary in the launch version.";
+const town=Object.keys(T);
+let sel="All";
+const f=document.getElementById("filters"),b=document.getElementById("board"),c=document.getElementById("count");
+f.innerHTML=["All",...town].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t==="All"}">${t}</button>`).join("");
+function draw(){
+ const L=M.filter(m=>sel==="All"||m[1]===sel);
+ b.innerHTML=Object.keys(D).map(d=>{const x=L.filter(m=>m[0]===d);return `<div class="day"><h3>${D[d]}</h3><div>${x.length?x.map(m=>`<span class="m${m[4]?" hot":""}" style="--c:${T[m[1]]}"><b>${m[1]} · ${m[3]}</b>${m[2]}</span>`).join(""):'<span style="opacity:.7;font-size:14px">No meetings</span>'}</div></div>`}).join("");
+ c.textContent=`${L.length} meeting${L.length===1?"":"s"} this week${sel==="All"?" across nine towns":" in "+sel}. Outlined ones are summarized below.`;
+ for(const x of f.children)x.setAttribute("aria-pressed",x.dataset.t===sel);
+}
+f.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;sel=t.dataset.t;draw()});
+document.getElementById("towns-list").innerHTML=town.map(t=>{
+ const n=M.filter(m=>m[1]===t).length,s=S[t];
+ return `<div class="town"><div><h3 style="color:${T[t]}">${t}</h3><div class="when">${n?n+" meeting"+(n>1?"s":"")+" this week":"No meetings posted this week"}</div></div><div>${s?`<ul>${s.items.map(i=>`<li>${i}</li>`).join("")}</ul><div class="src">${s.src}</div>`:`<p class="none">${n?NOW:"Nothing on the state portal this week."}</p>`}</div></div>`}).join("");
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();document.getElementById("fmsg").textContent="Thanks. Signups open when the site launches."});
+draw();
+}
+</script>
+</body>
+</html>
