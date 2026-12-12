@@ -94,15 +94,41 @@ def main():
         type=date.fromisoformat,
         default=today + timedelta(days=7 - today.weekday()),
     )
+    stages = parser.add_mutually_exclusive_group()
+    stages.add_argument(
+        "--summaries",
+        action="store_true",
+        help="Build or recheck the saved weekly digest",
+    )
     parser.add_argument(
+        "--claude", action="store_true", help="Use Claude for missing summaries only"
+    )
+    stages.add_argument(
         "--agendas",
         action="store_true",
         help="Extract agendas from an existing weekly list",
     )
     args = parser.parse_args()
+    if args.claude and not args.summaries:
+        parser.error("--claude requires --summaries")
     if args.week.weekday():
         parser.error("--week must be a Monday")
     folder = Path("data") / args.week.isoformat()
+    if args.summaries:
+        from functools import partial
+
+        from sca.summaries import build, claude
+
+        if not (folder / "meetings.json").exists():
+            parser.error("Run the weekly list and agenda extraction first")
+        with httpx.Client() as client:
+            ready, issues = build(
+                folder, partial(claude, client) if args.claude else None
+            )
+        print(f"{folder}: {ready} summaries, {issues} need review")
+        if issues:
+            raise SystemExit(1)
+        return
     with httpx.Client(timeout=20, follow_redirects=True) as client:
         if args.agendas:
             from sca.agendas import enrich
