@@ -6,6 +6,8 @@ Owner decision, December 12, 2026: nothing in this project may depend on the own
 
 Owner decision, December 12, 2026: the pilot is public. Keep the repository private and the existing nine-town site running. Upgrade three councils first. The current weekly digest does not establish that any new quality gate has passed. Preserve subscription-based editorial work without a paid model key. Do not start a later phase until the preceding gate passes.
 
+Owner decision, December 13, 2026: town priority is North Kingstown first, Narragansett second, South Kingstown third. Deeper coverage (council pages, other boards, participation, recaps) goes to these three first. The other six towns keep the weekly list and get lighter coverage, to be settled later. Charlestown and Westerly council connectors already work, so they keep running and their reviews still count toward the Phase 1 gate, but they get no new work ahead of the priority towns.
+
 ## 0. Source audit
 - [x] Record agenda and minutes systems, video availability, calendar feeds and access gaps for nine towns in the [source inventory](docs/sources.md).
 - [x] Choose Charlestown, North Kingstown and Westerly to exercise three different publication systems with current council agendas.
@@ -28,6 +30,11 @@ Owner decision, December 12, 2026: the pilot is public. Keep the repository priv
 - [x] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, this repository).
 - [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
 
+## 1a. Priority town connectors
+- [ ] Narragansett Town Council: discover agendas from the clerk index and Granicus. Check robots first; the [source inventory](docs/sources.md) notes that Granicus publisher pages are disallowed. Use the state filing if the town source cannot be fetched politely.
+- [ ] South Kingstown Town Council: discover agendas from CivicClerk, replacing the legacy adapter.
+- [ ] Add both towns' local names lists to `config/pilot.yaml` and saved fixtures for their agenda formats.
+
 ## 2a. Weekly list improvements
 Owner decision, December 13, 2026: these use data the weekly site already holds and do not wait for the Phase 1 gate. The [content roadmap](docs/content-roadmap.md) gives the publication rule for each. No links to other local sites.
 - [ ] Shorter board names, joint sessions grouped into one row with both filings kept, and topic labels from saved flags.
@@ -37,7 +44,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [ ] Archive search from a static index built at publish time.
 
 ## 3. Expanded pilot
-- [ ] Add school, planning and zoning coverage.
+- [ ] Add school, planning and zoning coverage, starting with North Kingstown, then Narragansett, then South Kingstown.
 - [ ] Add "How to weigh in" from the linked notice, then dated notices.
 - [ ] Recap gate, owner decision, December 13, 2026: each minutes format passes automated tests for discussion, deferral and approval, and an independent model checks every action, amount and vote against the cited passage. Links only on disagreement.
 - [ ] After the recap gate: minutes-first recaps, verified caption fallback and data-only vote extraction.
@@ -48,7 +55,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [ ] Gate: four consecutive weekly sends without manual edits.
 
 ## 5. County rollout
-- [ ] Upgrade remaining six towns once stable. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and owner time under one hour/week.
+- [ ] Decide the lighter level of coverage for the six other towns, then roll it out once the three priority towns are stable. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and owner time under one hour/week.
 
 ## 6. Later features
 - [ ] Prioritize topic pages, development and budget tracking and member votes based on reader demand. Try beach passes and parking in one town with structured seasonal data and automatic expiry.
