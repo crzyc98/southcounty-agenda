@@ -147,14 +147,26 @@ dl.terms{max-width:68ch;margin:0;background:var(--well);border-radius:8px;paddin
 #report textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 #report .trap{position:absolute;left:-9999px}
 footer{border-top:2px solid var(--ink);padding:22px 0 48px;font-size:14px;color:var(--soft)}
-.towns{display:flex;gap:2px 22px;padding:0 0 12px;font-size:15px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.towns a{text-decoration:none;color:var(--soft);padding:4px 6px;margin:0 -6px}.towns a:hover{color:var(--accent)}</style>
+.towns{display:flex;gap:2px 22px;padding:0 0 12px;font-size:15px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.towns a{text-decoration:none;color:var(--soft);padding:4px 6px;margin:0 -6px}.towns a:hover{color:var(--accent)}
+.tag{font-size:11.5px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 10px;font-size:15px}
+#townlink{font-size:15px;white-space:nowrap}
+.follow{margin:10px 0 0;font-size:15.5px}
+.pastweek{margin:22px 0 6px;font-size:16px}
+.pastlist,.townlist{list-style:none;margin:0;padding:0;max-width:70ch}
+.pastlist li,.townlist li{padding:8px 0;border-top:1px solid var(--line)}
+.pastlist p{margin:4px 0 0;font-size:15.5px}
+.townlist a{font:700 20px var(--serif);margin-right:8px}
+#search input{width:100%;max-width:36rem;font:inherit;padding:10px 12px;margin-top:16px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink)}
+#search input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.results:empty{display:none}.results{margin-bottom:26px}</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the meetings</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <div class="bar">
 <a class="brand" href="index.html">South County Agenda</a>
-<nav><a href="#about">About</a></nav>
+<nav><a href="towns/index.html">Towns</a><a href="search/index.html">Search</a><a href="index.html#about">About</a></nav>
 </div>
 <p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
 </div></header>
@@ -162,12 +174,12 @@ footer{border-top:2px solid var(--ink);padding:22px 0 48px;font-size:14px;color:
 <div class="hero">
 <p class="kicker">This week · South County town meetings</p>
 <h1>December 14–20, 2026</h1>
-<p class="stats" id="stats" role="status">49 meetings in 8 towns · 9 with a public hearing</p>
+<p class="stats"><span id="stats" role="status">48 meetings in 8 towns · 9 with a public hearing</span> <a id="townlink" hidden></a></p>
 <div class="chips" id="towns" role="group" aria-label="Show meetings for one town" hidden>
-<button type="button" aria-pressed="true" data-town="">All towns <span class="n">49</span></button>
-<button type="button" aria-pressed="false" data-town="Charlestown">Charlestown <span class="n">4</span></button><button type="button" aria-pressed="false" data-town="Exeter">Exeter <span class="n">0</span></button><button type="button" aria-pressed="false" data-town="Hopkinton">Hopkinton <span class="n">4</span></button><button type="button" aria-pressed="false" data-town="Narragansett">Narragansett <span class="n">12</span></button><button type="button" aria-pressed="false" data-town="New Shoreham">New Shoreham <span class="n">6</span></button><button type="button" aria-pressed="false" data-town="North Kingstown">North Kingstown <span class="n">6</span></button><button type="button" aria-pressed="false" data-town="Richmond">Richmond <span class="n">5</span></button><button type="button" aria-pressed="false" data-town="South Kingstown">South Kingstown <span class="n">5</span></button><button type="button" aria-pressed="false" data-town="Westerly">Westerly <span class="n">7</span></button></div>
+<button type="button" aria-pressed="true" data-town="">All towns <span class="n">48</span></button>
+<button type="button" aria-pressed="false" data-town="Charlestown">Charlestown <span class="n">4</span></button><button type="button" aria-pressed="false" data-town="Exeter">Exeter <span class="n">0</span></button><button type="button" aria-pressed="false" data-town="Hopkinton">Hopkinton <span class="n">4</span></button><button type="button" aria-pressed="false" data-town="Narragansett">Narragansett <span class="n">12</span></button><button type="button" aria-pressed="false" data-town="New Shoreham">New Shoreham <span class="n">6</span></button><button type="button" aria-pressed="false" data-town="North Kingstown">North Kingstown <span class="n">6</span></button><button type="button" aria-pressed="false" data-town="Richmond">Richmond <span class="n">5</span></button><button type="button" aria-pressed="false" data-town="South Kingstown">South Kingstown <span class="n">5</span></button><button type="button" aria-pressed="false" data-town="Westerly">Westerly <span class="n">6</span></button></div>
 <nav class="dayjump" aria-label="Jump to a day">
-<a href="#day-0"><b>Mon</b> <b>14</b> <span class="n">15</span><span class="vh"> meetings</span></a><a href="#day-1"><b>Tue</b> <b>15</b> <span class="n">15</span><span class="vh"> meetings</span></a><a href="#day-2"><b>Wed</b> <b>16</b> <span class="n">12</span><span class="vh"> meetings</span></a><a href="#day-3"><b>Thu</b> <b>17</b> <span class="n">6</span><span class="vh"> meetings</span></a><a href="#day-4"><b>Fri</b> <b>18</b> <span class="n">1</span><span class="vh"> meeting</span></a></nav>
+<a href="#day-0"><b>Mon</b> <b>14</b> <span class="n">14</span><span class="vh"> meetings</span></a><a href="#day-1"><b>Tue</b> <b>15</b> <span class="n">15</span><span class="vh"> meetings</span></a><a href="#day-2"><b>Wed</b> <b>16</b> <span class="n">12</span><span class="vh"> meetings</span></a><a href="#day-3"><b>Thu</b> <b>17</b> <span class="n">6</span><span class="vh"> meetings</span></a><a href="#day-4"><b>Fri</b> <b>18</b> <span class="n">1</span><span class="vh"> meeting</span></a></nav>
 </div>
 <div class="layout">
 <aside id="watch" aria-labelledby="watch-h">
@@ -183,40 +195,33 @@ footer{border-top:2px solid var(--ink);padding:22px 0 48px;font-size:14px;color:
 <section id="week" aria-labelledby="week-h">
 <h2 id="week-h" class="vh">All meetings</h2>
 <div class="daygroup" id="day-0" data-date="2026-12-14">
-<h3 class="day"><span class="num">14</span><span class="name">Monday<span class="mon"> · Dec</span></span><span class="today" hidden>Today</span><span class="n">15 meetings</span></h3>
+<h3 class="day"><span class="num">14</span><span class="name">Monday<span class="mon"> · Dec</span></span><span class="today" hidden>Today</span><span class="n">14 meetings</span></h3>
 <details class="row" id="meeting-1096973" data-town="Narragansett">
 <summary class="sum"><span class="time">10:00 AM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Library Board</span><span class="gist">Library trustees will take up Freedom to Read Act policies on how the library builds its collection and how people can ask it to reconsider an item.</span></summary>
 <div class="more">
-<ul><li>Trustees may meet in closed session on personnel matters.</li></ul><p class="where">25 Pier Market Place, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4254%5C2026%5C573498.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Trustees may meet in closed session on personnel matters.</li></ul><p class="where">25 Pier Market Place, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4254%5C2026%5C573498.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096973.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097076" data-town="North Kingstown">
-<summary class="sum"><span class="time">4:30 PM</span><span class="meta"><span class="town">North Kingstown</span></span><span class="who">School Committee - Budget and Finance Advisory Sub-Committee</span><span class="gist">The subcommittee may vote to recommend funding for optional additions at Wickford Middle School, including ball fields, theater equipment and lighting, lightning protection and solar panels.</span></summary>
+<summary class="sum"><span class="time">4:30 PM</span><span class="meta"><span class="town">North Kingstown</span> <span class="tag">Budget</span></span><span class="who" title="School Committee - Budget and Finance Advisory Sub-Committee">School Committee budget and finance subcommittee</span><span class="gist">The subcommittee may vote to recommend funding for optional additions at Wickford Middle School, including ball fields, theater equipment and lighting, lightning protection and solar panels.</span></summary>
 <div class="more">
-<ul><li>The subcommittee may also vote to recommend funding for additions at Davisville Middle School, including science labs, renovations to the STEAM (science, technology, engineering, arts and math) wing and woodwork.</li><li>Members will also review school spending so far in fiscal year 2027 and the calendar for building the fiscal year 2028 budget.</li></ul><p class="where">North Kingstown School Dept. Administration Building, 100 Romano Way, Suite 120, North Kingstown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8671%5C2026%5C573701.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The subcommittee may also vote to recommend funding for additions at Davisville Middle School, including science labs, renovations to the STEAM (science, technology, engineering, arts and math) wing and woodwork.</li><li>Members will also review school spending so far in fiscal year 2027 and the calendar for building the fiscal year 2028 budget.</li></ul><p class="where">North Kingstown School Dept. Administration Building, 100 Romano Way, Suite 120, North Kingstown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8671%5C2026%5C573701.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097076.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096944" data-town="Narragansett">
 <summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Recreation Advisory Board</span><span class="gist">The board will continue discussing the condition of fields at town parks.</span></summary>
 <div class="more">
-<ul><li>Members will also continue discussing renovations to the South Pavilion.</li><li>The board will get an update on a beach safety and security discussion taken to the Town Council.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4262%5C2026%5C573447.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will also continue discussing renovations to the South Pavilion.</li><li>The board will get an update on a beach safety and security discussion taken to the Town Council.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4262%5C2026%5C573447.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096944.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097049" data-town="Westerly">
-<summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Westerly</span></span><span class="who">School Committee</span><span class="gist">The School Committee and Town Council will hold a joint pre-budget meeting under state law.</span></summary>
+<summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Westerly</span> <span class="tag">Budget</span></span><span class="who">School Committee and Town Council</span><span class="gist">The School Committee and Town Council will hold a joint pre-budget meeting under state law.</span></summary>
 <div class="more">
-<p class="where">Westerly Town Hall Town Council Chambers, 45 Broad Street, Westerly</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573657.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
-</div>
-</details>
-<details class="row" id="meeting-1097107" data-town="Westerly">
-<summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Westerly</span></span><span class="who">Town Council</span><span class="gist">The Town Council and School Committee will hold a joint pre-budget meeting under state law.</span></summary>
-<div class="more">
-<p class="where">45 Broad Street, Council Chambers - 2nd Floor, Westerly</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4479%5C2026%5C573767.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<span id="meeting-1097107"></span><p class="where">Westerly Town Hall Town Council Chambers, 45 Broad Street, Westerly</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573657.pdf">View agenda <span aria-hidden="true">↗</span></a><a class="btn" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4479%5C2026%5C573767.pdf">Town Council: view agenda <span aria-hidden="true">↗</span></a><a href="cal/1097049.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <div class="row bare" id="meeting-1096441" data-town="Hopkinton">
@@ -225,234 +230,236 @@ footer{border-top:2px solid var(--ink);padding:22px 0 48px;font-size:14px;color:
 <details class="row" id="meeting-1096810" data-town="Narragansett">
 <summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Land Conservancy Trust</span><span class="gist">A former chair of the land trust will explain the conditions and limits placed on the Middlebridge property when it was bought and through later town easements.</span></summary>
 <div class="more">
-<p class="where">25 Fifth Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4264%5C2026%5C573687.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<p class="where">25 Fifth Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4264%5C2026%5C573687.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096810.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097097" data-town="South Kingstown">
-<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">South Kingstown</span></span><span class="who">Union Fire District of South Kingstown</span><span class="gist">Union Fire District wardens will discuss the district budget for fiscal year 2027-2028, which may include staffing, equipment and building needs.</span></summary>
+<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">South Kingstown</span> <span class="tag">Budget</span></span><span class="who">Union Fire District of South Kingstown</span><span class="gist">Union Fire District wardens will discuss the district budget for fiscal year 2027-2028, which may include staffing, equipment and building needs.</span></summary>
 <div class="more">
-<ul><li>Possible topics include new fire vehicles and projects at the stations and the administration building.</li><li>Wardens may also discuss firefighter and emergency medical technician courses for students at South Kingstown High School.</li></ul><p class="where">131 Asa Pond Road, South Kingstown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C573751.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Possible topics include new fire vehicles and projects at the stations and the administration building.</li><li>Wardens may also discuss firefighter and emergency medical technician courses for students at South Kingstown High School.</li></ul><p class="where">131 Asa Pond Road, South Kingstown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C573751.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097097.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097106" data-town="Westerly">
-<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Westerly</span></span><span class="who">Town Council</span><span class="gist">Older and totally disabled residents could see changes to their property tax exemption, and the council may schedule a public hearing on the proposal for Jan. 11, 2027.</span></summary>
+<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Westerly</span> <span class="tag">Proposed spending</span></span><span class="who">Town Council</span><span class="gist">Older and totally disabled residents could see changes to their property tax exemption, and the council may schedule a public hearing on the proposal for Jan. 11, 2027.</span></summary>
 <div class="more">
-<ul><li>The council will interview and may appoint two assistant town solicitors, a municipal court judge, a probate court judge and a town sergeant.</li><li>Two resolutions on the consent calendar, items usually voted on together, would delete $19,108.35 from the tax rolls and add $29,476.11 to the prorated tax rolls.</li></ul><p class="where">45 Broad Street, Council Chambers - 2nd Floor, Westerly</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4479%5C2026%5C573766.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The council will interview and may appoint two assistant town solicitors, a municipal court judge, a probate court judge and a town sergeant.</li><li>Two resolutions on the consent calendar, items usually voted on together, would delete $19,108.35 from the tax rolls and add $29,476.11 to the prorated tax rolls.</li></ul><p class="where">45 Broad Street, Council Chambers - 2nd Floor, Westerly</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4479%5C2026%5C573766.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097106.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row hot" id="meeting-1097146" data-town="North Kingstown" data-hearing>
-<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">North Kingstown</span> <span class="badge">Public hearing</span> <span class="pick">Worth watching</span></span><span class="who">Town Council</span><span class="gist">Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and a second reading, a later step in passing an ordinance.</span></summary>
+<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">North Kingstown</span> <span class="badge">Public hearing</span> <span class="pick">Worth watching</span> <span class="tag">Proposed spending</span></span><span class="who">Town Council</span><span class="gist">Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and a second reading, a later step in passing an ordinance.</span></summary>
 <div class="more">
-<ul><li>The council will give another update on complaints about an asphalt smell in the West Davisville area.</li><li>Proposed contracts on the consent agenda, items usually voted on together, would spend $572,852.46 on public safety network equipment from Envision Technology Advisors and $553,505.51 on servers from Envision and Dell.</li><li>A proposed town immigrant protection policy gets a first reading, an early step in passing an ordinance, on the consent agenda.</li></ul><p class="where">Town Hall Council Chambers, 80 Boston Neck Rd, North Kingstown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C573832.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The council will give another update on complaints about an asphalt smell in the West Davisville area.</li><li>Proposed contracts on the consent agenda, items usually voted on together, would spend $572,852.46 on public safety network equipment from Envision Technology Advisors and $553,505.51 on servers from Envision and Dell.</li><li>A proposed town immigrant protection policy gets a first reading, an early step in passing an ordinance, on the consent agenda.</li></ul><p class="where">Town Hall Council Chambers, 80 Boston Neck Rd, North Kingstown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C573832.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097146.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096458" data-town="Richmond">
-<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">Richmond</span></span><span class="who">Conservation Commission</span><span class="gist">The commission will take up the Shannock Mill project, newly submitted for its review.</span></summary>
+<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">Richmond</span> <span class="tag">Budget</span></span><span class="who">Conservation Commission</span><span class="gist">The commission will take up the Shannock Mill project, newly submitted for its review.</span></summary>
 <div class="more">
-<ul><li>Members will continue planning the commission budget for fiscal year 2027.</li><li>Members will also discuss a community grant offered by the Wood-Pawcatuck Wild and Scenic Rivers Stewardship Council and which projects to pursue.</li></ul><p class="where">Richmond Town Hall, 5 Richmond Townhouse Road, Wyoming</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3918%5C2026%5C572532.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will continue planning the commission budget for fiscal year 2027.</li><li>Members will also discuss a community grant offered by the Wood-Pawcatuck Wild and Scenic Rivers Stewardship Council and which projects to pursue.</li></ul><p class="where">Richmond Town Hall, 5 Richmond Townhouse Road, Wyoming</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3918%5C2026%5C572532.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096458.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097010" data-town="North Kingstown">
-<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">North Kingstown</span></span><span class="who">School Committee</span><span class="gist">The School Committee and Town Council will hold a joint pre-budget consultation required by state law.</span></summary>
+<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">North Kingstown</span> <span class="tag">Budget</span></span><span class="who">School Committee</span><span class="gist">The School Committee and Town Council will hold a joint pre-budget consultation required by state law.</span></summary>
 <div class="more">
-<p class="where">80 Boston Neck Road, North Kingstown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573579.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<p class="where">80 Boston Neck Road, North Kingstown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573579.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097010.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097053" data-town="Charlestown">
 <summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">Charlestown</span></span><span class="who">Town Council</span><span class="gist">Battery energy storage systems would get new zoning rules under an ordinance the council may introduce, send to the Planning Commission for advice and schedule for a hearing.</span></summary>
 <div class="more">
-<ul><li>The council may act on a West Greenwich resolution on towns working together on the 2025 affordable housing laws, and may seek written advice on state law changes addressing concerns about lost local control.</li><li>The council will get an update on the town&#39;s red light camera program and may act on it.</li><li>The council may schedule a Jan. 11, 2027, public hearing on an entertainment license for Hungry Haven on South County Trail.</li></ul><p class="where">Charlestown Town Hall, Council Chambers, 4540 S County Trail</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3962%5C2026%5C573663.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The council may act on a West Greenwich resolution on towns working together on the 2025 affordable housing laws, and may seek written advice on state law changes addressing concerns about lost local control.</li><li>The council will get an update on the town&#39;s red light camera program and may act on it.</li><li>The council may schedule a Jan. 11, 2027, public hearing on an entertainment license for Hungry Haven on South County Trail.</li></ul><p class="where">Charlestown Town Hall, Council Chambers, 4540 S County Trail</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3962%5C2026%5C573663.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097053.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097110" data-town="North Kingstown">
-<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">North Kingstown</span></span><span class="who">Library Board of Trustees</span><span class="gist">Library trustees will take up the library budget for fiscal year 2028.</span></summary>
+<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">North Kingstown</span> <span class="tag">Budget</span></span><span class="who">Library Board of Trustees</span><span class="gist">Library trustees will take up the library budget for fiscal year 2028.</span></summary>
 <div class="more">
-<ul><li>Trustees will return to the Freedom to Read Act and the library&#39;s policy on building its collection.</li></ul><p class="where">100 Boone St, North Kingstown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4118%5C2026%5C573772.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Trustees will return to the Freedom to Read Act and the library&#39;s policy on building its collection.</li></ul><p class="where">100 Boone St, North Kingstown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4118%5C2026%5C573772.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097110.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row hot" id="meeting-1097130" data-town="South Kingstown" data-hearing>
-<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">South Kingstown</span> <span class="badge">Public hearing</span> <span class="pick">Worth watching</span></span><span class="who">Town Council</span><span class="gist">A public hearing will consider changing who qualifies for an exemption from the town&#39;s sidewalk snow shoveling rule.</span></summary>
+<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">South Kingstown</span> <span class="badge">Public hearing</span> <span class="pick">Worth watching</span> <span class="tag">Proposed spending</span></span><span class="who">Town Council</span><span class="gist">A public hearing will consider changing who qualifies for an exemption from the town&#39;s sidewalk snow shoveling rule.</span></summary>
 <div class="more">
-<ul><li>The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.</li><li>The council may act on the development fees the town charges for accessory dwelling units, the small extra homes some owners add to their property.</li><li>Fourth of July fireworks in 2027 and 2028 would cost $29,000 a year under a proposed contract with Central Maine Pyrotechnics.</li></ul><p class="where">180 High St, Town Council Chambers, Wakefield</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C573811.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.</li><li>The council may act on the development fees the town charges for accessory dwelling units, the small extra homes some owners add to their property.</li><li>Fourth of July fireworks in 2027 and 2028 would cost $29,000 a year under a proposed contract with Central Maine Pyrotechnics.</li></ul><p class="where">180 High St, Town Council Chambers, Wakefield</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C573811.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097130.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 </div>
+
 <div class="daygroup" id="day-1" data-date="2026-12-15">
 <h3 class="day"><span class="num">15</span><span class="name">Tuesday<span class="mon"> · Dec</span></span><span class="today" hidden>Today</span><span class="n">15 meetings</span></h3>
 <details class="row" id="meeting-1097020" data-town="New Shoreham">
-<summary class="sum"><span class="time">8:15 AM</span><span class="meta"><span class="town">New Shoreham</span></span><span class="who">Block Island Recreation Board</span><span class="gist">The board may act on playground surfacing and on grants for safety improvements.</span></summary>
+<summary class="sum"><span class="time">8:15 AM</span><span class="meta"><span class="town">New Shoreham</span> <span class="tag">Budget</span></span><span class="who">Block Island Recreation Board</span><span class="gist">The board may act on playground surfacing and on grants for safety improvements.</span></summary>
 <div class="more">
-<ul><li>The board will get updates on the capital budget, the Heinz Field baseball diamond, the gymnastics program, off-island basketball and RISD adult art education.</li><li>Members may also act on fundraising for a ski trip.</li></ul><p class="where">16 Old Town Road, Block Island</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4271%5C2026%5C573607.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The board will get updates on the capital budget, the Heinz Field baseball diamond, the gymnastics program, off-island basketball and RISD adult art education.</li><li>Members may also act on fundraising for a ski trip.</li></ul><p class="where">16 Old Town Road, Block Island</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4271%5C2026%5C573607.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097020.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097036" data-town="New Shoreham">
-<summary class="sum"><span class="time">9:00 AM</span><span class="meta"><span class="town">New Shoreham</span></span><span class="who">Senior Advisory Committee</span><span class="gist">The committee may weigh in on what the town&#39;s comprehensive plan should say about the future for seniors.</span></summary>
+<summary class="sum"><span class="time">9:00 AM</span><span class="meta"><span class="town">New Shoreham</span> <span class="tag">Budget</span></span><span class="who">Senior Advisory Committee</span><span class="gist">The committee may weigh in on what the town&#39;s comprehensive plan should say about the future for seniors.</span></summary>
 <div class="more">
-<ul><li>Members will take up a budget for 2027-2028.</li><li>The committee may act on senior programs, including a trip to the Breakers mansion in Newport, lunch outings, classic movies and a Hanukkah party.</li></ul><p class="where">16 old Town Road, Block Island</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5403%5C2026%5C573630.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will take up a budget for 2027-2028.</li><li>The committee may act on senior programs, including a trip to the Breakers mansion in Newport, lunch outings, classic movies and a Hanukkah party.</li></ul><p class="where">16 old Town Road, Block Island</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5403%5C2026%5C573630.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097036.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097003" data-town="New Shoreham">
-<summary class="sum"><span class="time">1:00 PM</span><span class="meta"><span class="town">New Shoreham</span></span><span class="who">Island Free Library Board of Trustees</span><span class="gist">Island Free Library trustees may act on replacing the side door and repairing the front door.</span></summary>
+<summary class="sum"><span class="time">1:00 PM</span><span class="meta"><span class="town">New Shoreham</span> <span class="tag">Budget</span></span><span class="who">Island Free Library Board of Trustees</span><span class="gist">Island Free Library trustees may act on replacing the side door and repairing the front door.</span></summary>
 <div class="more">
-<ul><li>Trustees will get an update on the library&#39;s capital budget for fiscal year 2028.</li><li>Trustees may also act on the annual review of the library&#39;s strategic plan.</li></ul><p class="where">Island Free Library, Dodge Street, Block Island</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5107%5C2026%5C573560.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Trustees will get an update on the library&#39;s capital budget for fiscal year 2028.</li><li>Trustees may also act on the annual review of the library&#39;s strategic plan.</li></ul><p class="where">Island Free Library, Dodge Street, Block Island</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5107%5C2026%5C573560.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097003.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096957" data-town="Westerly">
-<summary class="sum"><span class="time">4:30 PM</span><span class="meta"><span class="town">Westerly</span></span><span class="who">Library</span><span class="gist">Westerly Library trustees may vote on the library&#39;s audited financial statements.</span></summary>
+<summary class="sum"><span class="time">4:30 PM</span><span class="meta"><span class="town">Westerly</span> <span class="tag">Possible vote</span></span><span class="who">Library</span><span class="gist">Westerly Library trustees may vote on the library&#39;s audited financial statements.</span></summary>
 <div class="more">
-<ul><li>Trustees may also vote on the library&#39;s internal control procedures.</li></ul><p class="where">44 Broad Street, Westerly</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6108%5C2026%5C573468.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Trustees may also vote on the library&#39;s internal control procedures.</li></ul><p class="where">44 Broad Street, Westerly</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6108%5C2026%5C573468.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096957.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097231" data-town="Narragansett">
 <summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Economic Development Committee</span><span class="gist">The committee will get a status report on the town&#39;s request for proposals for the Old Library Building at 35 Kingston Road.</span></summary>
 <div class="more">
-<ul><li>Members will discuss the 2027 summer shuttle program, including outreach to vendors and an agreement with the School Department.</li><li>The committee will also discuss commercial development at the University of Rhode Island Bay Campus.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5610%5C2026%5C573976.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will discuss the 2027 summer shuttle program, including outreach to vendors and an agreement with the School Department.</li><li>The committee will also discuss commercial development at the University of Rhode Island Bay Campus.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5610%5C2026%5C573976.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097231.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1093755" data-town="Hopkinton">
 <summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Hopkinton</span></span><span class="who">Ashaway Fire District</span><span class="gist">Ashaway fire commissioners may set pay for firefighters working details and an hourly rate for fire trucks and other apparatus.</span></summary>
 <div class="more">
-<ul><li>Commissioners will get an update on LOSAP, the Length of Service Award Program.</li></ul><p class="where">213 Main Street, Ashaway</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4493%5C2026%5C566913.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Commissioners will get an update on LOSAP, the Length of Service Award Program.</li></ul><p class="where">213 Main Street, Ashaway</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4493%5C2026%5C566913.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1093755.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096302" data-town="Charlestown" data-hearing>
-<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Charlestown</span> <span class="badge">Public hearing</span></span><span class="who">Zoning Board of Review</span><span class="gist">A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.</span></summary>
+<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Charlestown</span> <span class="badge">Public hearing</span> <span class="tag">Possible vote</span></span><span class="who">Zoning Board of Review</span><span class="gist">A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.</span></summary>
 <div class="more">
-<ul><li>The home would sit 8.3 feet from the side line instead of the required 25 feet and 18.6 feet from the rear line instead of 60 feet.</li></ul><p class="where">4540 South County Trail, Charlestown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C1495%5C2026%5C572228.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The home would sit 8.3 feet from the side line instead of the required 25 feet and 18.6 feet from the rear line instead of 60 feet.</li></ul><p class="where">4540 South County Trail, Charlestown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C1495%5C2026%5C572228.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096302.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096923" data-town="Richmond">
-<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Richmond</span></span><span class="who">Economic Development Commission</span><span class="gist">The commission will vote on its budget for fiscal year 2027-2028, including whether to keep or drop memberships in local organizations.</span></summary>
+<summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Richmond</span> <span class="tag">Budget</span> <span class="tag">Possible vote</span></span><span class="who">Economic Development Commission</span><span class="gist">The commission will vote on its budget for fiscal year 2027-2028, including whether to keep or drop memberships in local organizations.</span></summary>
 <div class="more">
-<ul><li>Members will discuss proposed changes to Section 18.16 of the town zoning ordinance and provide an analysis of their economic impact.</li><li>Members will hear how a commission survey could go out by direct mail through the Postal Service and what money is available to pay for it.</li></ul><p class="where">5 Richmond Townhouse Road, Richmond</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3919%5C2026%5C573500.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will discuss proposed changes to Section 18.16 of the town zoning ordinance and provide an analysis of their economic impact.</li><li>Members will hear how a commission survey could go out by direct mail through the Postal Service and what money is available to pay for it.</li></ul><p class="where">5 Richmond Townhouse Road, Richmond</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3919%5C2026%5C573500.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096923.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096956" data-town="Narragansett">
 <summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Planning Board</span><span class="gist">An applicant is asking to change the zoning rules for the Breakwater Village special district, and the board will take up the request.</span></summary>
 <div class="more">
-<ul><li>Horsley Witten will present an update on the town&#39;s natural hazard and climate resilience ordinance.</li><li>The board will also review a site plan for a property on Bonnet Point Road.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4250%5C2026%5C573466.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Horsley Witten will present an update on the town&#39;s natural hazard and climate resilience ordinance.</li><li>The board will also review a site plan for a property on Bonnet Point Road.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4250%5C2026%5C573466.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096956.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row hot" id="meeting-1097095" data-town="Richmond" data-hearing>
 <summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Richmond</span> <span class="badge">Public hearing</span> <span class="pick">Worth watching</span></span><span class="who">Town Council</span><span class="gist">A continued public hearing covers renewing Wawaloam Campground&#39;s seasonal recreation license, and the council may also act on its food-service and holiday licenses.</span></summary>
 <div class="more">
-<ul><li>Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.</li><li>The council may renew the Richmond Investment for Commercial Health Task Force or make it a commission, and may sign an agreement with CompeteRI to help seek funding for the town&#39;s priority projects.</li><li>The council may also consider approving a contractor to install a submersible mixing system.</li></ul><p class="where">5 Richmond Townhouse Road, Wyoming</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6007%5C2026%5C573749.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.</li><li>The council may renew the Richmond Investment for Commercial Health Task Force or make it a commission, and may sign an agreement with CompeteRI to help seek funding for the town&#39;s priority projects.</li><li>The council may also consider approving a contractor to install a submersible mixing system.</li></ul><p class="where">5 Richmond Townhouse Road, Wyoming</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6007%5C2026%5C573749.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097095.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row hot" id="meeting-1097099" data-town="Westerly" data-hearing>
 <summary class="sum"><span class="time">6:00 PM</span><span class="meta"><span class="town">Westerly</span> <span class="badge">Public hearing</span> <span class="pick">Worth watching</span></span><span class="who">Planning Board</span><span class="gist">A revised preliminary plan for Champlin Woods, a major development on Shore Road facing Newbury Drive, is up for a public hearing that the board may act on or postpone.</span></summary>
 <div class="more">
-<ul><li>An early proposal would turn a single-family property on Old Post Road into about 20 condominiums in six buildings, including five affordable units; the board will only discuss it.</li><li>Building Block Community Development will report on whether sites on White Rock Road and Springbrook Road could become affordable housing through a Rhode Island Housing program.</li><li>The board may act on the town&#39;s Capital Improvement Program, its plan for major public projects.</li></ul><p class="where">45 Broad St, Town Council Chambers, Westerly</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4476%5C2026%5C573754.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>An early proposal would turn a single-family property on Old Post Road into about 20 condominiums in six buildings, including five affordable units; the board will only discuss it.</li><li>Building Block Community Development will report on whether sites on White Rock Road and Springbrook Road could become affordable housing through a Rhode Island Housing program.</li><li>The board may act on the town&#39;s Capital Improvement Program, its plan for major public projects.</li></ul><p class="where">45 Broad St, Town Council Chambers, Westerly</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4476%5C2026%5C573754.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097099.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <div class="row bare" id="meeting-1096587" data-town="Richmond">
 <div class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">Richmond</span></span><span class="who">Clark Memorial Library</span><span class="gist"><i>No preview. The posted agenda could not be read or did not match the meeting date.</i> <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5142%5C2026%5C572727.pdf">View agenda <span aria-hidden="true">↗</span></a><span class="where"> · 7 Pinehurst Dr., Carolina</span></span></div>
 </div>
 <details class="row" id="meeting-1097013" data-town="North Kingstown">
-<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">North Kingstown</span></span><span class="who">Planning Commission</span><span class="gist">The commission may vote on advice to the state Energy Facility Siting Board about a proposed 208-megawatt battery storage facility at Quonset Business Park.</span></summary>
+<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">North Kingstown</span> <span class="tag">Possible vote</span></span><span class="who">Planning Commission</span><span class="gist">The commission may vote on advice to the state Energy Facility Siting Board about a proposed 208-megawatt battery storage facility at Quonset Business Park.</span></summary>
 <div class="more">
-<ul><li>Precision Park, a proposed multi-unit and possibly mixed-use project on Frenchtown Road, gets an early review under the state&#39;s affordable housing permit process.</li><li>Dina Realty LLC seeks approval for a commercial building with tenant spaces on Dry Bridge Road, in an area that protects drinking water wells.</li><li>Members may also act on changes to the development rules for Quonset Business Park.</li></ul><p class="where">80 Boston Neck Road, North Kingstown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4120%5C2026%5C573836.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Precision Park, a proposed multi-unit and possibly mixed-use project on Frenchtown Road, gets an early review under the state&#39;s affordable housing permit process.</li><li>Dina Realty LLC seeks approval for a commercial building with tenant spaces on Dry Bridge Road, in an area that protects drinking water wells.</li><li>Members may also act on changes to the development rules for Quonset Business Park.</li></ul><p class="where">80 Boston Neck Road, North Kingstown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4120%5C2026%5C573836.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097013.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097150" data-town="Charlestown">
 <summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">Charlestown</span></span><span class="who">Cross Mills Public Library</span><span class="gist">Cross Mills Public Library trustees will take up the library&#39;s request for town funding for fiscal year 2028.</span></summary>
 <div class="more">
-<ul><li>Trustees will also follow up on a Community Learning Center grant and the annual fund drive.</li></ul><p class="where">4417 Old Post Road, Charlestown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5126%5C2026%5C573839.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Trustees will also follow up on a Community Learning Center grant and the annual fund drive.</li></ul><p class="where">4417 Old Post Road, Charlestown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5126%5C2026%5C573839.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097150.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097180" data-town="North Kingstown">
-<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">North Kingstown</span></span><span class="who">School Committee</span><span class="gist">Elementary school boundaries could change for the 2027-28 school year; an advisory group reports on options moving 258 or 197 students, ahead of a March 16, 2027, vote.</span></summary>
+<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">North Kingstown</span> <span class="tag">Possible vote</span></span><span class="who">School Committee</span><span class="gist">Elementary school boundaries could change for the 2027-28 school year; an advisory group reports on options moving 258 or 197 students, ahead of a March 16, 2027, vote.</span></summary>
 <div class="more">
-<ul><li>The committee may act on the courses North Kingstown High School will offer in the 2027-2028 school year.</li><li>A revised suicide prevention policy is up for a third reading, a later step in adopting a policy, and possible action.</li><li>The committee will meet in closed session on personnel matters and safety plans for Wickford Middle School.</li></ul><p class="where">100 Romano Vineyard Way, Ste 120 Conference Room, North Kingstown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The committee may act on the courses North Kingstown High School will offer in the 2027-2028 school year.</li><li>A revised suicide prevention policy is up for a third reading, a later step in adopting a policy, and possible action.</li><li>The committee will meet in closed session on personnel matters and safety plans for Wickford Middle School.</li></ul><p class="where">100 Romano Vineyard Way, Ste 120 Conference Room, North Kingstown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097180.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 </div>
+
 <div class="daygroup" id="day-2" data-date="2026-12-16">
 <h3 class="day"><span class="num">16</span><span class="name">Wednesday<span class="mon"> · Dec</span></span><span class="today" hidden>Today</span><span class="n">12 meetings</span></h3>
 <details class="row" id="meeting-1097139" data-town="New Shoreham">
 <summary class="sum"><span class="time">9:00 AM</span><span class="meta"><span class="town">New Shoreham</span></span><span class="who">Building Committee for Public Safety Complex</span><span class="gist">The committee overseeing the Public Safety Complex project will interview companies that bid on the work.</span></summary>
 <div class="more">
-<p class="where">New Shoreham Town Hall, 16 Old Town Road, Block Island</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C573822.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<p class="where">New Shoreham Town Hall, 16 Old Town Road, Block Island</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C573822.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097139.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097196" data-town="Narragansett">
 <summary class="sum"><span class="time">9:00 AM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Pension Board</span><span class="gist">The board will get an update on the town&#39;s pension fund from Janney Montgomery Scott.</span></summary>
 <div class="more">
-<ul><li>Members will review a pension valuation report from NYHART.</li><li>The board will also take up a request for a pension refund.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4261%5C2026%5C573923.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will review a pension valuation report from NYHART.</li><li>The board will also take up a request for a pension refund.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4261%5C2026%5C573923.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097196.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096970" data-town="Westerly">
 <summary class="sum"><span class="time">1:00 PM</span><span class="meta"><span class="town">Westerly</span></span><span class="who">Board of Canvassers</span><span class="gist">The Board of Canvassers will look back at how the Nov. 3, 2026, general election went and may take action.</span></summary>
 <div class="more">
-<ul><li>The registrar will report on changes to voter records, including address changes reported to the Postal Service.</li></ul><p class="where">45 Broad Street, Board of Canvassers Conference Room - 1st Floor, Westerly</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4448%5C2026%5C573494.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The registrar will report on changes to voter records, including address changes reported to the Postal Service.</li></ul><p class="where">45 Broad Street, Board of Canvassers Conference Room - 1st Floor, Westerly</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4448%5C2026%5C573494.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096970.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097190" data-town="New Shoreham">
 <summary class="sum"><span class="time">1:00 PM</span><span class="meta"><span class="town">New Shoreham</span></span><span class="who">Town Council</span><span class="gist">The council will review the town&#39;s contracts with its police officers union and its town employees union.</span></summary>
 <div class="more">
-<ul><li>Members will get briefings on open meetings and public records laws, ethics, town ordinances and how town government is organized.</li><li>The council will also review the town&#39;s current projects and major initiatives.</li></ul><p class="where">Town Hall New Shoreham, 16 Old Town Road, Town of New Shoreham</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C573917.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will get briefings on open meetings and public records laws, ethics, town ordinances and how town government is organized.</li><li>The council will also review the town&#39;s current projects and major initiatives.</li></ul><p class="where">Town Hall New Shoreham, 16 Old Town Road, Town of New Shoreham</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C573917.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097190.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096941" data-town="South Kingstown">
 <summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">South Kingstown</span></span><span class="who">Historic District Commission</span><span class="gist">An applicant seeks approval to replace the front door and the narrow windows beside it and remove porch lattice on a historic structure on Old North Road.</span></summary>
 <div class="more">
-<ul><li>A draft stone wall ordinance is up for review, and the commission may recommend it to the Planning Board for further review.</li><li>Members will discuss preserving the town&#39;s historic cement street markers, including the 1936 Tercentenary markers.</li><li>The commission will also discuss holding public workshops on historic zoning and on listing properties on the state and national historic registers.</li></ul><p class="where">South Kingstown Town Hall, 2nd Floor Conference Room, 180 High Street, Wakefield</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3948%5C2026%5C573443.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>A draft stone wall ordinance is up for review, and the commission may recommend it to the Planning Board for further review.</li><li>Members will discuss preserving the town&#39;s historic cement street markers, including the 1936 Tercentenary markers.</li><li>The commission will also discuss holding public workshops on historic zoning and on listing properties on the state and national historic registers.</li></ul><p class="where">South Kingstown Town Hall, 2nd Floor Conference Room, 180 High Street, Wakefield</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3948%5C2026%5C573443.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096941.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097079" data-town="Westerly">
-<summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Westerly</span></span><span class="who">School Committee</span><span class="gist">The School Committee may vote on a schedule of meetings for building the school budget for fiscal year 2028.</span></summary>
+<summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Westerly</span> <span class="tag">Budget</span> <span class="tag">Possible vote</span></span><span class="who">School Committee</span><span class="gist">The School Committee may vote on a schedule of meetings for building the school budget for fiscal year 2028.</span></summary>
 <div class="more">
-<p class="where">Westerly Town Hall Town Council Chambers, 45 Broad Street, Westerly</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573706.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<p class="where">Westerly Town Hall Town Council Chambers, 45 Broad Street, Westerly</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573706.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097079.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097229" data-town="Narragansett">
-<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Bonnet Shores Fire District Council</span><span class="gist">The Bonnet Shores Fire District council will vote on whether to approve a playground project.</span></summary>
+<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">Narragansett</span> <span class="tag">Possible vote</span></span><span class="who">Bonnet Shores Fire District Council</span><span class="gist">The Bonnet Shores Fire District council will vote on whether to approve a playground project.</span></summary>
 <div class="more">
-<ul><li>Council members will also vote on whether to allow fire district assets to be used for events.</li><li>Members will get an update on the district&#39;s request for proposals for Wesquage Pond.</li></ul><p class="where">Bonnet Shores Fire District Community Center, 130 Bonnet Shores Rd., Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C573974.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Council members will also vote on whether to allow fire district assets to be used for events.</li><li>Members will get an update on the district&#39;s request for proposals for Wesquage Pond.</li></ul><p class="where">Bonnet Shores Fire District Community Center, 130 Bonnet Shores Rd., Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C573974.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097229.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096612" data-town="Narragansett">
 <summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">School Committee</span><span class="gist">The committee may approve the 2027-2028 program of studies, the list of courses offered to students.</span></summary>
 <div class="more">
-<ul><li>Members will discuss the 2027-2028 school calendar.</li><li>A district plan for responding to cardiac emergencies is up for approval.</li><li>Two Narragansett High School trips are up for approval: a music trip to Disney in spring 2028 and an overnight girls hockey tournament on Martha&#39;s Vineyard.</li></ul><p class="where">25 5th Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4677%5C2026%5C573679.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will discuss the 2027-2028 school calendar.</li><li>A district plan for responding to cardiac emergencies is up for approval.</li><li>Two Narragansett High School trips are up for approval: a music trip to Disney in spring 2028 and an overnight girls hockey tournament on Martha&#39;s Vineyard.</li></ul><p class="where">25 5th Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4677%5C2026%5C573679.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096612.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096777" data-town="Charlestown" data-hearing>
-<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">Charlestown</span> <span class="badge">Public hearing</span></span><span class="who">Planning Commission</span><span class="gist">Shoreline Plaza on Old Post Road is seeking changes to its approved redevelopment plans; the commission holds a public hearing and may approve, deny or continue it.</span></summary>
+<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">Charlestown</span> <span class="badge">Public hearing</span> <span class="tag">Possible vote</span></span><span class="who">Planning Commission</span><span class="gist">Shoreline Plaza on Old Post Road is seeking changes to its approved redevelopment plans; the commission holds a public hearing and may approve, deny or continue it.</span></summary>
 <div class="more">
-<ul><li>Holly Hill Farm, a residential compound, seeks a waiver from zoning rules on who owns and maintains its private road, and the commission may vote.</li></ul><p class="where">4540 South County Trail, Town Council Chambers, Charlestown</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3976%5C2026%5C573755.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Holly Hill Farm, a residential compound, seeks a waiver from zoning rules on who owns and maintains its private road, and the commission may vote.</li></ul><p class="where">4540 South County Trail, Town Council Chambers, Charlestown</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3976%5C2026%5C573755.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096777.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <div class="row bare" id="meeting-1096915" data-town="South Kingstown">
@@ -461,18 +468,19 @@ footer{border-top:2px solid var(--ink);padding:22px 0 48px;font-size:14px;color:
 <details class="row" id="meeting-1096953" data-town="South Kingstown">
 <summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">South Kingstown</span></span><span class="who">Affordable Housing Collaborative Committee</span><span class="gist">Members will discuss how waitlists work for low- and moderate-income housing in South Kingstown and the region, and whether to create guides about them.</span></summary>
 <div class="more">
-<ul><li>The committee will discuss updates on the form-based zoning code for Old Tower Hill Road, which sets rules for building design and layout.</li><li>Members will also discuss the status of surplus town properties and possible advocacy.</li></ul><p class="where">South Kingstown Town Hall, 2nd Floor Conference Room, 180 High Street, Wakefield</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3949%5C2026%5C573699.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The committee will discuss updates on the form-based zoning code for Old Tower Hill Road, which sets rules for building design and layout.</li><li>Members will also discuss the status of surplus town properties and possible advocacy.</li></ul><p class="where">South Kingstown Town Hall, 2nd Floor Conference Room, 180 High Street, Wakefield</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3949%5C2026%5C573699.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096953.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097232" data-town="Hopkinton">
-<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">Hopkinton</span></span><span class="who">Planning Board</span><span class="gist">Limits on how many building permits the town issues each quarter, and which projects get priority, are up for possible recommendations by the board.</span></summary>
+<summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">Hopkinton</span> <span class="tag">Possible vote</span></span><span class="who">Planning Board</span><span class="gist">Limits on how many building permits the town issues each quarter, and which projects get priority, are up for possible recommendations by the board.</span></summary>
 <div class="more">
-<ul><li>The board may also recommend changes to development impact fees, the charges on new construction that help pay for town facilities, including exemptions.</li><li>The board may review or vote on the state-required 10-year update of the town&#39;s comprehensive plan, including its timeline and public engagement.</li><li>Members may also review, discuss or vote on reorganizing and outlining the zoning ordinance and subdivision regulations.</li></ul><p class="where">Town Council Chambers, Hopkinton</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4514%5C2026%5C573977.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>The board may also recommend changes to development impact fees, the charges on new construction that help pay for town facilities, including exemptions.</li><li>The board may review or vote on the state-required 10-year update of the town&#39;s comprehensive plan, including its timeline and public engagement.</li><li>Members may also review, discuss or vote on reorganizing and outlining the zoning ordinance and subdivision regulations.</li></ul><p class="where">Town Council Chambers, Hopkinton</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4514%5C2026%5C573977.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097232.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 </div>
+
 <div class="daygroup" id="day-3" data-date="2026-12-17">
 <h3 class="day"><span class="num">17</span><span class="name">Thursday<span class="mon"> · Dec</span></span><span class="today" hidden>Today</span><span class="n">6 meetings</span></h3>
 <div class="row bare" id="meeting-1097144" data-town="New Shoreham">
@@ -481,49 +489,51 @@ footer{border-top:2px solid var(--ink);padding:22px 0 48px;font-size:14px;color:
 <details class="row" id="meeting-1097140" data-town="Narragansett">
 <summary class="sum"><span class="time">9:30 AM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Prevention Partnership</span><span class="gist">The Narragansett Prevention and Wellness Coalition will hear reports from its coordinator, local schools, police and the parks and recreation department.</span></summary>
 <div class="more">
-<p class="where">Virtual Meeting, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6540%5C2026%5C573823.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<p class="where">Virtual Meeting, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6540%5C2026%5C573823.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097140.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096946" data-town="Narragansett">
-<summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Narragansett</span></span><span class="who">Land Conservancy Trust</span><span class="gist">The trust may act on a draft study of heating and air conditioning options for the Kinney Bungalow.</span></summary>
+<summary class="sum"><span class="time">5:30 PM</span><span class="meta"><span class="town">Narragansett</span> <span class="tag">Possible vote</span></span><span class="who">Land Conservancy Trust</span><span class="gist">The trust may act on a draft study of heating and air conditioning options for the Kinney Bungalow.</span></summary>
 <div class="more">
-<ul><li>Trustees may vote to meet in closed session on acquiring land for public purposes.</li><li>The trust may appoint a member to the Sunset Farm management plan subcommittee.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4264%5C2026%5C573449.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Trustees may vote to meet in closed session on acquiring land for public purposes.</li><li>The trust may appoint a member to the Sunset Farm management plan subcommittee.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4264%5C2026%5C573449.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096946.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1096940" data-town="Narragansett" data-hearing>
 <summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">Narragansett</span> <span class="badge">Public hearing</span></span><span class="who">Zoning Board</span><span class="gist">Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.</span></summary>
 <div class="more">
-<ul><li>A homeowner seeks a special permit for a five-bedroom home, which would cover two bedrooms added without permits.</li><li>The board will take up four continued appeals by the owners of an Ocean Road property over town permit and zoning decisions about a Newton Avenue property.</li><li>Other appeals challenge two town violation notices and a decision about merging lots on Pocono Road.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4251%5C2026%5C573441.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>A homeowner seeks a special permit for a five-bedroom home, which would cover two bedrooms added without permits.</li><li>The board will take up four continued appeals by the owners of an Ocean Road property over town permit and zoning decisions about a Newton Avenue property.</li><li>Other appeals challenge two town violation notices and a decision about merging lots on Pocono Road.</li></ul><p class="where">25 Fifth Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4251%5C2026%5C573441.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1096940.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097047" data-town="Richmond">
-<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">Richmond</span></span><span class="who">Recreation Commission</span><span class="gist">The commission will discuss its budget request for fiscal year 2027-28.</span></summary>
+<summary class="sum"><span class="time">6:30 PM</span><span class="meta"><span class="town">Richmond</span> <span class="tag">Budget</span></span><span class="who">Recreation Commission</span><span class="gist">The commission will discuss its budget request for fiscal year 2027-28.</span></summary>
 <div class="more">
-<ul><li>Members will hear a report on the Tree Lighting festival and discuss future recreation events.</li></ul><p class="where">5 Richmond Townhouse Road, Richmond</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3923%5C2026%5C573652.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<ul><li>Members will hear a report on the Tree Lighting festival and discuss future recreation events.</li></ul><p class="where">5 Richmond Townhouse Road, Richmond</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3923%5C2026%5C573652.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097047.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 <details class="row" id="meeting-1097237" data-town="Hopkinton" data-hearing>
 <summary class="sum"><span class="time">7:00 PM</span><span class="meta"><span class="town">Hopkinton</span> <span class="badge">Public hearing</span></span><span class="who">Zoning Board of Review</span><span class="gist">A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide.</span></summary>
 <div class="more">
-<p class="where">1 Town House Rd, Hopkinton</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4513%5C2026%5C573983.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<p class="where">1 Town House Rd, Hopkinton</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4513%5C2026%5C573983.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097237.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 </div>
+
 <div class="daygroup" id="day-4" data-date="2026-12-18">
 <h3 class="day"><span class="num">18</span><span class="name">Friday<span class="mon"> · Dec</span></span><span class="today" hidden>Today</span><span class="n">1 meeting</span></h3>
 <details class="row" id="meeting-1097052" data-town="Narragansett" data-hearing>
 <summary class="sum"><span class="time">10:00 AM</span><span class="meta"><span class="town">Narragansett</span> <span class="badge">Public hearing</span></span><span class="who">Assessment Board of Review</span><span class="gist">A taxpayer is appealing the town&#39;s assessed value of a property, and the board will hold a hearing on the appeal.</span></summary>
 <div class="more">
-<p class="where">25 Fifth Avenue, Narragansett</p><p><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4265%5C2026%5C573660.pdf">View agenda <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
+<p class="where">25 Fifth Avenue, Narragansett</p><p class="acts"><a class="btn src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4265%5C2026%5C573660.pdf">View agenda <span aria-hidden="true">↗</span></a><a href="cal/1097052.ics">Add to calendar</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors. A saved calendar entry will not update if the meeting changes.</p>
 </div>
 </details>
 </div>
+
 <p class="note quiet">No meetings were listed for Exeter this week.</p></section>
 </div>
 <section id="about" class="about">
@@ -531,16 +541,19 @@ footer{border-top:2px solid var(--ink);padding:22px 0 48px;font-size:14px;color:
 <h2>About</h2>
 <p>South County Agenda is an unofficial community site for Charlestown, Exeter, Hopkinton, Narragansett, New Shoreham, North Kingstown, Richmond, South Kingstown and Westerly. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island.</p>
 <p>Meetings come from Rhode Island’s <a href="https://opengov.sos.ri.gov/openmeetings">Open Meetings portal</a> and town agenda pages. AI drafts each preview from the posted agenda. A preview says what is scheduled, never what was decided. Late postings may be missing, and agendas can change, so check the original posting before you go.</p>
-<p><a href="feed.xml">RSS feed</a></p>
+<p><a href="feed.xml">RSS feed</a> · <a href="webcal://southcounty-agenda.pages.dev/calendar.ics">Subscribe to the calendar</a> · <a href="search/index.html">Search past weeks</a></p>
 </div>
 <div>
-<h3>Past weeks</h3>
+<h3>Town pages</h3>
+<ul class="archive" role="list"><li><a href="towns/charlestown/index.html">Charlestown</a></li><li><a href="towns/exeter/index.html">Exeter</a></li><li><a href="towns/hopkinton/index.html">Hopkinton</a></li><li><a href="towns/narragansett/index.html">Narragansett</a></li><li><a href="towns/new-shoreham/index.html">New Shoreham</a></li><li><a href="towns/north-kingstown/index.html">North Kingstown</a></li><li><a href="towns/richmond/index.html">Richmond</a></li><li><a href="towns/south-kingstown/index.html">South Kingstown</a></li><li><a href="towns/westerly/index.html">Westerly</a></li></ul>
+<h3 style="margin-top:18px">Past weeks</h3>
 <ul class="archive" role="list"><li><a href="archive/2026-12-14/index.html">December 14–20, 2026</a></li></ul>
 </div>
 </section>
 </main>
 <footer><div class="wrap">Unofficial community site. Previews are written by AI from public meeting agendas and may contain errors or leave out details. Always check the original posting before attending.</div></footer>
 <script>
+const ROOT = "";
 const chips = document.getElementById('towns'), stats = document.getElementById('stats'), all = stats.textContent;
 const groups = [...document.querySelectorAll('.daygroup')], jumps = [...document.querySelectorAll('.dayjump a')];
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
@@ -560,6 +573,10 @@ const show = town => {
   const watch = document.getElementById('watch');
   if (watch) watch.hidden = !watch.querySelector('li:not([hidden])');
   const n = document.querySelectorAll('.row:not([hidden])').length, h = document.querySelectorAll('.row[data-hearing]:not([hidden])').length;
+  const link = document.getElementById('townlink');
+  link.hidden = town === '';
+  link.textContent = town + ' page and feeds';
+  link.href = ROOT + 'towns/' + town.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '/index.html';
   stats.textContent = town === '' ? all : n ? plural(n, 'meeting') + ' in ' + town + (h ? ' · ' + h + ' with a public hearing' : '') : 'No meetings were listed for ' + town + '.';
 };
 const open = () => {

@@ -2,9 +2,10 @@
 
 import json
 import re
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
@@ -12,6 +13,21 @@ from sca.summaries import fingerprint, meeting_id
 
 DEFAULT_BASE = "https://southcounty-agenda.pages.dev/"
 LATER = re.compile(r"schedul|advertis|later hearing", re.IGNORECASE)
+EASTERN = ZoneInfo("America/New_York")
+PORTAL = "https://opengov.sos.ri.gov/openmeetings"
+SUBCOMMITTEE = re.compile(
+    r"^(.+?) - (.+?) (?:Advisory )?Sub-?Committee$", re.IGNORECASE
+)
+# A label needs the summary's flag and matching wording in the agenda and preview.
+LABELS = [
+    ("budget", "Budget", re.compile(r"budget", re.IGNORECASE)),
+    ("money", "Proposed spending", re.compile(r"\$\s?\d")),
+    (
+        "vote",
+        "Possible vote",
+        re.compile(r"\bvot(?:e|ing)\b|\baction\b", re.IGNORECASE),
+    ),
+]
 COLORS = {
     "Charlestown": "#2e7d4f",
     "Exeter": "#5b6b2a",
@@ -23,6 +39,105 @@ COLORS = {
     "South Kingstown": "#3d4fa8",
     "Westerly": "#a33b2b",
 }
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def short_name(body):
+    """Trim a long subcommittee name. The filing name stays in the row's title."""
+    match = SUBCOMMITTEE.match(body)
+    return f"{match[1]} {match[2].lower()} subcommittee" if match else body
+
+
+def street(location):
+    match = re.search(r"\d+\s+\w+", location or "")
+    return match and match[0].lower()
+
+
+def join_sessions(meetings, texts):
+    """One row for a joint session. Both filings keep their IDs and links.
+
+    Two boards are grouped only when they meet at the same time and street
+    address and each agenda names the other board and calls the session joint.
+    """
+    for key, first in list(meetings.items()):
+        for other, second in list(meetings.items()):
+            if key not in meetings or other == key or other not in meetings:
+                continue
+            same = all(first[k] == second[k] for k in ("town", "day", "time"))
+            place_ = street(first["location"])
+            agendas = (texts[key].lower(), texts[other].lower())
+            if (
+                not same
+                or first["full"] == second["full"]
+                or not first["bullets"]
+                or not place_
+                or place_ != street(second["location"])
+                or "joint" not in agendas[0]
+                or "joint" not in agendas[1]
+                or second["body"].lower() not in agendas[0]
+                or first["body"].lower() not in agendas[1]
+            ):
+                continue
+            first["also"].append(
+                {k: second[k] for k in ("id", "body", "url", "link", "source")}
+            )
+            first["body"] = f"{first['body']} and {second['body']}"
+            first["full"] = f"{first['full']} and {second['full']}"
+            first["hot"] = first["hot"] or second["hot"]
+            del meetings[other]
+    return meetings
+
+
+def escape_ics(text):
+    return re.sub(r"([\\;,])", r"\\\1", text).replace("\n", "\\n")
+
+
+def calendar(events, base, name, single=False):
+    """An iCalendar file. Meetings without a filed start time are left out."""
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//South County Agenda//Unofficial meeting list//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{escape_ics(name)}",
+    ]
+    for m in events:
+        if m["start"].time().isoformat() == "00:00:00":
+            continue
+        note = (
+            "Unofficial listing from South County Agenda. Times and agendas can"
+            f" change. Check the meeting notice: {m['source']}"
+        )
+        if single:
+            note += " This saved copy will not update."
+        title = m["full"] if m["names_town"] else f"{m['town']} {m['full']}"
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:meeting-{m['id']}@southcounty-agenda",
+            f"DTSTAMP:{m['stamp']:%Y%m%dT%H%M%SZ}",
+            f"DTSTART:{m['start'].astimezone(UTC):%Y%m%dT%H%M%SZ}",
+            f"SUMMARY:{escape_ics(title)}",
+            *([f"LOCATION:{escape_ics(m['location'])}"] if m["location"] else []),
+            f"DESCRIPTION:{escape_ics(note)}",
+            f"URL:{m['source']}",
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    folded = []
+    for line in lines:  # lines longer than 75 octets are folded
+        raw = line.encode()
+        while len(raw) > 75:
+            cut = 75
+            while raw[cut] & 0xC0 == 0x80:
+                cut -= 1
+            folded.append(raw[:cut].decode())
+            raw = b" " + raw[cut:]
+        folded.append(raw.decode())
+    return "\r\n".join(folded) + "\r\n"
 
 
 def listing(names):
@@ -58,6 +173,8 @@ def load_week(path):
     if len(by_id) != len(rows) or set(saved) != set(by_id):
         raise ValueError(f"Rebuild summaries for {week} before rendering")
     meetings = {}
+    texts = {}
+    stamp = datetime.combine(start, datetime.min.time(), UTC)
     for row in sorted(rows, key=lambda r: (r["date"], r["time"])):
         key = meeting_id(row["source"])
         entry = saved[key]
@@ -76,7 +193,10 @@ def load_week(path):
         if not 0 <= offset < 7 or not key.isdecimal():
             raise ValueError(f"Invalid meeting {key} in {week}")
         town = row["town"]
-        body = row["body"].removeprefix(town + " ")
+        full = row["body"].removeprefix(town + " ")
+        body = short_name(full)
+        agenda = row.get("agenda_text") or ""
+        texts[key] = agenda
         bullets = entry["bullets"] if ready else []
         # The badge needs a bullet about a hearing at this meeting, not a later one.
         about = next(
@@ -90,6 +210,21 @@ def load_week(path):
             "id": key,
             "town": town,
             "body": body,
+            "full": full,
+            "week": week,
+            "start": when.replace(tzinfo=EASTERN),
+            "stamp": stamp,
+            "source": web_url(row["source"]),
+            "also": [],
+            "labels": [
+                name
+                for flag, name, proof in LABELS
+                # The agenda and the preview a reader sees must both support it.
+                if ready
+                and flag in entry["flags"]
+                and proof.search(agenda)
+                and proof.search(" ".join(bullets))
+            ],
             "location": place(row["location"]),
             "url": web_url(row["agenda_url"] or row["source"]),
             "link": "View agenda" if row["agenda_url"] else "View meeting notice",
@@ -102,8 +237,12 @@ def load_week(path):
             "rest": [b for b in bullets if b is not lead],
             "names_town": town in body,
             "hot": ready and key in digest["worth_watching"],
+            "date": when.strftime("%a, %b %-d, %Y"),
             "hearing": hearing,
         }
+    join_sessions(meetings, texts)
+    merged = {o["id"]: key for key, m in meetings.items() for o in m["also"]}
+    picks = dict.fromkeys(merged.get(k, k) for k in digest["worth_watching"])
     end = start + timedelta(days=6)
     if start.year != end.year:
         label = f"{start:%B %-d, %Y} – {end:%B %-d, %Y}"
@@ -133,11 +272,7 @@ def load_week(path):
         "quiet": [
             t for t in COLORS if not any(m["town"] == t for m in meetings.values())
         ],
-        "watch": [
-            meetings[k]
-            for k in digest["worth_watching"]
-            if k in meetings and meetings[k]["hot"]
-        ],
+        "watch": [meetings[k] for k in picks if k in meetings and meetings[k]["hot"]],
     }
 
 
@@ -159,17 +294,87 @@ def build_site(
         lstrip_blocks=True,
     )
     env.filters["listing"] = listing
+    env.filters["slug"] = slug
     env.globals.update(
-        base=base, town_names=list(COLORS), weeks=weeks, councils=councils
+        base=base,
+        webcal=re.sub(r"^https?:", "webcal:", base),
+        portal=PORTAL,
+        town_names=list(COLORS),
+        weeks=weeks,
+        councils=councils,
     )
+    everything = [m for issue in weeks for m in issue["meetings"]]
+    for m in everything:
+        m["ics"] = m["start"].time().isoformat() != "00:00:00"
+
+    def write(target, text):
+        file = output / target
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(text, newline="" if target.endswith(".ics") else None)
+
     page = env.get_template("index.html")
     for issue in weeks:
-        directory = output / "archive" / issue["week"]
-        directory.mkdir(parents=True, exist_ok=True)
-        (directory / "index.html").write_text(
-            page.render(**issue, root="../../", archive=True)
+        write(
+            f"archive/{issue['week']}/index.html",
+            page.render(**issue, root="../../", archive=True),
         )
-    (output / "index.html").write_text(page.render(**weeks[0], root="", archive=False))
+    write("index.html", page.render(**weeks[0], root="", archive=False))
     for name in ["feed.xml", "favicon.svg"]:
-        (output / name).write_text(env.get_template(name).render())
+        write(name, env.get_template(name).render())
+    # Calendar files: one per meeting, one to subscribe to per town and one for all.
+    for m in everything:
+        if m["ics"]:
+            write(f"cal/{m['id']}.ics", calendar([m], base, "Meeting", single=True))
+    write("calendar.ics", calendar(everything, base, "South County public meetings"))
+    latest = weeks[0]
+    write(
+        "towns/index.html", env.get_template("towns.html").render(**latest, root="../")
+    )
+    for town in COLORS:
+        mine = [m for m in everything if m["town"] == town]
+        folder = f"towns/{slug(town)}/"
+        write(
+            folder + "index.html",
+            env.get_template("town.html").render(
+                **{
+                    **latest,
+                    "meetings": [m for m in mine if m["week"] == latest["week"]],
+                },
+                town=town,
+                root="../../",
+                past=[
+                    {
+                        **issue,
+                        "meetings": [m for m in issue["meetings"] if m["town"] == town],
+                    }
+                    for issue in weeks[1:]
+                    if any(m["town"] == town for m in issue["meetings"])
+                ],
+            ),
+        )
+        write(
+            folder + "feed.xml",
+            env.get_template("town-feed.xml").render(town=town, items=mine[:60]),
+        )
+        write(folder + "calendar.ics", calendar(mine, base, f"{town} public meetings"))
+    # Search reads one static file. It holds only text already on the pages.
+    write("search/index.html", env.get_template("search.html").render(root="../"))
+    write(
+        "search.json",
+        json.dumps(
+            [
+                {
+                    "url": f"archive/{m['week']}/index.html#meeting-{m['id']}",
+                    "title": m["full"]
+                    if m["names_town"]
+                    else f"{m['town']} {m['full']}",
+                    "when": f"{m['date']} · {m['time']}",
+                    "text": " ".join(m["bullets"]),
+                    "find": " ".join([m["town"], m["full"], *m["bullets"]]).lower(),
+                }
+                for m in everything
+            ],
+            ensure_ascii=False,
+        ),
+    )
     return len(weeks)

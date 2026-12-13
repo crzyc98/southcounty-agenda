@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Search · South County Agenda{% endblock %}
+{% block description %}Search past weeks of public meeting previews for nine South County, Rhode Island towns.{% endblock %}
+{% block main %}
+<div class="hero">
+<p class="kicker">Search</p>
+<h1>Search past meetings</h1>
+<p class="stats">Covers {{ weeks[-1].label }}{% if weeks|length > 1 %} to {{ weeks[0].label }}{% endif %}. It searches the board names and AI previews on this site, not the agendas themselves.</p>
+<form id="search" role="search" hidden>
+<label for="q" class="vh">Search meetings</label>
+<input id="q" type="search" autocomplete="off" placeholder="A board, street or topic">
+</form>
+<p id="found" role="status" class="note"></p>
+</div>
+<section class="plain">
+<ul id="results" class="pastlist results" role="list"></ul>
+<h2>Past weeks</h2>
+<ul class="archive" role="list">{% for issue in weeks %}<li><a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a></li>{% endfor %}</ul>
+</section>
+{% endblock %}
+{% block script %}
+<script>
+const form = document.getElementById('search'), box = document.getElementById('q');
+const found = document.getElementById('found'), results = document.getElementById('results');
+fetch('../search.json').then(reply => reply.ok ? reply.json() : Promise.reject()).then(entries => {
+  form.hidden = false;
+  const show = () => {
+    const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+    results.replaceChildren();
+    if (!words.some(word => word.length > 1)) { found.textContent = ''; return; }
+    const hits = entries.filter(entry => words.every(word => entry.find.includes(word)));
+    found.textContent = hits.length ? hits.length + (hits.length === 1 ? ' meeting' : ' meetings') + ' found' + (hits.length > 50 ? ', showing the newest 50' : '') : 'Nothing found.';
+    for (const entry of hits.slice(0, 50)) {
+      const item = document.createElement('li'), when = document.createElement('span'), link = document.createElement('a'), text = document.createElement('p');
+      when.className = 'meta'; when.textContent = entry.when + ' ';
+      link.href = '../' + entry.url; link.textContent = entry.title;
+      text.textContent = entry.text;
+      item.append(when, link, text);
+      results.append(item);
+    }
+  };
+  form.addEventListener('submit', event => event.preventDefault());
+  box.addEventListener('input', show);
+  box.value = new URLSearchParams(location.search).get('q') || '';
+  show();
+}).catch(() => { found.textContent = 'Search is not available right now. Browse the past weeks below.'; });
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Towns · South County Agenda{% endblock %}
+{% block description %}Public meetings by town for nine South County, Rhode Island towns.{% endblock %}
+{% block main %}
+<div class="hero">
+<p class="kicker">Towns · {{ label }}</p>
+<h1>Meetings by town</h1>
+</div>
+<section class="plain">
+<ul class="townlist" role="list">
+{% for town in town_names %}<li><a href="{{ town|slug }}/index.html">{{ town }}</a> <span class="meta">{{ counts[town] }} {{ 'meeting' if counts[town] == 1 else 'meetings' }} this week</span></li>
+{% endfor %}
+</ul>
+</section>
+{% endblock %}

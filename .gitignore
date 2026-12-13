@@ -12,3 +12,10 @@ output/playwright/
 
 pilot/raw/
 site-council/
+
+# Generated with the site. Only the pages kept for review are tracked.
+site/cal/
+site/towns/
+site/search/
+site/search.json
+site/calendar.ics
