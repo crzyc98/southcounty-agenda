@@ -4,14 +4,15 @@ discover() reads only the town source: no state filing is consulted. The
 caller's get(url) owns identification, robots, rate limits and caching.
 """
 
+import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
-from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.parse import parse_qs, quote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from sca.sources import iqm
+from sca.sources import iqm, ri
 from sca.sources.clerk import TIME as CLERK_TIME
 
 BOARD = "Town Council"
@@ -22,6 +23,9 @@ CIVIC_POSTED = re.compile(
     r"(?:Posted|Amended)\s+(\w+ \d{1,2}, \d{4} \d{1,2}:\d{2} [AP]M)"
 )
 IQM_POSTED = re.compile(r"Published on:\s*([^<]+?)\s*<")
+STATE_FILED = re.compile(
+    r"Agenda filed on (\w+)\s+(\d{1,2}) (\d{4}), (\d{2}:\d{2}[AP]M)"
+)
 
 
 def discover(town, config, get, start, end):
@@ -29,14 +33,15 @@ def discover(town, config, get, start, end):
 
     Returns dicts sorted by date, time and url: date (ISO), time (HH:MM or
     None), url (absolute town document) and, where the index states it,
-    posted_at (ISO 8601).
+    posted_at (ISO 8601). Where a revised agenda gets a new address, key is
+    the meeting's stable address, so a revision is not taken for a new meeting.
     """
     try:
         platform = PLATFORMS[config["platform"]]
     except KeyError:
         raise ValueError(f"No discovery for {town}: {config['platform']}") from None
     found = {}
-    for row in platform(config, get, start, end):
+    for row in platform({**config, "town": town}, get, start, end):
         if start.isoformat() <= row["date"] <= end.isoformat():
             found.setdefault(row["url"], row)
     return sorted(found.values(), key=lambda r: (r["date"], r["time"] or "", r["url"]))
@@ -192,4 +197,77 @@ def _clerk(config, get, start, end):
         raise ValueError("Missing ClerkBase council agenda folder")
 
 
-PLATFORMS = {"IQM2": _iqm, "CivicPlus": _civic, "ClerkBase": _clerk}
+def _state(config, get, start, end):
+    """The agenda a town files with the state, for towns whose own index bars robots."""
+    town = config["town"]
+    page = BeautifulSoup(
+        get(ri.BASE + "/openmeetings"), "html.parser", from_encoding="utf-8"
+    )
+    monday = start - timedelta(days=start.weekday())
+    while monday <= end:
+        rows = ri.listings(page, monday, {town: config}, [])
+        for _, body, when, source, mid in rows:
+            if body.lower() != f"{town} {BOARD}".lower():
+                continue
+            detail = BeautifulSoup(
+                get(
+                    f"{ri.BASE}/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID={mid}"
+                ),
+                "html.parser",
+                from_encoding="utf-8",
+            )
+            text = " ".join(detail.get_text(" ").split())
+            url = ri.agenda_url(detail)
+            # The yearly schedule is filed as a meeting. It is not an agenda.
+            if not url or re.search(r"Annual Calendar:\s*Yes", text):
+                continue
+            row = {
+                "date": when.date().isoformat(),
+                "time": f"{when:%H:%M}",
+                "url": url,
+                "key": source,
+            }
+            if filed := STATE_FILED.search(text):
+                row["posted_at"] = datetime.strptime(
+                    " ".join(filed.groups()), "%b %d %Y %I:%M%p"
+                ).isoformat(timespec="minutes")
+            yield row
+        monday += timedelta(days=7)
+
+
+def _civicclerk(config, get, start, end):
+    """CivicClerk: published council events and their newest agenda file."""
+    api = config["agenda_url"].rstrip("/")
+    query = (
+        f"categoryName eq '{BOARD}' and startDateTime ge {start.isoformat()}"
+        f" and startDateTime le {end.isoformat()}T23:59:59Z"
+    )
+    events = json.loads(
+        get(f"{api}/v1/Events?$filter={quote(query)}&$orderby=startDateTime")
+    )["value"]
+    for event in events:
+        agendas = [
+            f for f in event.get("publishedFiles") or [] if f["type"] == "Agenda"
+        ]
+        if not agendas:
+            continue
+        newest = max(agendas, key=lambda f: f["publishOn"])
+        yield {
+            # The portal writes local times with a Z. The start can be a later
+            # session than the one filed with the state, so it is left unset.
+            "date": event["startDateTime"][:10],
+            "time": None,
+            "url": f"{api}/v1/Meetings/GetMeetingFileStream"
+            f"(fileId={newest['fileId']},plainText=false)",
+            "key": f"{api}/v1/Events({event['id']})",
+            "posted_at": newest["publishOn"][:16],
+        }
+
+
+PLATFORMS = {
+    "IQM2": _iqm,
+    "CivicPlus": _civic,
+    "ClerkBase": _clerk,
+    "State": _state,
+    "CivicClerk": _civicclerk,
+}

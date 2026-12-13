@@ -1,6 +1,6 @@
 # South County Agenda implementation plan
 
-[Product requirements](South%20County%20Agenda%20PRD.md) · [Previous weekly build checklist](docs/weekly-plan.md)
+[Product requirements](South%20County%20Agenda%20PRD.md) · [Content roadmap](docs/content-roadmap.md) · [Previous weekly build checklist](docs/weekly-plan.md)
 
 Owner decision, December 12, 2026: nothing in this project may depend on the owner doing anything. No manual reviews, approvals or publishing steps. Reader feedback is the only human input. Gates that needed people are replaced by automated checks and pass or fail on their own.
 
@@ -30,35 +30,53 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 - [x] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, this repository).
 - [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
 
+Follow-up checks after publication, without changing the launch gate
+- [ ] Show the notice venue beside the time. Link weekly rows to published council pages only on matching state meeting IDs.
+- [ ] Check that previews show an overview, one line per covered item, short definitions and a dated AI warning with the source version. Count sensitive items without displaying titles or summaries that could identify residents.
+- [ ] Test revisions and corrections. Withdraw stale previews immediately, show the revised agenda during review and keep only the source after three failures. Publish dated corrections within 48 hours without exposing reader messages.
+
 ## 1a. Priority town connectors
-- [ ] Narragansett Town Council: discover agendas from the clerk index and Granicus. Check robots first; the [source inventory](docs/sources.md) notes that Granicus publisher pages are disallowed. Use the state filing if the town source cannot be fetched politely.
-- [ ] South Kingstown Town Council: discover agendas from CivicClerk, replacing the legacy adapter.
-- [ ] Add both towns' local names lists to `config/pilot.yaml` and saved fixtures for their agenda formats.
+- [x] Narragansett Town Council: the town's Granicus index bars all robots, so agendas come from the copy the town files with the state. The yearly meeting schedule, which is filed as a meeting, is skipped.
+- [x] South Kingstown Town Council: agendas come from the town's CivicClerk portal, newest published agenda file per meeting, cross-checked against the state filing.
+- [x] Both towns' local names lists are in `config/pilot.yaml`, with saved fixtures for their index pages and agenda formats. A revised agenda at a new address stays one meeting.
+- [ ] Confirm Narragansett end to end on its first real agenda. None was on file on December 13, 2026; the next regular meeting is expected in January.
 
 ## 2a. Weekly list improvements
 Owner decision, December 13, 2026: these use data the weekly site already holds and do not wait for the Phase 1 gate. The [content roadmap](docs/content-roadmap.md) gives the publication rule for each. No links to other local sites.
-- [ ] Shorter board names, joint sessions grouped into one row with both filings kept, and topic labels from saved flags.
-- [ ] Add-to-calendar file per meeting.
-- [ ] A page and an RSS feed per town.
-- [ ] Town and county calendar subscriptions.
-- [ ] Archive search from a static index built at publish time.
+- [ ] Shorten board names only when distinct. Keep full filing names available.
+- [ ] Group joint sessions only when both agendas confirm the same session, time and place. Retain both IDs and links. Otherwise keep separate rows.
+- [ ] Require agenda evidence for budget, proposed spending and possible vote labels. Reserve hearing badges for hearings at that meeting.
+- [ ] Offer an ICS download only for confirmed local times. Include the notice link and known venue. Warn that saved copies do not update.
+- [ ] Build town pages with current and past weeks. Link to the state portal when no meetings are listed.
+- [ ] Publish town RSS feeds and town and county calendar subscriptions. Update by filing ID and mark cancellations only from explicit notices.
+- [ ] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
 ## 3. Expanded pilot
 - [ ] Add school, planning and zoning coverage, starting with North Kingstown, then Narragansett, then South Kingstown.
-- [ ] Add "How to weigh in" from the linked notice, then dated notices.
+- [ ] Add “How to weigh in” beside items with explicit notice instructions. Show the channel, registration steps and deadline. Remove expired instructions. Link only when unclear. General comment and livestream links do not establish item-specific participation.
+- [ ] Then add hearings, bids and road closures with issuer, area, dates and town link. Expire notices automatically. On failed checks show only the last successful check time and link.
 - [ ] Recap gate, owner decision, December 13, 2026: each minutes format passes automated tests for discussion, deferral and approval, and an independent model checks every action, amount and vote against the cited passage. Links only on disagreement.
-- [ ] After the recap gate: minutes-first recaps, verified caption fallback and data-only vote extraction.
+- [ ] After the recap gate, show recaps below original previews. Cite minutes for actions, distinguish proposed from approved spending and extract votes directly from minutes. Use verified captions for discussion only. Revert to links on format changes until checks pass again.
+- [ ] Verify board and session before saying minutes are pending. Link to the minutes index when verification fails.
 - [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours.
 
 ## 4. Digest and events
-- [ ] Add the events list with date, town and category filters. Then select a newsletter service (one-time setup), connect signup and send the Sunday digest. Decide on headline-only news links.
+- [ ] Filter verified library, recreation and land trust events by date, town and category. Link to organizers and drop canceled, expired or stale entries.
+- [ ] Build the Sunday web archive and email from published entries. Name covered towns. Lead with upcoming decisions and open deadlines, then verified outcomes and events. Keep news links deferred pending scope confirmation.
+- [ ] After town feeds and calendar subscriptions are live, configure signup, delivery and unsubscribe once. Skip stale or over-budget editions and never retry uncertain delivery.
 - [ ] Gate: four consecutive weekly sends without manual edits.
 
 ## 5. County rollout
-- [ ] Decide the lighter level of coverage for the six other towns, then roll it out once the three priority towns are stable. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and owner time under one hour/week.
+- [ ] Decide the lighter level of coverage for the six other towns, then roll it out once the three priority towns are stable. Keep weekly listings wherever deeper coverage fails. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and owner time under one hour/week.
 
 ## 6. Later features
-- [ ] Prioritize topic pages, development and budget tracking and member votes based on reader demand. Try beach passes and parking in one town with structured seasonal data and automatic expiry.
+Choose by reader demand, subject to the [editorial boundaries](docs/content-roadmap.md#editorial-boundaries).
+- [ ] Build topic pages after several months of consistent tagging.
+- [ ] Track developments by stable application ID and budgets by dated official version. Show gaps in coverage.
+- [ ] Publish member histories only when roll calls match dated rosters reliably. Leave missing votes unknown.
+- [ ] Pilot beach passes and parking in one town with structured seasonal data. Show published eligibility, fees, dates and purchase link. Require an end date and retire entries automatically.
+- [ ] Link beach and shellfishing closures only to live agency status. Never infer that an area is open from a missing notice.
+
 - Excluded by the no-upkeep rule: accounts, personal alerts, chatbots, sentiment scores, comment sections and moderated submissions.
 
 Open decisions include the corrections address, owner attribution, domain, legal review and long-term site generator. Keep Python/Jinja and Cloudflare until a change is justified.

@@ -98,3 +98,48 @@ towns:
       - Conservation Commission
       - Municipal Court
       - Probate Court
+  Narragansett:
+    enabled: true
+    places: [Narragansett Town Hall, North Beach Pavilion, Galilee]
+    boards: [Town Council, School Committee, Planning Board, Finance Committee]
+    staff: [James R. Tierney, Sarah Masson, James M. Callaghan]
+    officials:
+      - Jesse Pugh
+      - Thomas Q. Callahan
+      - Mark A. Brady
+      - Rupert Friday
+      - Lilly Weisz-Nesshoever
+      - James R. Tierney
+      - Sarah Masson
+      - James M. Callaghan
+    streets: [Fifth Avenue, Mumford Road, Ocean Road, Point Judith Road]
+    organizations:
+      - Land Conservancy Trust
+      - Narragansett Housing Authority
+      - Sewer Policy Committee
+      - Department of Environmental Management
+      - Fire Department
+      - Police Department
+      - Municipal Court
+      - Probate Court
+  South Kingstown:
+    enabled: true
+    places: [Town Council Chambers, South Kingstown High School, Wakefield, Kingston, Peace Dale, Matunuck]
+    boards: [Town Council, School Committee, Planning Board, Zoning Board of Review]
+    staff: [James M. Manni, Amy H. Goins, Emily R. Houle]
+    officials:
+      - Rory H. McEntee
+      - Michael K. Marran
+      - Deborah D. Bergner
+      - Patricia A. Alley
+      - Jay G. Wegimont
+      - James M. Manni
+      - Amy H. Goins
+      - Emily R. Houle
+    streets: [High Street, Main Street, Kingstown Road, Old Tower Hill Road, Matunuck Beach Road]
+    organizations:
+      - Historic District Commission
+      - Conservation Commission
+      - Affordable Housing Collaborative Committee
+      - Municipal Court
+      - Veolia Water

@@ -13,6 +13,9 @@ Narragansett:
   exclude_entities: [2060] # Narragansett Bay Commission
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Narragansett-RI
+  # The town's Granicus index bars robots, so council agendas come from the state filing.
+  council:
+    platform: State
   entities: [284] # Bonnet Shores Fire District Council
 New Shoreham:
   platform: ClerkBase
@@ -30,6 +33,9 @@ South Kingstown:
   entities: [1710] # Kingston Fire District
   platform: ClerkBase
   agenda_url: https://clerkshq.com/SouthKingstown-RI
+  council:
+    platform: CivicClerk
+    agenda_url: https://southkingstownri.api.civicclerk.com
 Westerly:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Westerly-RI
