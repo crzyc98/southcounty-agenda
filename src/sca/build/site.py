@@ -1,6 +1,7 @@
 """Render saved weekly digests without contacting any meeting source."""
 
 import json
+import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -21,6 +22,20 @@ COLORS = {
     "South Kingstown": "#3d4fa8",
     "Westerly": "#a33b2b",
 }
+
+
+def listing(names):
+    """A, B and C."""
+    names = list(names)
+    return " and ".join(filter(None, [", ".join(names[:-1]), names[-1]]))
+
+
+def place(location):
+    """A venue and street, without the state, ZIP code or stray portal fragments."""
+    if not location:
+        return None
+    parts = [p.strip() for p in re.sub(r"\b\d{5}(-\d{4})?\b", "", location).split(",")]
+    return ", ".join(p for p in parts if len(p) > 1 and p.upper() != "RI") or None
 
 
 def web_url(url):
@@ -65,7 +80,7 @@ def load_week(path):
             "town": town,
             "color": COLORS[town],
             "body": row["body"].removeprefix(town + " "),
-            "location": row["location"],
+            "location": place(row["location"]),
             "url": web_url(row["agenda_url"] or row["source"]),
             "link": "View agenda" if row["agenda_url"] else "View meeting notice",
             "day": offset,
@@ -74,6 +89,7 @@ def load_week(path):
             "pending": entry["status"] == "review",
             "bullets": entry["bullets"] if ready else [],
             "hot": ready and key in digest["worth_watching"],
+            "hearing": ready and "hearing" in entry["flags"],
         }
     end = start + timedelta(days=6)
     if start.year != end.year:
@@ -92,7 +108,9 @@ def load_week(path):
         "label": label,
         "days": days,
         "meetings": list(meetings.values()),
-        "towns": digest["towns"],
+        "quiet": [
+            t for t in COLORS if not any(m["town"] == t for m in meetings.values())
+        ],
         "watch": [
             meetings[k]
             for k in digest["worth_watching"]
@@ -118,7 +136,10 @@ def build_site(
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    env.globals.update(base=base, colors=COLORS, weeks=weeks, councils=councils)
+    env.filters["listing"] = listing
+    env.globals.update(
+        base=base, town_names=list(COLORS), weeks=weeks, councils=councils
+    )
     page = env.get_template("index.html")
     for issue in weeks:
         directory = output / "archive" / issue["week"]

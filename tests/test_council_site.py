@@ -62,14 +62,20 @@ def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
     out = site(tmp_path, "reviewed", digest=True)
     page = read(out / "westerly/2026-12-14-1800/index.html")
     label = page.select_one(".ai .label").text
-    assert "AI-generated preview. May contain errors." in label
-    assert "Saturday, December 12, 2026" in label and "abcdef012345" in label
-    assert page.select_one(".links a")["href"] == URL
+    assert label.startswith(
+        "AI preview · written Dec. 12 from the agenda retrieved Dec. 12"
+    )
+    assert "abcdef01" in label and "may contain errors" in label
+    assert len(page.select(".label")) == 3  # every AI block carries the label
+    assert page.select_one(".btn.main")["href"] == URL
     assert "Monday, December 14, 2026 · 6:00 PM" in page.text
-    kinds = [li.select_one(".kind").text for li in page.select(".items li")]
-    assert kinds == ["Agenda wording", "Not summarized", "AI-generated summary"]
-    assert page.select_one(".items details").text.endswith("3. Tax rolls")
-    assert "Private Resident" not in page.text  # withheld titles are never printed
+    assert [li.text for li in page.select(".items li")] == [
+        "A change to the tax rolls."
+    ]
+    assert [li.text for li in page.select(".fold ul li")] == ["1. CALL TO ORDER"]
+    assert "1 item on the agenda is not summarized here" in page.text
+    # Raw agenda titles are never printed: they can name private residents.
+    assert "Private Resident" not in page.text and "3. Tax rolls" not in page.text
     assert "Fixed a figure." in page.text
     assert (
         page.select_one("#report")["data-page"] == "/council/westerly/2026-12-14-1800/"
@@ -77,16 +83,16 @@ def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
     home = read(out / "index.html")
     assert "change to the tax rolls" in home.select_one(".list").text
     assert len(read(out / "westerly/index.html").select(".list li")) == 1
-    assert "Nothing listed" in read(out / "charlestown/index.html").text
+    assert (
+        "No council agenda is posted yet" in read(out / "charlestown/index.html").text
+    )
 
 
 def test_unreviewed_meetings_show_agenda_wording_only(tmp_path):
     out = site(tmp_path, "awaiting_manual_review")
     page = read(out / "westerly/2026-12-14-1800/index.html")
-    assert not page.select(".ai") and "tax rolls." not in page.text
-    assert [li.select_one(".kind").text for li in page.select(".items li")] == [
-        "Agenda wording"
-    ] * 3
+    assert not page.select(".ai") and "tax rolls" not in page.text.lower()
+    assert "CALL TO ORDER" not in page.text and "No preview yet" in page.text
     assert not page.select("#report")  # the form needs the published site
 
 

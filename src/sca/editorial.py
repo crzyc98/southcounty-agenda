@@ -7,7 +7,7 @@ official agenda text. Passing here is screening only, never editorial approval.
 import re
 from datetime import date
 
-PROMPT = "prompt-v2"
+PROMPT = "prompt-v3"
 LABEL = "AI-generated preview. May contain errors."
 WITHHELD = "Withheld pending review."
 KEYS = {"sha256", "generated_on", "overview", "evidence", "items", "terms", "tags"}
@@ -35,14 +35,58 @@ PERSON = re.compile(
 )
 TOKEN = re.compile(r"[A-Z][A-Za-z]*(?:[-'’][A-Za-z]+)*|\$?\d(?:[\d,.:/]*\d)?")
 STARTERS = {
-    "a", "an", "the", "this", "these", "it", "one", "two", "three", "four",
-    "members", "councilors", "residents", "staff", "no", "also",
+    "a", "an", "the", "this", "these", "it", "one", "two", "three", "four", "no",
+    "also", "on", "in", "at", "for", "if", "when", "before", "after", "up", "both",
+    "each", "some", "several", "members", "councilors", "residents", "drivers",
+    "homeowners", "people", "businesses", "staff", "changes", "proposed", "routine",
+    "new", "older", "public",
 }  # fmt: skip
-CALENDAR = {
-    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+MONTHS = [
     "january", "february", "march", "april", "may", "june", "july", "august",
     "september", "october", "november", "december",
-}  # fmt: skip
+]  # fmt: skip
+CALENDAR = {
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+    *MONTHS,
+}
+# Dates may be rewritten in plain style, such as Jan. 11, 2027 for 1/11/27.
+PLAIN_DATE = re.compile(
+    r"\b(Jan|Feb|Aug|Sept|Oct|Nov|Dec)\. (\d{1,2})(?:, (\d{4}))?"
+    r"|\b(March|April|May|June|July) (\d{1,2})(?:, (\d{4}))?"
+)
+SOURCE_DATE = re.compile(
+    rf"\b({'|'.join(MONTHS)})\.? (\d{{1,2}})(?:st|nd|rd|th)?(?:,? (\d{{4}}))?"
+    r"|\b(\d{1,2})/(\d{1,2})/(\d{2,4})\b",
+    re.IGNORECASE,
+)
+RAW_DATE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b")
+# Phrases that talk about the agenda instead of the business on it.
+META = re.compile(
+    r"\b(cited|listed|noted|stated|shown) (on|in) the agenda\b"
+    r"|\bthe agenda (says|notes|lists|states|cites)\b",
+    re.IGNORECASE,
+)
+# A street named in the agenda may be used as written, without a names entry.
+STREET = re.compile(
+    r"\b(?:[A-Z][a-z]+ ){1,3}(?:Road|Street|Lane|Court|Circle|Avenue|Drive|Way|Trail"
+    r"|Place|Boulevard|Highway)\b"
+)
+
+
+def _source_dates(text):
+    found = set()
+    for month, day, year, m, d, y in SOURCE_DATE.findall(text):
+        if month:
+            found.add((MONTHS.index(month.lower()) + 1, int(day), int(year or 0)))
+        else:
+            found.add((int(m), int(d), int(y) + 2000 * (len(y) == 2)))
+    return found
 
 
 def _clean(value):
@@ -69,10 +113,12 @@ def _prose(line, scope, names):
     """Screen one AI-written sentence against the text it may draw from."""
     if len(line) > LIMIT or not line.endswith("."):
         raise ValueError("Expected one sentence within the length limit")
-    body = re.sub(r"\b([ap])\.m\.", r"\1m", line[:-1])
+    body = re.sub(r"\b([ap])\.m\.", r"\1m", PLAIN_DATE.sub("the date", line)[:-1])
     if re.search(r"[.!?;]\s", body) or body.endswith(("!", "?")):
         raise ValueError("Expected one sentence")
     for pattern, reason in (
+        (RAW_DATE, "Write dates in words, such as Jan. 11, 2027"),
+        (META, "Describe the business, not the agenda"),
         (MARKUP, "Quotation or markup"),
         (OUTCOME, "Outcome language on a preview"),
         (TONE, "Characterizing or speculative language"),
@@ -80,7 +126,19 @@ def _prose(line, scope, names):
     ):
         if pattern.search(line):
             raise ValueError(reason)
+    known = _source_dates(scope)
+    for abbreviated, day, year, full, day2, year2 in PLAIN_DATE.findall(line):
+        month = (abbreviated or full).lower()[:3]
+        number = next(i for i, name in enumerate(MONTHS, 1) if name.startswith(month))
+        wanted = (number, int(day or day2), int(year or year2 or 0))
+        if not any(
+            wanted == date or (not wanted[2] or not date[2]) and wanted[:2] == date[:2]
+            for date in known
+        ):
+            raise ValueError(f"Date missing from source: {wanted}")
+    line = PLAIN_DATE.sub("the date", line)
     source = _words(scope)
+    names = names | _words(" ".join(STREET.findall(scope)))
     for index, match in enumerate(TOKEN.finditer(line)):
         token = re.sub(r"[’']s$", "", match.group())
         parts = [p.lower() for p in re.split(r"[-'’]", token)]

@@ -2,16 +2,16 @@
   "sha256": "1a27ddec93a7924b4302d6dc43eb53df5c48e9eca6ec915bcaa717920676a16b",
   "generated_on": "2026-12-12",
   "overview": [
-    "Councilors may discuss a proposed ordinance amending the residence tax exemption for elderly and totally disabled persons and may order it published for a public hearing on 1/11/27.",
-    "The proposed amendment covers the residence exemption, the application and required proof, and the deadline for filing.",
-    "Councilors may also discuss and act on rules of procedure for the 2026-2028 Town Council and the 2027 meeting schedule.",
-    "The consent calendar includes a $19,108.35 deletion from the tax rolls and a $29,476.11 addition to the pro-rated tax rolls."
+    "Proposed changes to the residence tax exemption for elderly and totally disabled people may be scheduled for a public hearing on Jan. 11, 2027, with no final decision at this meeting.",
+    "Routine resolutions would take $19,108.35 off the tax rolls and add $29,476.11 to the pro-rated tax rolls.",
+    "Councilors may also settle their rules of procedure for 2026-2028 and the 2027 meeting schedule.",
+    "Two assistant solicitors, the Municipal Court and Probate Court judges and the town sergeant may be appointed as routine items."
   ],
   "evidence": [
     "(Order Publication for Public Hearing on 1/11/27)",
-    "§229-3. Application; required proof; and §229-5. Deadline for filing",
+    "1. Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35)",
     "b. Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action",
-    "1. Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35)"
+    "3. Appointments: a. Assistant Solicitor for Prosecutions b. Assistant Solicitor for Planning & Zoning c. Municipal Court Judge d. Probate Court Judge e. Town Sergeant"
   ],
   "items": [
     {
@@ -31,19 +31,19 @@
       "evidence": "3. PRESENTATIONS None"
     },
     {
-      "line": "Members of the public may speak for up to five minutes on agenda items, and councilors may then respond.",
-      "evidence": "Citizens will have up to five (5) minutes and one opportunity to speak."
+      "line": "4. CITIZENS COMMENTS Sign-Up Sheets will be available at the Council Meeting for any citizens wishing to be heard. Citizens who do not sign up to speak will have an opportunity to be heard following the individuals listed on the sign-up sheet. When addressing the Council, please state your name and address; please conduct yourself in an orderly and respectful fashion. Citizens will have up to five (5) minutes and one opportunity to speak. The comments of citizens accessing this portion of our meeting are neither adopted nor endorsed by this body but heard as requested. Comments shall be limited to agenda items only. If the matter is scheduled for a public hearing, the comments shall be deferred to that agenda item. COUNCILORS’ RESPONSE (Councilors may have up to five (5) minutes to respond to Citizens’ Comments, should not engage in discussions between Councilors, shall maintain decorum, and shall refrain from personal attacks and disparaging remarks. A level of decorum is the expected standard.)",
+      "evidence": "4. CITIZENS COMMENTS"
     },
     {
       "line": "5. CONSENT CALENDAR — a. Approval of Minutes None",
       "evidence": "a. Approval of Minutes None"
     },
     {
-      "line": "The consent calendar includes resolutions for a $19,108.35 deletion from the tax rolls and a $29,476.11 addition to the pro-rated tax rolls.",
+      "line": "Two routine resolutions would delete $19,108.35 from the tax rolls and add $29,476.11 to the pro-rated tax rolls.",
       "evidence": "1. Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35) 2. Resolution Authorizing the Addition to the Pro-Rated Tax Rolls ($29,476.11)"
     },
     {
-      "line": "The consent calendar lists resignations from the Municipal Land Trust and Conservation Commission, interviews and appointments for five posts, and council liaison appointments.",
+      "line": "Councilors may interview and appoint two assistant solicitors, the Municipal Court and Probate Court judges and the town sergeant, and receive two board resignations and name council liaisons.",
       "evidence": "c. Resignations and Appointments"
     },
     {
@@ -55,15 +55,15 @@
       "evidence": "7. UNFINISHED BUSINESS None"
     },
     {
-      "line": "Councilors may discuss a proposed ordinance amending the residence tax exemption for elderly and totally disabled persons and may order it published for a public hearing on 1/11/27.",
+      "line": "Changes to the residence tax exemption for elderly and totally disabled people, including how to apply and the filing deadline, are up for discussion, and councilors may schedule a Jan. 11, 2027 public hearing.",
       "evidence": "(Order Publication for Public Hearing on 1/11/27)"
     },
     {
-      "line": "Councilors may discuss and act on rules of procedure for the 2026-2028 Town Council.",
+      "line": "The rules of procedure for the 2026-2028 council are up for discussion and a possible vote.",
       "evidence": "Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action"
     },
     {
-      "line": "Councilors may discuss and act on the 2027 Town Council meetings schedule.",
+      "line": "Councilors may settle the 2027 schedule of council meetings after discussion.",
       "evidence": "2027 Town Council Meetings Schedule – Discussion and Possible Action"
     },
     {
@@ -99,8 +99,8 @@
       "evidence": "h. Requests of Town Solicitor by Councilors"
     },
     {
-      "line": "Members of the public may speak for up to five minutes on agenda items or any town matter the council oversees, and councilors may then respond.",
-      "evidence": "Comments shall be open to agenda items and any Town Government matter over which the Council has supervision, control, jurisdiction, or advisory power."
+      "line": "10. CITIZENS COMMENTS When addressing the Council, please state your name and address; please conduct yourself in an orderly and respectful fashion. Citizens will have up to five (5) minutes and one opportunity to speak. The comments of citizens accessing this portion of our meeting are neither adopted nor endorsed by this body but heard as requested. Comments shall be open to agenda items and any Town Government matter over which the Council has supervision, control, jurisdiction, or advisory power. Other matters may be heard by a majority vote of the Council. COUNCILORS’ RESPONSE (Councilors may have up to five (5) minutes to respond to Citizens’ Comments, should not engage in discussions between Councilors, shall maintain decorum, and shall refrain from personal attacks and disparaging remarks. A level of decorum is the expected standard.)",
+      "evidence": "10. CITIZENS COMMENTS"
     },
     {
       "line": "11. POSSIBLE EXECUTIVE SESSION — a) 42-25-5(a)(2) Pending Litigation - Updates",
@@ -112,8 +112,8 @@
     }
   ],
   "terms": {
-    "consent calendar": "A consent calendar groups routine items so a board can take them up together in one motion.",
     "tax rolls": "The tax rolls are the official lists of taxable property and the taxes billed on it.",
+    "pro-rated": "A pro-rated tax is charged for only part of a year.",
     "rules of procedure": "The rules of procedure are the written rules a board follows to run its meetings."
   },
   "tags": [

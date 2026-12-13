@@ -11,32 +11,100 @@
 <link rel="alternate" type="application/rss+xml" title="South County Agenda" href="{{ root }}feed.xml">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>{% include 'style.css' %}</style>
 </head>
 <body>
-<div class="preview"><div class="wrap">{{ 'Archive' if archive else 'Weekly preview' }} · {{ label }}{% if archive %} · <a href="{{ root }}index.html">Latest issue</a>{% endif %}</div></div>
-<header><div class="wrap">
-<nav><b>South County Agenda</b><a href="#week">This week</a><a href="#watch">Worth watching</a><a href="#towns">By town</a>{% if councils %}<a href="{{ root }}council/index.html">Town councils</a>{% endif %}<a href="#how">How it works</a><a href="#archive">Archive</a><a href="#about">About</a></nav>
-<h1>What your town boards decide this week</h1>
-<p class="lede">Public meetings in nine South County towns, explained in plain English. Unofficial and independent. No town or state agency runs this site.</p>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="{{ root }}index.html">South County Agenda</a><span class="pill">Unofficial community site</span>
+<nav>{% if councils %}<a href="{{ root }}council/index.html">Town councils</a>{% endif %}<a href="#about">About</a></nav>
 </div></header>
-{% include 'week.html' %}
 <main class="wrap">
+<div class="hero">
+<p class="kicker">{{ 'Archive' if archive else 'This week' }} · {{ label }}{% if archive %} · <a href="{{ root }}index.html">Latest week</a>{% endif %}</p>
+<h1>This week at South County town meetings</h1>
+<p class="lede">Meeting times, what is on each agenda in plain English, and links to the original postings for nine towns.</p>
+<div class="chips" id="towns" role="group" aria-label="Show meetings for one town" hidden>
+<button type="button" aria-pressed="true" data-town="">All towns</button>
+{% for town in town_names %}<button type="button" aria-pressed="false" data-town="{{ town }}">{{ town }}</button>{% endfor %}
+</div>
+</div>
+{% if watch %}
 <section id="watch">
 <h2>Worth watching</h2>
 <div class="cards">
 {% for m in watch %}
-<article class="card" style="--c:{{ m.color }}">
-<span class="tag">{{ m.town }}</span>
-<h3><a href="#meeting-{{ m.id }}">{{ m.body }}</a></h3>
+<article class="card" data-town="{{ m.town }}">
+{% if m.hearing %}<span class="badge">Public hearing</span>{% endif %}
+<h3><a href="#meeting-{{ m.id }}">{{ m.town }} {{ m.body }}</a></h3>
 <p>{{ m.bullets[0] }}</p>
-<p class="when">{{ m.when }} · <a href="{{ m.url }}">{{ m.link }}</a></p>
+<p class="when">{{ m.when }}</p>
 </article>
-{% else %}<p>No highlights selected for this week.</p>{% endfor %}
-</div></section>
-{% include 'towns.html' %}
-{% include 'about.html' %}
+{% endfor %}
+</div>
+</section>
+{% endif %}
+<section id="week">
+<h2>All meetings</h2>
+<p class="note">Previews are AI-generated from the posted agendas and may contain errors. Agendas can change. Select a meeting for details.</p>
+{% for offset,day in days %}
+{% set events = meetings|selectattr('day','equalto',offset)|list %}
+<div class="daygroup">
+<h3 class="day">{{ day }}</h3>
+{% for m in events %}
+<details class="row{{ ' hot' if m.hot }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
+<summary><span class="time">{{ m.time }}</span><span class="who"><b>{{ m.town }}</b> {{ m.body }}{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}</span>{% if m.bullets %}<span class="gist">{{ m.bullets[0] }}</span>{% endif %}</summary>
+<div class="more">
+{% if m.bullets %}
+<ul>{% for bullet in m.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
+{% elif m.pending %}
+<p class="none note">No preview yet. See the agenda for what is scheduled.</p>
+{% else %}
+<p class="none note">No preview. The posted agenda could not be read or did not match the meeting date. See the posting for what is scheduled.</p>
+{% endif %}
+<p class="when">{% if m.location %}{{ m.location }} · {% endif %}<a class="src" href="{{ m.url }}">{{ m.link }}</a>{% if m.bullets %} · AI-generated preview{% endif %}</p>
+</div>
+</details>
+{% endfor %}
+<p class="note empty"{% if events %} hidden{% endif %}>No meetings listed.</p>
+</div>
+{% endfor %}
+{% if quiet %}<p class="note" style="margin-top:22px">No meetings posted this week: {{ quiet|listing }}.</p>{% endif %}
+</section>
+<section id="about" class="prose">
+<h2>About</h2>
+<p>South County Agenda is an unofficial community site for {{ town_names|listing }}. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island.</p>
+<p>Meetings come from Rhode Island’s <a href="https://opengov.sos.ri.gov/openmeetings">Open Meetings portal</a> and town agenda pages. AI drafts each preview from the posted agenda. A preview says what is scheduled, never what was decided. Late postings may be missing, and agendas can change, so check the original posting before you go.</p>
+<p><a href="{{ root }}feed.xml">RSS feed</a></p>
+<h3 style="margin:22px 0 8px">Past weeks</h3>
+<div class="archive">{% for issue in weeks %}<a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a>{% endfor %}</div>
+</section>
 </main>
-<footer><div class="wrap">Unofficial community site. Summaries are written from public meeting agendas and may leave out details. Always check the original posting before attending.</div></footer>
+<footer><div class="wrap">Unofficial community site. Previews are written by AI from public meeting agendas and may contain errors or leave out details. Always check the original posting before attending.</div></footer>
+<script>
+const chips = document.getElementById('towns');
+const show = town => {
+  for (const chip of chips.children) chip.setAttribute('aria-pressed', chip.dataset.town === town);
+  for (const item of document.querySelectorAll('[data-town]:not(button)')) item.hidden = town !== '' && item.dataset.town !== town;
+  for (const group of document.querySelectorAll('.daygroup')) group.querySelector('.empty').hidden = !!group.querySelector('.row:not([hidden])');
+  const watch = document.getElementById('watch');
+  if (watch) watch.hidden = !watch.querySelector('.card:not([hidden])');
+};
+const open = () => {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target && target.matches('details')) { show(''); target.open = true; target.scrollIntoView(); }
+};
+chips.hidden = false;
+chips.addEventListener('click', event => {
+  const chip = event.target.closest('button');
+  if (!chip) return;
+  show(chip.dataset.town);
+  try { localStorage.setItem('town', chip.dataset.town); } catch {}
+});
+let saved = '';
+try { saved = localStorage.getItem('town') || ''; } catch {}
+if ([...chips.children].some(chip => chip.dataset.town === saved)) show(saved);
+addEventListener('hashchange', open);
+open();
+</script>
 </body></html>

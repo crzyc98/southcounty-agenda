@@ -2,16 +2,16 @@
   "sha256": "66e10345c7a7fb2bae6e54fd1cacd9487b5e369522d5dc7bb5dda1e6b77c5f70",
   "generated_on": "2026-12-12",
   "overview": [
-    "The council holds public hearings and second readings on a zoning amendment about data centers and on stop sign amendments.",
-    "The consent agenda includes first readings of an amendment adding a municipal immigrant protection article and an amendment to an ordinance authorizing a septic system loan agreement and a $300,000 note.",
-    "The consent agenda also includes public safety technology contracts of $572,852.46 and $553,505.51.",
-    "The council also holds a joint pre-budget consultation with the School Committee and gives an update on asphalt smell complaints in the West Davisville area."
+    "Proposed zoning changes for data centers get a public hearing, as do stop sign changes for Park Place, Esker Lane, Kettle Court and Pine Tree Circle.",
+    "The asphalt smell in the West Davisville area returns for a continued update on complaints to the town and the state.",
+    "Two measures get only a first reading, one adding municipal immigrant protection rules and one amending an ordinance on a $300,000 note for the community septic system loan program.",
+    "Public safety technology contracts of $572,852.46 for network equipment and $553,505.51 for servers are among the routine items."
   ],
   "evidence": [
     "(relative to Data Centers)",
-    "Amendment to an Uncodified Ordinance",
-    "Public Safety Network Infrastructure Project",
-    "Pre-budget Consultation"
+    "asphalt smell in the West Davisville area",
+    "First Reading - Amendment to Chapter 2",
+    "Public Safety Network Infrastructure Project"
   ],
   "items": [
     {
@@ -31,32 +31,32 @@
       "evidence": "Salute to Flag"
     },
     {
-      "line": "The council and the School Committee hold the joint pre-budget consultation meeting required by state law.",
-      "evidence": "Pre-budget Consultation"
+      "line": "Councilors meet with the School Committee for the joint pre-budget consultation required under state law.",
+      "evidence": "Joint Meeting with the School Committee in accordance with RIGL 16-2-21 - Pre-budget Consultation"
     },
     {
-      "line": "The Town Manager gives a report, including the regular update on issues related to Quonset.",
+      "line": "The Town Manager gives a report that includes the regular update on Quonset issues.",
       "evidence": "Report by the Town Manager"
     },
     {
-      "line": "The council gives a continued update on complaints received by the town and the Rhode Island Department of Environmental Management about an asphalt smell in the West Davisville area.",
-      "evidence": "asphalt smell in the West Davisville area"
+      "line": "Councilors continue their update on complaints to the town and the Rhode Island Department of Environmental Management about an asphalt smell in the West Davisville area.",
+      "evidence": "Continued update by the Town Council on the numerous complaints"
     },
     {
-      "line": "A public hearing on renewing a liquor license and a victualling license for a business at 7 Main Street.",
-      "evidence": "Alcoholic Beverage License and Victualling License (renewal)"
+      "line": "A public hearing covers renewing the liquor license and victualling license of a tea room on Main Street.",
+      "evidence": "Class C Alcoholic Beverage License and Victualling License (renewal)"
     },
     {
-      "line": "A public hearing and second reading of an amendment to the stop sign rules in section 11-66, covering one location.",
-      "evidence": "Second Reading - Amendment to Section 11-66"
+      "line": "Councilors hold a public hearing and second reading on stop sign changes for Park Place.",
+      "evidence": "Second Reading - Amendment to Section 11-66, entitled, \"Stop Signs\" (Park Place)"
     },
     {
-      "line": "A public hearing and second reading of an amendment to the stop sign rules in section 11-66, covering three locations.",
-      "evidence": "Second Reading - Amendment to Section 11-66"
+      "line": "Proposed stop sign changes for Esker Lane, Kettle Court and Pine Tree Circle get a public hearing and second reading.",
+      "evidence": "(Esker Lane), (Kettle Court), and (Pine Tree Circle)"
     },
     {
-      "line": "A public hearing and second reading of a zoning amendment to the definitions and the land use table concerning data centers.",
-      "evidence": "(relative to Data Centers)"
+      "line": "Changes to the zoning definitions and land use table covering data centers get a public hearing and second reading.",
+      "evidence": "Article I, Section 21-22, entitled, \"Definitions\", and Article III, entitled, \"Land Use Table\" (relative to Data Centers)"
     },
     {
       "line": "III. PUBLIC HEARING — 12 Public Comment Those wishing to speak are respectfully requested to limit their comments to 3 minutes",
@@ -67,124 +67,124 @@
       "evidence": "Approval of Minutes Regular Meeting - December 7, 2026"
     },
     {
-      "line": "A consent agenda item on tax abatement list 894, totaling $495.70.",
+      "line": "Routine tax abatements on list 894 total $495.70 and are grouped with other routine items for one vote.",
       "evidence": "Tax Abatement List #894 - $495.70"
     },
     {
-      "line": "A consent agenda item to receive donations totaling $3,375.00.",
+      "line": "Councilors may formally receive donations totaling $3,375.00 as a routine item.",
       "evidence": "Receipt of Donations - $3,375.00"
     },
     {
-      "line": "Withheld pending review.",
-      "evidence": ""
+      "line": "A letter of resignation from a member of the leisure services advisory committee is among the routine items.",
+      "evidence": "Letter of Resignation"
     },
     {
-      "line": "A consent agenda purchase of $78,111.00 for the fire department to relocate fiber optic lines for radios and the town network, paid from the rescue billing account.",
-      "evidence": "Relocation of Fiber Optic Communication Lines for Radios and Town Network"
+      "line": "The fire department would spend $78,111.00 from the rescue billing account to move fiber optic lines used for radios and the town network.",
+      "evidence": "Fire Department - Relocation of Fiber Optic Communication Lines for Radios and Town Network"
     },
     {
-      "line": "A consent agenda contract of $572,852.46 for a public safety network infrastructure project, including switching, firewall and wireless equipment.",
-      "evidence": "Public Safety Network Infrastructure Project"
+      "line": "Public safety network equipment, including switching, firewall and wireless gear, would cost $572,852.46, paid from the public safety complex bond and two other funds.",
+      "evidence": "Public Safety Network Infrastructure Project including Fortinet Switching, Firewall, and Wireless Equipment"
     },
     {
-      "line": "A consent agenda contract of $553,505.51 to replace public safety server infrastructure, funded from the public safety complex bond and two other funds.",
+      "line": "The replacement of public safety server infrastructure would cost $553,505.51, paid from the public safety complex bond and two other funds.",
       "evidence": "Public Safety Server Infrastructure Replacement Project"
     },
     {
-      "line": "A consent agenda server upgrade project for the information technology department at a cost of $12,350.00.",
+      "line": "The information technology department's server upgrade project would cost $12,350.00 from the software account.",
       "evidence": "Upgrade Project"
     },
     {
-      "line": "A consent agenda sole source contract of $28,900.00 to replace control equipment for well 4 of the water supply department.",
+      "line": "The water supply department would replace control equipment at well 4 under a $28,900.00 sole source contract.",
       "evidence": "Award of Sole Source Contract - Department of Water Supply"
     },
     {
-      "line": "A consent agenda amendment to the number of seats under a full liquor license and victualling license for a restaurant at 7659 Post Road.",
+      "line": "A restaurant on Post Road seeks to change the number of seats under its full liquor license and victualling license.",
       "evidence": "(amendment to number of seats)"
     },
     {
-      "line": "A consent agenda request by a business at 60 Brown Street to increase the limits on limited liquor licenses.",
+      "line": "A pizza place on Brown Street requests an increase in the limit on one class of liquor license.",
       "evidence": "License Limits increase"
     },
     {
-      "line": "A consent agenda renewal of an annual entertainment license for a band to hold indoor and outdoor concerts at various locations.",
+      "line": "A band's annual entertainment license for indoor and outdoor concerts at various locations is up for renewal.",
       "evidence": "Annual Entertainment License (renewal)"
     },
     {
-      "line": "A consent agenda item renewing detective licenses for 2027-2028.",
+      "line": "The detective license renewals for 2027-2028 are among the routine items.",
       "evidence": "Detective License Renewals 2027-2028"
     },
     {
-      "line": "A consent agenda item renewing commercial for-hire refuse collector licenses.",
+      "line": "Businesses that collect commercial trash for hire have license renewals among the routine items.",
       "evidence": "Refuse Collector – Commercial For Hire License Renewals"
     },
     {
-      "line": "A consent agenda item renewing commercial not-for-hire refuse collector licenses.",
+      "line": "Some commercial refuse collectors that do not work for hire also have license renewals up.",
       "evidence": "Refuse Collector – Commercial Not For Hire License Renewals"
     },
     {
-      "line": "A consent agenda first reading of an amendment to the administration chapter adding an article on municipal immigrant protection, with purpose, definitions and policy sections.",
-      "evidence": "Amendment to Chapter 2, entitled, \"Administration\" by adding Article X"
+      "line": "A new article on municipal immigrant protection, with a purpose, definitions and a policy, would be added to the administration chapter, and it gets only a first reading.",
+      "evidence": "by adding Article X, entitled, \"Municipal Immigrant Protection\""
     },
     {
-      "line": "A consent agenda first reading of an amendment to an ordinance authorizing a loan agreement with the Rhode Island Infrastructure Bank and a $300,000 note for the community septic system loan program.",
-      "evidence": "Community Septic System Loan Program"
+      "line": "An amendment to the ordinance for the community septic system loan program, covering a loan agreement with the Rhode Island Infrastructure Bank and a $300,000 note, gets only a first reading.",
+      "evidence": "Community Septic System Loan Program and to issue a note in the amount of $300,000"
     },
     {
-      "line": "The council takes up alcoholic beverage license limits for 2026-2027.",
+      "line": "Councilors take up liquor license limits for 2026-2027.",
       "evidence": "Alcoholic Beverage License Limits for 2026-2027"
     },
     {
-      "line": "A revised notice of Coastal Resources Management Council application 2026-07-017 for the state Department of Environmental Management to replace and improve its timber pier at 150 Fowler Street.",
+      "line": "Councilors take up a revised Coastal Resources Management Council application for the Department of Environmental Management to replace and improve its timber pier on Fowler Street.",
       "evidence": "replace and improve the existing timber pier"
     },
     {
-      "line": "Withheld pending review.",
-      "evidence": ""
+      "line": "Three Arts Council seats may be filled, one with a term to March 1, 2027 and two with terms to March 1, 2028.",
+      "evidence": "Arts Council - one (1) member to March 1, 2027"
     },
     {
-      "line": "The council considers appointing one member to the assessment board of review for a term to December 1, 2029.",
-      "evidence": "Assessment Board of Review"
+      "line": "One seat on the assessment board of review is to be filled for a term to Dec. 1, 2029.",
+      "evidence": "Assessment Board of Review – one (1) member to December 1, 2029"
     },
     {
-      "line": "The council considers appointing seven members to the Charter Review Commission for terms to December 31, 2028.",
-      "evidence": "Charter Review Commission - seven (7) members"
+      "line": "Councilors may name seven members to the Charter Review Commission for terms to Dec. 31, 2028.",
+      "evidence": "Charter Review Commission - seven (7) members to December 31, 2028"
     },
     {
-      "line": "The council considers appointing one member to the economic development advisory board for a term to December 1, 2029.",
-      "evidence": "Economic Development Advisory Board"
+      "line": "The economic development advisory board has one seat to fill, with a term to Dec. 1, 2029.",
+      "evidence": "Economic Development Advisory Board - one (1) member to December 1, 2029"
     },
     {
-      "line": "The council considers appointing two members and one first alternate to the Historic District Commission for terms to December 31, 2029.",
-      "evidence": "Historic District Commission"
+      "line": "Two members and a first alternate may join the Historic District Commission, with terms to Dec. 31, 2029.",
+      "evidence": "Historic District Commission - two (2) members and one (1) First Alternate to December 31, 2029"
     },
     {
-      "line": "The council considers appointing one at-large alternate member to the information technology advisory committee for a term to March 1, 2029.",
-      "evidence": "Information Technology Advisory Committee"
+      "line": "An at-large alternate seat on the information technology advisory committee is open, with a term to March 1, 2029.",
+      "evidence": "Information Technology Advisory Committee - one (1) Alternate At-Large Member to March 1, 2029"
     },
     {
-      "line": "Withheld pending review.",
-      "evidence": ""
+      "line": "Councilors may fill two leisure services advisory committee seats, one with a term to July 1, 2029 and one to July 1, 2027.",
+      "evidence": "Leisure Services Advisory Committee - one (1) member to July 1, 2029"
     },
     {
       "line": "V. NEW BUSINESS — 39 Personnel Board - one (1) member to March 1, 2029",
       "evidence": "Personnel Board - one (1) member to March 1, 2029"
     },
     {
-      "line": "The council considers appointing two alternate members to the sewer appeals board for terms to October 1, 2029.",
-      "evidence": "Sewer Appeals Board"
+      "line": "The sewer appeals board needs two alternate members, with terms to Oct. 1, 2029.",
+      "evidence": "Sewer Appeals Board - two (2) Alternate Members to October 1, 2029"
     },
     {
-      "line": "The council considers appointing one member to the veterans memorial scholarship fund committee for a term to July 1, 2027.",
-      "evidence": "Memorial Scholarship Fund Committee"
+      "line": "Councilors may fill one seat on the veteran's memorial scholarship fund committee, with a term to July 1, 2027.",
+      "evidence": "Veteran's Memorial Scholarship Fund Committee - one (1) member to July 1, 2027"
     },
     {
-      "line": "The council considers appointing one Wickford village resident to the Wickford advisory committee for a term to October 1, 2029.",
-      "evidence": "Wickford Advisory Committee"
+      "line": "A Wickford village resident may be appointed to the Wickford advisory committee for a term to Oct. 1, 2029.",
+      "evidence": "Wickford Advisory Committee - one (1) Wickford Village Resident to October 1, 2029"
     },
     {
-      "line": "The council considers appointing one alternate business property owner to the Wickford village design guidelines committee for a term to December 31, 2027.",
-      "evidence": "Wickford Village Design Guidelines Committee"
+      "line": "An alternate seat for a business property owner on the Wickford village design guidelines committee is open, with a term to Dec. 31, 2027.",
+      "evidence": "Wickford Village Design Guidelines Committee - one (1) Alternate Business Property Owner to December 31, 2027"
     },
     {
       "line": "V. NEW BUSINESS — 44 Correspondence",
@@ -196,17 +196,17 @@
     }
   ],
   "terms": {
-    "consent agenda": "A consent agenda groups routine items so a board can take them up together in one motion.",
     "first reading": "A first reading is the formal introduction of a proposed ordinance before any later hearing or final action.",
-    "second reading": "A second reading is a later formal presentation of a proposed ordinance, usually the stage when final action may be taken.",
-    "victualling license": "A local license to serve food to the public.",
-    "sole source": "A purchase made from a single supplier without competitive bidding."
+    "second reading": "A second reading is a later formal presentation of a proposed ordinance, often the stage when a board may take final action.",
+    "victualling license": "A victualling license is a local license to serve food to the public.",
+    "sole source": "A sole source contract is a purchase from a single supplier without competitive bidding.",
+    "abatement": "An abatement is a reduction or cancellation of a tax bill that was already issued."
   },
   "tags": [
     "zoning",
     "hearing",
-    "licenses",
+    "roads",
     "public-safety",
-    "budget"
+    "licenses"
   ]
 }
