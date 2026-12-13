@@ -1,0 +1,16 @@
+{% extends 'council/base.html' %}
+{% block title %}Upcoming town council meetings{% endblock %}
+{% block header %}
+<h1>What your town council takes up next</h1>
+<p class="lede">Council agendas for {{ town_links|map('first')|join(', ') }}, previewed in plain English. Unofficial and independent. No town or state agency runs this site.</p>
+{% endblock %}
+{% block main %}
+<section>
+<h2>Upcoming meetings</h2>
+{% include 'council/list.html' %}
+</section>
+<section style="border:0">
+<h2>Recent meetings</h2>
+{% set meetings = past %}{% include 'council/list.html' %}
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'council/base.html' %}
+{% block title %}{{ town }} Town Council meetings{% endblock %}
+{% block description %}{{ town }} Town Council meetings previewed in plain English, with links to the agendas.{% endblock %}
+{% block header %}
+<h1>{{ town }}</h1>
+<p class="lede">Town council meetings, previewed from the agendas the town posts.</p>
+{% endblock %}
+{% block main %}
+<section>
+<h2>Upcoming meetings</h2>
+{% include 'council/list.html' %}
+</section>
+<section style="border:0">
+<h2>Past meetings</h2>
+{% set meetings = past %}{% include 'council/list.html' %}
+</section>
+{% endblock %}
