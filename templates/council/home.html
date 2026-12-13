@@ -10,14 +10,12 @@
 <h2>Upcoming meetings</h2>
 {% if meetings %}
 {% include 'council/list.html' %}
-{% if meetings|selectattr('preview')|list %}<p class="label">Previews are AI-generated from the posted agendas and may contain errors.</p>{% endif %}
 {% else %}<p class="note">No council agendas are posted yet.</p>{% endif %}
 </section>
 {% if past %}
 <section>
 <h2>Recent meetings</h2>
 {% set meetings = past %}{% include 'council/list.html' %}
-{% if past|selectattr('preview')|list %}<p class="label">Previews are AI-generated from the posted agendas and may contain errors.</p>{% endif %}
 </section>
 {% endif %}
 {% endblock %}
