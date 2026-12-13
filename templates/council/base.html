@@ -12,7 +12,7 @@
 </head>
 <body>
 <header><div class="wrap">
-<nav><b><a href="{{ root }}index.html">South County Agenda</a></b>{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}<a href="{{ root }}about/index.html">How this works</a></nav>
+<nav><b><a href="{{ root }}index.html">South County Agenda</a></b>{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}<a href="{{ root }}about/index.html">How this works</a>{% if digest %}<a href="{{ root }}../index.html">Weekly digest</a>{% endif %}</nav>
 {% block header %}{% endblock %}
 </div></header>
 <main class="wrap">

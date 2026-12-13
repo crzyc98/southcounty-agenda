@@ -10,8 +10,15 @@ import httpx
 
 from sca.__main__ import collect
 from sca.agendas import enrich
+from sca.build import council
 from sca.build.site import build_site
 from sca.summaries import build
+
+
+def council_gate_passed(root=Path("pilot")):
+    """Council pages publish themselves once the automated review gate passes."""
+    status = root / "status.json"
+    return status.exists() and json.loads(status.read_text())["gate"]["passed"]
 
 
 def next_monday(today: date) -> date:
@@ -74,7 +81,11 @@ def main():
         raise RuntimeError(
             "A newer digest exists. Refusing to publish a different week."
         )
-    build_site(data, Path(os.environ["PUBLISH_DIR"]), os.environ["SITE_URL"])
+    public = Path(os.environ["PUBLISH_DIR"])
+    councils = council_gate_passed()
+    build_site(data, public, os.environ["SITE_URL"], councils)
+    if councils:
+        council.build(output=public / "council", digest=True)
     report = f"## Week of {folder.name}\n\n{len(problems)} source or review warnings\n"
     for problem in problems:
         report += "    " + " ".join(problem.split())[:400] + "\n"

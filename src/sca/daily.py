@@ -450,6 +450,7 @@ def main():
     if args.command != "screen" and os.environ.get("GITHUB_OUTPUT"):
         with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
             print(f"alerts={len(alerts)}", file=output)
+            print(f"gate={str(status['gate']['passed']).lower()}", file=output)
             print(f"alert_text={' | '.join(alerts)[:900]}", file=output)
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as summary:
             summary.write("```\n" + "\n".join(report) + "\n```\n")

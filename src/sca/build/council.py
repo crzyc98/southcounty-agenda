@@ -65,7 +65,13 @@ def meeting(doc, root):
     }
 
 
-def build(root=Path("pilot"), output=Path("site-council"), today=None, settings=None):
+def build(
+    root=Path("pilot"),
+    output=Path("site-council"),
+    today=None,
+    settings=None,
+    digest=False,
+):
     today = (today or datetime.now(ZoneInfo("America/New_York")).date()).isoformat()
     settings = settings or yaml.safe_load(Path("config/pilot.yaml").read_text())
     documents = json.loads((root / "state.json").read_text())["documents"]
@@ -87,6 +93,7 @@ def build(root=Path("pilot"), output=Path("site-council"), today=None, settings=
     env.globals.update(
         town_links=[(town, slug(town)) for town in settings["towns"]],
         corrections_email=settings.get("corrections_email"),
+        digest=digest,  # link back to the weekly digest when published beside it
     )
 
     def write(target, template, root_path, **context):

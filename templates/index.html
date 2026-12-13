@@ -17,7 +17,7 @@
 <body>
 <div class="preview"><div class="wrap">{{ 'Archive' if archive else 'Weekly preview' }} · {{ label }}{% if archive %} · <a href="{{ root }}index.html">Latest issue</a>{% endif %}</div></div>
 <header><div class="wrap">
-<nav><b>South County Agenda</b><a href="#week">This week</a><a href="#watch">Worth watching</a><a href="#towns">By town</a><a href="#how">How it works</a><a href="#archive">Archive</a><a href="#about">About</a></nav>
+<nav><b>South County Agenda</b><a href="#week">This week</a><a href="#watch">Worth watching</a><a href="#towns">By town</a>{% if councils %}<a href="{{ root }}council/index.html">Town councils</a>{% endif %}<a href="#how">How it works</a><a href="#archive">Archive</a><a href="#about">About</a></nav>
 <h1>What your town boards decide this week</h1>
 <p class="lede">Public meetings in nine South County towns, explained in plain English. Unofficial and independent. No town or state agency runs this site.</p>
 </div></header>
