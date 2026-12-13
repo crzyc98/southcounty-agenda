@@ -1,0 +1,147 @@
+import copy
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from sca.editorial import WITHHELD, validate_preview
+
+SETTINGS = yaml.safe_load(Path("config/pilot.yaml").read_text())
+ROWS = json.loads(Path("data/2026-12-14/meetings.json").read_text())
+TEXT = next(r for r in ROWS if r["source"].endswith("=1097106"))["agenda_text"]
+ITEMS = [
+    "Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35)",
+    "Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action",
+    "a) 42-25-5(a)(2) Pending Litigation - Updates",
+]
+RECORD = {
+    "town": "Westerly",
+    "body": "Westerly Town Council",
+    "date": "2026-12-14",
+    "time": "18:00",
+    "sha256": "abc",
+    "text": TEXT,
+    "items": ITEMS,
+    "document": "https://example.org/agenda",
+}
+DRAFT = {
+    "sha256": "abc",
+    "generated_on": "2026-12-12",
+    "overview": [
+        "The council will discuss its rules of procedure and may act on them.",
+        "A proposed resolution would delete $19,108.35 from the tax rolls.",
+    ],
+    "evidence": [
+        "Rules Of Procedure to Govern 2026-2028 Town Council",
+        "Deletion to the Tax Rolls ($19,108.35)",
+    ],
+    "items": [
+        {
+            "line": "A proposed resolution would delete $19,108.35 from the tax rolls.",
+            "evidence": "Deletion to the Tax Rolls ($19,108.35)",
+        },
+        {
+            "line": "The Town Council will discuss its rules of procedure and may act.",
+            "evidence": "Rules Of Procedure",
+        },
+        {"line": ITEMS[2], "evidence": "Pending Litigation"},
+    ],
+    "terms": {"tax rolls": "The list of taxable property and what each owner owes."},
+    "tags": ["taxes"],
+}
+
+
+def change(**fields):
+    return {**copy.deepcopy(DRAFT), **fields}
+
+
+def item(index, line, evidence=None):
+    draft = copy.deepcopy(DRAFT)
+    if evidence is not None:
+        draft["items"][index]["evidence"] = evidence
+    draft["items"][index]["line"] = line
+    return draft
+
+
+def overview(line):
+    return change(overview=[line, DRAFT["overview"][1]])
+
+
+def test_valid_preview():
+    preview = validate_preview(DRAFT, RECORD, SETTINGS)
+    assert [i["kind"] for i in preview["items"]] == ["summary", "summary", "title_only"]
+    assert preview["source_version"] == "abc"
+    assert preview["document"] == RECORD["document"]
+    assert preview["prompt"] == "prompt-v2"
+    assert preview["label"].startswith("AI-generated")
+    assert "sha256" not in preview
+
+
+def test_withheld_item():
+    preview = validate_preview(item(2, WITHHELD, ""), RECORD, SETTINGS)
+    assert preview["items"][2] == {"line": WITHHELD, "evidence": "", "kind": "withheld"}
+
+
+@pytest.mark.parametrize(
+    "draft",
+    [
+        [],
+        {k: v for k, v in DRAFT.items() if k != "tags"},
+        change(flags=[]),
+        change(sha256="other"),
+        change(generated_on="2999-01-01"),
+        change(generated_on="yesterday"),
+        change(overview=DRAFT["overview"][:1], evidence=DRAFT["evidence"][:1]),
+        change(overview=DRAFT["overview"] * 2, evidence=DRAFT["evidence"] * 2),
+        change(evidence=["Rules Of Procedure", "not in the agenda"]),
+        change(evidence=["Pending Litigation - Updates", DRAFT["evidence"][1]]),
+        overview("The council approved its rules of procedure."),
+        overview("The council will hear from Jane Smith."),
+        overview("The council will hear from Peter Lewiss."),
+        overview("The council may discuss pending litigation."),
+        overview("The council will review $90127 in spending."),
+        overview("The council said “yes” to its rules."),
+        overview("The council will likely discuss its rules."),
+        overview("The council will discuss its rules. It may act."),
+        overview("The council will discuss its rules"),
+        overview("The council will discuss " + "rules " * 40 + "."),
+        overview("See https://example.org for the rules."),
+        change(items=DRAFT["items"][:2]),
+        change(items=DRAFT["items"][::-1]),
+        change(items=[{**DRAFT["items"][0], "note": ""}, *DRAFT["items"][1:]]),
+        item(0, DRAFT["items"][0]["line"], "Rules Of Procedure"),
+        item(0, "A proposed resolution would delete $29,476.11 from the tax rolls."),
+        item(2, "The council may get an update on a legal matter."),
+        item(2, WITHHELD),
+        change(terms={"consent decree": "A court order both sides accept."}),
+        change(terms={"tax rolls": "A list worth $5 million."}),
+        change(terms=[]),
+        change(tags=["gossip"]),
+        change(tags=["taxes", "taxes"]),
+    ],
+)
+def test_rejected(draft):
+    with pytest.raises(ValueError):
+        validate_preview(draft, RECORD, SETTINGS)
+
+
+def test_sensitive_title_with_a_name_must_be_withheld():
+    title = "Litigation - strategy with Marisa Desautel, Esq."
+    record = {**RECORD, "items": [*ITEMS[:2], title], "text": TEXT + "\n" + title}
+    with pytest.raises(ValueError, match="Withhold"):
+        validate_preview(item(2, title, "Litigation"), record, SETTINGS)
+    validate_preview(item(2, WITHHELD, ""), record, SETTINGS)
+
+
+def test_kill_switches():
+    for path in (("content", "preview"), ("towns", "Westerly", "enabled")):
+        settings = copy.deepcopy(SETTINGS)
+        target = settings
+        for key in path[:-1]:
+            target = target[key]
+        target[path[-1]] = False
+        with pytest.raises(ValueError, match="disabled"):
+            validate_preview(DRAFT, RECORD, settings)
+    with pytest.raises(ValueError, match="disabled"):
+        validate_preview(DRAFT, {**RECORD, "town": "Exeter"}, SETTINGS)

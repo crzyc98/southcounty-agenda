@@ -2,19 +2,99 @@
 content:
   preview: true
   recap: false
+# Topic tags a preview may carry. Anything else is rejected.
+tags:
+  - appointments
+  - budget
+  - coastal
+  - environment
+  - hearing
+  - housing
+  - licenses
+  - public-safety
+  - roads
+  - schools
+  - taxes
+  - utilities
+  - zoning
+# Proper nouns any pilot town may use. Spelling only, never a source of facts.
+shared_names:
+  - Rhode Island
+  - Washington County
+  - Town Council
+  - School Committee
+  - Town Manager
+  - Town Administrator
+  - Town Solicitor
+  - Town Clerk
+  - Town Planner
+  - Town Hall
+# Per town: a preview may only capitalize words found in these lists, and only
+# when the agenda also contains them. officials and staff are people acting in
+# public roles, copied from agenda headers. Private residents are never listed.
 towns:
   Charlestown:
     enabled: true
     places: [South County Trail, Hungry Haven]
     boards: [Town Council, Planning Commission]
     staff: []
+    officials:
+      - Deborah A. Carney
+      - Cynthia Drummond
+      - Jill Fonnemann
+      - Stephen J. Stokes
+      - Bonnie VanSlyke
+    streets: [South County Trail, Old Post Road]
+    organizations:
+      - Zoning Board of Review
+      - Budget Commission
+      - Economic Improvement Commission
+      - Conservation Commission
+      - Affordable Housing Commission
+      - Wastewater Management Commission
+      - Rhode Island Department of Transportation
+      - Ninigret Park
+      - Chariho
   North Kingstown:
     enabled: true
     places: [Boston Neck Road, West Davisville]
     boards: [Town Council, School Committee]
     staff: [Gregory A. Mancini, Linnea M. Drew]
+    officials:
+      - Gregory A. Mancini
+      - Linnea M. Drew
+      - Kimberly Ann Page
+      - Jessica Plavicki
+      - Stacey Weinstein
+    streets: [Boston Neck Road, Post Road, Main Street, Brown Street, Fowler Street]
+    organizations:
+      - Coastal Resources Management Council
+      - Rhode Island Department of Environmental Management
+      - Rhode Island Infrastructure Bank
+      - Arts Council
+      - Charter Review Commission
+      - Historic District Commission
+      - Quonset
+      - Wickford
   Westerly:
     enabled: true
     places: [Council Chambers]
     boards: [Town Council, School Committee]
     staff: [Michael T. Niemeyer, Mary E. Scialabba, Shawn M. Lacey]
+    officials:
+      - Michael T. Niemeyer
+      - Mary E. Scialabba
+      - Dylan J. LaPietra
+      - Christopher A. Duhamel
+      - Alexandra L. Healy
+      - Michael W. Ober
+      - Anne M. Pearce
+      - Shawn M. Lacey
+      - Mary L. LeBlanc
+      - Patrick J. Falcone
+    streets: [Broad Street]
+    organizations:
+      - Municipal Land Trust
+      - Conservation Commission
+      - Municipal Court
+      - Probate Court

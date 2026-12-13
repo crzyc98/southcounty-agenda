@@ -1,0 +1,205 @@
+"""Validate structured preview drafts against one agenda version.
+
+Every check is conservative. A rejected draft publishes nothing beyond the
+official agenda text. Passing here is screening only, never editorial approval.
+"""
+
+import re
+from datetime import date
+
+PROMPT = "prompt-v2"
+LABEL = "AI-generated preview. May contain errors."
+WITHHELD = "Withheld pending review."
+KEYS = {"sha256", "generated_on", "overview", "evidence", "items", "terms", "tags"}
+LIMIT = 220
+
+OUTCOME = re.compile(
+    r"\b(passed|failed|approved|adopted|rejected|denied|voted|enacted|unanimously"
+    r"|carried|awarded|granted|ratified|defeated|decided|tabled)\b",
+    re.IGNORECASE,
+)
+SENSITIVE = re.compile(
+    r"\b(personnel|litigation|lawsuits?|executive session|closed session|minors?"
+    r"|juveniles?|disciplin\w+|job performance|candidates?|campaigns?)\b",
+    re.IGNORECASE,
+)
+TONE = re.compile(
+    r"\b(controversial|contentious|embattled|heated|shocking|slams?|blasts?|likely"
+    r"|probably|presumably|apparently|reportedly|rumou?rs?|allegedly)\b",
+    re.IGNORECASE,
+)
+MARKUP = re.compile(r"[<>\"“”`*_\[\]{}@\\]|https?:|www\.", re.IGNORECASE)
+# A sensitive title carrying any of these is withheld, never shown as a title.
+PERSON = re.compile(
+    r"\b(?:Mr|Mrs|Ms|Dr|Esq|Jr|Sr)\b\.?|\bvs?\.\s|\b[A-Z][a-z]+ [A-Z]\. [A-Z][a-z]+"
+)
+TOKEN = re.compile(r"[A-Z][A-Za-z]*(?:[-'’][A-Za-z]+)*|\$?\d(?:[\d,.:/]*\d)?")
+STARTERS = {
+    "a", "an", "the", "this", "these", "it", "one", "two", "three", "four",
+    "members", "councilors", "residents", "staff", "no", "also",
+}  # fmt: skip
+CALENDAR = {
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "january", "february", "march", "april", "may", "june", "july", "august",
+    "september", "october", "november", "december",
+}  # fmt: skip
+
+
+def _clean(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Expected non-empty text")
+    return " ".join(value.split())
+
+
+def _words(text):
+    return {w.lower() for w in re.findall(r"[A-Za-z]+|\$?\d(?:[\d,.:/]*\d)?", text)}
+
+
+def _names(record, settings):
+    """Local spellings a draft may use: every listed name for the town."""
+    town = settings["towns"][record["town"]]
+    listed = [record["town"], record["body"], *settings.get("shared_names", [])]
+    for value in town.values():
+        if isinstance(value, list):
+            listed.extend(value)
+    return _words(" ".join(listed)) | CALENDAR
+
+
+def _prose(line, scope, names):
+    """Screen one AI-written sentence against the text it may draw from."""
+    if len(line) > LIMIT or not line.endswith("."):
+        raise ValueError("Expected one sentence within the length limit")
+    body = re.sub(r"\b([ap])\.m\.", r"\1m", line[:-1])
+    if re.search(r"[.!?;]\s", body) or body.endswith(("!", "?")):
+        raise ValueError("Expected one sentence")
+    for pattern, reason in (
+        (MARKUP, "Quotation or markup"),
+        (OUTCOME, "Outcome language on a preview"),
+        (TONE, "Characterizing or speculative language"),
+        (SENSITIVE, "Requires title-only handling"),
+    ):
+        if pattern.search(line):
+            raise ValueError(reason)
+    source = _words(scope)
+    for index, match in enumerate(TOKEN.finditer(line)):
+        token = re.sub(r"[’']s$", "", match.group())
+        parts = [p.lower() for p in re.split(r"[-'’]", token)]
+        if match.start() == 0 and index == 0 and parts[0] in STARTERS:
+            continue
+        if any(p not in source for p in parts):
+            raise ValueError(f"Unmatched source term: {token}")
+        if token[0].isalpha() and any(p not in names for p in parts):
+            raise ValueError(f"Name missing from local list: {token}")
+
+
+def _excerpt(quote, scope):
+    quote = _clean(quote)
+    if quote not in scope:
+        raise ValueError("Excerpt missing from source")
+    return quote
+
+
+def validate_preview(draft, record, settings):
+    """Return a sanitized preview for manual review, or raise ValueError."""
+    town = settings.get("towns", {}).get(record["town"])
+    if not settings.get("content", {}).get("preview") or not (town or {}).get(
+        "enabled"
+    ):
+        raise ValueError("Summaries disabled")
+    if not isinstance(draft, dict) or set(draft) != KEYS:
+        raise ValueError("Unexpected draft keys")
+    if draft["sha256"] != record["sha256"]:
+        raise ValueError("Document changed. Review a new draft.")
+    generated = date.fromisoformat(str(draft["generated_on"]))
+    if generated > date.today():
+        raise ValueError("Future generation date")
+
+    text = " ".join(record["text"].split())
+    titles = [_clean(item) for item in record["items"]]
+    names = _names(record, settings)
+    closed = [t for t in titles if SENSITIVE.search(t)]
+
+    overview, evidence = draft["overview"], draft["evidence"]
+    if (
+        not isinstance(overview, list)
+        or not isinstance(evidence, list)
+        or not 2 <= len(overview) <= 4
+        or len(evidence) != len(overview)
+    ):
+        raise ValueError("Expected 2–4 overview sentences with matching excerpts")
+    overview = [_clean(line) for line in overview]
+    evidence = [_excerpt(quote, text) for quote in evidence]
+    if len(set(overview)) != len(overview):
+        raise ValueError("Repeated overview sentence")
+    for line, quote in zip(overview, evidence, strict=True):
+        if SENSITIVE.search(quote) or any(quote in t or t in quote for t in closed):
+            raise ValueError("Overview draws on a sensitive item")
+        _prose(line, text, names)
+
+    rows = draft["items"]
+    if not isinstance(rows, list) or len(rows) != len(titles):
+        raise ValueError("Expected exactly one line per agenda item")
+    items = []
+    for row, title in zip(rows, titles, strict=True):
+        if not isinstance(row, dict) or set(row) != {"line", "evidence"}:
+            raise ValueError("Unexpected item keys")
+        line = _clean(row["line"])
+        if line == WITHHELD:
+            if row["evidence"] != "":
+                raise ValueError("Withheld items carry no excerpt")
+            items.append({"line": WITHHELD, "evidence": "", "kind": "withheld"})
+            continue
+        quote = _excerpt(row["evidence"], title)
+        if SENSITIVE.search(title):
+            if PERSON.search(title):
+                raise ValueError("Sensitive title may name a person. Withhold it.")
+            if line != title:
+                raise ValueError("Sensitive items are title only")
+        if line == title:
+            items.append({"line": title, "evidence": quote, "kind": "title_only"})
+            continue
+        _prose(line, title, names)
+        items.append({"line": line, "evidence": quote, "kind": "summary"})
+
+    terms = draft["terms"]
+    if not isinstance(terms, dict) or len(terms) > 8:
+        raise ValueError("Expected at most eight terms")
+    written = " ".join(
+        overview + [i["line"] for i in items if i["kind"] == "summary"]
+    ).lower()
+    glossary = {}
+    for term, meaning in terms.items():
+        term, meaning = _clean(term), _clean(meaning)
+        if (
+            len(term) > 60
+            or term.lower() not in text.lower()
+            or term.lower() not in written
+        ):
+            raise ValueError(f"Term absent from the agenda or the preview: {term}")
+        if re.search(r"\d", meaning):
+            raise ValueError("Definitions carry no figures")
+        _prose(meaning, term + " " + meaning.lower(), names)
+        glossary[term] = meaning
+
+    tags = draft["tags"]
+    allowed = settings.get("tags", [])
+    if (
+        not isinstance(tags, list)
+        or len(tags) > 5
+        or len(set(map(str, tags))) != len(tags)
+        or any(tag not in allowed for tag in tags)
+    ):
+        raise ValueError("Invalid tags")
+
+    return {
+        "overview": overview,
+        "evidence": evidence,
+        "items": items,
+        "terms": glossary,
+        "tags": list(tags),
+        "generated_on": generated.isoformat(),
+        "source_version": record["sha256"],
+        "document": record["document"],
+        "label": LABEL,
+        "prompt": PROMPT,
+    }
