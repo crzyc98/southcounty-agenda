@@ -6,6 +6,7 @@
 <section class="prose">
 <h2>What this is</h2>
 <p>South County Agenda is an unofficial, independent community project. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. It previews town council meetings in {{ town_links|map('first')|list|listing }} so residents can see what is coming up without reading every agenda.</p>
+<p>A South County resident runs the site. It is fully automated and has no staff.</p>
 </section>
 <section class="prose">
 <h2>How previews are made</h2>
@@ -28,7 +29,13 @@
 </ul>
 </section>
 <section class="prose">
-<h2>Corrections</h2>
-<p>{% if digest %}Meeting pages have a form for reporting a mistake. An automated reviewer checks each report against the agenda. {% endif %}A confirmed error is fixed within 48 hours, and the correction is noted on the page it affects.</p>
+<h2>Corrections and contact</h2>
+{% if digest %}<p>Meeting pages have a form for reporting a mistake. Reports are private and never published. An automated reviewer checks each report against the agenda. A confirmed error is fixed within 48 hours, and the correction is noted on the page it affects.</p>
+{% endif %}<p>The site has no inbox{% if digest %}, so the report form is the only way to contact it{% endif %}. {% if digest %}Reports and press{% else %}Press{% endif %} inquiries do not get individual replies. For questions about a meeting, contact the town clerk.</p>
+</section>
+<section class="prose">
+<h2>Terms of use</h2>
+<p>The site is provided as is, with no guarantee that it is complete, accurate or current. It is not legal notice of any meeting and it is not legal advice. The agenda and notice posted by the town or the state are the record that counts. Check them before you attend a meeting or rely on anything here.</p>
+<p>Agendas and notices come from the towns and the state. We link to them and do not host copies.</p>
 </section>
 {% endblock %}
