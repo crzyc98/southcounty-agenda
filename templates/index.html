@@ -70,7 +70,7 @@
 <p class="note empty"{% if events %} hidden{% endif %}>No meetings listed.</p>
 </div>
 {% endfor %}
-{% if quiet %}<p class="note" style="margin-top:22px">{{ quiet|listing }} posted no meetings {{ 'that' if archive else 'this' }} week.</p>{% endif %}
+{% if quiet %}<p class="note" style="margin-top:22px">No meetings were listed for {{ quiet|listing }} {{ 'that' if archive else 'this' }} week.</p>{% endif %}
 </section>
 <section id="about" class="prose">
 <h2>About</h2>

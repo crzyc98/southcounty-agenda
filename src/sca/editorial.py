@@ -38,7 +38,7 @@ STARTERS = {
     "a", "an", "the", "this", "these", "it", "one", "two", "three", "four", "no",
     "also", "on", "in", "at", "for", "if", "when", "before", "after", "up", "both",
     "each", "some", "several", "members", "councilors", "residents", "drivers",
-    "homeowners", "people", "businesses", "staff", "changes", "proposed", "routine",
+    "homeowners", "people", "businesses", "staff", "changes", "proposed",
     "new", "older", "public",
 }  # fmt: skip
 MONTHS = [
@@ -184,7 +184,7 @@ def validate_preview(draft, record, settings):
         or not 1 <= len(overview) <= 4
         or len(evidence) != len(overview)
     ):
-        raise ValueError("Expected 2–4 overview sentences with matching excerpts")
+        raise ValueError("Expected 1–4 overview sentences with matching excerpts")
     overview = [_clean(line) for line in overview]
     evidence = [_excerpt(quote, text) for quote in evidence]
     if len(set(overview)) != len(overview):

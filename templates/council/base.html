@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="{{ root }}{{ '../' if digest }}index.html">South County Agenda</a><span class="pill">Unofficial community site</span>
-<nav style="margin-left:auto"><a href="{{ root }}index.html">Town councils</a><a href="{{ root }}about/index.html">How this works</a></nav>
+<nav><a href="{{ root }}index.html">Town councils</a><a href="{{ root }}about/index.html">How this works</a></nav>
 </div>
 <div class="wrap"><nav class="towns" aria-label="Towns">{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}</nav></div></header>
 <main class="wrap">

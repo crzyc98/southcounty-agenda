@@ -15,6 +15,7 @@
 <div class="ai">
 <ul>{% for line in m.preview.overview %}<li>{{ line }}</li>{% endfor %}</ul>
 </div>
+<p class="label">{{ m.label }}</p>
 {% else %}
 <p class="note">No preview yet. Read the agenda for what is scheduled.</p>
 {% endif %}
@@ -23,7 +24,7 @@
 <section>
 <h2>Item by item</h2>
 {% if m.summaries %}<ul class="items prose">{% for line in m.summaries %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
-{% if m.unsummarized %}<p class="note">{{ m.unsummarized }} other item{{ '' if m.unsummarized == 1 else 's' }} on the agenda {{ 'is' if m.unsummarized == 1 else 'are' }} not summarized here, such as procedural steps, closed-session matters and items that name private residents. See the agenda.</p>{% endif %}
+{% if m.unsummarized %}<p class="note prose">{{ m.unsummarized }} other agenda item{{ ' is' if m.unsummarized == 1 else 's are' }} not summarized here. Some are procedural and others are left out on purpose. See the agenda.</p>{% endif %}
 </section>
 {% if m.preview.terms %}
 <section>
@@ -31,7 +32,6 @@
 <dl class="terms">{% for term, meaning in m.preview.terms.items() %}<dt>{{ term }}</dt><dd>{{ meaning }}</dd>{% endfor %}</dl>
 </section>
 {% endif %}
-<p class="label">{{ m.label }}</p>
 {% endif %}
 <section>
 <h2>Corrections</h2>

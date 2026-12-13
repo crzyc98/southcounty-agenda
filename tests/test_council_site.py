@@ -72,7 +72,7 @@ def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
     assert [li.text for li in page.select(".items li")] == [
         "A change to the tax rolls."
     ]
-    assert "2 other items on the agenda are not summarized here" in page.text
+    assert "2 other agenda items are not summarized here" in page.text
     assert "CALL TO ORDER" not in page.text
     # Raw agenda titles are never printed: they can name private residents.
     assert "Private Resident" not in page.text and "3. Tax rolls" not in page.text

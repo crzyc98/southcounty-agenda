@@ -18,6 +18,7 @@
 <section>
 <h2>Past meetings</h2>
 {% set meetings = past %}{% include 'council/list.html' %}
+{% if past|selectattr('preview')|list %}<p class="label">Previews are AI-generated from the posted agendas and may contain errors.</p>{% endif %}
 </section>
 {% endif %}
 {% endblock %}
