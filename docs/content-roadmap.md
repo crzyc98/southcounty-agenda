@@ -24,7 +24,7 @@ Everything in this table went live on December 13, 2026. The rules still govern 
 | Add to calendar | Offer an ICS file with confirmed local start, venue if known and notice link. Skip uncertain times. Notices give no end time, so events run one hour and say that the length is a placeholder. Warn that saved copies won’t update. |
 | Town pages | Give each town a page with its meetings for the week and its past weeks. A town with nothing listed says so and links to the portal. |
 | Town feeds | Add an RSS feed per town beside the county feed. Update entries by filing ID. |
-| Calendar subscriptions | Offer a town calendar and a county calendar to subscribe to. Update by filing ID. Refresh every morning from Sunday to Friday. Mark a meeting canceled only when the state notice says so. A meeting filed or revised mid-week shows its agenda link with no preview until drafting covers it. |
+| Calendar subscriptions | Offer a town calendar and a county calendar to subscribe to. Update by filing ID. Refresh every morning from Sunday to Friday. Mark a meeting canceled only when the state notice says so. A meeting filed or revised mid-week shows its agenda link with no preview until its version-matched draft passes validation. |
 | Archive search | Index published text at build time with no server. Show the dates covered. Fall back to browsing past weeks if indexing fails. |
 
 ## Open the council pages after 20 clean reviews
