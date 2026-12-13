@@ -1,0 +1,92 @@
+name: Sunday email digest
+on:
+  schedule:
+    - cron: '15 8 * * 0'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Simulate delivery without emailing subscribers, or send today's Sunday edition
+        type: choice
+        default: simulate
+        options: [simulate, send]
+      edition:
+        description: Optional edition date (YYYY-MM-DD); defaults to today in Rhode Island
+        type: string
+        default: ''
+
+concurrency:
+  group: sunday-email-digest
+  cancel-in-progress: false
+permissions: {}
+
+jobs:
+  deliver:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      status: ${{ steps.send.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --python 3.12
+      - run: uv run pytest -q tests/test_delivery.py
+      - name: Deliver or simulate Sunday edition
+        id: send
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          MODE: ${{ inputs.mode || 'send' }}
+          EDITION_DATE: ${{ inputs.edition }}
+        run: |
+          set -euo pipefail
+          day="${EDITION_DATE:-$(TZ=America/New_York date +%F)}"
+          dir="pilot/digest/$day"
+          if [ ! -f "$dir/edition.json" ] || [ ! -f "$dir/email.html" ]; then
+            echo "status=skipped_missing_edition" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          flag=""
+          if [ "$MODE" = "simulate" ]; then
+            flag="--simulate"
+          fi
+          out="$(uv run python -m sca.delivery --edition-dir "$dir" $flag)"
+          status="$(uv run python -c 'import json, sys; print(json.loads(sys.argv[1])["status"])' "$out")"
+          echo "Delivery status: $status"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Commit send ledger
+        if: steps.send.outputs.status == 'sent' || steps.send.outputs.status == 'uncertain' || steps.send.outputs.status == 'rejected'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- pilot/digest/sends.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Sunday digest delivery state"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+  alert:
+    needs: deliver
+    if: >-
+      always() && github.ref == 'refs/heads/main' &&
+      (needs.deliver.result != 'success' ||
+       needs.deliver.outputs.status == 'uncertain' ||
+       needs.deliver.outputs.status == 'rejected' ||
+       needs.deliver.outputs.status == 'skipped_over_budget')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open a private issue on uncertain, rejected or over-budget delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.deliver.result }}
+          STATUS: ${{ needs.deliver.outputs.status }}
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh issue create --title "Sunday email digest needs review ($(date -u +%F))" \
+            --body "Delivery job result: $RESULT. Status: ${STATUS:-unknown}. Never resend an uncertain delivery automatically without checking Buttondown first. Logs: $url"

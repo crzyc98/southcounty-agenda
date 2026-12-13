@@ -298,6 +298,7 @@ def build_site(
     councils=False,
     *,
     published=None,
+    email_signup=None,
 ):
     base = web_url(base).rstrip("/") + "/"
     weeks = [
@@ -322,6 +323,7 @@ def build_site(
         town_names=list(COLORS),
         weeks=weeks,
         councils=councils,
+        email_signup=web_url(email_signup) if email_signup else None,
     )
     everything = [m for issue in weeks for m in issue["meetings"]]
     # Only this build's council pages qualify. A joint row can carry the
