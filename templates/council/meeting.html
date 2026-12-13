@@ -3,9 +3,9 @@
 {% block description %}What is on the agenda for the {{ m.body }} meeting on {{ m.day }}, with links to the agenda.{% endblock %}
 {% block header %}
 <p class="kicker"><a href="{{ root }}{{ m.town_slug }}/index.html">{{ m.town }}</a></p>
-<h1>{{ m.body }}</h1>
+<div class="headline"><span class="tile" aria-hidden="true"><span>{{ m.month }}</span><b>{{ m.dom }}</b></span><h1>{{ m.body }}</h1></div>
 <p class="lede">{{ m.when }}</p>
-<p class="btns"><a class="btn main" href="{{ m.url }}">Read the agenda</a>{% if m.state_url %}<a class="btn" href="{{ m.state_url }}">State meeting notice</a>{% endif %}</p>
+<p class="btns"><a class="btn main" href="{{ m.url }}">Read the agenda ↗</a>{% if m.state_url %}<a href="{{ m.state_url }}">State meeting notice ↗</a>{% endif %}</p>
 {% endblock %}
 {% block main %}
 <section>
@@ -13,9 +13,9 @@
 {% if m.revised %}<p class="note">The town has changed this agenda since it was first posted.{% if m.preview %} This preview was written from the current version.{% endif %}</p>{% endif %}
 {% if m.preview %}
 <div class="ai">
+<p class="label">{{ m.label }}</p>
 <ul>{% for line in m.preview.overview %}<li>{{ line }}</li>{% endfor %}</ul>
 </div>
-<p class="label">{{ m.label }}</p>
 {% else %}
 <p class="note">No preview yet. Read the agenda for what is scheduled.</p>
 {% endif %}
@@ -23,7 +23,7 @@
 {% if m.preview %}
 <section>
 <h2>Item by item</h2>
-{% if m.summaries %}<ul class="items prose">{% for line in m.summaries %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+{% if m.summaries %}<ol class="items">{% for line in m.summaries %}<li><span>{{ line }}</span></li>{% endfor %}</ol>{% endif %}
 {% if m.unsummarized %}<p class="note prose">{{ m.unsummarized }} other agenda item{{ ' is' if m.unsummarized == 1 else 's are' }} not summarized here. Some are procedural and others are left out on purpose. See the agenda.</p>{% endif %}
 </section>
 {% if m.preview.terms %}

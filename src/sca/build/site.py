@@ -84,6 +84,8 @@ def load_week(path):
             None,
         )
         hearing = ready and "hearing" in entry["flags"] and about is not None
+        # A hearing badge sits above the bullet about the hearing.
+        lead = about or (bullets[0] if bullets else None)
         meetings[key] = {
             "id": key,
             "town": town,
@@ -96,11 +98,8 @@ def load_week(path):
             "when": when.strftime("%a, %b %-d · %-I:%M %p"),
             "pending": entry["status"] == "review",
             "bullets": bullets,
-            # A hearing badge sits above the bullet about the hearing.
-            "lead": next(
-                (b for b in bullets if b is about),
-                bullets[0] if bullets else None,
-            ),
+            "lead": lead,
+            "rest": [b for b in bullets if b is not lead],
             "names_town": town in body,
             "hot": ready and key in digest["worth_watching"],
             "hearing": hearing,
@@ -113,15 +112,24 @@ def load_week(path):
     else:
         label = f"{start:%B %-d}–{end:%-d, %Y}"
     days = [
-        (i, (start + timedelta(days=i)).strftime("%a, %b %-d"))
+        {
+            "offset": i,
+            "iso": day.isoformat(),
+            "num": day.day,
+            "name": f"{day:%A}",
+            "short": f"{day:%a}",
+            "month": f"{day:%b}",
+        }
         for i in range(7)
         if i < 5 or any(m["day"] == i for m in meetings.values())
+        for day in [start + timedelta(days=i)]
     ]
     return {
         "week": week,
         "label": label,
         "days": days,
         "meetings": list(meetings.values()),
+        "counts": {t: sum(m["town"] == t for m in meetings.values()) for t in COLORS},
         "quiet": [
             t for t in COLORS if not any(m["town"] == t for m in meetings.values())
         ],

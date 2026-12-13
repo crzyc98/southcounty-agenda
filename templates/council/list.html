@@ -1,10 +1,13 @@
 <ul class="list">
 {% for m in meetings %}
 <li>
+<span class="tile" aria-hidden="true"><span>{{ m.month }}</span><b>{{ m.dom }}</b></span>
+<div>
 <p class="when">{{ m.when }}</p>
 <h3><a href="{{ root }}{{ m.path }}index.html">{{ m.body }}</a></h3>
 {% if m.preview %}<p>{{ m.preview.overview[0] }}</p>
 {% else %}<p class="note">No preview yet. The agenda is linked on the meeting page.</p>{% endif %}
+</div>
 </li>
 {% endfor %}
 </ul>

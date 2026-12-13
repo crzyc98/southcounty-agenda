@@ -56,6 +56,8 @@ def meeting(doc):
         "body": doc["body"],
         "date": doc["date"],
         "day": long_date(doc["date"]),
+        "month": f"{date.fromisoformat(doc['date'][:10]):%b}",
+        "dom": date.fromisoformat(doc["date"][:10]).day,
         "when": when,
         "path": f"{town}/{doc['date']}-{(clock or 'agenda').replace(':', '')}/",
         "url": web_url(doc["url"]),
