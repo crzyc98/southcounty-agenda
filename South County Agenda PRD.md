@@ -139,7 +139,7 @@ The site is a static site rebuilt by a scheduled pipeline. There is no server an
 | Event classification | Small, cheap model | High volume, low stakes. |
 | Site generator | Python and Jinja | Already in place. Kept until a change is justified. |
 | Search | Static JSON index built with the site | No backend. |
-| Email | Buttondown or similar | Handles subscribe, unsubscribe, and compliance. Open decision. |
+| Email | Buttondown (`digest@southcountyagenda.org`, `https://buttondown.com/southcountyagenda`) | Free up to 100 subscribers ($9/mo up to 1,000), free custom sending domain, full REST API, hosted subscribe/unsubscribe. |
 
 ## Hosting, privacy, and operations
 
@@ -204,7 +204,7 @@ Release council pages only after 20 consecutive clean independent first reviews.
 - [x] Which three towns pilot first? Charlestown, North Kingstown and Westerly. Priority is now North Kingstown, Narragansett, South Kingstown.
 - [x] Does the About page name the person who runs the site, and how are corrections and press inquiries addressed? No name. The page says a South County resident runs it. The private report form is the only contact channel. There is no inbox, and reports and press inquiries get no individual reply. Decided 2026-12-13.
 - [x] Does every summary get a human read before publishing during the pilot, or only flagged ones? Neither. An independent automated reviewer reads every one.
-- [ ] Which email service? The site generator stays Python and Jinja.
+- [x] Which email service? Buttondown (`digest@southcountyagenda.org`, hosted signup/unsubscribe at `https://buttondown.com/southcountyagenda`, API key in GitHub Actions secret `BUTTONDOWN_API_KEY`). The site generator stays Python and Jinja. Decided 2026-12-13.
 - [ ] Is the news-links section in the MVP, or does it wait for the digest?
 - [x] What disclaimer and terms language is needed? A short plain-language terms section on the About page: provided as is, not legal notice, not legal advice, the town or state posting is the record that counts. The pages never use the word "official" for themselves or their wording. No legal review, and launch does not wait on one. Decided 2026-12-13.
 - [x] Domain name. `southcountyagenda.org` is the primary domain on Cloudflare Pages, with `southcountyagenda.com` and `www.` redirecting to it. Decided 2026-12-13.
