@@ -260,6 +260,104 @@ def test_north_kingstown_school_roman_lettered_items():
         extract(content, {**row, "time": "18:30"})
 
 
+NARRAGANSETT_BOARDS = FIXTURES / "narragansett_boards"
+
+
+def test_narragansett_planning_dotted_lettered_items():
+    content = (NARRAGANSETT_BOARDS / "planning_1096956.pdf").read_bytes()
+    row = {"town": "Narragansett", "date": "2026-12-15", "time": "18:00"}
+    result = extract(content, row)
+    items = result["items"]
+
+    assert result["method"] == "pdf_text"
+    assert len(items) == 20
+    assert items[0] == (
+        "A. ADMINISTRATIVE MATTERS — A.1 Vote to Appoint: Temporary Chair for the evening."
+    )
+    assert items[13] == "B. APPROVAL OF MINUTES — B.8 December 3, 2026"
+    # Each named applicant is its own item.
+    assert items[16].startswith("E. NEW BUSINESS — E.1 Request for Amendment")
+    assert items[16].endswith("Applicant: Fliegauf, Plat M, Lot 167-113, 37 Shore Road")
+    assert items[17] == (
+        "F. SITE REVIEWS — F.1 Marinelli, Plat N-S, Lot 613, 265 Bonnet Point Road"
+    )
+    # The page footer between G.1's lines does not leak.
+    assert items[18] == (
+        "G. REPORTS FROM STAFF / BOARD — G.1 Planning Board Liaison Updates:\n"
+        "Coastal Access Improvement Committee (CAIC) Land Conservancy Trust (LCT)"
+    )
+    assert items[-1].startswith("G. REPORTS FROM STAFF / BOARD — G.2 Legislative")
+    assert not any("Town Hall" in i or "Interpreters" in i for i in items)
+
+    with pytest.raises(ValueError, match="differs"):
+        extract(content, {**row, "time": "18:30"})
+    with pytest.raises(ValueError, match="differs"):
+        extract(content, {**row, "date": "2026-12-17"})
+
+
+def test_narragansett_zoning_dotted_lettered_items():
+    content = (NARRAGANSETT_BOARDS / "zoning_1096940.pdf").read_bytes()
+    row = {"town": "Narragansett", "date": "2026-12-17", "time": "18:30"}
+    items = extract(content, row)["items"]
+
+    assert len(items) == 18
+    assert items[0] == (
+        "A. ADMINISTRATIVE MATTERS — A.1 Comprehensive Plan Update: Status Report"
+    )
+    appeals = [i for i in items if i.startswith("C. APPEALS — ")]
+    hearings = [i for i in items if i.startswith("D. PUBLIC HEARINGS — ")]
+    assert [i.split(" — ")[1][:3] for i in appeals] == [f"C.{n}" for n in range(1, 8)]
+    assert len(hearings) == 3
+    # C.5 runs across the page break; the footer is dropped and the item kept whole.
+    assert appeals[4].endswith("16 Pocono Road (Plat L-1, Lots 4 & 250)")
+    assert items[-1].startswith("D. PUBLIC HEARINGS — D.3 Rossoni, Plat N-R")
+    assert items[-1].endswith("five bedrooms at the above referenced property.")
+    assert not any("Town Hall" in i or "Interpreters" in i for i in items)
+
+    with pytest.raises(ValueError, match="differs"):
+        extract(content, {**row, "time": "18:00"})
+
+
+def test_narragansett_school_roman_restarting_numbers():
+    content = (NARRAGANSETT_BOARDS / "school_1096612.pdf").read_bytes()
+    row = {"town": "Narragansett", "date": "2026-12-16", "time": "19:00"}
+    items = extract(content, row)["items"]
+
+    assert len(items) == 23
+    # The 6:30 PM executive session announced in the header is its own item.
+    assert items[0].startswith("Executive session at 6:30 PM")
+    assert items[0].endswith("(2) Discussions relating Legal Matters.")
+    assert items[1] == "I. CALL TO ORDER"
+    assert items[3] == "III. SEAL EXECUTIVE SESSION MINUTES"
+    assert items[4] == "IV. REPORT OF EXECUTIVE SESSION VOTES"
+    assert items[6] == "VI. ORAL REPORTS — 1. Student Liaison Report"
+    # Lettered lines under a numbered item are separate items under both parents.
+    assert items[9] == (
+        "VII. CONSENT AGENDA — 1. Minutes — A. November 18, 2026 | "
+        "Executive Session (Limited Distribution)"
+    )
+    assert items[10].startswith("VII. CONSENT AGENDA — 1. Minutes — B. November 18")
+    assert items[13] == "VII. CONSENT AGENDA — 2. Reports — C. Maintenance Report"
+    assert items[14] == "VIII. BUDGET REPORT"
+    # Numbering restarts at 1 in each section.
+    assert items[15] == (
+        "IX. SCHOOL COMMITTEE BUSINESS — 1. Approval of NHS Disney Music Trip "
+        "in Spring of 2028"
+    )
+    assert items[-1] == "XII. ADJOURNMENT"
+    assert [i for i in items if SENSITIVE.search(i)] == [
+        items[0],
+        items[3],
+        items[4],
+        items[9],
+    ]
+    assert not any("Any changes" in i for i in items)
+
+    # The 6:30 PM executive session is later in the header than the 7:00 PM meeting.
+    with pytest.raises(ValueError, match="differs"):
+        extract(content, {**row, "time": "18:30"})
+
+
 def test_other_known_and_unstructured_formats():
     rec = extract(
         (FIXTURES / "recreation.pdf").read_bytes(),

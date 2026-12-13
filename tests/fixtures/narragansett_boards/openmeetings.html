@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Rhode Island Department of State</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- 128x128 -->
+<link href="/Content/img/WebCoa.png" rel="shortcut icon" type="image/ico"/>
+<link href="/Content/public-bootstrap.min.css" rel="stylesheet"/>
+<link href="/Content/jquery.alerts.css" rel="stylesheet"/>
+<link href="/Content/Site.css" rel="stylesheet"/>
+<link href="/Content/bootstrap-datepicker.css" rel="stylesheet"/>
+<link href="/Content/bootstrap-timepicker.css" rel="stylesheet"/>
+<!-- DataTables Core CSS -->
+<link href="/Content/DataTables/css/jquery.dataTables.css" rel="stylesheet"/>
+<link href="/Content/DataTables/css/responsive.dataTables.css" rel="stylesheet"/>
+<style>
+        .row {
+            max-width: 120rem;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .body-content {
+            min-height: 1050px !important;
+        }
+
+        #site-title {
+            font-family: "Merriweather", "Georgia", "Cambria", "Times New Roman", "Times", serif !important;
+        }
+
+            #site-title .agency-name, #site-title .agency-head-title {
+                font-size: 0.3em !important;
+            }
+
+            #site-title .agency-head-name {
+                font-size: 0.5em !important;
+            }
+
+            #site-title .agency-head-title {
+                font-size: 0.3em !important;
+            }
+
+        .sos-tile-container {
+            padding: 5px 0px 0px 5px;
+            /*padding: 5px 3px 0px 3px;*/
+        }
+
+        .sos-tile {
+            display: table;
+            width: 100%;
+            height: 102px;
+            position: relative;
+            color: #FFF;
+            /*cursor: pointer;*/
+        }
+
+        .sos-blue {
+            background-color: #298DCB;
+        }
+
+        .sos-tile-caption {
+            display: table-cell;
+            vertical-align: middle;
+            padding-left: 10px;
+            font-size: 1.8rem;
+            width: 80%;
+            text-shadow: 3px 1px 2px rgba(76, 76, 76, 0.8);
+        }
+
+        .sos-blue, .sos-purple, .sos-green, .sos-red, .sos-orange {
+            background: #FFF none repeat scroll 0% 0%; /**color will be overridden*/
+            color: #FFF;
+        }
+
+        .sos-blue {
+            background-color: #298DCB;
+        }
+
+            .sos-blue:hover {
+                background-color: #1074B2;
+            }
+
+            .trans, .sos-tile-caption, .sos-tile-icon, .sos-blue, .sos-blue:hover {
+                -webkit-transition: all 0.5s ease 0s;
+                -moz-transition: all 0.5s ease 0s;
+                -o-transition: all 0.5s ease 0s;
+                transition: all 0.5s ease 0s;
+            }
+
+        .dir-title {
+            margin-top: 0;
+            margin-bottom: 0;
+            font-size: 18px !important;
+            font-family: Helvetica, Arial !important;
+        }
+
+        .sos-tile a {
+            color: #FFF;
+        }
+
+        h1, h2, h3, h4, h5, h6, legend, label, #site-title {
+            font-family: "Merriweather", "Georgia", "Cambria", "Times New Roman", "Times", serif !important;
+        }
+
+        .h1, .h2, .h3, .h4, .h5, .h6 {
+            color: rgba(12, 61, 111,1) !important;
+        }
+
+        p.tree-intro {
+            margin-bottom: 0em !important;
+        }
+
+        ul.tree-intro {
+            margin-left: 3em !important;
+        }
+
+        p {
+            margin-bottom: 1rem !important;
+            font-size: inherit !important;
+            line-height: 1.6 !important;
+            text-rendering: optimizeLegibility !important;
+        }
+
+        .card.sos_lblue {
+            background-color: #f1f1f1;
+            color: #205493;
+            font-size: 1.1em;
+        }
+
+        .legend-span {
+            font-family: "Merriweather", "Georgia", "Cambria", "Times New Roman", "Times", serif !important;
+        }
+
+        .label {
+            /*display: block !important;*/
+            margin: 0 !important;
+            font-weight: normal !important;
+            line-height: 1.8;
+        }
+
+        .sos-tile-icon {
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            font-size: 20px;
+        }
+
+        h1 {
+            font-size: 2.0em !important;
+            margin-top: 0.5em !important;
+        }
+
+        h2 {
+            font-size: 1.6em !important;
+        }
+
+        h3 {
+            font-size: 1.4em !important;
+        }
+
+        .well {
+            padding: 15px !important;
+        }
+
+        .container-fluid {
+            overflow: auto;
+        }
+    </style>
+<script src="/Scripts/jquery-2.2.4.js" type="text/javascript"></script>
+<script src="/Scripts/jquery-ui.min.js" type="text/javascript"></script>
+<script src="/Scripts/bootstrap.min.js" type="text/javascript"></script>
+<script src="/Scripts/bootstrap-datepicker.js" type="text/javascript"></script>
+<script src="/Scripts/bootstrap-timepicker.js" type="text/javascript"></script>
+<script src="/Scripts/Validate.js" type="text/javascript"></script>
+<script src="/Scripts/jquery.alerts.js" type="text/javascript"></script>
+<script src="/Scripts/bootstrap.js" type="text/javascript"></script>
+<!-- DataTables Js -->
+<script src="/Scripts/DataTables/jquery.dataTables.js"></script>
+<script src="/Scripts/DataTables/dataTables.responsive.js"></script>
+<script src="/Scripts/jquery.inputmask.bundle.js"></script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-11640678-10"></script>
+<link href="/Content/css/font-awesome.min.css" rel="stylesheet"/>
+<script>
+        $("a[href='#top']").click(function () {
+            $("html, body").animate({ scrollTop: 0 }, "slow");
+            return false;
+        });
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-11640678-10');
+    </script>
+</head>
+<body style="position: relative; min-height: 100%; top: 0px;">
+<!-- Site Header -->
+<input id="topmenuId" name="topmenuId" type="hidden" value=""/>
+<input id="hdnAppFlag" name="hdnAppFlag" type="hidden" value="False"/>
+<header id="site-header" role="banner" style="background: #205493">
+<div id="site-disclaimer-banner">
+<div class="row">
+<div class="small-12 medium-6 columns" id="site-official">
+<div class="v-align-block">
+<a href="#" style="cursor:default !important" title="Rhode Island state website.">
+<img alt="Image of the Rhode Island coat of arms." class="v-align-image" src="/Content/img/statecoabw-footer.png"/>
+<div class="v-align-text">
+<span class="v-align-text-line">
+                                An Official Rhode Island State Website.
+                            </span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="row column hide-for-small-only" id="site-banner">
+<div class="col-md-9 col-sm-9 col-lg-9 v-align-block site-title-block">
+<a href="https://opengov.sos.ri.gov/" title="Back to the Secretary of State homepage.">
+<img alt="An image of Gregg M. Amore with the Rhode Island coat of arms in the background." class="v-align-image" id="site-logo" src="/Content/img/WebCoa.png"/>
+<div class="v-align-text" id="site-title">
+<span class="v-align-text-line agency-name">
+                            Rhode Island Department of State
+                        </span>
+<span class="v-align-text-line agency-head-name">
+                            Gregg M. Amore
+                        </span>
+<span class="v-align-text-line agency-head-title">
+                            Secretary of State
+                        </span>
+</div>
+</a>
+</div>
+<div class="col-md-3 col-sm-3 col-lg-3 right">
+<div id="google_translate_element"></div>
+</div>
+</div>
+<nav class="navbar navbar-default navbar-static-top" role="navigation">
+<div class="navbar-inner" id="site-navigation" style="height:50px !important;  font-size: 1.1em; font-weight: 700;vertical-align:middle;padding: 7px;">
+<div id="">
+<div class="container" style="padding-left:0px !important">
+<div class="navbar-header">
+<button class="navbar-toggle" data-target="#myNavbar" data-toggle="collapse" type="button">
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+</div>
+<div class="collapse navbar-collapse" id="myNavbar" style="background: #112e51;">
+<ul class="nav navbar-nav">
+<li class="menu-text" role="menuitem" style="display:none;"><img alt="Image of the Rhode Island coat of arms." src="/Content/img/WebCoa.png"/></li>
+<li role="menuitem">
+<a href="https://www.sos.ri.gov/divisions/business-services" title="Business Services homepage.">Business Services</a>
+</li>
+<li role="menuitem"><a href="https://vote.sos.ri.gov" title="Elections homepage.">Elections</a></li>
+<li role="menuitem"><a href="https://www.sos.ri.gov/divisions/civics-and-education" title="Civics and Education homepage.">Civics and Education</a></li>
+<li role="menuitem"><a href="https://www.sos.ri.gov/divisions/open-government-center" title="Open Government homepage.">Open Government</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+    }
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" type="text/javascript"></script>
+<script>
+    $(document).ready(function () {
+        $('ul.nav li.dropdown').hover(function () {
+            $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeIn(000);
+        }, function () {
+            $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeOut(000);
+        });
+
+        //$(".chzn-select").chosen();
+    });
+
+    function signOff() {
+        jConfirm('Are you sure you want to sign off from the portal?', 'Sign Off', function (r) {
+            if (r) {
+                $.ajax({
+                    url: '/Admin/SignOff?id=' + Math.random(),
+                    type: 'GET',
+                    success: function (data) {
+                        if ($("#hdnAppFlag").val() == 'True') {
+                            window.location.href = '/Login/Login';
+                        }
+                        return true;
+                    },
+                    error: function (err) {
+                        jAlert('Error.', '');
+                        return false;
+                    }
+                });
+            }
+            else {
+                return false;
+            }
+        });
+        return false;
+    }
+
+    function TabEnable() {
+        if (document.getElementById("topmenuId") != null && document.getElementById("topmenuId").value != "") {
+            TopMenuInfo(document.getElementById("topmenuId").value);
+        }
+    }
+
+    function TopMenuInfo(id) {
+        $('#topNav li').removeClass('selected');
+        var activeTab = "#topNav li:nth-child(" + id.substring(1, 3) + ")";
+        $(activeTab).addClass('selected');
+        $('.dropdown-menu li').removeClass('selected');
+        $('#nav-logout li').removeClass('selected');
+    }
+
+    function ChangePubliBody(obj) {
+        window.location.href = "/Admin/GetLogonDetails?EntityID=" + obj;
+        return false;
+    }
+</script>
+<style>
+    #site-header {
+        background-color: #205493;
+    }
+
+   .navbar-nav{
+       margin:0px !important;
+   }
+        #site-header, #site-header a, #site-header a h1 {
+            color: #ffffff;
+        }
+
+    #site-disclaimer-banner {
+        color: #000000;
+        font-size: 0.8em;
+        background-color: #ffffff;
+    }
+
+    .navbar-inne-custom {
+        height: 2px;
+        min-height: 2px !important;
+        background-color: #112e51;
+    }
+
+    .goog-te-combo {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        resize: vertical;
+    }
+
+    .dropdown-menu {
+        font-size: 13px !important;
+        font-weight: bold;
+        padding: 1px 0;
+        margin: 2px 0 0;
+        min-width: 195px !important;
+    }
+
+        .dropdown-menu .divider {
+            margin: 2px 0;
+        }
+
+    .navbar-default .navbar-nav > li > a {
+        color: #fff !important;
+        font-weight: bold !important;
+    }
+
+    .dropdown-menu > li > a {
+        color: #FFF !important;
+    }
+
+    .navbar-nav > li > a {
+        padding-top: 5px !important;
+        padding-bottom: 5px;
+    }
+
+    .nav > li > a:hover, .nav > li > a:focus {
+        text-decoration: none;
+        /*background-color: #112e51 !important;*/
+    }
+
+    /*.dropdown-menu > .active > a:hover {
+        background-color: #FFF !important;
+        color: #15528F !important;
+    }
+
+    .dropdown-menu > li > a:hover,
+    .dropdown-menu > li > a:focus {
+        background-color: #FFF !important;
+        color: #15528F !important;
+    }*/
+
+    .navbar-collapse {
+        padding-left: 0px !important;      
+    }
+
+    .chosen-container-single .chosen-single span {
+        display: block;
+        overflow: hidden;
+        margin-right: 26px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: black;
+    }    
+</style>
+<div class="body-content">
+<form action="/openmeetings" method="post"><div class="row">
+<div class="col-sm-12 col-md-12 col-lg-12">
+<h1 class="h1">Search Open Meetings</h1>
+<hr/>
+</div>
+<p></p>
+<div class="col-sm-8 col-md-8 col-lg-8">
+<p><font color="blue">To find all public meetings in a community, type “[Location], City/Town of” in the Public Bodies field. For example: “Woonsocket, City of”</font></p>
+</div>
+<div class="col-sm-8 col-md-8 col-lg-8">
+<div class="well">
+<div class="form-group">
+<div class="col-sm-6 col-md-6 col-lg-6">
+<div class="col-sm-12 col-md-12 col-lg-12" style="padding-right: 0px;padding-left: 0px;">
+<label class="required label" for="FirstName" style="color: rgba(12, 61, 111,1) !important;">Meeting Date Range:</label>
+</div>
+<div class="col-sm-6 col-md-6 col-lg-6" style="padding-right: 0px;padding-left: 0px;">
+<div class="input-group date" data-provide="datepicker" id="datetimepickerStart">
+<input class="form-control" id="FromDate" name="FromDate" placeholder="From Date" type="text" value=""/>
+<div class="input-group-addon">
+<span class="glyphicon glyphicon-calendar"></span>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-md-6 col-lg-6" style="padding-right: 0px;padding-left: 0px;">
+<div class="input-group date" data-provide="datepicker" id="datetimepickerEnd">
+<input class="form-control" id="ToDate" name="ToDate" placeholder="To Date" type="text" value=""/>
+<div class="input-group-addon">
+<span class="glyphicon glyphicon-calendar"></span>
+</div>
+</div>
+</div>
+</div>
+<div> </div>
+<div class="col-sm-6 col-md-6 col-lg-6">
+<label class="required label" for="FirstName" style="color: rgba(12, 61, 111,1) !important;"></label>
+</div>
+<div> </div>
+<div class="col-sm-6 col-md-6 col-lg-6">
+<label class="required label" for="FirstName" style="color: rgba(12, 61, 111,1) !important;">Public Bodies:</label>
+<input class="form-control" id="txtPublicBodyName" name="PublicBodyName" placeholder="Public Body Name" type="text" value=""/>
+</div>
+<div class="col-sm-6 col-md-6 col-lg-6">
+<div class="col-sm-12 col-md-12 col-lg-12" style="padding-right: 0px;padding-left: 0px;">
+<label class="required label" for="FirstName" style="color: rgba(12, 61, 111,1) !important;">Refine Your Search:</label>
+<select class="form-control" id="RefineSearch" name="RefineSearch"><option value="1">All Meetings</option>
+<option value="3">Annual Calendars</option>
+<option value="2">Emergency Meetings</option>
+<option value="4">Public Announcements</option>
+</select>
+</div>
+</div>
+<div> </div>
+<div class="col-sm-12 col-md-12 col-lg-12 text-right">
+<input class="btn btn-primary gradient btncustomcss" id="Search" name="Search" onclick="return ValidateSearchOpenmeeting()" type="submit" value="Search"/>
+<input class="btn btn-primary gradient btncustomcss" id="Reset" name="Reset" type="submit" value="Reset"/>
+</div>
+</div>
+</div>
+<div class="well">
+<font color="blue"><p>To view details about a committee, click the name of the public body for specific information. To view a meeting agenda, click the meeting date.</p></font>
+<div class="form-group">
+<h2 class="h2">
+<a href="#" onclick="getFeed(1, 0, '', '');"><img src="/Content/img/rss_icon.gif"/></a>
+<a href="https://www.ri.gov/rex/" target="_blank"><img src="/Content/img/rex.gif"/></a>
+<a href="#" onclick="getFeedURL(1, 0, '', '', 'Upcoming Meetings for All Public Bodies');" style="text-decoration:none">
+<img src="/Content/img/emailButton.bmp"/>
+</a>
+                            Upcoming Meetings for All Public Bodies
+                        </h2><br/>
+<div class="container-fluid">
+<table class="Summary table" id="lstUpcomingMeetings">
+<thead>
+<tr class="grid-header">
+<th scope="col">
+Body Name            </th>
+<th scope="col">
+Meeting Date            </th>
+</tr>
+</thead>
+<tbody>
+
+
+
+
+
+
+<tr>
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2094&amp;MeetingID=1096973"><span>Narragansett Library Board</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096973)"><div id="hdnCompletedDateSeq" style="display:none;">20261214100000</div>Dec 14 2026, 10:00AM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2099&amp;MeetingID=1096944"><span>Narragansett Recreation Advisory Board</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096944)"><div id="hdnCompletedDateSeq" style="display:none;">20261214173000</div>Dec 14 2026, 05:30PM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2093&amp;MeetingID=1096810"><span>Narragansett Land Conservancy Trust</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096810)"><div id="hdnCompletedDateSeq" style="display:none;">20261214180000</div>Dec 14 2026, 06:00PM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2081&amp;MeetingID=1097231"><span>Narragansett Economic Development Committee</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1097231)"><div id="hdnCompletedDateSeq" style="display:none;">20261215173000</div>Dec 15 2026, 05:30PM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2097&amp;MeetingID=1096956"><span>Narragansett Planning Board</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096956)"><div id="hdnCompletedDateSeq" style="display:none;">20261215180000</div>Dec 15 2026, 06:00PM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2095&amp;MeetingID=1097196"><span>Narragansett Pension Board</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1097196)"><div id="hdnCompletedDateSeq" style="display:none;">20261216090000</div>Dec 16 2026, 09:00AM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2101&amp;MeetingID=1096612"><span>Narragansett School Committee</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096612)"><div id="hdnCompletedDateSeq" style="display:none;">20261216190000</div>Dec 16 2026, 07:00PM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2098&amp;MeetingID=1097140"><span>Narragansett Prevention Partnership</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1097140)"><div id="hdnCompletedDateSeq" style="display:none;">20261217093000</div>Dec 17 2026, 09:30AM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2093&amp;MeetingID=1096946"><span>Narragansett Land Conservancy Trust</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096946)"><div id="hdnCompletedDateSeq" style="display:none;">20261217173000</div>Dec 17 2026, 05:30PM</span></a>
+</td>
+</tr>
+
+
+
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2107&amp;MeetingID=1096940"><span>Narragansett Zoning Board</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096940)"><div id="hdnCompletedDateSeq" style="display:none;">20261217183000</div>Dec 17 2026, 06:30PM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2057&amp;MeetingID=1097052"><span>Narragansett Assessment Board of Review</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1097052)"><div id="hdnCompletedDateSeq" style="display:none;">20261218100000</div>Dec 18 2026, 10:00AM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2094&amp;MeetingID=1096974"><span>Narragansett Library Board</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096974)"><div id="hdnCompletedDateSeq" style="display:none;">20270101100000</div>Jan  1 2027, 10:00AM</span></a>
+</td>
+</tr>
+
+
+
+
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2060&amp;MeetingID=1096431"><span>Narragansett Bay Commission</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096431)"><div id="hdnCompletedDateSeq" style="display:none;">20270101110000</div>Jan  1 2027, 11:00AM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2085&amp;MeetingID=1097014"><span>Narragansett Historic District Commission</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1097014)"><div id="hdnCompletedDateSeq" style="display:none;">20270101180000</div>Jan  1 2027, 06:00PM</span></a>
+</td>
+</tr>
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=7345&amp;MeetingID=1096478"><span>Narragansett Coastal Access Improvement Committee</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1096478)"><div id="hdnCompletedDateSeq" style="display:none;">20270101181500</div>Jan  1 2027, 06:15PM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+<tr class="alternate-row">
+<td class="left"><a href="/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&amp;EntityID=2104&amp;MeetingID=1097051"><span>Narragansett Town Council</span></a>
+</td>
+<td class="nowrap left">
+<a><span class="MeetingOnclick" onclick="ViewMeetingDetails(1097051)"><div id="hdnCompletedDateSeq" style="display:none;">20270101190000</div>Jan  1 2027, 07:00PM</span></a>
+</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody>
+</table>
+</div>
+<hr/>
+</div>
+</div>
+</div>
+<div class="col-sm-4 col-md-4 col-lg-4">
+<div class="form-group well card sos_lblue">
+<p class="tree-intro">You can search for upcoming meetings, past meetings, minutes, agendas, and contact information for thousands of state and municipal public bodies. Keyword and date searches are also available. You can sign up for e-mail alerts for newly scheduled meetings from public bodies, by a date or even by keyword. Advanced users can even use RSS technology to stream real-time meeting information to their own website.</p>
+</div>
+<div class="form-group">
+<div id="datepicker"></div>
+<div> </div>
+<ul style="list-style: none; padding: 0 !important; margin-left: 0 !important; ">
+<li>
+<div style="border-color: #E9E9E9; background: #E9E9E9; color: white; width: 20px; height: 20px; float: left;"></div> <span class="legend-span">No Meetings Scheduled</span>
+</li>
+<li>
+<div style="border-color: #4d90fe; background: #4d90fe; color: white; width: 20px; height: 20px; float: left;"></div> <span class="legend-span">One Meeting Scheduled on this day</span>
+</li>
+<li>
+<div style="border-color: #00B3AC; background: #00B3AC; color: white; width: 20px; height: 20px; float: left;"></div> <span class="legend-span">Multiple Meetings Scheduled on this day</span>
+</li>
+</ul>
+<div class="span7" id="hours"></div>
+</div>
+<div class="modal fade" data-backdrop="false" id="DivMeetingInfo" tabindex="-1">
+<div class="modal-dialog" style="width:75%;">
+<div class="modal-content">
+<div class="modal-header" style="padding:5px;">
+<button aria-label="Close" class="close" data-dismiss="modal" type="button">
+<span aria-hidden="true">×</span>
+</button>
+<h4 class="text-center">Meeting Details</h4>
+</div>
+<div class="modal-body" id="MeetingInfo">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</form>
+<div class="modal fade" data-backdrop="false" id="DivMeetingInfo" tabindex="-1">
+<div class="modal-dialog" style="width:75%;">
+<div class="modal-content">
+<div class="modal-header">
+<h4 class="h4" style="margin-bottom: -25px;"><b></b></h4>
+<button class="btn btn-prior gradient buttoncustomcss" data-dismiss="modal" id="btnPreviewClose" name="Close" style="float:right" type="button">Close</button><br/>
+<br/>
+</div>
+<div class="modal-body" id="MeetingInfo">
+</div>
+</div>
+</div>
+</div>
+<link href="/Content/css/themes-jquery-ui.css" rel="stylesheet"/>
+<script src="/Scripts/jquery-ui.js" type="text/javascript"></script>
+<style type="text/css">
+    .MeetingOnclick {
+        cursor: pointer;
+        color: #428bca;
+    }
+
+        .MeetingOnclick :hover {
+            text-decoration: underline;
+        }
+
+    .title {
+        color: #fff;
+        background-image: linear-gradient(to bottom, #rgb(32, 167, 139), #rgb(32, 167, 139));
+        background-color: #26578F;
+        border-style: solid;
+        border-width: 1px;
+        border-color: #dddddd;
+        padding: 5px;
+        vertical-align: top;
+        font-family: Helvetica;
+        font-weight: bold;
+        text-decoration: underline;
+        text-decoration: none;
+    }
+
+    .onemeetings a {
+        background-color: #4d90fe !important;
+        color: black !important;
+    }
+
+    .multiplemeetings a {
+        background-color: #00B3AC !important;
+        color: black !important;
+    }
+
+    .dataTable #hdnCompletedDateSeq {
+        display: none;
+    }
+
+    .wellcustom {
+        min-height: 20px;
+        padding: 19px;
+        margin-bottom: 20px;
+        background-color: #f5f5f5;
+        border: 1px solid #e3e3e3;
+        border-radius: 20px !important;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.05);
+        box-shadow: inset 0 1px 1px rgba(0,0,0,0.05);
+    }
+
+    .subTitlecustom {
+        margin-top: 0;
+        margin-bottom: 0;
+        margin-bottom: 15px;
+        font-size: 22px !important;
+        font-weight: bold !important;
+        font-family: Helvetica, Arial !important;
+        color: #112e51;
+        text-align: center;
+    }
+
+    .ui.datepicker {
+        width: 25em !important;
+    }
+
+    #popup_title {
+        font-size: 14px !important;
+        font-family: Helvetica, Arial !important;
+        margin-top: 0em !important;
+    }
+
+    @media all and (min-width:960px) and (max-width: 1024px) {
+        .card.sos_lblue {
+            background-color: #f1f1f1;
+            color: #205493;
+            font-size: 1.1em;
+        }
+    }
+
+    @media all and (min-width:801px) and (max-width: 959px) {
+        .card.sos_lblue {
+            background-color: #f1f1f1;
+            color: #205493;
+            font-size: 0.9em;
+        }
+    }
+
+    @media all and (min-width:769px) and (max-width: 800px) {
+        .card.sos_lblue {
+            background-color: #f1f1f1;
+            color: #205493;
+            font-size: 0.8em;
+        }
+    }
+
+    @media all and (min-width:569px) and (max-width: 768px) {
+        .card.sos_lblue {
+            background-color: #f1f1f1;
+            color: #205493;
+            font-size: 0.8em;
+        }
+    }
+
+    @media all and (min-width:481px) and (max-width: 568px) {
+        .card.sos_lblue {
+            background-color: #f1f1f1;
+            color: #205493;
+            font-size: 0.8em;
+        }
+    }
+
+    @media all and (min-width:321px) and (max-width: 480px) {
+        .card.sos_lblue {
+            background-color: #f1f1f1;
+            color: #205493;
+            font-size: 0.8em;
+        }
+    }
+
+    @media all and (min-width:0px) and (max-width: 320px) {
+        .card.sos_lblue {
+            background-color: #f1f1f1;
+            color: #205493;
+            font-size: 0.7em;
+        }
+    }
+</style>
+<script type="text/javascript">
+    $("a[href='#top']").click(function () {
+        $("html, body").animate({ scrollTop: 0 }, "slow");
+        return false;
+    });
+    $(document).ready(function () {
+        $("#lstUpcomingMeetings").DataTable({
+            language: {
+                search: "Filter",
+                searchPlaceholder: "Filter below results"
+            },
+            "order": [[1, 'asc']],
+            "pageLength": 10,
+            responsive: true,
+
+        });
+        $("#ParentEntitiesSummary").DataTable({
+            language: {
+                search: "Filter",
+                searchPlaceholder: "Filter below results"
+            },
+            "order": [[0, 'asc']],
+            "pageLength": 10,
+            responsive: true,
+
+        });
+        $("#lstUpcomingMeetingEntities").DataTable({
+            language: {
+                search: "Filter",
+                searchPlaceholder: "Filter below results"
+            },
+            "order": [[1, 'asc']],
+            "pageLength": 10,
+            responsive: true,
+
+        });
+        $("#lstCompletedMeetings").DataTable({
+            language: {
+                search: "Filter",
+                searchPlaceholder: "Filter below results"
+            },
+            "order": [[1, 'desc']],
+            "pageLength": 10,
+            responsive: true,
+
+        });
+        $("#lstRecentlyFillledMeeting").DataTable({
+            language: {
+                search: "Filter",
+                searchPlaceholder: "Filter below results"
+            },
+            "order": [[2, 'desc']],
+            "pageLength": 10,
+            responsive: true,
+            "lengthMenu": [5, 10, 25, 50, 100]
+        });
+        $("#lstTodayMeetings").DataTable({
+            language: {
+                search: "Filter",
+                searchPlaceholder: "Filter below results"
+            },
+            "order": [[1, 'asc']],
+            "pageLength": 10,
+            responsive: true,
+        });
+        $("#lstMeetingsByDate").DataTable({
+            language: {
+                search: "Filter",
+                searchPlaceholder: "Filter below results"
+            },
+            "order": [[1, 'asc']],
+            "pageLength": 10,
+            responsive: true
+        });
+
+        //Added paging,searching,sorting to cancelled meetings grid - Apr 27 2020
+        $("#lstCancelledMeetings").DataTable({
+            language: {
+                search: "Filter",
+                searchPlaceholder: "Filter below results"
+            },
+            "order": [[1, 'asc']],
+            "pageLength": 10,
+            responsive: true,
+        });       
+    });
+    var OneMeetings = [];
+    var MultipleMeetings = [];
+
+    $(document).ready(function () {
+        $("#txtPublicBodyName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "/OpenMeetingsPublic/SuggestSearchPublicPostingEntity/",
+                    type: "POST",
+                    dataType: "json",
+                    data: { value: request.term },
+                    dataFilter: function (data) { return data; },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return {
+                                label: item.Description,
+                                value: item.Description,
+                                id: item.uniqueID
+                            }
+                        }))
+                    }
+                })
+            },
+        });
+
+        $.ajax({
+            url: "/OpenMeetingsPublic/GetMeetingDates",
+            type: "GET",
+            async: false,
+            data: { 'meetingType': 'OneMeeting' },
+            success: function (sdata) {
+                OneMeetings = sdata;
+            }
+        });
+        $.ajax({
+            url: "/OpenMeetingsPublic/GetMeetingDates",
+            type: "GET",
+            async: false,
+            data: { 'meetingType': 'MultipleMeetings' },
+            success: function (sdata) {
+                MultipleMeetings = sdata;
+            }
+        });
+
+        $("#datepicker").datepicker({
+            // hook handler
+            beforeShowDay: function (tdate) {
+                //var enabled = false;
+                //$.ajax({
+                //    url: "/Public/GetMeetingDates",
+                //    type: "GET",
+                //    async: false,
+                //    data: { 'meetingType': 'OneMeeting' },
+                //    success: function (sdata) {
+                //        OneMeetings = sdata;
+                //    }
+                //});
+                //$.ajax({
+                //    url: "/Public/GetMeetingDates",
+                //    type: "GET",
+                //    async: false,
+                //    data: { 'meetingType': 'MultipleMeetings' },
+                //    success: function (sdata) {
+                //        MultipleMeetings = sdata;
+                //    }
+                //});
+                var dateString = jQuery.datepicker.formatDate('mm/dd/yy', tdate);
+                if (OneMeetings.indexOf(dateString) != -1) {
+                    return [true, "onemeetings", "One Meeting"];
+                }
+                else if (MultipleMeetings.indexOf(dateString) != -1) {
+                    return [true, "multiplemeetings", "Multiple Meetings"];
+                }
+                else {
+                    return [true, "", "No Meetings"];
+                }
+            },
+            onSelect: function (dateText) {
+                var date,
+                    selectedDate = new Date(dateText),
+                    i = 0,
+                    //   meetingbool = false,
+                    //meetingdate = null;
+                    event = null;
+
+
+                /* Determine if the user clicked an event: */
+                //while (i < sdata.length && !event) {
+                //    date = sdata[i].Date;
+                //    if (selectedDate.valueOf() === Date.parse(date.valueOf())) {
+                //        //if (selectedDate.valueOf() === date.valueOf()) {
+                //        event = sdata[i];
+                //    }
+                //    i++;
+                //}
+                var meetingdate = null;
+                while (i < OneMeetings.length && !event) {
+                    date = OneMeetings[i];
+                    if (selectedDate.valueOf() === Date.parse(date.valueOf())) {
+                        event = OneMeetings[i];
+                        meetingdate = OneMeetings[i];
+                    }
+                    i++;
+                }
+                if (event) {
+                    /* If the event is defined, perform some action here; show a tooltip, navigate to a URL, etc. */
+                    //alert(event.Date);
+                    //window.open("/Public/SearchPublicPosting?MDate=" + event.Date, "_self");
+                    window.open("/OpenMeetingsPublic/SearchPublicPosting?MDate=" + meetingdate, "_self");
+                }
+                else {
+                    var meetingdate = null;
+                    var j = 0;
+                    while (j < MultipleMeetings.length && !event) {
+                        date = MultipleMeetings[j];
+                        if (selectedDate.valueOf() === Date.parse(date.valueOf())) {
+                            event = MultipleMeetings[j];
+                            meetingdate = MultipleMeetings[j];
+                        }
+                        j++;
+                    }
+                    if (event) {
+                        window.open("/OpenMeetingsPublic/SearchPublicPosting?MDate=" + meetingdate, "_self");
+                    }
+                }
+            }
+        })
+    });
+
+
+    function getFeed(feedType, entityID, filter1, filter2) {
+        //var Keywords = $("#Keywords").val();
+        var Keywords = "";
+        var FromDate = $("#FromDate").val();
+        var ToDate = $("#ToDate").val();
+        var RefineSearch = $("#RefineSearch").val();
+        var PublicBodies = $("#txtPublicBodyName").val();
+        var feedURL = "/RSSFeed/Rss?feedType=" + feedType + "&entityID=" + entityID + "&filter1=" + filter1 + "&filter2=" + filter2 + "&Keywords=" + Keywords + "&FromDate=" + FromDate + "&ToDate=" + ToDate + "&RefineSearch=" + RefineSearch + "&PublicBodies=" + PublicBodies;
+        window.open(feedURL, "_blank");
+    }
+    function getFeedURL(feedType, entityID, filter1, filter2, message) {
+        //var Keywords = $("#Keywords").val();
+        var Keywords = "";
+        var FromDate = $("#FromDate").val();
+        var ToDate = $("#ToDate").val();
+        var RefineSearch = $("#RefineSearch").val();
+        var PublicBodies = $("#txtPublicBodyName").val();
+        var feedURL = "/RSSFeed/Rss?feedType=" + feedType + "&entityID=" + entityID + "&filter1=" + filter1 + "&filter2=" + filter2 + "&Keywords=" + Keywords + "&FromDate=" + FromDate + "&ToDate=" + ToDate + "&RefineSearch=" + RefineSearch + "&PublicBodies=" + PublicBodies;
+        $.post("/RSSEmail/RssRedirectToAction", { Subject: message, RSSFeedURL: feedURL }, function (data) {
+            //location = data.url;
+            window.open(data.url, "_blank");
+        });
+    }
+    function ValidateSearchOpenmeeting() {
+        if ($("#FromDate").val() != "" && $("#ToDate").val() == "") {
+            jAlert('Please enter the meeting to date.', 'Search Open Meetings', function () {
+                $("#ToDate").focus();
+            });
+            return false;
+        }
+        if ($("#ToDate").val() != "" && $("#FromDate").val() == "") {
+            jAlert('Please enter the meeting from date.', 'Search Open Meetings', function () {
+                $("#FromDate").focus();
+            });
+            return false;
+        }
+        if ($("#ToDate").val() != "" && $("#FromDate").val() != "") {
+            var MeetingFromDate = new Date($("#FromDate").val());
+            var MeetingToDate = new Date($("#ToDate").val());
+            MeetingFromDate.setHours(0, 0, 0, 0);
+            MeetingToDate.setHours(0, 0, 0, 0);
+            var scdatediff = MeetingToDate.valueOf() - MeetingFromDate.valueOf();
+            var scdiffDays = Math.ceil(scdatediff / (1000 * 3600 * 24));
+            if (scdiffDays < 0) {
+                jAlert('To date should be greater than or equal to From date.', 'Search Open Meetings', function () {
+                    $("#ToDate").focus();
+                });
+                return false;
+            }
+        }
+    }
+</script>
+</div>
+<!-- Site Footer -->
+<div class="col-sm-12 col-md-12 col-lg-12" style="text-align:center">
+<a href="#top" style="text-decoration:none;">
+<span class="glyphicon glyphicon-chevron-up"></span>
+        Return to top
+    </a>
+</div>
+<div style="height:15px">
+     
+</div>
+<div id="footer-banner">
+<nav id="site-quick-links" role="navigation">
+<div class="row">
+<div class="form-group">
+<div class="col-md-6 col-sm-6 col-lg-6">
+<a href="https://sos.ri.gov/about-us" style="color:#112e51 !important" target="_blank" title="About the Department of State.">About</a>
+                       
+                    <a href="https://sos.ri.gov/contact" style="color:#112e51 !important" target="_blank" title="Contact the Department of State.">Contact</a>
+                       
+                    <a href="https://sos.ri.gov/news-and-events" style="color:#112e51 !important" target="_blank" title="Recent news from the Department of State.">News</a>
+                       
+                    <a href="https://sos.ri.gov/divisions/notary-public" style="color:#112e51 !important" target="_blank" title="Notary Public information.">Notary Public</a>
+</div>
+<div class="col-md-6 col-sm-6 col-lg-6" style="text-align:right">
+<a href="tel://1-401-222-3983" style="color:#112e51 !important" target="_blank" title="Call Public Information.">(401) 222-3983</a>
+                       
+                    <a href="/cdn-cgi/l/email-protection#9ef1eefbf0f9f1e8fbecf0f3fbf0eadeedf1edb0ecf7b0f9f1e8" style="color:#112e51 !important" target="_blank" title="Email Public Information."><span class="__cf_email__" data-cfemail="eb849b8e858c849d8e9985868e859fab988498c59982c58c849d">[email protected]</span></a>
+</div>
+</div>
+</div>
+</nav>
+<div class="row">
+<div class="form-group" style="padding: 1em 0;">
+<div class="col-md-9 col-sm-9 col-lg-9">
+<div class="v-align-block site-title-block">
+<a href="#" title="Back to the Secretary of State homepage.">
+<img alt="Image of the Rhode Island coat of arms." class="v-align-image" id="footer-logo" src="/Content/img/WebCoa.png"/>
+<div class="v-align-text"> <span class="v-align-text-line">Rhode Island Department of State</span></div>
+<img alt="Image of the Rhode Island coat of arms." class="v-align-image" id="footer-logo" src="/Content/img/statecoabw-footer.png"/>
+<div class="v-align-text"> <span class="v-align-text-line">An Official Rhode Island State Website</span></div>
+</a>
+</div>
+</div>
+<div class="col-md-3 col-sm-3 col-lg-3">
+<table align="right">
+<tr>
+<td>
+<a href="https://twitter.com/risecstate" title="View the Secretary's Twitter page"><span class="fa fa-twitter-square fa-2x fa-fw" style="color: #fff;" title="Twitter logo."></span><span class="sr-only">Twitter</span></a>
+</td>
+<td>
+<a href="https://www.linkedin.com/company/1391989" title="View the Secretary's LinkedIn page"><span class="fa fa-linkedin-square fa-2x fa-fw" style="color: #fff;" title="LinkedIn Logo"></span><span class="sr-only">LinkedIn</span></a>
+</td>
+<td>
+<a href="https://www.facebook.com/RIDepartmentOfState/?fref=ts" title="View the Secretary's Facebook page"><span class="fa fa-facebook-square fa-2x fa-fw" style="color: #fff;" title="Facebook logo."></span><span class="sr-only">Facebook</span></a>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<style>
+    #footer-banner {
+        margin: 0px;
+        height: 100px;
+        width: 100%;
+        left: 0px;
+        bottom: 0px;
+        z-index: 1000;
+        background-color: #112e51; /* For browsers that do not support gradients */
+        color: #FFF;
+        font-family: "Arial","Source Sans Pro", "Helvetica Neue", "Helvetica", "Roboto", sans-serif;
+        line-height: 2.2;
+    }
+
+    #site-quick-links {
+        -webkit-box-shadow: 0px -5px 5px -3px rgba(0,0,0,0.75);
+        -moz-box-shadow: 0px -5px 5px 0px rgba(0,0,0,0.75);
+        box-shadow: 0px -5px 5px 0px rgba(0,0,0,0.75);
+        color: #ffffff;
+        background-color: #f1f1f1;
+    }
+
+    .row {
+        max-width: 120rem;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    #footer-banner .site-title-block .v-align-text {
+        font-size: 1.2em;
+        font-weight: bold;
+    }
+
+    .v-align-text {
+        color: #000000;
+    }
+
+    .v-align-block .v-align-image, .v-align-block .v-align-text {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .v-align-text .v-align-text-line {
+        float: left;
+        clear: both;
+    }
+</style>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

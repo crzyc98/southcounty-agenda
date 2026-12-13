@@ -365,6 +365,56 @@ def _format_item(lines: list[str], prefix: str | None = None) -> str:
     return body
 
 
+def _split_roman_restarting(lines: list[str]) -> list[str]:
+    """Split agendas with "I." sections whose "1." items restart in each section.
+
+    "A." lines under a numbered item are its sub-items; a lettered line before a
+    section's first number means another format. An executive session announced
+    before section I is kept as one item.
+    """
+    preamble: list[str] = []
+    sections: list[tuple[str, list[str], list[list[str]]]] = []
+    for line in lines:
+        roman = _ROMAN_ANY.match(line)
+        if roman and roman[1] == _ROMANS[len(sections)]:
+            sections.append((line, [], []))
+            if _is_adjournment(line) or len(sections) == len(_ROMANS):
+                break
+        elif not sections:
+            if re.match(r"executive session\b", line, re.IGNORECASE) or (
+                preamble and not preamble[-1].endswith(".")
+            ):
+                preamble.append(line)
+        elif (num := _SUB_NUM.match(line)) and int(num[1]) == len(sections[-1][2]) + 1:
+            sections[-1][2].append([line])
+        elif not sections[-1][2] and (_TOP_UPPER.match(line) or _ROMAN_SUB.match(line)):
+            return []  # Lettered items directly under a section are another format.
+        else:
+            (sections[-1][2][-1] if sections[-1][2] else sections[-1][1]).append(line)
+
+    if len(sections) < 3 or sum(bool(subs) for *_, subs in sections) < 2:
+        return []
+    items = [_format_item(preamble)] if preamble else []
+    for header, body, subs in sections:
+        prefix = _short_heading(header)
+        if not subs:
+            items.append(_format_item([prefix, *body]))
+        for head, *rest in subs:
+            title, nested = [head], []
+            for line in rest:
+                letter = _TOP_UPPER.match(line)
+                if letter and ord(letter[1]) == ord("A") + len(nested):
+                    nested.append([line])
+                else:
+                    (nested[-1] if nested else title).append(line)
+            if nested:
+                parent = f"{prefix} — {_format_item(title).rstrip(':')}"
+                items.extend(_format_item(n, prefix=parent) for n in nested)
+            else:
+                items.append(_format_item(title, prefix=prefix))
+    return items
+
+
 def _split_roman_numbered(lines: list[str]) -> list[str]:
     """Split agendas with Roman numeral sections and sequential numbered items."""
     items: list[str] = []
@@ -767,6 +817,7 @@ def split_items(text: str, row: dict | None = None) -> list[str]:
         return []
     for strategy in (
         _split_dotted_lettered,
+        _split_roman_restarting,
         _split_roman_numbered,
         _split_roman_lettered,
         _split_caps_lettered,
