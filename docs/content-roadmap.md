@@ -6,6 +6,10 @@ The [weekly page](https://southcounty-agenda.pages.dev/) covers all boards liste
 
 Make it easy to compare meetings and comment deadlines across town lines. Link to the town and state records, not to other local sites.
 
+## Town priority
+
+North Kingstown comes first, Narragansett second and South Kingstown third. Deeper coverage goes to these three before anywhere else. The other six towns keep the weekly list, with a lighter level of coverage to be settled later. Charlestown and Westerly council previews keep running because their connectors already work.
+
 ## Improve the weekly list now
 
 **The phase 1 council gate stands at [0 of 20](../pilot/status.json) as of December 12, 2026.** Deeper pages and later phases wait for 20 consecutive agendas with zero violations on review by a different AI model. Only first reviews of distinct agendas count. A violation resets the streak. The weekly list continues independently.
@@ -23,15 +27,15 @@ Make it easy to compare meetings and comment deadlines across town lines. Link t
 
 ## Open the council pages after 20 clean reviews
 
-The Charlestown, North Kingstown and Westerly council pages are built but unpublished. Phase 2 publishes them automatically. Add the venue from the notice beside the time. Link from the weekly row only when the state meeting ID matches a published page.
+The Charlestown, North Kingstown and Westerly council pages are built but unpublished. Phase 2 publishes them automatically. Narragansett and South Kingstown council pages join as soon as their agenda connectors are built, ahead of any other new work. Add the venue from the notice beside the time. Link from the weekly row only when the state meeting ID matches a published page.
 
 Give an overview, one line per covered item and short definitions for terms like *variance*. Explain the method and omissions. Withdraw outdated previews immediately. Show the revised agenda alone pending [independent review](reviewing.md). After three failures, keep just the source.
 
 Keep “Report a mistake” private. The [automated correction process](feedback.md) rechecks the record, withdraws confirmed errors, posts a dated explanation within 48 hours and retries the draft. Never publish the reader’s message.
 
-## Expand in the three pilot towns
+## Expand in the three priority towns
 
-In phase 3, extend reviewed pages to school committees, planning boards and zoning boards. Apply the same fallback to each [town source](sources.md). Then add the following in order.
+In phase 3, extend reviewed pages to school committees, planning boards and zoning boards in North Kingstown, Narragansett and South Kingstown, in that order. Apply the same fallback to each [town source](sources.md). Then add the following in order.
 
 1. **How to weigh in.** Beside each item, give only the channel, registration steps and deadline in the linked notice. General comment or a livestream alone cannot establish a right to speak on that item. Remove expired instructions. If unclear, link to the notice alone.
 2. **Dated notices.** For hearings, bids and road closures, require issuer, area, dates and town link. Remove expired notices. If a check fails, show only the last successful check and link.
@@ -45,7 +49,7 @@ In phase 3, extend reviewed pages to school committees, planning boards and zoni
 - Publish Sunday’s web edition and email from linked, published entries. Name the towns covered. Lead with upcoming decisions and open deadlines, then verified outcomes and events. Limit news to linked headlines from current feeds.
 - Email comes after the town feeds and calendar subscriptions, which need no outside service. Set up a provider once to handle signup, delivery and unsubscribe. Skip stale or over-budget editions. Never resend on uncertain delivery. Keep the dated web archive.
 
-Four consecutive weekly sends without manual edits unlock phase 5. Upgrade the other six towns, keeping weekly listings wherever deeper coverage fails. Track errors and aim to preview 95% of agendas within 24 hours of posting.
+Four consecutive weekly sends without manual edits unlock phase 5. Then settle the lighter coverage for the other six towns, keeping weekly listings wherever deeper coverage fails. Track errors and aim to preview 95% of agendas within 24 hours of posting.
 
 ## What waits and what stays out
 

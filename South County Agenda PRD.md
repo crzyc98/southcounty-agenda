@@ -71,6 +71,8 @@ Open item: audit each town's agenda platform and video host before building scra
 
 The [content roadmap](docs/content-roadmap.md) explains when to add previews, participation instructions, recaps, seasonal notices and events. The MVP below spans several releases. Follow the [current implementation gates](TASKS.md) where owner decisions supersede the original milestones.
 
+Owner decision, December 13, 2026: North Kingstown, Narragansett and South Kingstown, in that order, are the priority towns and get deeper coverage first. The other six towns keep the weekly list with lighter coverage.
+
 Owner decisions, December 13, 2026: town pages, town feeds, calendar subscriptions and archive search are built now from the weekly data. Recaps need their own automated accuracy gate. Email follows the feeds. Seasonal information starts as a one-town trial later. The site links to town and state records, not to other local sites.
 
 ### MVP
