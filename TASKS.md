@@ -90,4 +90,4 @@ Choose by reader demand, subject to the [editorial boundaries](docs/content-road
 
 - Excluded by the no-upkeep rule: accounts, personal alerts, chatbots, sentiment scores, comment sections and moderated submissions.
 
-Open decisions include the corrections address, owner attribution, domain, legal review and long-term site generator. Keep Python/Jinja and Cloudflare until a change is justified.
+Decided 2026-12-13: the About page names no owner, the private report form is the only contact channel, plain terms ship without legal review, and the site stays on its Pages address. None of these gate launch. The long-term site generator is still open. Keep Python/Jinja and Cloudflare until a change is justified.

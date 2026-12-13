@@ -88,7 +88,7 @@ Owner decisions, December 13, 2026: town pages, town feeds, calendar subscriptio
 | Weekly digest | County-wide email every Sunday, generated from the week's pages. |
 | RSS and calendars | One feed per town and one county feed. An add-to-calendar file per meeting, and town and county calendar subscriptions. |
 | Search | Static search across published weeks, built at publish time. |
-| About and methodology | How summaries are made and what the site does not do. Whether it names who runs it is an open question. |
+| About and methodology | How summaries are made and what the site does not do. It does not name who runs it, and it carries the terms of use and the contact policy. |
 
 ### Later
 
@@ -144,7 +144,7 @@ The site is a static site rebuilt by a scheduled pipeline. There is no server an
 ## Hosting, privacy, and operations
 
 - **Repository.** Private. It stays private permanently.
-- **Hosting.** Cloudflare Pages, deployed from the private repository. It runs on the default host subdomain until a domain is chosen. Access is granted to this one repository only.
+- **Hosting.** Cloudflare Pages, deployed from the private repository. It runs on the default host subdomain. No custom domain is planned. Access is granted to this one repository only.
 - **No repository traces in the built site.** No source links, account handles, or author fields in footers, meta tags, or generated files. Source maps are off in production. The default host subdomain uses the site name.
 - **Secrets.** There is no model API key. The deploy and reader-report tokens, and later the email service key, live in the scheduler's encrypted secrets, never in the repository.
 - **Reader data.** Email addresses for the digest are the only personal data collected, held by the email service. No analytics that track individuals; aggregate page counts only.
@@ -202,9 +202,9 @@ Release council pages only after 20 consecutive clean independent first reviews.
 ## Open questions
 
 - [x] Which three towns pilot first? Charlestown, North Kingstown and Westerly. Priority is now North Kingstown, Narragansett, South Kingstown.
-- [ ] Does the About page name the person who runs the site, and how are corrections and press inquiries addressed?
+- [x] Does the About page name the person who runs the site, and how are corrections and press inquiries addressed? No name. The page says a South County resident runs it. The private report form is the only contact channel. There is no inbox, and reports and press inquiries get no individual reply. Decided 2026-12-13.
 - [x] Does every summary get a human read before publishing during the pilot, or only flagged ones? Neither. An independent automated reviewer reads every one.
 - [ ] Which email service? The site generator stays Python and Jinja.
 - [ ] Is the news-links section in the MVP, or does it wait for the digest?
-- [ ] What disclaimer and terms language is needed? Worth a short review by a lawyer before public launch.
-- [ ] Domain name.
+- [x] What disclaimer and terms language is needed? A short plain-language terms section on the About page: provided as is, not legal notice, not legal advice, the town or state posting is the record that counts. The pages never use the word "official" for themselves or their wording. No legal review, and launch does not wait on one. Decided 2026-12-13.
+- [x] Domain name. None. The site stays on its Cloudflare Pages address. A domain can be added later without blocking launch. Decided 2026-12-13.
