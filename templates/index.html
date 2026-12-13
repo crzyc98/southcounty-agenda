@@ -34,19 +34,19 @@
 {% for town in town_names %}<button type="button" aria-pressed="false" data-town="{{ town }}">{{ town }} <span class="n">{{ counts[town] }}</span></button>{% endfor %}
 </div>
 <nav class="dayjump" aria-label="Jump to a day">
-{% for d in days %}<a href="#day-{{ d.offset }}"><b>{{ d.short }} {{ d.num }}</b><span class="n">{{ meetings|selectattr('day','equalto',d.offset)|list|length }}</span></a>{% endfor %}
+{% for d in days %}<a href="#day-{{ d.offset }}"><b>{{ d.short }}</b> <b>{{ d.num }}</b> <span class="n">{{ meetings|selectattr('day','equalto',d.offset)|list|length }}</span><span class="vh"> meetings</span></a>{% endfor %}
 </nav>
 </div>
 <div class="layout">
 {% if watch %}
 <aside id="watch" aria-labelledby="watch-h">
 <h2 id="watch-h">Worth watching</h2>
-<ul class="picks">
+<ul class="picks" role="list">
 {% for m in watch %}
 <li data-town="{{ m.town }}"><a href="#meeting-{{ m.id }}"><span class="meta">{{ m.when }}{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}</span><b class="who">{{ m.body if m.names_town else m.town ~ ' ' ~ m.body }}</b><span class="lead">{{ m.lead }}</span></a></li>
 {% endfor %}
 </ul>
-<p class="fine">Picked by AI from the posted agendas.</p>
+<p class="fine">Picked and summarized by AI from the posted agendas.</p>
 </aside>
 {% endif %}
 <section id="week" aria-labelledby="week-h">
@@ -62,13 +62,13 @@
 <div class="more">
 {% if m.rest %}<ul>{% for bullet in m.rest %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
 {% if m.location %}<p class="where">{{ m.location }}</p>{% endif %}
-<p><a class="btn src" href="{{ m.url }}">{{ m.link }} ↗</a></p>
+<p><a class="btn src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a></p>
 <p class="fine">AI preview of the posted agenda. May contain errors.</p>
 </div>
 </details>
 {% else %}
 <div class="row bare" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
-<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who">{{ m.body }}</span><span class="gist"><i>{{ 'No preview yet.' if m.pending else 'The posted agenda could not be read.' }}</i> <a class="src" href="{{ m.url }}">{{ m.link }} ↗</a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
+<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who">{{ m.body }}</span><span class="gist"><i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i> <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
 </div>
 {% endif %}
 {% endfor %}
@@ -105,6 +105,9 @@ const show = town => {
     jumps[i].querySelector('.n').textContent = n;
     group.hidden = jumps[i].hidden = town !== '' && !n;
   });
+  const quiet = document.querySelector('.quiet');
+  if (quiet) quiet.hidden = town !== '';
+  document.querySelector('.dayjump').hidden = jumps.every(jump => jump.hidden);
   const watch = document.getElementById('watch');
   if (watch) watch.hidden = !watch.querySelector('li:not([hidden])');
   const n = document.querySelectorAll('.row:not([hidden])').length, h = document.querySelectorAll('.row[data-hearing]:not([hidden])').length;
@@ -112,7 +115,7 @@ const show = town => {
 };
 const open = () => {
   const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (!target || !target.matches('.row')) return;
+  if (!target || !target.matches('.row,.daygroup')) return;
   if (target.hidden) show('');
   if (target.matches('details')) target.open = true;
   target.scrollIntoView();
@@ -126,9 +129,12 @@ chips.addEventListener('click', event => {
 });
 let saved = '';
 try { saved = localStorage.getItem('town') || ''; } catch {}
-if ([...chips.children].some(chip => chip.dataset.town === saved)) show(saved);
-const today = new Date().toLocaleDateString('en-CA', {timeZone: 'America/New_York'});
-for (const group of groups) if (group.dataset.date === today) group.querySelector('.today').hidden = false;
+if (saved && [...chips.children].some(chip => chip.dataset.town === saved)) show(saved);
+try {
+  const today = new Date().toLocaleDateString('en-CA', {timeZone: 'America/New_York'});
+  for (const group of groups) if (group.dataset.date === today) group.querySelector('.today').hidden = false;
+} catch {}
+for (const link of document.querySelectorAll('.picks a')) link.addEventListener('click', () => setTimeout(open));
 addEventListener('hashchange', open);
 open();
 </script>
