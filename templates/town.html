@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% import 'rows.html' as rows %}
-{% block title %}{{ town }} public meetings · South County Agenda{% endblock %}
+{% block title %}{{ town }}, RI public meetings · South County Agenda{% endblock %}
 {% block description %}Public meetings in {{ town }}, Rhode Island for {{ label }}, with plain-English previews and links to the agendas.{% endblock %}
 {% block head %}
+<meta property="og:title" content="{{ town }}, RI public meetings · South County Agenda">
 <link rel="canonical" href="{{ base }}towns/{{ town|slug }}/">
 <link rel="alternate" type="application/rss+xml" title="{{ town }} meetings" href="feed.xml">
 {% endblock %}

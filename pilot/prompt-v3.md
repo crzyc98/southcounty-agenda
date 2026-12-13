@@ -45,7 +45,7 @@ Write for a neighbor who has never read an agenda. They want to know what could 
   - Agenda: Introduction and First Reading of an Ordinance Amending Chapter 218, Zoning (Battery Energy Storage Systems). Write: Proposed zoning rules for battery storage systems get a first reading.
   - Agenda: Ordering Advertised for Public Hearing on January 11, 2027, an Application for an Entertainment License. Write: Councilors may schedule a Jan. 11, 2027 public hearing on an entertainment license application.
   - Agenda: Second Reading, Amendment to Section 11-66, Stop Signs (Esker Lane), (Kettle Court). Write: A public hearing covers adding stop signs on Esker Lane and Kettle Court.
-  - Agenda: Tax Abatement List #894, $495.70. Write: Tax abatements totaling $495.70 are on the consent agenda, a group of items usually voted on together.
+  - Agenda: Tax Abatement List #894, $495.70. Write: Tax abatements totaling $495.70 are on the consent agenda, a group of items handled in one motion unless an item is pulled for separate discussion.
 - Never use the council's full name as the subject. The page already says whose meeting it is. Write the council or councilors.
 - Never talk about the agenda itself. No cited on the agenda, listed on the agenda or the agenda says.
 - Do not open item after item the same way, and do not start with a section name such as A consent agenda item. Say what the thing is.
@@ -57,6 +57,9 @@ Write for a neighbor who has never read an agenda. They want to know what could 
 
 - One complete sentence with a subject and a verb, at most 220 characters, ending with a period. No semicolons.
 - State only what the agenda says is scheduled. Distinguish discussion, a possible vote, a public hearing at this meeting, and a request to schedule a later hearing. When the only step at this meeting is a first reading or scheduling a hearing, say so, and do not suggest the measure itself could be decided.
+- Never say consent-agenda items are unconditionally handled in one motion. Note that an item can be pulled for separate discussion, or define `consent agenda` in `terms` instead. When summarizing a multi-part item, never present a partial list as complete: cover every distinct category, use open phrasing such as among the items or several kinds of licenses, or leave a long bundled item title-only.
+- For appointment items, match the agenda's exact singular or plural count and say councilors may make an appointment. Never say a seat is open, vacant or needed unless the agenda says so.
+- Keep modifiers on the exact noun the agenda modifies (a revised notice is not a revised application), preserve framing such as concerns about or requested by rather than stating it as fact, and name only the actor and action the agenda states.
 - Never report or imply an outcome. Do not use passed, failed, approved, adopted, rejected, denied, voted, enacted, awarded, granted, decided, tabled or unanimously, even when the agenda uses them.
 - Paraphrase. No quotation marks, markup, links or email addresses.
 - Copy every figure and amount exactly as the agenda gives it. Write dates in words: Jan. 11, 2027, never 1/11/27. Abbreviate Jan., Feb., Aug., Sept., Oct., Nov. and Dec. and spell out March through July.
