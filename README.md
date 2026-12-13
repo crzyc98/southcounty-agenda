@@ -148,25 +148,40 @@ The default project is `southcounty-agenda`. For another project or a custom
 domain set the Actions variables `CLOUDFLARE_PROJECT` and `SITE_URL` to the
 project name and the full public base URL respectively. Keep the repo private.
 
-## Council pilot replay
+## Council pipeline
 
-The public weekly build and its schedule continue separately. The pilot
-uses no model API and never writes to the live site. The first four
-overview drafts are in `pilot/2026-12-14/drafts.json`. Compare the
-corresponding `review.json` entries with the linked town documents and
-state notices. These are working examples, not accepted reviews.
+The public weekly build and its schedule continue separately. The council
+pipeline writes JSON under `pilot/` only and never touches the live site.
 
-With the original weekly raw cache available, run
-`uv run python -m sca.pilot --week 2026-12-14`. The command matches
-saved council rows against cached municipal indexes, hashes the downloaded
-bytes, checks extracted text and validates dated drafts. Missing sources,
-revisions, mismatched text and disabled previews produce source-only entries.
-The command never downloads documents. A fresh clone can run the offline
-tests, but cannot replay the full week without the ignored raw cache.
+`uv run python -m sca.daily run` runs at 7:13 and 12:13 Eastern in GitHub
+Actions. For Charlestown, North Kingstown and Westerly it reads the town's
+own agenda index for the next 21 days, downloads each council document with
+robots checks, rate limits and conditional requests, hashes the bytes, and
+requires exactly one matching state filing. A new hash is extracted once to
+`pilot/text/<sha256>.json`, with OCR for scans, and split into agenda items.
+An unchanged hash is skipped. A changed hash marks the document revised and
+drops its preview.
+
+Drafts are never written by a paid API. Documents that need one are listed
+in `pilot/queue.json`. A scheduled agent on an existing subscription follows
+[docs/drafting.md](docs/drafting.md) and saves `pilot/drafts/<sha256>.json`.
+`uv run python -m sca.daily screen` then checks each draft against its exact
+document version, with no requests. A rejected draft is retried up to three
+times, then the document stays source only. `config/pilot.yaml` holds the
+local names, allowed tags and the per-town and per-content switches.
+
+`pilot/status.json` records each run: town health, alerts, warnings, counts,
+latency, review time and the gate streak. A failed source, a failed state
+listing or a town with no new council document for 14 days opens a private
+issue. `pilot/REVIEW.md` lists previews awaiting manual review with the
+command to record each result. `pilot/reviews.json` keeps the evidence for
+every review, pass or fail. A violation resets the streak and requeues the
+document. Repeats of one agenda earn no credit.
+
+`sca.pilot` and `pilot/2026-12-14/` are the earlier one-week replay, kept
+as regression fixtures. They do not count toward the gate.
 
 The screening rules are conservative heuristics. They cannot establish
 whether a named person is a private resident, or whether an excerpt supports
 the whole sentence. Review every draft manually against the PRD. Keep the
-pilot separate until the twenty-agenda review gate is met. See TASKS.md
-for remaining work, including daily collection, item-level extraction,
-OCR, and the complete validation and corrections process.
+pilot separate until the twenty-agenda review gate is met. See TASKS.md.

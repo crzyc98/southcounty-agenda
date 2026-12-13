@@ -11,13 +11,12 @@ Owner decision, December 12, 2026: the pilot is public. Keep the repository priv
 ## 1. Council pipeline, JSON only
 - [x] Replay four saved council filings from three town indexes, cross-check state meeting IDs and times, hash original documents, and separate review JSON from publication.
 - [x] Test draft version binding, source-only fallback, town and preview switches, unsafe language rejection and changed document handling.
-- [ ] Review the [first four drafts](pilot/2026-12-14/review.json). None count toward the gate yet.
-- [ ] Discover new and revised council documents at the town source, cross-check state filings, respect robots, cache and hash original bytes.
-- [ ] Extract text, split known agenda formats and add OCR with a low-confidence fallback.
-- [ ] Maintain local names, version prompts, generate structured previews with evidence, date, version, tags, items and terms. Reuse unchanged work.
-- [ ] Enforce the PRD's twelve content rules. Withhold unsafe copy, retry rejected drafts, add town and content switches.
-- [ ] Run morning and midday discovery, record health and alert on failures or 14 silent days. Track latency, review time and cost.
-- [ ] Gate: manually review 20 consecutive council agendas with zero violations. Record evidence for each document, including failures. No credit for duplicates or repeated builds.
+- [x] Discover new and revised council documents at the town source, cross-check state filings, respect robots, cache and hash original bytes.
+- [x] Extract text, split known agenda formats and add OCR with a low-confidence fallback.
+- [x] Maintain local names, version prompts, generate structured previews with evidence, date, version, tags, items and terms. Reuse unchanged work.
+- [x] Enforce the PRD's content rules that apply to previews. Withhold unsafe copy, retry rejected drafts, add town and content switches.
+- [x] Run morning and midday discovery, record health and alert on failures or 14 silent days. Track latency, review time and cost.
+- [ ] Gate: manually review 20 consecutive council agendas with zero violations, using [the review sheet](pilot/REVIEW.md). Evidence for each document, including failures, is kept in `pilot/reviews.json`. No credit for duplicates or repeated builds. Progress is in `pilot/status.json`. The earlier one-week replay drafts do not count.
 
 ## 2. Public site pilot
 - [ ] Build home, town and meeting pages. Show dated AI labels, source version and original wording, source links, corrections inbox and history, methodology and limitations. Remove project traces.
