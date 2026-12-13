@@ -47,6 +47,7 @@ section{padding:30px 0;border-top:1px solid var(--line)}
 a:focus-visible,textarea:focus-visible,button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .dayjump{display:flex;gap:4px;margin:16px 0 0;overflow-x:auto;scrollbar-width:none}
 .dayjump a,.chips button,.towns a{outline-offset:-3px}
+.chips button[aria-pressed=true]:focus-visible{outline-color:var(--onaccent);outline-offset:-5px}
 .dayjump a{flex:1 1 0;display:grid;justify-items:center;min-height:56px;align-content:center;padding:4px 2px;border-bottom:3px solid var(--line);text-decoration:none;font-size:14px;line-height:1.25}
 .dayjump a:hover{border-color:var(--accent)}
 .dayjump .n{color:var(--soft);font-size:13px}
@@ -64,13 +65,13 @@ a:focus-visible,textarea:focus-visible,button:focus-visible,.btn:focus-visible,s
 .badge,.pick{white-space:nowrap}
 .badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--hear);background:var(--hearbg);border-radius:4px;padding:1px 7px}
 .pick{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--pick)}
-.day{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:10px;margin:26px 0 0 -14px;padding:10px 0 8px 14px;background:var(--bg);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.day{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:10px;margin-top:26px;padding:10px 0 8px;box-shadow:-14px 0 0 var(--bg);background:var(--bg);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
 .day .num{font:700 30px/1 var(--serif);font-variant-numeric:tabular-nums}
 .day .name{font-size:16px;font-weight:700}.day .mon{font-weight:400;color:var(--soft)}
 .day .today{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--onaccent);background:var(--accent);border-radius:4px;padding:1px 7px}
 .day .n{margin-left:auto;font-size:13px;font-weight:400;color:var(--soft)}
-.daygroup{scroll-margin-top:0}
-.row{border-bottom:1px solid var(--line);scroll-margin-top:62px}
+.daygroup{scroll-margin-top:-62px}
+.row{border-bottom:1px solid var(--line)}
 .sum{position:relative;display:block;padding:13px 30px 13px 0}
 summary.sum{cursor:pointer;list-style:none}
 summary.sum::-webkit-details-marker{display:none}
@@ -134,4 +135,4 @@ dl.terms{max-width:68ch;margin:0;background:var(--well);border-radius:8px;paddin
 #report textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 #report .trap{position:absolute;left:-9999px}
 footer{border-top:2px solid var(--ink);padding:22px 0 48px;font-size:14px;color:var(--soft)}
-.towns{display:flex;gap:2px 16px;padding:0 0 12px;font-size:15px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.towns a{text-decoration:none;color:var(--soft)}.towns a:hover{color:var(--accent)}
+.towns{display:flex;gap:2px 22px;padding:0 0 12px;font-size:15px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.towns a{text-decoration:none;color:var(--soft);padding:4px 6px;margin:0 -6px}.towns a:hover{color:var(--accent)}
