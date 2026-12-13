@@ -152,6 +152,16 @@ project name and the full public base URL respectively. Keep the repo private.
 
 ## Council pipeline
 
+Run `uv run python -m sca.daily audit` to recompute the streak from saved
+reviews without changing state. It exits unsuccessfully on disagreement
+with the saved gate. Weekly publication requires both records to agree.
+Only clean first reviews of live filings with distinct recorded drafting
+and reviewing model IDs earn credit. These IDs are supplied by the agents.
+A repeated state meeting ID, source URL or document hash earns no credit,
+even after a reset. Historical reviews lacking provenance and first-run
+backfills earn no credit. All recorded violations reset the streak.
+
+
 The public weekly build and its schedule continue separately. The council
 pipeline writes JSON under `pilot/` only and never touches the live site.
 
