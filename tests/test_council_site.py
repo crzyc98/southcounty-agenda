@@ -71,7 +71,7 @@ def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
     assert len(page.select(".label")) == 1
     assert page.select_one(".btn.main")["href"] == URL
     assert "Monday, December 14, 2026 · 6:00 PM" in page.text
-    assert [li.text for li in page.select(".items li")] == [
+    assert [li.text for li in page.select(".item-summary")] == [
         "A change to the tax rolls."
     ]
     assert "2 other agenda items are not summarized here" in page.text
