@@ -14,7 +14,6 @@
 {% if m.preview %}
 <div class="ai">
 <ul>{% for line in m.preview.overview %}<li>{{ line }}</li>{% endfor %}</ul>
-<p class="label">{{ m.label }}</p>
 </div>
 {% else %}
 <p class="note">No preview yet. Read the agenda for what is scheduled.</p>
@@ -24,20 +23,15 @@
 <section>
 <h2>Item by item</h2>
 {% if m.summaries %}<ul class="items prose">{% for line in m.summaries %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
-{% if m.routine %}
-<details class="fold"><summary>Routine and procedural items ({{ m.routine|length }})</summary>
-<ul>{% for title in m.routine %}<li>{{ title }}</li>{% endfor %}</ul></details>
-{% endif %}
-{% if m.withheld %}<p class="note">{{ m.withheld }} item{{ '' if m.withheld == 1 else 's' }} on the agenda {{ 'is' if m.withheld == 1 else 'are' }} not summarized here. See the agenda.</p>{% endif %}
-<p class="label">{{ m.label }}</p>
+{% if m.unsummarized %}<p class="note">{{ m.unsummarized }} other item{{ '' if m.unsummarized == 1 else 's' }} on the agenda {{ 'is' if m.unsummarized == 1 else 'are' }} not summarized here, such as procedural steps, closed-session matters and items that name private residents. See the agenda.</p>{% endif %}
 </section>
 {% if m.preview.terms %}
 <section>
 <h2>Terms explained</h2>
 <dl class="terms">{% for term, meaning in m.preview.terms.items() %}<dt>{{ term }}</dt><dd>{{ meaning }}</dd>{% endfor %}</dl>
-<p class="label">{{ m.label }}</p>
 </section>
 {% endif %}
+<p class="label">{{ m.label }}</p>
 {% endif %}
 <section>
 <h2>Corrections</h2>

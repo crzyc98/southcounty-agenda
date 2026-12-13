@@ -29,7 +29,7 @@ Return one JSON object and nothing else. Use exactly these keys.
 }
 ```
 
-- `overview`: 2 to 4 distinct sentences, most important business first.
+- `overview`: 1 to 4 distinct sentences, most important business first. One is right when the meeting has one item of substance.
 - `evidence`: one excerpt per overview sentence, in the same order. Each is a short, contiguous, verbatim excerpt of `text`.
 - `items`: exactly one object per entry in `items`, in the same order. Never merge, split, skip or reorder. `evidence` is a contiguous verbatim excerpt of that one item.
 - `terms`: at most 8. Each term appears in `text` and in a sentence you wrote. Each definition is one general sentence with no figures, names or facts about this meeting. Use `{}` when nothing needs explaining.
@@ -41,14 +41,16 @@ Write for a neighbor who has never read an agenda. They want to know what could 
 
 - Lead with who or what is affected, in everyday words: taxes, homes, roads, schools, businesses. Then say what the council can do at this meeting.
 - Translate agenda language. Add no facts. For example:
-  - Agenda: Introduction and First Reading of an Ordinance Amending Chapter 218, Zoning (Battery Energy Storage Systems). Write: The council takes a first look at proposed zoning rules for battery storage systems, with no final decision at this meeting.
+  - Agenda: Introduction and First Reading of an Ordinance Amending Chapter 218, Zoning (Battery Energy Storage Systems). Write: Proposed zoning rules for battery storage systems get a first reading.
   - Agenda: Ordering Advertised for Public Hearing on January 11, 2027, an Application for an Entertainment License. Write: Councilors may schedule a Jan. 11, 2027 public hearing on an entertainment license application.
   - Agenda: Second Reading, Amendment to Section 11-66, Stop Signs (Esker Lane), (Kettle Court). Write: A public hearing covers adding stop signs on Esker Lane and Kettle Court.
-  - Agenda: Tax Abatement List #894, $495.70. Write: Routine tax bill corrections totaling $495.70 are up for a single vote with other routine items.
+  - Agenda: Tax Abatement List #894, $495.70. Write: Tax abatements totaling $495.70 are on the consent agenda, a group of items handled in a single vote.
 - Never use the council's full name as the subject. The page already says whose meeting it is. Write the council or councilors.
 - Never talk about the agenda itself. No cited on the agenda, listed on the agenda or the agenda says.
 - Do not open item after item the same way, and do not start with a section name such as A consent agenda item. Say what the thing is.
-- `overview` is the three or four things a resident would most want to know. Do not repeat an item line word for word.
+- `overview` is the few things a resident would most want to know, not a recap of every item. Do not repeat an item line word for word, and never pad it with the meeting time or place.
+- Never call an item routine, minor, major or important in your own voice, and never add a conclusion the agenda does not state, such as that no decision is possible or what office a named official holds. Say where the item sits instead, for example on the consent agenda.
+- Use plain verbs. A council sets or votes on a schedule. It does not settle one.
 
 ## Every sentence you write
 

@@ -75,11 +75,13 @@ def load_week(path):
         if not 0 <= offset < 7 or not key.isdecimal():
             raise ValueError(f"Invalid meeting {key} in {week}")
         town = row["town"]
+        body = row["body"].removeprefix(town + " ")
+        bullets = entry["bullets"] if ready else []
+        hearing = ready and "hearing" in entry["flags"]
         meetings[key] = {
             "id": key,
             "town": town,
-            "color": COLORS[town],
-            "body": row["body"].removeprefix(town + " "),
+            "body": body,
             "location": place(row["location"]),
             "url": web_url(row["agenda_url"] or row["source"]),
             "link": "View agenda" if row["agenda_url"] else "View meeting notice",
@@ -87,9 +89,15 @@ def load_week(path):
             "time": when.strftime("%-I:%M %p"),
             "when": when.strftime("%a, %b %-d · %-I:%M %p"),
             "pending": entry["status"] == "review",
-            "bullets": entry["bullets"] if ready else [],
+            "bullets": bullets,
+            # A hearing badge sits above the bullet about the hearing.
+            "lead": next(
+                (b for b in bullets if hearing and "hearing" in b.lower()),
+                bullets[0] if bullets else None,
+            ),
+            "names_town": town in body,
             "hot": ready and key in digest["worth_watching"],
-            "hearing": ready and "hearing" in entry["flags"],
+            "hearing": hearing,
         }
     end = start + timedelta(days=6)
     if start.year != end.year:
