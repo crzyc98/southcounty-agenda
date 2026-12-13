@@ -1,4 +1,4 @@
-"""Polite, bounded retrieval for the three council sources."""
+"""Polite, bounded retrieval for the council sources."""
 
 import json
 import time
@@ -20,6 +20,7 @@ HOSTS = {
     "charlestownri.iqm2.com",
     "www.charlestownri.iqm2.com",
     "opengov.sos.ri.gov",
+    "southkingstownri.api.civicclerk.com",
 }
 
 

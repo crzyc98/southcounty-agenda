@@ -347,6 +347,30 @@
       },
       "draft": "f15d59394d2b6ca8932de1ec42a2f4c869c12f1b8717ef96706cbeb6fcb91906",
       "review": "reviewed"
+    },
+    "https://southkingstownri.api.civicclerk.com/v1/Events(2395)": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-13T07:05:21-05:00",
+      "versions": [
+        {
+          "sha256": "6a969a3d691f170e44bccf0c4bcc59cab6475741038adcf75f30e57cae090f18",
+          "seen": "2026-12-13T07:05:21-05:00"
+        }
+      ],
+      "date": "2026-12-14",
+      "time": null,
+      "url": "https://southkingstownri.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8504,plainText=false)",
+      "posted_at": "2026-12-10T15:13",
+      "sha256": "6a969a3d691f170e44bccf0c4bcc59cab6475741038adcf75f30e57cae090f18",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1097130",
+        "time": "19:00"
+      },
+      "method": "pdf_text",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
     }
   },
   "towns": {
@@ -358,6 +382,12 @@
     },
     "Westerly": {
       "last_new": "2026-12-12"
+    },
+    "Narragansett": {
+      "last_new": "2026-12-13"
+    },
+    "South Kingstown": {
+      "last_new": "2026-12-13"
     }
   }
 }

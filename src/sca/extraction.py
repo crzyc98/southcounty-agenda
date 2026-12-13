@@ -74,6 +74,8 @@ _SUB_LOWER = re.compile(r"^([a-z])[.)]\s+(.+)$")
 _SUB_NUM = re.compile(r"^(\d{1,2})[.)]\s+(.+)$")
 _CAPS_ITEM = re.compile(r'^(?:["“”]CA["“”]\s+)?([A-Z])[.)]\s+(.+)$')
 _TOP_UPPER = re.compile(r"^([A-Z])[.)]\s+(.+)$")
+_DOTTED_ITEM = re.compile(r"^([A-Z])\.(\d{1,2})\s+(\S.*)$")
+_DOTTED_SECTION = re.compile(r"^([A-Z])\s?\.\s+([A-Z][A-Z /&',-]+)$")
 
 _KNOWN_SECTIONS = (
     "CALL TO ORDER",
@@ -601,6 +603,39 @@ def _split_lettered_sections(lines: list[str]) -> list[str]:
     return items
 
 
+def _split_dotted_lettered(lines: list[str]) -> list[str]:
+    """Split agendas with "A. SECTION" headings and "A.1", "A.2" items."""
+    items: list[str] = []
+    heading: str | None = None
+    current: list[str] | None = None
+
+    def close() -> None:
+        nonlocal current
+        if current:
+            items.append(_format_item(current, prefix=heading))
+        current = None
+
+    for line in lines:
+        if match := _DOTTED_ITEM.match(line):
+            close()
+            current = [f"{match[1]}.{match[2]} {match[3]}"]
+        elif match := _DOTTED_SECTION.match(line):
+            close()
+            heading = f"{match[1]}. {match[2]}"
+        elif (
+            _is_known_section(line)
+            or _is_adjournment(line)
+            # An unlettered heading such as OPEN FORUM/PUBLIC COMMENT.
+            or (line.isupper() and len(line) >= 8 and not re.search(r"\d", line))
+        ):
+            close()
+            heading = None
+        elif current:
+            current.append(line)
+    close()
+    return items if len(items) >= 3 else []
+
+
 def split_items(text: str, row: dict | None = None) -> list[str]:
     """Deterministically split agenda text into individual items where format allows."""
     del row  # Format detection is driven purely by document structure.
@@ -610,6 +645,7 @@ def split_items(text: str, row: dict | None = None) -> list[str]:
     if not lines:
         return []
     for strategy in (
+        _split_dotted_lettered,
         _split_roman_numbered,
         _split_caps_lettered,
         _split_numbered_sections,

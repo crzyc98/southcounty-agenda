@@ -16,6 +16,10 @@ Council sources are listed first. State [Open Meetings](https://opengov.sos.ri.g
 
 The seven CivicPlus calendar links were read from each town's iCalendar.aspx directory. Payloads and event reuse terms are unverified. Skip disallowed paths including RSS directories and Granicus publisher pages. Review robots again before adding any connector. Exeter's unavailable feeds and unconfirmed video are explicit gaps. Check those with the clerk before rollout. Use state filings while the existing Narragansett and South Kingstown legacy adapters are replaced.
 
+## Priority town council sources · December 13, 2026
+
+Narragansett: `narragansettri.granicus.com/robots.txt` disallows everything for unnamed robots, so the council pipeline reads the agenda the town files with the state. South Kingstown: the CivicClerk portal and its API allow fetching. Their robots file carries content signals of `search=yes, ai-train=no, use=reference` and sets none for AI input. The site links back to each agenda and trains nothing on it. Recheck both files before adding any other board.
+
 ## Pilot choice
 
 Charlestown, North Kingstown and Westerly each supplied current council documents in the December 14 issue. They exercise IQM2, CivicPlus and ClerkBase respectively. Westerly had two sessions on one date, a useful check against attaching the wrong document. All three have minutes indexes and video leads. Confirm captions and permissions separately before recap work.

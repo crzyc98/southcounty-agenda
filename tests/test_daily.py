@@ -137,7 +137,23 @@ def test_failed_source_and_silence_raise_alerts(world):
         "Charlestown discovery failed: index moved",
         "North Kingstown: no new council documents for 14 days",
         "Westerly: no new council documents for 14 days",
+        "Narragansett: no new council documents for 14 days",
+        "South Kingstown: no new council documents for 14 days",
     ]
+
+
+def test_revised_agenda_at_a_new_address_stays_one_document(world):
+    row = {"date": "2026-12-14", "time": "18:00", "key": "https://state/meeting"}
+    world["rows"] = [{**row, "url": "https://state/file-1.pdf"}]
+    world["run"]()
+    world["rows"] = [{**row, "url": "https://state/file-2.pdf"}]
+    world["bytes"] = b"agenda v2"
+    status = world["run"](NOW + timedelta(hours=5))
+    documents = json.loads((world["root"] / "state.json").read_text())["documents"]
+    (doc,) = documents.values()
+    assert status["towns"]["Westerly"]["revised"] == 1
+    assert doc["url"] == "https://state/file-2.pdf" and doc["revised"]
+    assert "key" not in doc
 
 
 def test_manual_review_and_gate(world):

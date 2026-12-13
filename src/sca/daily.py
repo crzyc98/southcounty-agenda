@@ -258,17 +258,20 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
             entry = health[town] = {"ok": True, "documents": 0, "new": 0, "revised": 0}
             seen = state["towns"].setdefault(town, {"last_new": today.isoformat()})
             try:
+                # A town may use a different source for council agendas.
+                source = towns[town].get("council", towns[town])
                 found = discover(
-                    town, towns[town], get, today, today + timedelta(days=WINDOW)
+                    town, source, get, today, today + timedelta(days=WINDOW)
                 )
             except Exception as exc:  # noqa: BLE001 - one broken index must not stop the rest
                 entry.update(ok=False, error=str(exc) or type(exc).__name__)
                 alerts.append(f"{town} discovery failed: {entry['error']}")
                 found = []
             for row in found:
-                doc = documents.get(row["url"])
+                key = row.pop("key", row["url"])
+                doc = documents.get(key)
                 if doc is None:
-                    doc = documents[row["url"]] = {
+                    doc = documents[key] = {
                         "town": town,
                         "body": f"{town} {BOARD}",
                         "first_seen": now.isoformat(),
