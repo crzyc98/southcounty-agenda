@@ -14,6 +14,7 @@ from test_editorial import DRAFT, ITEMS, SETTINGS, TEXT
 from sca import daily
 from sca.build import council
 from sca.discovery import discover
+from sca.sources import ri
 
 NOW = datetime(2026, 12, 12, 7, 13, tzinfo=ZoneInfo("America/New_York"))
 BOARD = "Planning Board"
@@ -242,3 +243,57 @@ def test_north_kingstown_boards_are_found_at_their_own_sources():
             ),
         )
     ]
+
+
+def test_narragansett_boards_replay_from_state_filings(tmp_path):
+    """Three real filings saved on December 13, 2026. No draft, no gate credit."""
+    saved = Path(__file__).parent / "fixtures/narragansett_boards"
+    towns = yaml.safe_load(Path("config/towns.yaml").read_text())
+    settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
+    settings["towns"] = {"Narragansett": settings["towns"]["Narragansett"]}
+    assert settings["towns"]["Narragansett"]["coverage"] == list(
+        towns["Narragansett"]["boards"]
+    )
+    filed = {
+        "School Committee": (1096612, "school", "2026-12-16", "19:00", 23),
+        "Planning Board": (1096956, "planning", "2026-12-15", "18:00", 20),
+        "Zoning Board": (1096940, "zoning", "2026-12-17", "18:30", 18),
+    }
+    pages = {f"{STATE}/openmeetings": saved / "openmeetings.html"}
+    for mid, name, *_ in filed.values():
+        detail = saved / f"detail-{mid}.html"
+        pages[f"{STATE}/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID={mid}"] = (
+            detail
+        )
+        agenda = ri.agenda_url(BeautifulSoup(detail.read_bytes(), "html.parser"))
+        pages[agenda] = saved / f"{name}_{mid}.pdf"
+
+    def get(url):
+        if url not in pages:
+            raise ValueError("not saved")
+        return pages[url].read_bytes()
+
+    now = datetime(2026, 12, 13, 8, tzinfo=daily.EASTERN)
+    status = daily.run(settings, towns, get, now, tmp_path)
+    # The council's own filings were not saved. That must not stop the boards.
+    assert status["alerts"] == ["Narragansett discovery failed: not saved"]
+    documents = json.loads((tmp_path / "state.json").read_text())["documents"]
+    found = {d["body"].removeprefix("Narragansett "): d for d in documents.values()}
+    assert set(found) == set(filed)
+    for board, (mid, _, day, clock, count) in filed.items():
+        doc = found[board]
+        assert (doc["date"], doc["status"]) == (day, "awaiting_draft")
+        assert doc["state"]["time"] == clock
+        assert doc["state"]["source"].endswith(f"MeetingID={mid}")
+        text = json.loads((tmp_path / "text" / f"{doc['sha256']}.json").read_text())
+        assert len(text["items"]) == count
+    queue = json.loads((tmp_path / "queue.json").read_text())
+    assert {q["body"] for q in queue} == {f"Narragansett {b}" for b in filed}
+
+    # Switched off, a board keeps its agenda link and leaves the queue.
+    settings["towns"]["Narragansett"]["coverage"].remove("Zoning Board")
+    daily.run(settings, towns, get, now, tmp_path, offline=True)
+    documents = json.loads((tmp_path / "state.json").read_text())["documents"]
+    zoning = next(d for d in documents.values() if d["body"].endswith("Zoning Board"))
+    assert (zoning["status"], zoning["reason"]) == ("source_only", "Summaries disabled")
+    assert zoning["url"].startswith(f"{STATE}/Common/DownloadMeetingFiles?")
