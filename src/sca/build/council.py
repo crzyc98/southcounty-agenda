@@ -16,6 +16,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from sca.build.site import filing_id, listing, place, web_url
+from sca.editorial import SENSITIVE
 
 
 def slug(text):
@@ -29,27 +30,87 @@ def long_date(value):
 
 def short_date(value):
     day = date.fromisoformat(value[:10])
-    return f"{day:%b}. {day.day}" if len(f"{day:%B}") > 5 else f"{day:%B} {day.day}"
+    month = f"{day:%b}." if len(f"{day:%B}") > 5 else f"{day:%B}"
+    return f"{month} {day.day}, {day.year}"
 
 
-def meeting(doc):
+def public_preview(doc, root):
+    """Build a public view without exposing private titles or evidence to templates."""
+    preview = doc.get("preview")
+    versions = doc.get("versions")
+    if (
+        doc.get("status") != "reviewed"
+        or not preview
+        or not versions
+        or not doc.get("sha256")
+        or preview.get("source_version") != doc["sha256"]
+        or versions[-1].get("sha256") != doc["sha256"]
+        or not preview.get("overview")
+    ):
+        return None
+    try:
+        written = short_date(preview["generated_on"])
+        retrieved = short_date(versions[-1]["seen"])
+        source = root / "text" / f"{doc['sha256']}.json"
+        titles = json.loads(source.read_text())["items"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+    items = preview.get("items", [])
+    if not isinstance(titles, list) or not titles or len(titles) != len(items):
+        return None
+    # Recheck stored copy against current exclusions, including older reviews.
+    evidence = preview.get("evidence", [])
+    if len(evidence) != len(preview["overview"]):
+        return None
+    for title in titles:
+        if SENSITIVE.search(title) and any(
+            quote in title or title in quote for quote in evidence
+        ):
+            return None
+    terms = preview.get("terms", {})
+    if any(
+        SENSITIVE.search(line)
+        for line in [
+            *preview["overview"],
+            *evidence,
+            *terms,
+            *terms.values(),
+        ]
+    ):
+        return None
+    summaries = []
+    omitted = 0
+    for title, item in zip(titles, items, strict=True):
+        if (
+            item.get("kind") == "summary"
+            and not SENSITIVE.search(title)
+            and item.get("line")
+            and not SENSITIVE.search(item["line"])
+            and item["line"] != title
+        ):
+            summaries.append(item["line"])
+        elif not title.rstrip().endswith(" None"):
+            omitted += 1
+    return {
+        "overview": preview["overview"],
+        "terms": terms,
+        "summaries": summaries,
+        "unsummarized": omitted,
+        "label": (
+            f"AI preview · written {written} from the agenda retrieved {retrieved}"
+            f" (version {doc['sha256'][:8]}) · may contain errors"
+            " · not a record of what happened"
+        ),
+    }
+
+
+def meeting(doc, root):
     clock = (doc.get("state") or {}).get("time") or doc.get("time")
     when = long_date(doc["date"])
     if clock:
         hour, minute = map(int, clock.split(":"))
         when += f" · {hour % 12 or 12}:{minute:02} {'AM' if hour < 12 else 'PM'}"
-    shown = doc.get("preview") if doc.get("status") == "reviewed" else None
-    # Only reviewed sentences are shown. Agenda titles can name private residents,
-    # so items left as titles are counted, never printed.
-    items = shown["items"] if shown else []
-    label = None
-    if shown:
-        label = (
-            f"AI preview · written {short_date(shown['generated_on'])} from the agenda"
-            f" retrieved {short_date(doc['versions'][-1]['seen'])}"
-            f" (version {doc['sha256'][:8]}) · may contain errors"
-            " · not a record of what happened"
-        )
     town = slug(doc["town"])
     return {
         "town": doc["town"],
@@ -64,14 +125,8 @@ def meeting(doc):
         "url": web_url(doc["url"]),
         "state_url": web_url(doc["state"]["source"]) if doc.get("state") else None,
         "revised": doc.get("revised", False),
-        "preview": shown,
-        "summaries": [i["line"] for i in items if i["kind"] == "summary"],
-        "unsummarized": sum(
-            i["kind"] != "summary" and not i["line"].rstrip().endswith("None")
-            for i in items
-        ),
+        "preview": public_preview(doc, root),
         "clock": clock or "",
-        "label": label,
     }
 
 
@@ -101,7 +156,7 @@ def build(
     path = root / "corrections.json"
     corrections = json.loads(path.read_text()) if path.exists() else []
     meetings = sorted(
-        (meeting(doc) for doc in documents.values()),
+        (meeting(doc, root) for doc in documents.values()),
         key=lambda m: (m["date"], m["clock"], m["path"]),
     )
     # A town can have several meetings on one day. Never infer a match from

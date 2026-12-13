@@ -6,6 +6,7 @@
 <p class="when">{{ m.when }}</p>
 <h3><a href="{{ root }}{{ m.path }}index.html">{{ m.body }}</a></h3>
 {% if m.preview %}<p>{{ m.preview.overview[0] }}</p>
+<p class="label">{{ m.preview.label }}</p>
 {% else %}<p class="note">No preview yet. The agenda is linked on the meeting page.</p>{% endif %}
 </div>
 </li>
