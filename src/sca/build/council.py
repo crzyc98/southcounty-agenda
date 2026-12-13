@@ -63,7 +63,10 @@ def meeting(doc):
         "revised": doc.get("revised", False),
         "preview": shown,
         "summaries": [i["line"] for i in items if i["kind"] == "summary"],
-        "unsummarized": sum(i["kind"] != "summary" for i in items),
+        "unsummarized": sum(
+            i["kind"] != "summary" and not i["line"].rstrip().endswith("None")
+            for i in items
+        ),
         "clock": clock or "",
         "label": label,
     }

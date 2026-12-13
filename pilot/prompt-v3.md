@@ -44,7 +44,7 @@ Write for a neighbor who has never read an agenda. They want to know what could 
   - Agenda: Introduction and First Reading of an Ordinance Amending Chapter 218, Zoning (Battery Energy Storage Systems). Write: Proposed zoning rules for battery storage systems get a first reading.
   - Agenda: Ordering Advertised for Public Hearing on January 11, 2027, an Application for an Entertainment License. Write: Councilors may schedule a Jan. 11, 2027 public hearing on an entertainment license application.
   - Agenda: Second Reading, Amendment to Section 11-66, Stop Signs (Esker Lane), (Kettle Court). Write: A public hearing covers adding stop signs on Esker Lane and Kettle Court.
-  - Agenda: Tax Abatement List #894, $495.70. Write: Tax abatements totaling $495.70 are on the consent agenda, a group of items handled in a single vote.
+  - Agenda: Tax Abatement List #894, $495.70. Write: Tax abatements totaling $495.70 are on the consent agenda, a group of items usually voted on together.
 - Never use the council's full name as the subject. The page already says whose meeting it is. Write the council or councilors.
 - Never talk about the agenda itself. No cited on the agenda, listed on the agenda or the agenda says.
 - Do not open item after item the same way, and do not start with a section name such as A consent agenda item. Say what the thing is.

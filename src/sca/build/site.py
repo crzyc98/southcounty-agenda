@@ -11,6 +11,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from sca.summaries import fingerprint, meeting_id
 
 DEFAULT_BASE = "https://southcounty-agenda.pages.dev/"
+LATER = re.compile(r"schedul|advertis|later hearing", re.IGNORECASE)
 COLORS = {
     "Charlestown": "#2e7d4f",
     "Exeter": "#5b6b2a",
@@ -77,7 +78,12 @@ def load_week(path):
         town = row["town"]
         body = row["body"].removeprefix(town + " ")
         bullets = entry["bullets"] if ready else []
-        hearing = ready and "hearing" in entry["flags"]
+        # The badge needs a bullet about a hearing at this meeting, not a later one.
+        about = next(
+            (b for b in bullets if "hearing" in b.lower() and not LATER.search(b)),
+            None,
+        )
+        hearing = ready and "hearing" in entry["flags"] and about is not None
         meetings[key] = {
             "id": key,
             "town": town,
@@ -92,7 +98,7 @@ def load_week(path):
             "bullets": bullets,
             # A hearing badge sits above the bullet about the hearing.
             "lead": next(
-                (b for b in bullets if hearing and "hearing" in b.lower()),
+                (b for b in bullets if b is about),
                 bullets[0] if bullets else None,
             ),
             "names_town": town in body,
