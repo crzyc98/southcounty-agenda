@@ -1,0 +1,53 @@
+South County Agenda · Sunday Digest · {{ edition.label }}
+Washington County, Rhode Island
+Covers: {{ edition.towns|listing }}
+Web edition: {{ edition.url }}
+
+Unofficial community digest. Previews and recaps are written by AI from posted records and may contain errors. Check the linked record before acting.
+{% if edition.decisions %}
+
+UPCOMING DECISIONS
+------------------
+{% for item in edition.decisions %}
+- {{ item.body }} ({{ item.town }} · {{ item.when }})
+{% if item.summary %}  {{ item.summary }}
+{% endif %}  Page: {{ item.url }}
+{% if item.agenda_url %}  Agenda: {{ item.agenda_url }}
+{% endif %}{% endfor %}{% endif %}{% if edition.deadlines %}
+
+OPEN DEADLINES
+--------------
+{% for item in edition.deadlines %}
+- {{ item.title }} ({{ item.town }} · {{ item.kind }} · Due {{ item.deadline }})
+  Link: {{ item.url }}
+{% endfor %}{% endif %}{% if edition.outcomes %}
+
+VERIFIED OUTCOMES
+-----------------
+{% for item in edition.outcomes %}
+- [{{ item.action }}] {{ item.body }} ({{ item.town }} · {{ item.date }})
+  {{ item.summary }}
+{% if item.proposed_amount %}  Proposed cost: {{ item.proposed_amount }}
+{% endif %}{% if item.approved_amount %}  Approved spending: {{ item.approved_amount }}
+{% endif %}{% if item.vote %}  Vote from minutes: {{ item.vote }}
+{% endif %}  Page: {{ item.url }}
+  Minutes: {{ item.minutes_url }}
+{% endfor %}{% endif %}{% if edition.events %}
+
+COMMUNITY EVENTS
+----------------
+{% for item in edition.events %}
+- {{ item.title }} ({{ item.town }} · {{ item.category }} · {{ item.when }})
+  {{ item.organizer }}{% if item.location %} · {{ item.location }}{% endif %}
+  Link: {{ item.url }}
+{% endfor %}{% endif %}{% if edition.news %}
+
+LOCAL NEWS HEADLINES
+--------------------
+{% for item in edition.news %}
+- {{ item.headline }} ({{ item.source }}{% if item.town %} · {{ item.town }}{% endif %} · {{ item.date }})
+  Link: {{ item.url }}
+{% endfor %}{% endif %}
+
+Archive: {{ edition.archive_url }}
+Site: {{ edition.base_url }}
