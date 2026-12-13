@@ -1,0 +1,13 @@
+{% if meetings %}
+<ul class="list">
+{% for m in meetings %}
+<li style="--c:{{ m.color }}">
+<span class="tag">{{ m.town }}</span>
+<h3><a href="{{ root }}{{ m.path }}index.html">{{ m.body }}</a></h3>
+<p class="when">{{ m.when }}</p>
+{% if m.preview %}<p>{{ m.preview.overview[0] }}</p><p class="note">{{ m.preview.label }}</p>
+{% else %}<p class="note">No preview for this meeting. Read the agenda for details.</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}<p class="none">Nothing listed.</p>{% endif %}

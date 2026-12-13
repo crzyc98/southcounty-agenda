@@ -1,0 +1,31 @@
+{% extends 'council/base.html' %}
+{% block title %}How this works{% endblock %}
+{% block header %}<h1>How this works</h1>
+<p class="lede">What this site is, how the previews are made, and what it does not do.</p>{% endblock %}
+{% block main %}
+<section class="prose">
+<h2>What this is</h2>
+<p>South County Agenda is an unofficial, independent community project. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. It previews town council meetings in {{ town_links|map('first')|join(', ') }} so residents can see what is coming up without reading every agenda.</p>
+</section>
+<section class="prose">
+<h2>How previews are made</h2>
+<p>Twice a day the site checks each town’s own agenda page for new or changed council agendas and matches each one to the state’s open meetings notice. Every page links to both.</p>
+<p>An AI model drafts a preview from the agenda text and nothing else. Automated checks then reject any draft that uses a figure or name not in the agenda, reports an outcome, quotes anyone, or is too long. A second, different AI model reviews what remains against the agenda. A preview that fails is rewritten or dropped, and the page shows the agenda items as the town wrote them.</p>
+<p>No person reads each preview before it appears. Every preview is labeled as AI-generated, with the date it was written and the version of the agenda it came from. If a town changes an agenda, the old preview is removed and a new one is written from the new version.</p>
+</section>
+<section class="prose">
+<h2>What this site does not do</h2>
+<ul>
+<li>It does not report votes or outcomes. A preview says what is scheduled. A proposal can change before a vote.</li>
+<li>It does not quote anyone.</li>
+<li>It does not name private residents, including applicants, appointees and people who comment. Officials and staff are named only in their public roles.</li>
+<li>It does not summarize personnel matters, litigation, closed sessions or items involving minors. Those appear by agenda title only.</li>
+<li>It does not cover candidates or campaigns.</li>
+<li>It does not replace the agenda. Previews leave things out and can be wrong.</li>
+</ul>
+</section>
+<section class="prose" style="border:0">
+<h2>Corrections</h2>
+<p>Reported errors are fixed within 48 hours, and each correction is noted on the page it affects.{% if corrections_email %} Write to <a href="mailto:{{ corrections_email }}">{{ corrections_email }}</a>.{% endif %}</p>
+</section>
+{% endblock %}

@@ -2,6 +2,9 @@
 content:
   preview: true
   recap: false
+# Public address for reader corrections. The Spot a mistake link stays hidden
+# until this is set.
+corrections_email: null
 # Topic tags a preview may carry. Anything else is rejected.
 tags:
   - appointments

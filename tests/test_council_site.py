@@ -1,0 +1,99 @@
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+import yaml
+from bs4 import BeautifulSoup
+
+from sca.build.council import build
+
+SETTINGS = yaml.safe_load(Path("config/pilot.yaml").read_text())
+URL = "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm"
+ITEMS = ["1. CALL TO ORDER", "2. Condolence – A Private Resident", "3. Tax rolls"]
+PREVIEW = {
+    "overview": ["The council will consider a change to the tax rolls."],
+    "evidence": ["Tax rolls"],
+    "items": [
+        {"line": ITEMS[0], "evidence": ITEMS[0], "kind": "title_only"},
+        {"line": "Withheld pending review.", "evidence": "", "kind": "withheld"},
+        {"line": "A change to the tax rolls.", "evidence": "x", "kind": "summary"},
+    ],
+    "terms": {"tax rolls": "The list of taxable property."},
+    "tags": ["taxes"],
+    "generated_on": "2026-12-12",
+    "label": "AI-generated preview. May contain errors.",
+}
+
+
+def site(tmp_path, status, **settings):
+    doc = {
+        "town": "Westerly",
+        "body": "Westerly Town Council",
+        "date": "2026-12-14",
+        "time": "18:00",
+        "url": URL,
+        "sha256": "abcdef0123456789",
+        "versions": [{"sha256": "abcdef0123456789", "seen": "2026-12-12T19:08:20"}],
+        "state": {
+            "source": "https://opengov.sos.ri.gov/x?MeetingID=1",
+            "time": "18:00",
+        },
+        "status": status,
+        "preview": PREVIEW,
+    }
+    root = tmp_path / "pilot"
+    (root / "text").mkdir(parents=True)
+    (root / "state.json").write_text(json.dumps({"documents": {URL: doc}}))
+    (root / "text/abcdef0123456789.json").write_text(json.dumps({"items": ITEMS}))
+    (root / "corrections.json").write_text(
+        json.dumps([{"url": URL, "date": "2026-12-15", "note": "Fixed a figure."}])
+    )
+    out = tmp_path / "out"
+    build(root, out, date(2026, 12, 13), {**SETTINGS, **settings})
+    return out
+
+
+def read(path):
+    return BeautifulSoup(path.read_text(), "html.parser")
+
+
+def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
+    out = site(tmp_path, "reviewed", corrections_email="fix@example.org")
+    page = read(out / "westerly/2026-12-14-1800/index.html")
+    label = page.select_one(".ai .label").text
+    assert "AI-generated preview. May contain errors." in label
+    assert "Saturday, December 12, 2026" in label and "abcdef012345" in label
+    assert page.select_one(".links a")["href"] == URL
+    assert "Monday, December 14, 2026 · 6:00 PM" in page.text
+    kinds = [li.select_one(".kind").text for li in page.select(".items li")]
+    assert kinds == ["Agenda wording", "Not summarized", "AI-generated summary"]
+    assert page.select_one(".items details").text.endswith("3. Tax rolls")
+    assert "Private Resident" not in page.text  # withheld titles are never printed
+    assert "Fixed a figure." in page.text
+    assert page.select_one('a[href^="mailto:fix@example.org"]')
+    home = read(out / "index.html")
+    assert "change to the tax rolls" in home.select_one(".list").text
+    assert len(read(out / "westerly/index.html").select(".list li")) == 1
+    assert "Nothing listed" in read(out / "charlestown/index.html").text
+
+
+def test_unreviewed_meetings_show_agenda_wording_only(tmp_path):
+    out = site(tmp_path, "awaiting_manual_review")
+    page = read(out / "westerly/2026-12-14-1800/index.html")
+    assert not page.select(".ai") and "tax rolls." not in page.text
+    assert [li.select_one(".kind").text for li in page.select(".items li")] == [
+        "Agenda wording"
+    ] * 3
+    assert not page.select('a[href^="mailto:"]')  # hidden until an address is set
+
+
+def test_no_project_traces_or_official_claims(tmp_path):
+    out = site(tmp_path, "reviewed")
+    for path in out.rglob("*.html"):
+        text = path.read_text()
+        assert not re.search(
+            r"github|crzyc|pages\.dev|author|generator", text, re.IGNORECASE
+        )
+        assert not re.search(r"\bofficial\b", read(path).text, re.IGNORECASE)
+        assert "Unofficial" in read(path).footer.text
