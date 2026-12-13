@@ -34,7 +34,7 @@
 {% for town in town_names %}<button type="button" aria-pressed="false" data-town="{{ town }}">{{ town }} <span class="n">{{ counts[town] }}</span></button>{% endfor %}
 </div>
 <nav class="dayjump" aria-label="Jump to a day">
-{% for d in days %}<a href="#day-{{ d.offset }}"><b>{{ d.short }}</b> <b>{{ d.num }}</b> <span class="n">{{ meetings|selectattr('day','equalto',d.offset)|list|length }}</span><span class="vh"> meetings</span></a>{% endfor %}
+{% for d in days %}<a href="#day-{{ d.offset }}"><b>{{ d.short }}</b> <b>{{ d.num }}</b> {% set n = meetings|selectattr('day','equalto',d.offset)|list|length %}<span class="n">{{ n }}</span><span class="vh"> meeting{{ '' if n == 1 else 's' }}</span></a>{% endfor %}
 </nav>
 </div>
 <div class="layout">
@@ -87,7 +87,7 @@
 </div>
 <div>
 <h3>Past weeks</h3>
-<ul class="archive">{% for issue in weeks %}<li><a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a></li>{% endfor %}</ul>
+<ul class="archive" role="list">{% for issue in weeks %}<li><a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a></li>{% endfor %}</ul>
 </div>
 </section>
 </main>
@@ -103,6 +103,7 @@ const show = town => {
     const n = group.querySelectorAll('.row:not([hidden])').length;
     group.querySelector('.n').textContent = plural(n, 'meeting');
     jumps[i].querySelector('.n').textContent = n;
+    jumps[i].querySelector('.vh').textContent = n === 1 ? ' meeting' : ' meetings';
     group.hidden = jumps[i].hidden = town !== '' && !n;
   });
   const quiet = document.querySelector('.quiet');
@@ -134,7 +135,8 @@ try {
   const today = new Date().toLocaleDateString('en-CA', {timeZone: 'America/New_York'});
   for (const group of groups) if (group.dataset.date === today) group.querySelector('.today').hidden = false;
 } catch {}
-for (const link of document.querySelectorAll('.picks a')) link.addEventListener('click', () => setTimeout(open));
+for (const link of document.querySelectorAll('.picks a')) link.addEventListener('click', event => event.metaKey || event.ctrlKey || event.shiftKey || setTimeout(open));
+chips.addEventListener('focusin', event => event.target.scrollIntoView({block: 'nearest', inline: 'center'}));
 addEventListener('hashchange', open);
 open();
 </script>
