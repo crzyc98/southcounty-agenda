@@ -174,3 +174,22 @@ def test_failed_review_withholds_the_preview_and_requeues(world):
     assert entry["rejections"] == ["Review: rule 5: names a resident"]
     saved = json.loads((world["root"] / "reviews.json").read_text())[0]
     assert saved["preview"]["source_version"] == version  # evidence is kept
+
+
+def test_reader_report_withdraws_a_published_preview(world):
+    world["run"]()
+    version = write_draft(world)
+    world["run"](offline=True)
+    daily.review(world["root"], version[:12], None, [], NOW, "reviewer")
+    with pytest.raises(ValueError):  # a correction must name what was wrong
+        daily.review(world["root"], version[:12], None, [], NOW, "r", "Fixed.")
+    result = daily.review(
+        world["root"], version[:12], None, ["rule 1: wrong figure"], NOW, "r", "Fixed."
+    )
+    assert result["streak"] == 0
+    world["run"](offline=True)
+    doc = world["doc"]()
+    assert "preview" not in doc and doc["status"] == "awaiting_draft"
+    assert json.loads((world["root"] / "corrections.json").read_text()) == [
+        {"url": URL, "date": "2026-12-12", "note": "Fixed."}
+    ]

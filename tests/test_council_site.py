@@ -26,7 +26,7 @@ PREVIEW = {
 }
 
 
-def site(tmp_path, status, **settings):
+def site(tmp_path, status, digest=False):
     doc = {
         "town": "Westerly",
         "body": "Westerly Town Council",
@@ -50,7 +50,7 @@ def site(tmp_path, status, **settings):
         json.dumps([{"url": URL, "date": "2026-12-15", "note": "Fixed a figure."}])
     )
     out = tmp_path / "out"
-    build(root, out, date(2026, 12, 13), {**SETTINGS, **settings})
+    build(root, out, date(2026, 12, 13), SETTINGS, digest)
     return out
 
 
@@ -59,7 +59,7 @@ def read(path):
 
 
 def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
-    out = site(tmp_path, "reviewed", corrections_email="fix@example.org")
+    out = site(tmp_path, "reviewed", digest=True)
     page = read(out / "westerly/2026-12-14-1800/index.html")
     label = page.select_one(".ai .label").text
     assert "AI-generated preview. May contain errors." in label
@@ -71,7 +71,9 @@ def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
     assert page.select_one(".items details").text.endswith("3. Tax rolls")
     assert "Private Resident" not in page.text  # withheld titles are never printed
     assert "Fixed a figure." in page.text
-    assert page.select_one('a[href^="mailto:fix@example.org"]')
+    assert (
+        page.select_one("#report")["data-page"] == "/council/westerly/2026-12-14-1800/"
+    )
     home = read(out / "index.html")
     assert "change to the tax rolls" in home.select_one(".list").text
     assert len(read(out / "westerly/index.html").select(".list li")) == 1
@@ -85,7 +87,7 @@ def test_unreviewed_meetings_show_agenda_wording_only(tmp_path):
     assert [li.select_one(".kind").text for li in page.select(".items li")] == [
         "Agenda wording"
     ] * 3
-    assert not page.select('a[href^="mailto:"]')  # hidden until an address is set
+    assert not page.select("#report")  # the form needs the published site
 
 
 def test_no_project_traces_or_official_claims(tmp_path):

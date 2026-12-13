@@ -61,7 +61,6 @@ def meeting(doc, root):
         "retrieved": long_date(doc["versions"][-1]["seen"])
         if doc.get("versions")
         else None,
-        "subject": f"Correction: {doc['body']}, {doc['date']}",
     }
 
 
@@ -92,7 +91,6 @@ def build(
     )
     env.globals.update(
         town_links=[(town, slug(town)) for town in settings["towns"]],
-        corrections_email=settings.get("corrections_email"),
         digest=digest,  # link back to the weekly digest when published beside it
     )
 
