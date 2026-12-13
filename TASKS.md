@@ -28,18 +28,30 @@ Owner decision, December 12, 2026: the pilot is public. Keep the repository priv
 - [x] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, this repository).
 - [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
 
+## 2a. Weekly list improvements
+Owner decision, December 13, 2026: these use data the weekly site already holds and do not wait for the Phase 1 gate. The [content roadmap](docs/content-roadmap.md) gives the publication rule for each. No links to other local sites.
+- [ ] Shorter board names, joint sessions grouped into one row with both filings kept, and topic labels from saved flags.
+- [ ] Add-to-calendar file per meeting.
+- [ ] A page and an RSS feed per town.
+- [ ] Town and county calendar subscriptions.
+- [ ] Archive search from a static index built at publish time.
+
 ## 3. Expanded pilot
-- [ ] Add school, planning and zoning coverage. Add minutes-first recaps, verified caption fallback, notices and data-only vote extraction.
+- [ ] Add school, planning and zoning coverage.
+- [ ] Add "How to weigh in" from the linked notice, then dated notices.
+- [ ] Recap gate, owner decision, December 13, 2026: each minutes format passes automated tests for discussion, deferral and approval, and an independent model checks every action, amount and vote against the cited passage. Links only on disagreement.
+- [ ] After the recap gate: minutes-first recaps, verified caption fallback and data-only vote extraction.
 - [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours.
 
 ## 4. Digest and events
-- [ ] Select a newsletter service, connect signup, send Sunday digest, add calendar filters and town and county feeds. Decide on headline-only news links.
+- [ ] Add the events list with date, town and category filters. Then select a newsletter service (one-time setup), connect signup and send the Sunday digest. Decide on headline-only news links.
 - [ ] Gate: four consecutive weekly sends without manual edits.
 
 ## 5. County rollout
 - [ ] Upgrade remaining six towns once stable. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and owner time under one hour/week.
 
 ## 6. Later features
-- [ ] Prioritize search, alerts, member votes, topic pages, event submissions and board follows based on reader demand.
+- [ ] Prioritize topic pages, development and budget tracking and member votes based on reader demand. Try beach passes and parking in one town with structured seasonal data and automatic expiry.
+- Excluded by the no-upkeep rule: accounts, personal alerts, chatbots, sentiment scores, comment sections and moderated submissions.
 
 Open decisions include the corrections address, owner attribution, domain, legal review and long-term site generator. Keep Python/Jinja and Cloudflare until a change is justified.
