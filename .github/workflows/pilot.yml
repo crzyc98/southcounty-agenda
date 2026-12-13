@@ -1,0 +1,71 @@
+name: Council pipeline
+on:
+  schedule:
+    - cron: '13 7,12 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+
+concurrency:
+  group: council-pipeline
+  cancel-in-progress: false
+permissions: {}
+
+jobs:
+  pipeline:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      alerts: ${{ steps.run.outputs.alerts }}
+      alert_text: ${{ steps.run.outputs.alert_text }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install OCR for scanned agendas
+        run: sudo apt-get install -y --no-install-recommends tesseract-ocr
+      - run: uv sync --locked --python 3.12
+      # Raw downloads stay out of git. The cache lets later runs revalidate
+      # with conditional requests instead of downloading again.
+      - uses: actions/cache@v4
+        with:
+          path: pilot/raw
+          key: pilot-raw-${{ github.run_id }}
+          restore-keys: pilot-raw-
+      - name: Discover, extract and screen
+        id: run
+        run: uv run python -m sca.daily run
+      - name: Commit pipeline state
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text
+          if ! git diff --cached --quiet; then
+            git commit -m "Update council pipeline state"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+  alert:
+    needs: pipeline
+    if: >-
+      always() && github.ref == 'refs/heads/main' &&
+      (needs.pipeline.result != 'success' || needs.pipeline.outputs.alerts != '0')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open one private issue per day for failures or silent towns
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.pipeline.result }}
+          ALERTS: ${{ needs.pipeline.outputs.alert_text }}
+        run: |
+          title="Council pipeline needs attention ($(TZ=America/New_York date +%F))"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" \
+              --body "Run result $RESULT. ${ALERTS:-No alert text. The run failed before reporting.} See the [run]($url) and pilot/status.json."
+          fi

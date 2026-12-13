@@ -1,0 +1,176 @@
+import json
+from datetime import datetime, timedelta
+from hashlib import sha256
+from zoneinfo import ZoneInfo
+
+import pytest
+from test_editorial import DRAFT, ITEMS, SETTINGS, TEXT
+
+from sca import daily
+
+URL = "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm"
+NOW = datetime(2026, 12, 12, 7, 13, tzinfo=ZoneInfo("America/New_York"))
+TOWNS = {town: {"platform": "ClerkBase"} for town in SETTINGS["towns"]}
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    """One Westerly agenda at a fake town index, with a matching state filing."""
+    world = {"bytes": b"agenda v1", "extracted": 0, "broken": set(), "rows": None}
+
+    def discover(town, config, get, start, end):
+        if town in world["broken"]:
+            raise ValueError("index moved")
+        if town != "Westerly":
+            return []
+        if world["rows"] is not None:
+            return world["rows"]
+        return [{"date": "2026-12-14", "time": "18:00", "url": URL}]
+
+    def extract(data, row):
+        world["extracted"] += 1
+        assert row == {"date": "2026-12-14", "time": "18:00"}
+        return {"text": TEXT, "items": ITEMS, "method": "clerk_html"}
+
+    monkeypatch.setattr(daily, "discover", discover)
+    monkeypatch.setattr(daily, "extract", extract)
+    monkeypatch.setattr(
+        daily,
+        "state_filings",
+        lambda *_: {("Westerly", "2026-12-14"): [("18:00", "https://state/1097106")]},
+    )
+    world["run"] = lambda now=NOW, settings=SETTINGS, offline=False: daily.run(
+        settings, TOWNS, lambda url: world["bytes"], now, tmp_path, offline
+    )
+    world["doc"] = lambda: json.loads((tmp_path / "state.json").read_text())[
+        "documents"
+    ][URL]
+    world["root"] = tmp_path
+    return world
+
+
+def write_draft(world, **changes):
+    version = sha256(world["bytes"]).hexdigest()
+    path = world["root"] / "drafts" / f"{version}.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({**DRAFT, "sha256": version, **changes}))
+    return version
+
+
+def test_new_document_is_queued_then_screened_and_reused(world):
+    status = world["run"]()
+    assert status["towns"]["Westerly"] == {
+        "ok": True,
+        "documents": 1,
+        "new": 1,
+        "revised": 0,
+        "last_new": "2026-12-12",
+    }
+    assert status["alerts"] == [] and status["counts"]["awaiting_draft"] == 1
+    (entry,) = json.loads((world["root"] / "queue.json").read_text())
+    assert entry["sha256"] == sha256(b"agenda v1").hexdigest()
+    assert "Michael T. Niemeyer" in entry["names"] and "taxes" in entry["tags"]
+
+    version = write_draft(world)
+    world["run"](offline=True)
+    doc = world["doc"]()
+    assert doc["status"] == "awaiting_manual_review"
+    assert doc["preview"]["source_version"] == version
+    assert doc["state"] == {"source": "https://state/1097106", "time": "18:00"}
+    assert json.loads((world["root"] / "queue.json").read_text()) == []
+    assert version[:12] in (world["root"] / "REVIEW.md").read_text()
+
+    status = world["run"](NOW + timedelta(hours=5))
+    assert world["extracted"] == 1  # unchanged hash: nothing extracted again
+    assert status["towns"]["Westerly"]["new"] == 0
+    assert world["doc"]()["preview"] == doc["preview"]
+
+
+def test_revised_document_drops_the_old_preview(world):
+    world["run"]()
+    write_draft(world)
+    world["run"](offline=True)
+    world["bytes"] = b"agenda v2"
+    status = world["run"](NOW + timedelta(hours=5))
+    doc = world["doc"]()
+    assert status["towns"]["Westerly"]["revised"] == 1
+    assert doc["revised"] and len(doc["versions"]) == 2
+    assert "preview" not in doc and doc["status"] == "awaiting_draft"
+
+
+def test_rejected_drafts_retry_then_fall_back_to_source_only(world):
+    world["run"]()
+    for attempt in range(daily.ATTEMPTS):
+        write_draft(world, tags=["taxes"], overview=[f"Approved {attempt}."] * 2)
+        world["run"](offline=True)
+        world["run"](offline=True)  # the same bad draft is not counted twice
+        doc = world["doc"]()
+        assert "preview" not in doc and len(doc["rejected"]) == attempt + 1
+    assert doc["status"] == "source_only" and "rejected 3 times" in doc["reason"]
+    (queue,) = [json.loads((world["root"] / "queue.json").read_text())]
+    assert queue == []
+
+
+def test_switches_and_source_problems_publish_nothing(world, monkeypatch):
+    world["run"]()
+    write_draft(world)
+    off = {**SETTINGS, "content": {"preview": False}}
+    world["run"](settings=off, offline=True)
+    assert world["doc"]()["reason"] == "Summaries disabled"
+    assert "preview" not in world["doc"]()
+
+    monkeypatch.setattr(daily, "state_filings", lambda *_: {})
+    status = world["run"](NOW + timedelta(hours=5))
+    assert world["doc"]()["status"] == "source_only"
+    assert status["warnings"] == [
+        "Westerly Town Council 2026-12-14: No single matching state filing"
+    ]
+
+
+def test_failed_source_and_silence_raise_alerts(world):
+    world["run"]()
+    world["broken"] = {"Charlestown"}
+    world["rows"] = []
+    status = world["run"](NOW + timedelta(days=daily.SILENT))
+    assert not status["towns"]["Charlestown"]["ok"]
+    assert status["alerts"] == [
+        "Charlestown discovery failed: index moved",
+        "North Kingstown: no new council documents for 14 days",
+        "Westerly: no new council documents for 14 days",
+    ]
+
+
+def test_manual_review_and_gate(world):
+    world["run"]()
+    version = write_draft(world)
+    world["run"](offline=True)
+    with pytest.raises(ValueError):
+        daily.review(world["root"], "nomatch", 4, [], NOW)
+    assert daily.review(world["root"], version[:12], 4, [], NOW)["streak"] == 1
+    status = world["run"](offline=True)
+    assert world["doc"]()["status"] == "reviewed"
+    assert status["metrics"]["mean_review_minutes"] == 4
+    assert status["gate"] == {"streak": 1, "needed": 20, "passed": False}
+
+    entry = json.loads((world["root"] / "reviews.json").read_text())[0]
+    clean = {**entry, "violations": []}
+    other = [{**clean, "url": f"u{n}", "sha256": f"s{n}"} for n in range(19)]
+    # Repeats of one agenda earn nothing. A violation resets the streak.
+    assert daily.gate([clean, clean, {**clean, "url": "moved"}])["streak"] == 1
+    assert daily.gate([clean, *other])["passed"]
+    failed = {**clean, "url": "bad", "sha256": "bad", "violations": ["rule 2"]}
+    assert daily.gate([clean, *other, failed])["streak"] == 0
+
+
+def test_failed_review_withholds_the_preview_and_requeues(world):
+    world["run"]()
+    version = write_draft(world)
+    world["run"](offline=True)
+    daily.review(world["root"], version[:12], 6, ["rule 5: names a resident"], NOW)
+    world["run"](offline=True)
+    doc = world["doc"]()
+    assert "preview" not in doc and doc["status"] == "awaiting_draft"
+    (entry,) = json.loads((world["root"] / "queue.json").read_text())
+    assert entry["rejections"] == ["Manual review: rule 5: names a resident"]
+    saved = json.loads((world["root"] / "reviews.json").read_text())[0]
+    assert saved["preview"]["source_version"] == version  # evidence is kept
