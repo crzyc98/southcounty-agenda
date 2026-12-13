@@ -12,7 +12,7 @@ North Kingstown comes first, Narragansett second and South Kingstown third. Deep
 
 ## The weekly list
 
-**The phase 1 council gate stands at [0 of 20](../pilot/status.json) as of December 13, 2026.** Deeper pages and later phases wait for 20 consecutive agendas with zero violations on review by a different AI model. Only first reviews of distinct agendas count. A violation resets the streak. The weekly list continues independently.
+**The phase 1 council gate stands at [0 of 20](../pilot/status.json) as of December 13, 2026.** Phases 2–4 can be developed, tested and merged into `main` now. Use private builds and simulated delivery. Publish council pages only after 20 consecutive agendas with zero violations on review by a different AI model. Only first reviews of distinct agendas count. A violation resets the streak. The weekly list continues independently.
 
 Everything in this table went live on December 13, 2026. The rules still govern it.
 
@@ -37,13 +37,13 @@ Keep “Report a mistake” private. The [automated correction process](feedback
 
 ## Expand in the three priority towns
 
-In phase 3, extend reviewed pages to school committees, planning boards and zoning boards in North Kingstown, Narragansett and South Kingstown, in that order. Apply the same fallback to each [town source](sources.md). Then add the following in order.
+After council publication, extend reviewed coverage to school committees, planning boards and zoning boards in North Kingstown, Narragansett and South Kingstown, in that order. Apply the same fallback to each [town source](sources.md). Then add the following in order.
 
 1. **How to weigh in.** Beside each item, give only the channel, registration steps and deadline in the linked notice. General comment or a livestream alone cannot establish a right to speak on that item. Remove expired instructions. If unclear, link to the notice alone.
 2. **Dated notices.** For hearings, bids and road closures, require issuer, area, dates and town link. Remove expired notices. If a check fails, show only the last successful check and link.
 3. **What happened.** Recaps have their own gate. Each minutes format must pass automated tests for discussion, deferral and approval. A different AI model checks every action, amount and vote against the cited passage. On disagreement or a format change, publish links only until checks pass again. Then add a separate recap below the original preview. Show “Minutes not yet posted” only after checking the correct board and session. If the check fails, link to the minutes index. Verified captions may support discussion only. Cite the minutes for each action and distinguish proposed costs from approved spending. Extract tallies and individual votes directly from minutes, never from AI prose.
 
-**Phase 4 waits for four live weeks with no uncorrected errors.** Log corrections within 48 hours.
+**Public events and Sunday delivery wait for four live weeks with no uncorrected errors.** Log corrections within 48 hours.
 
 ## Send the Sunday digest
 

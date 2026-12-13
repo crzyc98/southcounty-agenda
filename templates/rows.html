@@ -1,4 +1,7 @@
 {% macro count(n, word) %}{{ n }} {{ word }}{{ '' if n == 1 else 's' }}{% endmacro %}
+{% macro council_links(m, root) -%}
+{% for path in m.council_pages %} <a class="council" href="{{ root }}council/{{ path }}">Council meeting details</a>{% endfor %}
+{%- endmacro %}
 {% macro row(m, root) %}
 {% if m.bullets %}
 <details class="row{{ ' hot' if m.hot }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}"{% if m.hearing %} data-hearing{% endif %}>
@@ -7,13 +10,13 @@
 {% for other in m.also %}<span id="meeting-{{ other.id }}"></span>{% endfor %}
 {% if m.rest %}<ul>{% for bullet in m.rest %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
 {% if m.location %}<p class="where">{{ m.location }}</p>{% endif %}
-<p class="acts"><a class="btn src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% for other in m.also %}<a class="btn" href="{{ other.url }}">{{ other.body }}: {{ other.link|lower }} <span aria-hidden="true">↗</span></a>{% endfor %}{% if m.ics %}<a href="{{ root }}cal/{{ m.id }}.ics">Add to calendar</a>{% endif %}</p>
+<p class="acts"><a class="btn src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% for other in m.also %}<a class="btn" href="{{ other.url }}">{{ other.body }}: {{ other.link|lower }} <span aria-hidden="true">↗</span></a>{% endfor %}{{ council_links(m, root) }}{% if m.ics %}<a href="{{ root }}cal/{{ m.id }}.ics">Add to calendar</a>{% endif %}</p>
 <p class="fine">AI preview of the posted agenda. May contain errors.{% if m.ics %} A saved calendar entry will not update if the meeting changes.{% endif %}</p>
 </div>
 </details>
 {% else %}
 <div class="row bare{{ ' off' if m.cancelled }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
-<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who"{% if m.full != m.body %} title="{{ m.full }}"{% endif %}>{{ m.body }}</span><span class="gist">{% if m.cancelled %}<b class="badge">Canceled</b> <i>The state notice marks this meeting canceled.</i>{% else %}<i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i>{% endif %} <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
+<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who"{% if m.full != m.body %} title="{{ m.full }}"{% endif %}>{{ m.body }}</span><span class="gist">{% if m.cancelled %}<b class="badge">Canceled</b> <i>The state notice marks this meeting canceled.</i>{% else %}<i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i>{% endif %} <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{{ council_links(m, root) }}{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
 </div>
 {% endif %}
 {% endmacro %}

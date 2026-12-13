@@ -69,7 +69,7 @@ The audit of each town's agenda platform and video host is in the [source invent
 
 ## Features
 
-The [content roadmap](docs/content-roadmap.md) explains when to add previews, participation instructions, recaps, seasonal notices and events. The MVP below spans several releases. Follow the [current implementation gates](TASKS.md) where owner decisions supersede the original milestones.
+The [content roadmap](docs/content-roadmap.md) explains when to add previews, participation instructions, recaps, seasonal notices and events. The MVP below spans several releases. Follow the [current release gates](TASKS.md) where owner decisions supersede the original milestones.
 
 Owner decision, December 13, 2026: North Kingstown, Narragansett and South Kingstown, in that order, are the priority towns and get deeper coverage first. The other six towns keep the weekly list with lighter coverage.
 
@@ -173,9 +173,11 @@ Hosting and the scheduler are free at this scale. The recurring costs are the do
 
 ## Milestones
 
-Each phase ends at a gate. The next phase does not start until the gate is met.
+Development, testing and merges to `main` may proceed for phases 2–4 while the council pipeline collects evidence. Use private builds, historical filings and simulated email delivery. These tests never count toward live gates.
 
-| Phase | Work | Gate |
+Release council pages only after 20 consecutive clean independent first reviews. Expanded board coverage follows council publication. Recaps also require verification for each minutes format. Release events and the Sunday digest after four live weeks of expanded coverage without uncorrected errors. Keep county rollout for later, after four consecutive automated weekly sends.
+
+| Phase | Work | Release criterion for the next phase |
 | --- | --- | --- |
 | 0. Source audit | Inventory agenda portals, minutes, video hosts, and calendar feeds for all nine towns. Pick the three pilot towns. | Source list complete; pilot towns chosen. |
 | 1. Pipeline | Discover, fetch, hash, extract, summarize, and validate for town council agendas in the pilot towns. Output JSON only. | 20 consecutive agendas with zero rule violations on independent automated review. Open, 0 of 20 on December 13, 2026. |

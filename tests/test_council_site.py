@@ -105,3 +105,60 @@ def test_no_project_traces_or_official_claims(tmp_path):
         )
         assert not re.search(r"\bofficial\b", read(path).text, re.IGNORECASE)
         assert "Unofficial" in read(path).footer.text
+
+
+def test_council_venue_and_published_paths_follow_state_ids(tmp_path):
+    out = site(tmp_path, "reviewed")
+    root = tmp_path / "pilot"
+    state = root / "state.json"
+    docs = json.loads(state.read_text())["documents"]
+    docs["other"] = {
+        **docs[URL],
+        "url": "https://example.org/other.pdf",
+        "state": {
+            "source": "https://opengov.sos.ri.gov/x?MeetingID=2",
+            "time": "17:30",
+        },
+    }
+    state.write_text(json.dumps({"documents": docs}))
+    published = {"outdated": "stale/index.html"}
+    venues = {
+        "1": "Council <Hall>, 45 Broad Street, RI, 02891",
+        "2": "  ",
+        "3": "Wrong room",
+    }
+    build(
+        root,
+        out,
+        date(2026, 12, 13),
+        SETTINGS,
+        True,
+        venues=venues,
+        published=published,
+    )
+    assert published == {
+        "1": "westerly/2026-12-14-1800/index.html",
+        "2": "westerly/2026-12-14-1730/index.html",
+    }
+    first = read(out / published["1"]).select_one(".lede")
+    assert first.text.endswith("6:00 PM · Council <Hall>, 45 Broad Street")
+    assert not first.find("hall")
+    assert read(out / published["2"]).select_one(".lede").text.endswith("5:30 PM")
+    assert [p.text for p in read(out / "index.html").select(".when")] == [
+        "Monday, December 14, 2026 · 5:30 PM",
+        first.text,
+    ]
+
+    # An ambiguous state reference cannot supply a venue or a weekly link.
+    docs["other"]["state"]["source"] += "&MeetingID=1"
+    state.write_text(json.dumps({"documents": docs}))
+    build(root, out, venues=venues, published=published)
+    assert list(published) == ["1"]
+
+    # Two different filings cannot link to a single overwritten output path.
+    docs["other"]["state"].update(
+        source="https://example.org/?MeetingID=2", time="18:00"
+    )
+    state.write_text(json.dumps({"documents": docs}))
+    build(root, out, venues=venues, published=published)
+    assert published == {}
