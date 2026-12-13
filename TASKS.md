@@ -46,9 +46,10 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Shorten board names only when distinct. Keep full filing names available.
 - [x] Group joint sessions only when both agendas confirm the same session, time and place. Retain both IDs and links. Otherwise keep separate rows.
 - [x] Require agenda evidence for budget, proposed spending and possible vote labels. Reserve hearing badges for hearings at that meeting.
-- [x] Offer an ICS download only for confirmed local times. Include the notice link and known venue. Warn that saved copies do not update.
+- [x] Offer an ICS download only for confirmed local times. Include the notice link and known venue. Warn that saved copies do not update. Events run one hour and say the length is a placeholder, because notices give no end time.
 - [x] Build town pages with current and past weeks. Link to the state portal when no meetings are listed.
-- [x] Publish town RSS feeds and town and county calendar subscriptions. Update by filing ID and mark cancellations only from explicit notices.
+- [x] Publish town RSS feeds and town and county calendar subscriptions, keyed by filing ID. Meetings the state marks canceled are dropped at the next build.
+- [ ] Refresh the weekly list, feeds and calendars between Saturday builds, so a time change or cancellation reaches subscribers mid-week. Mark a meeting canceled, instead of dropping it, only on an explicit notice.
 - [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
 ## 3. Expanded pilot
@@ -67,7 +68,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [ ] Gate: four consecutive weekly sends without manual edits.
 
 ## 5. County rollout
-- [ ] Decide the lighter level of coverage for the six other towns, then roll it out once the three priority towns are stable. Keep weekly listings wherever deeper coverage fails. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and owner time under one hour/week.
+- [ ] Decide the lighter level of coverage for the six other towns, then roll it out once the three priority towns are stable. Keep weekly listings wherever deeper coverage fails. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and no owner time beyond one-time setup.
 
 ## 6. Later features
 Choose by reader demand, subject to the [editorial boundaries](docs/content-roadmap.md#editorial-boundaries).

@@ -2,7 +2,7 @@
 
 Help a resident answer three questions in order. **What’s coming up? Can I weigh in? What happened?**
 
-The [weekly page](https://southcounty-agenda.pages.dev/) covers all boards listed on Rhode Island’s Open Meetings portal across nine towns. The December 14–20, 2026 edition has 49 listings with times, venues where known and official links. Of those, 45 have one to four AI preview bullets. Readers can filter by town, jump to a day, scan hearing badges and AI picks under “Worth watching,” browse past weeks or follow county RSS.
+The [weekly page](https://southcounty-agenda.pages.dev/) covers all boards listed on Rhode Island’s Open Meetings portal across nine towns. The December 14–20, 2026 edition has 48 listings with times, venues where known and official links. Of those, 44 have one to four AI preview bullets. Readers can filter by town, jump to a day, scan hearing badges, topic labels and AI picks under “Worth watching,” open a town page, search past weeks, add a meeting to their calendar, or follow a town or the county by RSS or calendar subscription.
 
 Make it easy to compare meetings and comment deadlines across town lines. Link to the town and state records, not to other local sites.
 
@@ -10,24 +10,26 @@ Make it easy to compare meetings and comment deadlines across town lines. Link t
 
 North Kingstown comes first, Narragansett second and South Kingstown third. Deeper coverage goes to these three before anywhere else. The other six towns keep the weekly list, with a lighter level of coverage to be settled later. Charlestown and Westerly council previews keep running because their connectors already work.
 
-## Improve the weekly list now
+## The weekly list
 
-**The phase 1 council gate stands at [0 of 20](../pilot/status.json) as of December 12, 2026.** Deeper pages and later phases wait for 20 consecutive agendas with zero violations on review by a different AI model. Only first reviews of distinct agendas count. A violation resets the streak. The weekly list continues independently.
+**The phase 1 council gate stands at [0 of 20](../pilot/status.json) as of December 13, 2026.** Deeper pages and later phases wait for 20 consecutive agendas with zero violations on review by a different AI model. Only first reviews of distinct agendas count. A violation resets the streak. The weekly list continues independently.
 
-| Add from saved filings | Publication rule |
+Everything in this table went live on December 13, 2026. The rules still govern it.
+
+| Live on the weekly list | Publication rule |
 | --- | --- |
 | Shorter board names | Trim repetition only where the board remains distinct. Keep the full filing name available. |
 | Joint sessions | Group filings only when both agendas confirm a joint session at the same time and place, as in Westerly’s pre-budget meeting. Keep both IDs and links. Otherwise show separate rows. |
 | Topic labels | Use budget, money and vote flags to suggest “Budget,” “Proposed spending” or “Possible vote.” Require explicit agenda support. Keep “Public hearing” for a hearing at this meeting. Omit uncertain labels. |
-| Add to calendar | Offer an ICS file with confirmed local start, venue if known and notice link. Skip uncertain times. Warn that saved copies won’t update. |
+| Add to calendar | Offer an ICS file with confirmed local start, venue if known and notice link. Skip uncertain times. Notices give no end time, so events run one hour and say that the length is a placeholder. Warn that saved copies won’t update. |
 | Town pages | Give each town a page with its meetings for the week and its past weeks. A town with nothing listed says so and links to the portal. |
 | Town feeds | Add an RSS feed per town beside the county feed. Update entries by filing ID. |
-| Calendar subscriptions | Offer a town calendar and a county calendar to subscribe to. Update by filing ID. Mark a meeting canceled only on an explicit cancellation notice. |
+| Calendar subscriptions | Offer a town calendar and a county calendar to subscribe to. Update by filing ID. A meeting the state marks canceled is dropped at the next build. Still to do: refresh feeds and calendars between weekly builds, and mark a meeting canceled only on an explicit cancellation notice. |
 | Archive search | Index published text at build time with no server. Show the dates covered. Fall back to browsing past weeks if indexing fails. |
 
 ## Open the council pages after 20 clean reviews
 
-The Charlestown, North Kingstown and Westerly council pages are built but unpublished. Phase 2 publishes them automatically. Narragansett and South Kingstown council pages join as soon as their agenda connectors are built, ahead of any other new work. Add the venue from the notice beside the time. Link from the weekly row only when the state meeting ID matches a published page.
+The Charlestown, North Kingstown and Westerly council pages are built but unpublished. Phase 2 publishes them automatically. The Narragansett and South Kingstown connectors were built on December 13, 2026, so their council pages publish with the others. Narragansett still needs confirming on its first real agenda, expected in January. Add the venue from the notice beside the time. Link from the weekly row only when the state meeting ID matches a published page.
 
 Give an overview, one line per covered item and short definitions for terms like *variance*. Explain the method and omissions. Withdraw outdated previews immediately. Show the revised agenda alone pending [independent review](reviewing.md). After three failures, keep just the source.
 
