@@ -3,6 +3,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+import pytest
 import yaml
 from bs4 import BeautifulSoup
 
@@ -12,6 +13,7 @@ SETTINGS = yaml.safe_load(Path("config/pilot.yaml").read_text())
 URL = "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm"
 ITEMS = ["1. CALL TO ORDER", "2. Condolence – A Private Resident", "3. Tax rolls"]
 PREVIEW = {
+    "source_version": "abcdef0123456789",
     "overview": ["The council will consider a change to the tax rolls."],
     "evidence": ["Tax rolls"],
     "items": [
@@ -63,7 +65,7 @@ def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
     page = read(out / "westerly/2026-12-14-1800/index.html")
     label = page.select_one(".label").text
     assert label.startswith(
-        "AI preview · written Dec. 12 from the agenda retrieved Dec. 12"
+        "AI preview · written Dec. 12, 2026 from the agenda retrieved Dec. 12, 2026"
     )
     assert "abcdef01" in label and "may contain errors" in label
     assert len(page.select(".label")) == 1
@@ -82,6 +84,8 @@ def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
     )
     home = read(out / "index.html")
     assert "change to the tax rolls" in home.select_one(".list").text
+    assert home.select_one(".list .label").text == label
+    assert read(out / "westerly/index.html").select_one(".list .label").text == label
     assert len(read(out / "westerly/index.html").select(".list li")) == 1
     assert (
         "No council agenda is posted yet" in read(out / "charlestown/index.html").text
@@ -162,3 +166,55 @@ def test_council_venue_and_published_paths_follow_state_ids(tmp_path):
     state.write_text(json.dumps({"documents": docs}))
     build(root, out, venues=venues, published=published)
     assert published == {}
+
+
+@pytest.mark.parametrize(
+    "problem", ["version", "date", "missing", "alignment", "sensitive"]
+)
+def test_unverifiable_review_keeps_links_but_no_preview(tmp_path, problem):
+    out = site(tmp_path, "reviewed")
+    root = tmp_path / "pilot"
+    state = root / "state.json"
+    data = json.loads(state.read_text())
+    preview = data["documents"][URL]["preview"]
+    source = root / "text/abcdef0123456789.json"
+    if problem == "version":
+        preview["source_version"] = "superseded"
+    elif problem == "date":
+        del preview["generated_on"]
+    elif problem == "missing":
+        source.unlink()
+    elif problem == "alignment":
+        preview["items"].pop()
+    else:
+        source.write_text(
+            json.dumps({"items": [ITEMS[0], "Closed session on Tax rolls", ITEMS[2]]})
+        )
+    state.write_text(json.dumps(data))
+    build(root, out)
+    page = read(out / "westerly/2026-12-14-1800/index.html")
+    assert page.select_one(".btn.main")["href"] == URL
+    assert "State meeting notice" in page.text
+    assert not page.select(".ai, .items, .terms")
+    for path in out.rglob("*.html"):
+        assert "tax rolls" not in path.read_text().lower()
+
+
+def test_old_review_cannot_expose_sensitive_item_as_summary(tmp_path):
+    out = site(tmp_path, "reviewed")
+    root = tmp_path / "pilot"
+    source = root / "text/abcdef0123456789.json"
+    source.write_text(json.dumps({"items": ["Employee suspension", *ITEMS[1:]]}))
+    state = root / "state.json"
+    data = json.loads(state.read_text())
+    data["documents"][URL]["preview"]["items"][0] = {
+        "kind": "summary",
+        "line": "Private Resident faces a hearing.",
+        "evidence": "Employee suspension",
+    }
+    state.write_text(json.dumps(data))
+    build(root, out)
+    page = read(out / "westerly/2026-12-14-1800/index.html")
+    assert "2 other agenda items" in page.text
+    assert "Private Resident" not in str(page)
+    assert len(page.select(".items li")) == 1

@@ -178,3 +178,50 @@ def test_plain_dates_streets_and_agenda_speak():
     ):
         with pytest.raises(ValueError):
             last(bad)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Closed-session minutes",
+        "EXECUTIVE SESSIONS",
+        "Closed meeting on contract negotiations",
+        "Employee suspension",
+        "Employee performance evaluation",
+        "Student expulsion hearing",
+        "Pupil’s suspension",
+        "Disciplinary appeal",
+        "A hearing involving minors",
+        "Petition for a resident under 18",
+    ],
+)
+def test_sensitive_items_stay_out_of_summaries_and_overviews(title):
+    title += " — case update"
+    record = {**RECORD, "items": [*ITEMS[:2], title], "text": TEXT + "\n" + title}
+    with pytest.raises(ValueError, match="Sensitive items"):
+        validate_preview(
+            item(2, "The council will hear an update.", "case update"), record, SETTINGS
+        )
+    private = item(2, title, "case update")
+    assert (
+        validate_preview(private, record, SETTINGS)["items"][2]["kind"] == "title_only"
+    )
+    private["evidence"][0] = "case update"
+    with pytest.raises(ValueError, match="sensitive item"):
+        validate_preview(private, record, SETTINGS)
+    validate_preview(item(2, WITHHELD, ""), record, SETTINGS)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Minor subdivision application",
+        "Minor repairs to the library",
+        "Road closed for construction",
+        "Suspension of a liquor license",
+        "Executive director report",
+        "Modification of a school bus contract",
+    ],
+)
+def test_ordinary_business_does_not_trigger_sensitive_handling(title):
+    assert not SENSITIVE.search(title)
