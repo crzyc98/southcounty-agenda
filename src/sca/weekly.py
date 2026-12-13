@@ -110,9 +110,15 @@ def main():
         )
     public = Path(os.environ["PUBLISH_DIR"])
     councils = council_gate_passed()
-    build_site(data, public, os.environ["SITE_URL"], councils)
+    published = {}
     if councils:
-        council.build(output=public / "council", digest=True)
+        council.build(
+            output=public / "council",
+            digest=True,
+            venues=council.notice_venues(data),
+            published=published,
+        )
+    build_site(data, public, os.environ["SITE_URL"], councils, published=published)
     report = f"## Week of {folder.name}\n\n{len(problems)} source or review warnings\n"
     for problem in problems:
         report += "    " + " ".join(problem.split())[:400] + "\n"

@@ -6,7 +6,7 @@ Not affiliated with, endorsed by or run by any town, school district or the Stat
 
 ## Product direction
 
-Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site stays public and the repository private. The existing nine-town weekly service continues while the three-council pipeline is evaluated separately. Email is deferred to phase 4.
+Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site stays public and the repository private. The existing nine-town weekly service continues while the council pipeline is evaluated separately. Phases 2–4 can be built, tested and merged now. Council pages, expanded coverage and email each follow the release rules in TASKS.md.
 
 ## Existing weekly implementation
 
@@ -154,7 +154,7 @@ project name and the full public base URL respectively. Keep the repo private.
 
 Run `uv run python -m sca.daily audit` to recompute the streak from saved
 reviews without changing state. It exits unsuccessfully on disagreement
-with the saved gate. Weekly publication requires both records to agree.
+with the saved gate. Including council pages in the weekly build requires both records to agree.
 Only clean first reviews of live filings with distinct recorded drafting
 and reviewing model IDs earn credit. These IDs are supplied by the agents.
 A repeated state meeting ID, source URL or document hash earns no credit,
