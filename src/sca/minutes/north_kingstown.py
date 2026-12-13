@@ -23,6 +23,49 @@ NARRATIVE = re.compile(
     r"|gave\s+an\s+informational\s+report)\b",
     re.IGNORECASE,
 )
+MOTION_UNANIMOUS = re.compile(
+    r"Motion\s+by\s+Councilor\s+([A-Za-z.'’-]+),\s*seconded\s+by\s+Councilor\s+"
+    r"([A-Za-z.'’-]+)\s+and\s+unanimously\s+VOTED:",
+    re.IGNORECASE,
+)
+MOTION_SPLIT = re.compile(
+    r"Motion\s+by\s+Councilor\s+([A-Za-z.'’-]+),\s*seconded\s+by\s+Councilor\s+"
+    r"([A-Za-z.'’-]+)\s+and\s+was\s+VOTED:",
+    re.IGNORECASE,
+)
+TALLY = re.compile(r"\bVote:\s*(\d+-\d+)\b|\b(\d+-\d+)\s+vote\b", re.IGNORECASE)
+INDIVIDUAL = re.compile(
+    r"((?:President|Councilor)\s+[A-Za-z.'’-]+)\s+"
+    r"(recused\s+(?:himself|herself|themselves)\s+from\s+the\s+vote"
+    r"|voted\s+(?:no|nay|aye|yes|to\s+abstain)|abstained)\.",
+    re.IGNORECASE,
+)
+
+
+def extract_vote(text):
+    """Extract vote tally and individual notes directly from North Kingstown minutes."""
+    if not isinstance(text, str) or not text.strip():
+        return None
+    cleaned = PROCEDURAL_VOTE.sub("", text.strip())
+    tally = None
+    mover = None
+    seconder = None
+    if match := MOTION_UNANIMOUS.search(cleaned):
+        mover, seconder = match.group(1), match.group(2)
+        tally = "Unanimous"
+    elif match := MOTION_SPLIT.search(cleaned):
+        mover, seconder = match.group(1), match.group(2)
+    if match := TALLY.search(cleaned):
+        tally = match.group(1) or match.group(2)
+    individual = [f"{who}: {stance}" for who, stance in INDIVIDUAL.findall(cleaned)]
+    if not any((tally, mover, seconder, individual)):
+        return None
+    return {
+        "tally": tally,
+        "mover": mover,
+        "seconder": seconder,
+        "individual": individual,
+    }
 
 
 def classify(text):
