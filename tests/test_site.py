@@ -25,6 +25,16 @@ def test_saved_week(tmp_path):
     assert len(page.select(".row.hot")) == len(page.select(".picks li")) == 4
     assert len(page.select("details.row")) == 44
     assert len(page.select(".row.bare")) == 4
+    assert (
+        page.title.text == "South County Agenda · Rhode Island · December 14–20, 2026"
+    )
+    assert (
+        page.select_one('meta[property="og:title"]')["content"]
+        == "South County Agenda · Rhode Island · December 14–20, 2026"
+    )
+    assert "Washington County, Rhode Island" in page.select_one(".tagline").text
+    follow = page.select_one(".hero .follow")
+    assert follow and "calendar.ics" in str(follow) and "feed.xml" in str(follow)
     assert "Unofficial" in page.footer.text
     assert "unofficial" in page.select_one("#about").text
     assert "No meetings were listed for Exeter that week." in page.text
@@ -81,6 +91,9 @@ def test_town_pages_feeds_calendars_and_search(tmp_path):
     assert len(towns.select(".townlist a")) == 9
     page = BeautifulSoup(
         (tmp_path / "towns/north-kingstown/index.html").read_text(), "html.parser"
+    )
+    assert (
+        page.title.text == "North Kingstown, RI public meetings · South County Agenda"
     )
     rows = page.select(".row")
     assert rows and {row["data-town"] for row in rows} == {"North Kingstown"}

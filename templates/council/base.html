@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{% endblock %} · South County Agenda</title>
+<title>{% block title %}{% endblock %} · South County Agenda · RI</title>
 <meta name="description" content="{% block description %}Council and board meetings in South County, Rhode Island, previewed in plain English with links to the agendas.{% endblock %}">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
 <style>{% include 'style.css' %}</style>
@@ -15,6 +15,7 @@
 <a class="brand" href="{{ root }}{{ '../' if digest }}index.html">South County Agenda</a>
 <nav><a href="{{ root }}index.html">Councils and boards</a><a href="{{ root }}about/index.html">How this works</a></nav>
 </div>
+<p class="tagline">Public meetings across Washington County, Rhode Island.</p>
 <p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
 <nav class="towns" aria-label="Towns">{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}</nav>
 </div></header>

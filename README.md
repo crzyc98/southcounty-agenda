@@ -22,7 +22,7 @@ Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) an
 ## Status
 
 - `index.html` is the first preview, built by hand from the real agendas for December 14 to 18, 2026.
-- Weekly listings, agenda extraction and summaries are available. [Read the latest issue](https://southcounty-agenda.pages.dev/).
+- Weekly listings, agenda extraction and summaries are available. [Read the latest issue](https://southcountyagenda.org/).
 
 ## Run the weekly list
 
@@ -116,7 +116,7 @@ filings share one listing. A changed agenda with an outdated summary stops
 the build so the summary review step can run again.
 
 The RSS feed at `site/feed.xml` contains one entry per week. Canonical URLs
-and feed links default to `https://southcounty-agenda.pages.dev/`.
+and feed links default to `https://southcountyagenda.org/`.
 Use `--site --base-url https://example.org/path/` to build for another
 address. This only writes files. Publishing and email signup are separate steps.
 

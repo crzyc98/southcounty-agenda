@@ -83,6 +83,8 @@ def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
         page.select_one("#report")["data-page"] == "/council/westerly/2026-12-14-1800/"
     )
     home = read(out / "index.html")
+    assert home.title.text.endswith("· South County Agenda · RI")
+    assert "Washington County, Rhode Island" in home.select_one(".tagline").text
     assert "change to the tax rolls" in home.select_one(".list").text
     assert home.select_one(".list .label").text == label
     assert read(out / "westerly/index.html").select_one(".list .label").text == label
