@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca import notices
+from sca import notices, recaps
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
@@ -160,6 +160,7 @@ def meeting(doc, root, previews, now, expanded):
         "preview": public_preview(doc, root, now=now, start=start)
         if previews
         else None,
+        "recap": None,
         "clock": clock or "",
     }
 
@@ -194,6 +195,14 @@ def build(
     corrections = json.loads(path.read_text()) if path.exists() else []
     path = root / "notices.json"
     checks = json.loads(path.read_text()) if previews and path.exists() else {}
+    recap_enabled = bool(previews and settings.get("content", {}).get("recap"))
+    path = root / "recaps.json"
+    recap_records = (
+        json.loads(path.read_text()) if recap_enabled and path.exists() else {}
+    )
+    path = root / "recap-gate.json"
+    gate_state = json.loads(path.read_text()) if recap_enabled and path.exists() else {}
+    docs_by_url = {web_url(doc["url"]): doc for doc in documents.values()}
     meetings = sorted(
         (
             meeting(
@@ -229,6 +238,20 @@ def build(
             continue
         if venue := place((venues or {}).get(key)):
             m["when"] += f" · {venue}"
+    if recap_enabled and recap_records:
+        for m in meetings:
+            if not settings["towns"].get(m["town"], {}).get("enabled"):
+                continue
+            record = (
+                recap_records.get(m["id"]) if m["id"] else None
+            ) or recap_records.get(m["url"])
+            if record is not None:
+                m["recap"] = recaps.public_recap(
+                    docs_by_url[m["url"]],
+                    record,
+                    gate_state,
+                    meeting_id=m["id"],
+                )
     env = Environment(
         loader=FileSystemLoader("templates"),
         autoescape=True,
