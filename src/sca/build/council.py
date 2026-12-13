@@ -8,7 +8,7 @@ import argparse
 import json
 import re
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -18,6 +18,9 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
+from sca.participation import instructions
+
+EASTERN = ZoneInfo("America/New_York")
 
 
 def slug(text):
@@ -35,7 +38,7 @@ def short_date(value):
     return f"{month} {day.day}, {day.year}"
 
 
-def public_preview(doc, root):
+def public_preview(doc, root, *, now, start):
     """Build a public view without exposing private titles or evidence to templates."""
     preview = doc.get("preview")
     versions = doc.get("versions")
@@ -87,6 +90,7 @@ def public_preview(doc, root):
     ):
         return None
     summaries = []
+    participation = []
     omitted = 0
     for title, item in zip(titles, items, strict=True):
         if (
@@ -97,12 +101,19 @@ def public_preview(doc, root):
             and item["line"] != title
         ):
             summaries.append(item["line"])
+            # Match by source position before omissions can shift the item numbers.
+            if start is not None:
+                info = instructions(title, doc["date"])
+                if info and not now < datetime.fromisoformat(info["expires"]) <= start:
+                    info = None
+                participation.append(info)
         elif not title.rstrip().endswith(" None"):
             omitted += 1
     return {
         "overview": preview["overview"],
         "terms": terms,
         "summaries": summaries,
+        "participation": participation,
         "unsummarized": omitted,
         "label": (
             f"AI preview · written {written} from the agenda retrieved {retrieved}"
@@ -112,12 +123,19 @@ def public_preview(doc, root):
     }
 
 
-def meeting(doc, root, previews):
+def meeting(doc, root, previews, now, expanded):
     clock = (doc.get("state") or {}).get("time") or doc.get("time")
     when = long_date(doc["date"])
     if clock:
         hour, minute = map(int, clock.split(":"))
         when += f" · {hour % 12 or 12}:{minute:02} {'AM' if hour < 12 else 'PM'}"
+    start = None
+    if expanded:
+        start = datetime.combine(
+            date.fromisoformat(doc["date"]),
+            time(hour, minute) if clock else time.min,
+            EASTERN,
+        )
     town = slug(doc["town"])
     path = f"{town}/{doc['date']}-{(clock or 'agenda').replace(':', '')}"
     # Council addresses stay as they were. Another board adds its own name,
@@ -138,7 +156,9 @@ def meeting(doc, root, previews):
         "url": web_url(doc["url"]),
         "state_url": web_url(doc["state"]["source"]) if doc.get("state") else None,
         "revised": doc.get("revised", False),
-        "preview": public_preview(doc, root) if previews else None,
+        "preview": public_preview(doc, root, now=now, start=start)
+        if previews
+        else None,
         "clock": clock or "",
     }
 
@@ -163,14 +183,25 @@ def build(
     venues=None,
     published=None,
     previews=True,
+    now=None,
 ):
-    today = (today or datetime.now(ZoneInfo("America/New_York")).date()).isoformat()
+    now = now or datetime.now(EASTERN)
+    today = (today or now.astimezone(EASTERN).date()).isoformat()
     settings = settings or yaml.safe_load(Path("config/pilot.yaml").read_text())
     documents = json.loads((root / "state.json").read_text())["documents"]
     path = root / "corrections.json"
     corrections = json.loads(path.read_text()) if path.exists() else []
     meetings = sorted(
-        (meeting(doc, root, previews) for doc in documents.values()),
+        (
+            meeting(
+                doc,
+                root,
+                previews,
+                now,
+                settings["towns"].get(doc["town"], {}).get("coverage"),
+            )
+            for doc in documents.values()
+        ),
         key=lambda m: (m["date"], m["clock"], m["path"]),
     )
     # A town can have several meetings on one day. Never infer a match from
