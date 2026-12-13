@@ -69,6 +69,10 @@ Open item: audit each town's agenda platform and video host before building scra
 
 ## Features
 
+The [content roadmap](docs/content-roadmap.md) explains when to add previews, participation instructions, recaps, seasonal notices and events. The MVP below spans several releases. Follow the [current implementation gates](TASKS.md) where owner decisions supersede the original milestones.
+
+Owner decisions, December 13, 2026: town pages, town feeds, calendar subscriptions and archive search are built now from the weekly data. Recaps need their own automated accuracy gate. Email follows the feeds. Seasonal information starts as a one-town trial later. The site links to town and state records, not to other local sites.
+
 ### MVP
 
 | Feature | Requirement |
@@ -80,19 +84,19 @@ Open item: audit each town's agenda platform and video host before building scra
 | Correction link | "Spot a mistake?" on every meeting page, routed to one inbox. Corrections are logged on the page. |
 | Events list | Chronological, filterable by town and category. |
 | Weekly digest | County-wide email every Sunday, generated from the week's pages. |
-| RSS | One feed per town and one county feed. |
+| RSS and calendars | One feed per town and one county feed. An add-to-calendar file per meeting, and town and county calendar subscriptions. |
+| Search | Static search across published weeks, built at publish time. |
 | About and methodology | Who runs it, how summaries are made, what the site does not do. |
 
 ### Later
 
 | Feature | Why it waits |
 | --- | --- |
-| Keyword and address alerts | Needs subscriber storage and a stable archive. |
-| Search across all meetings | Needs a search index; static search may be enough. |
 | Vote records per member | Only reliable from minutes, which vary in format by town. |
 | Topic pages (housing, schools, coastal) | Needs several months of tagged items. |
-| Event submission form | Needs a moderation queue. |
-| Per-board email follows | Follows the digest once subscriber counts justify it. |
+| Seasonal information (beach passes, parking) | One-town trial with structured data and automatic expiry. Closures link to the responsible agency only. |
+
+Not planned, because nothing may depend on owner upkeep: accounts, keyword and address alerts, per-board email follows, event submission forms, chatbots, sentiment scores and comment sections.
 
 ## Content rules
 
@@ -109,7 +113,7 @@ Trust is the product. One wrong vote or fabricated quote in a small community en
 9. **Corrections.** A reported error is fixed within 48 hours and the correction is noted on the page.
 10. **Elections.** No candidate coverage beyond official notices such as dates, polling places, and filing deadlines.
 11. **News links.** Headlines and links only. No reproduction or rewriting of another outlet's article text.
-12. **Sensitive items.** Personnel matters, litigation, executive session items, and items involving minors are listed by agenda title only, with no added summary.
+12. **Sensitive items.** Personnel matters, litigation, executive session items, and items involving minors get no summary and are left to the linked agenda. Agenda titles can name private residents, so unsummarized items are counted, not printed.
 
 ## Architecture and pipeline
 
