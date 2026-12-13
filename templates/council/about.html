@@ -1,11 +1,11 @@
 {% extends 'council/base.html' %}
 {% block title %}How this works{% endblock %}
-{% block header %}<h1>How this works</h1>
+{% block header %}<p class="kicker">About</p><h1>How this works</h1>
 <p class="lede">What this site is, how the previews are made, and what it does not do.</p>{% endblock %}
 {% block main %}
 <section class="prose">
 <h2>What this is</h2>
-<p>South County Agenda is an unofficial, independent community project. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. It previews town council meetings in {{ town_links|map('first')|join(', ') }} so residents can see what is coming up without reading every agenda.</p>
+<p>South County Agenda is an unofficial, independent community project. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. It previews town council meetings in {{ town_links|map('first')|list|listing }} so residents can see what is coming up without reading every agenda.</p>
 </section>
 <section class="prose">
 <h2>How previews are made</h2>
@@ -24,7 +24,7 @@
 <li>It does not replace the agenda. Previews leave things out and can be wrong.</li>
 </ul>
 </section>
-<section class="prose" style="border:0">
+<section class="prose">
 <h2>Corrections</h2>
 <p>Every meeting page has a form for reporting a mistake. An automated reviewer checks each report against the agenda. A confirmed error is fixed within 48 hours, and the correction is noted on the page it affects.</p>
 </section>

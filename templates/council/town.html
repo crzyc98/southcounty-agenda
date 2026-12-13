@@ -2,16 +2,22 @@
 {% block title %}{{ town }} Town Council meetings{% endblock %}
 {% block description %}{{ town }} Town Council meetings previewed in plain English, with links to the agendas.{% endblock %}
 {% block header %}
+<p class="kicker">Town council</p>
 <h1>{{ town }}</h1>
-<p class="lede">Town council meetings, previewed from the agendas the town posts.</p>
+<p class="lede">What is on the council’s agenda, from the documents the town posts.</p>
 {% endblock %}
 {% block main %}
 <section>
 <h2>Upcoming meetings</h2>
+{% if meetings %}
 {% include 'council/list.html' %}
+<p class="label">Previews are AI-generated from the posted agendas and may contain errors.</p>
+{% else %}<p class="note">No council agenda is posted yet.</p>{% endif %}
 </section>
-<section style="border:0">
+{% if past %}
+<section>
 <h2>Past meetings</h2>
 {% set meetings = past %}{% include 'council/list.html' %}
 </section>
+{% endif %}
 {% endblock %}

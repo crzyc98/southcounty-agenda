@@ -1,60 +1,57 @@
 {% extends 'council/base.html' %}
 {% block title %}{{ m.body }}, {{ m.day }}{% endblock %}
-{% block description %}Preview of the {{ m.body }} meeting on {{ m.day }}, with links to the agenda.{% endblock %}
+{% block description %}What is on the agenda for the {{ m.body }} meeting on {{ m.day }}, with links to the agenda.{% endblock %}
 {% block header %}
-<p class="crumb"><a href="{{ root }}{{ m.town_slug }}/index.html">{{ m.town }}</a></p>
+<p class="kicker"><a href="{{ root }}{{ m.town_slug }}/index.html">{{ m.town }}</a></p>
 <h1>{{ m.body }}</h1>
 <p class="lede">{{ m.when }}</p>
+<p class="btns"><a class="btn main" href="{{ m.url }}">Read the agenda</a>{% if m.state_url %}<a class="btn" href="{{ m.state_url }}">State meeting notice</a>{% endif %}</p>
 {% endblock %}
 {% block main %}
 <section>
-<p class="links"><a href="{{ m.url }}">Read the agenda at the town’s site</a>{% if m.state_url %}<a href="{{ m.state_url }}">State open meetings notice</a>{% endif %}</p>
-{% if m.revised %}<p class="note">The town has changed this agenda since it was first posted. {% if m.preview %}The preview below was written from the current version.{% endif %}</p>{% endif %}
+<h2>What’s on the agenda</h2>
+{% if m.revised %}<p class="note">The town has changed this agenda since it was first posted.{% if m.preview %} This preview was written from the current version.{% endif %}</p>{% endif %}
 {% if m.preview %}
-<h2>Preview</h2>
 <div class="ai">
-<p class="label">{{ m.preview.label }} Generated {{ m.generated }} from agenda version {{ m.version }}, retrieved {{ m.retrieved }}. This is a preview of what is scheduled, not a record of what happened.</p>
 <ul>{% for line in m.preview.overview %}<li>{{ line }}</li>{% endfor %}</ul>
+<p class="label">{{ m.label }}</p>
 </div>
 {% else %}
-<p class="note">No preview for this meeting. The agenda items are listed below as the town wrote them.</p>
+<p class="note">No preview yet. Read the agenda for what is scheduled.</p>
 {% endif %}
 </section>
-{% if m.rows %}
+{% if m.preview %}
 <section>
-<h2>Agenda items</h2>
-<ol class="items">
-{% for row in m.rows %}
-<li>
-{% if row.kind == 'summary' %}<span class="kind">AI-generated summary</span>{{ row.line }}
-<details><summary>Agenda wording</summary>{{ row.title }}</details>
-{% elif row.kind == 'withheld' %}<span class="kind">Not summarized</span>This item is not summarized here. See the agenda.
-{% else %}<span class="kind">Agenda wording</span>{{ row.title }}{% endif %}
-</li>
-{% endfor %}
-</ol>
-</section>
+<h2>Item by item</h2>
+{% if m.summaries %}<ul class="items prose">{% for line in m.summaries %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+{% if m.routine %}
+<details class="fold"><summary>Routine and procedural items ({{ m.routine|length }})</summary>
+<ul>{% for title in m.routine %}<li>{{ title }}</li>{% endfor %}</ul></details>
 {% endif %}
-{% if m.preview and m.preview.terms %}
+{% if m.withheld %}<p class="note">{{ m.withheld }} item{{ '' if m.withheld == 1 else 's' }} on the agenda {{ 'is' if m.withheld == 1 else 'are' }} not summarized here. See the agenda.</p>{% endif %}
+<p class="label">{{ m.label }}</p>
+</section>
+{% if m.preview.terms %}
 <section>
 <h2>Terms explained</h2>
-<p class="note">{{ m.preview.label }}</p>
 <dl class="terms">{% for term, meaning in m.preview.terms.items() %}<dt>{{ term }}</dt><dd>{{ meaning }}</dd>{% endfor %}</dl>
+<p class="label">{{ m.label }}</p>
 </section>
 {% endif %}
-<section style="border:0">
+{% endif %}
+<section>
 <h2>Corrections</h2>
-{% if m.corrections %}<ul>{% for c in m.corrections %}<li>{{ c.date }}: {{ c.note }}</li>{% endfor %}</ul>
+{% if m.corrections %}<ul class="prose">{% for c in m.corrections %}<li>{{ c.date }}: {{ c.note }}</li>{% endfor %}</ul>
 {% else %}<p class="note">No corrections have been made to this page.</p>{% endif %}
 {% if digest %}
-<h3 style="margin-top:22px">Spot a mistake?</h3>
-<p class="note">Tell us what is wrong. An automated reviewer checks every report against the agenda. A confirmed error is fixed within 48 hours and noted here. Please do not include personal information.</p>
+<details class="fold"><summary>Report a mistake</summary>
+<p class="note" style="margin-top:10px">An automated reviewer checks every report against the agenda. A confirmed error is fixed within 48 hours and noted here. Please do not include personal information.</p>
 <form id="report" data-page="/council/{{ m.path }}">
 <label for="message">What is wrong on this page?</label>
 <textarea id="message" name="message" required minlength="10" maxlength="2000" rows="4"></textarea>
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
-<button>Send report</button> <span id="sent" role="status" class="note"></span>
-</form>
+<button class="btn main">Send report</button> <span id="sent" role="status" class="note"></span>
+</form></details>
 <script>
 document.getElementById("report").addEventListener("submit", async (event) => {
   event.preventDefault();

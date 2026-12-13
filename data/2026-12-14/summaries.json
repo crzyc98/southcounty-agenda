@@ -1,35 +1,31 @@
 {
   "week": "2026-12-14",
   "towns": {
-    "Charlestown": "The council takes up battery storage rules Monday. On Wednesday, residents can comment on changes to the Shoreline Plaza redevelopment.",
+    "Charlestown": "Nordic Realty LLC wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
     "Exeter": "No meetings appeared in this week’s state listings.",
-    "Hopkinton": "The Planning Board takes up building permit limits and impact fees. A separate zoning hearing concerns a greenhouse on Ashaway Road.",
-    "Narragansett": "The Planning Board will review a zoning request for Breakwater Village, and the Zoning Board will hear requests for pool cabanas.",
-    "New Shoreham": "The council will review union contracts, and the building committee will interview bidders for the public safety complex.",
-    "North Kingstown": "Data center zoning and public safety technology are on Monday’s council agenda. Tuesday brings a proposed battery facility at Quonset.",
-    "Richmond": "The council will consider expanding light industrial zoning on Tefft Hill Road and hear from the public on Wawaloam Campground’s license.",
-    "South Kingstown": "The council will consider additional high school construction costs and hear public comments on snow shoveling exemptions.",
-    "Westerly": "Monday brings a joint school budget discussion. Tuesday’s planning agenda includes Champlin Woods and an early proposal for about 20 condos on Old Post Road."
+    "Hopkinton": "A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide.",
+    "Narragansett": "Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.",
+    "New Shoreham": "The committee overseeing the Public Safety Complex project will interview companies that bid on the work.",
+    "North Kingstown": "Data centers would get a definition and a place in the town's zoning rules under a change up for a public hearing and second reading.",
+    "Richmond": "Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.",
+    "South Kingstown": "The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.",
+    "Westerly": "A revised preliminary plan for Champlin Woods, a major development on Shore Road facing Newbury Drive, is up for a public hearing that the board may act on or postpone."
   },
   "worth_watching": [
-    "1097146",
-    "1097099",
     "1097130",
-    "1096302"
+    "1097146",
+    "1097095",
+    "1097099"
   ],
   "meetings": {
     "1096973": {
       "bullets": [
-        "The state Office of Library and Information Services will give a presentation.",
-        "Trustees will take up Freedom to Read Act policies, including collection development and requests for reconsideration.",
-        "Committee updates cover grants, building projects, a WiFi terrace and the town comprehensive plan.",
-        "A closed session on personnel matters is proposed."
+        "Library trustees will take up policies under the state Freedom to Read Act on how the library chooses books and how residents can ask it to reconsider an item.",
+        "Trustees may meet in closed session on a personnel matter."
       ],
       "evidence": [
-        "B.1 Office of Library and Information Services Presentation",
-        "C.2 Freedom to Read Act Policies",
-        "4. WiFi Terrace Subcommittee: Laurie and Maureen",
-        "in accordance with RIGL 42-46-5 (A) (1) Personnel Matters"
+        "Freedom to Read Act Policies 1. Collection Development Policy 2. Request for Reconsideration Policy",
+        "Personnel Matters"
       ],
       "flags": [],
       "fingerprint": "87af4a54001bce5ba48c70e6607d04018402a60ffe3f3f856badf7c945b9d9cb",
@@ -44,16 +40,14 @@
     },
     "1097076": {
       "bullets": [
-        "Members may vote on recommending funds for ball fields, theater equipment, lighting, lightning protection and a solar power system at WMS.",
-        "At DMS, members may recommend funds for science labs, renovations to the STEAM wing and woodwork in the media center.",
-        "The committee will review fiscal 2027 spending and the timeline for the next budget.",
-        "An update is scheduled on the financial software system conversion."
+        "Wickford Middle School could get ball field upgrades, theater equipment and lighting, lightning protection and solar panels if the committee votes to recommend funding them.",
+        "Davisville Middle School could get new seventh- and eighth-grade science labs, a renovated science and arts wing and media center woodwork, also pending a recommendation.",
+        "Members will also review school spending so far in fiscal year 2027 and the calendar for building the fiscal year 2028 budget."
       ],
       "evidence": [
-        "a. Possible Motion to recommend funds for the WMS Alternative Items",
-        "b. Possible Motion to recommend funds for DMS Alternative Items",
-        "8. Review and Discuss FY28 Budget Calendar and Process",
-        "6. Status on financial software system conversion and reporting capabilities"
+        "Possible Motion to recommend funds for the WMS Alternative Items",
+        "Possible Motion to recommend funds for DMS Alternative Items",
+        "Review and Discuss FY27 Budget Actuals"
       ],
       "flags": [
         "vote",
@@ -82,16 +76,14 @@
     },
     "1096944": {
       "bullets": [
-        "The board will continue discussing field conditions at town parks.",
-        "Discussion of South Pavilion renovations continues.",
-        "An update is planned on the beach safety and security discussion sent to the Town Council.",
-        "The board will set its 2027 meeting dates and review an end-of-year report."
+        "The board will continue discussing the condition of playing fields at town parks.",
+        "Members will also continue discussing renovations to the South Pavilion.",
+        "The board will get an update on beach safety and security concerns it took to the Town Council."
       ],
       "evidence": [
-        "C.4 Continue discussion re: existing field conditions at town parks",
-        "C.5 Continue discussion on South Pavilion renovations",
-        "C.2 Update on beach safety and security discussion to TC",
-        "D.1 Approval of 2027 RAB meeting dates"
+        "Continue discussion re: existing field conditions at town parks",
+        "Continue discussion on South Pavilion renovations",
+        "Update on beach safety and security discussion to TC"
       ],
       "flags": [],
       "fingerprint": "2bc657b8d8a5062095e469d8a8c169a64a8cf8cefd7c41aec5eda4ce4e242a2d",
@@ -106,12 +98,10 @@
     },
     "1097049": {
       "bullets": [
-        "The School Committee meets jointly with the Town Council for a pre-budget meeting required by state law.",
-        "It is the only business item, though the agenda notes any matter listed may be voted on."
+        "The School Committee and Town Council will meet together on the upcoming school budget, a pre-budget meeting required by state law."
       ],
       "evidence": [
-        "a. Joint Pre-Budget Meeting with Town Council pursuant to RIGL § 16-2-21(a)",
-        "Any matter appearing on this agenda may be voted upon by the School Committee."
+        "Joint Pre-Budget Meeting with Town Council pursuant to RIGL § 16-2-21(a)"
       ],
       "flags": [
         "budget"
@@ -128,12 +118,10 @@
     },
     "1097107": {
       "bullets": [
-        "The Town Council holds a special joint meeting with the School Committee.",
-        "The only business item is the pre-budget meeting required by state law."
+        "The Town Council and School Committee will meet together on the upcoming school budget, a pre-budget meeting required by state law."
       ],
       "evidence": [
-        "JOINT MEETING WITH SCHOOL COMMITTEE",
-        "a. Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)"
+        "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)"
       ],
       "flags": [
         "budget"
@@ -160,14 +148,10 @@
     },
     "1096810": {
       "bullets": [
-        "Former trust chair Tom Rogers will present on the conditions and restrictions placed on the Middlebridge property.",
-        "The presentation covers the original land purchase and later easements enacted by the town.",
-        "This work session will not be live streamed."
+        "A former chair of the land trust will explain the conditions and limits placed on the Middlebridge property when it was bought and through later town easements."
       ],
       "evidence": [
-        "A.1 A presentation by Tom Rogers, former Chair of the Narragansett Land Conservancy Trust",
-        "initial purchase of the land and the subsequent easements enacted by the Town.",
-        "This meeting will not be live streamed."
+        "on the conditions, provisions, and restrictions placed on the Middlebridge property"
       ],
       "flags": [],
       "fingerprint": "5c4949a771601c9f7a0e77c51f2d6d578627afbfd31ed6a5f0c0ca9f62cb2397",
@@ -182,16 +166,14 @@
     },
     "1097097": {
       "bullets": [
-        "Wardens will discuss the fire district budget for fiscal year 2027-2028.",
-        "Topics may include staffing needs and future facilities needs or improvements.",
-        "New vehicles, station projects and administration building projects are on the list.",
-        "Firefighter and EMT courses at South Kingstown High School may also be discussed."
+        "Union Fire District wardens will discuss the district budget for fiscal year 2027-2028, including staffing, equipment and building needs.",
+        "Possible topics include new fire vehicles and projects at the stations and the administration building.",
+        "Wardens may also discuss firefighter and emergency medical technician courses for students at South Kingstown High School."
       ],
       "evidence": [
-        "DISCUSS BUDGET FOR FISCAL YEAR 2027-2028 TO POTENTIALLY INCLUDE:",
-        "• UFD staffing needs",
-        "• Building Committee Station Projects",
-        "Education (CTE) program courses at South Kingstown High School"
+        "DISCUSS BUDGET FOR FISCAL YEAR 2027-2028",
+        "• New Vehicles • Building Committee Station Projects • Administration Building Projects",
+        "Firefighter, Fire Science, EMT, and/or other Continuing Technical Education (CTE) program courses at South Kingstown High School"
       ],
       "flags": [
         "budget"
@@ -208,23 +190,22 @@
     },
     "1097106": {
       "bullets": [
-        "The council may act on a proposed change to the tax exemption for elderly and totally disabled residents, with a public hearing to be advertised for Jan. 11, 2027.",
-        "The consent calendar includes removing $19,108.35 from the tax rolls and adding $29,476.11 to the pro-rated tax rolls.",
-        "Interviews and appointments are listed for two assistant solicitors, municipal and probate court judges, and town sergeant.",
-        "The council will review its rules of procedure."
+        "Older and totally disabled residents could see changes to their property tax exemption, and the council may schedule a public hearing on the proposal for Jan. 11, 2027.",
+        "The council will interview and may appoint two assistant town solicitors, a municipal court judge, a probate court judge and a town sergeant.",
+        "Routine tax bill corrections on the consent list would remove $19,108.35 from the tax rolls and add $29,476.11 in prorated taxes."
       ],
       "evidence": [
-        "(Order Publication for Public Hearing on 1/11/27)",
-        "1. Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35)",
-        "b. Assistant Solicitor for Planning & Zoning",
-        "b. Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action"
+        "Exemption for Elderly and Totally Disabled Persons",
+        "Assistant Solicitor for Prosecutions b. Assistant Solicitor for Planning & Zoning c. Municipal Court Judge d. Probate Court Judge e. Town Sergeant",
+        "Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35)"
       ],
       "flags": [
+        "vote",
         "money"
       ],
       "fingerprint": "e44808edf89f77234d4e95567448dbfadace0e3090413496dfef0edf1022506e",
       "status": "ready",
-      "score": 1,
+      "score": 2,
       "town": "Westerly",
       "body": "Westerly Town Council",
       "date": "2026-12-14",
@@ -234,25 +215,26 @@
     },
     "1097146": {
       "bullets": [
-        "A public hearing covers proposed changes to where data centers would fit in the town’s zoning rules.",
-        "The council will consider $572,852.46 for public safety network equipment and $553,505.51 to replace servers.",
-        "The council and school committee have a joint discussion before budget preparation."
+        "Data centers would get a definition and a place in the town's zoning rules under a change up for a public hearing and second reading.",
+        "West Davisville residents will hear a continued council update on the many complaints about an asphalt smell in their area.",
+        "Public safety computer systems would get $572,852.46 in network equipment and $553,505.51 in replacement servers from Envision Technology Advisors under consent agenda awards.",
+        "A proposed town immigrant protection policy gets a first reading on the consent agenda."
       ],
       "evidence": [
-        "Article III, entitled, \"Land Use Table\" (relative to Data Centers)",
-        "Wireless Equipment - Envision Technology Advisors, LLC - $572,852.46 (MPA-308 FY2023 Award #3806678) (Funding is from the Public Safety Complex Approved Bond, the Municipal Court Public Safety Fund, and the Technology Fund) 19 Award of Proposal - Information Technology Department - Public Safety Server Infrastructure Replacement Project - Envision Technology Advisors LLC/Dell Technologies - $553,505.51",
-        "Pre-budget Consultation - requires a joint pre-budget meeting"
+        "(relative to Data Centers)",
+        "unacceptable asphalt smell in the West Davisville area",
+        "Public Safety Network Infrastructure Project including Fortinet Switching, Firewall, and Wireless Equipment",
+        "Municipal Immigrant Protection"
       ],
       "flags": [
         "hearing",
         "zoning",
-        "budget",
         "money",
         "contract"
       ],
       "fingerprint": "fe9fc7c41013dfd4ea27755d9932744d345756aeacd7040e00b66950415f01a6",
       "status": "ready",
-      "score": 14,
+      "score": 11,
       "town": "North Kingstown",
       "body": "North Kingstown Town Council",
       "date": "2026-12-14",
@@ -262,16 +244,14 @@
     },
     "1096458": {
       "bullets": [
-        "The commission continues its FY27 budget planning.",
-        "Members will discuss a community grant solicitation and project alternatives.",
-        "The Shannock Mill project is listed under new plans and submittals.",
-        "Ongoing items include a spring invasive plant workshop and work at Beaver River Park and the Richmond Heritage Trail."
+        "The commission will take up the Shannock Mill project, newly submitted for its review.",
+        "Members will continue planning the commission budget for fiscal year 2027.",
+        "Members will also discuss a community grant offered by the Wood-Pawcatuck Wild and Scenic Rivers Stewardship Council and which projects to pursue."
       ],
       "evidence": [
-        "01 FY27 budget planning – Continued from November 17 meeting",
-        "02 WPWSRSC community grant solicitation and RCC project alternatives",
-        "Shannock Mill project",
-        "03 Invasive plant spring workshop with RIDEM and PPLT planning"
+        "New Plans and Submittals Shannock Mill project",
+        "FY27 budget planning",
+        "WPWSRSC community grant solicitation and RCC project alternatives"
       ],
       "flags": [
         "budget"
@@ -288,12 +268,10 @@
     },
     "1097010": {
       "bullets": [
-        "The School Committee and Town Council hold a joint pre-budget consultation required by state law.",
-        "Public comment follows, with speakers asked to keep to 3 minutes."
+        "The School Committee and Town Council will meet together on the upcoming school budget, a pre-budget meeting required by state law."
       ],
       "evidence": [
-        "Pre- Budget Consultation - requires a Joint Pre-Budget Meeting between the School Committee and the City or Town Council(s).",
-        "Those wishing to speak are respectfully requested to limit their comments to 3 minutes."
+        "Joint Pre-Budget Meeting between the School Committee and the City or Town Council(s)"
       ],
       "flags": [
         "budget"
@@ -310,19 +288,24 @@
     },
     "1097053": {
       "bullets": [
-        "The council may introduce battery storage zoning rules and send them to the Planning Commission for advice.",
-        "Members may advertise a January 11 hearing on Hungry Haven’s entertainment license application."
+        "Battery energy storage systems would get new zoning rules under an ordinance the council may introduce, send to the Planning Commission for advice and schedule for a hearing.",
+        "The council may back a West Greenwich call for towns to work together on the 2025 affordable housing laws and seek advice on restoring local control.",
+        "The council will get an update on the town's red light camera program and may act on it.",
+        "The council may schedule a Jan. 11, 2027, public hearing on an entertainment license for Hungry Haven on South County Trail."
       ],
       "evidence": [
-        "Zoning (Battery Energy Storage Systems), to Include Potentially Forwarding to the Planning Commission for an Advisory Opinion",
-        "Public Hearing on January 11, 2027, at 7:00 P.M., the Following Application Received for General Entertainment Licenses for the Following Beverage License Holder: HUNGRY HAVEN"
+        "Ordinance Amending Chapter 218 – Zoning (Battery Energy Storage Systems)",
+        "in Support of Municipalities Collaborating in Reviewing, Analyzing, and Responding to the 2025 Affordable Housing Laws",
+        "Update on the Red Light Camera Program",
+        "Ordering Advertised for Public Hearing on January 11, 2027"
       ],
       "flags": [
+        "vote",
         "zoning"
       ],
       "fingerprint": "8ad1a8ec8e175393b9dd324dc7fba5c9aeb692fa84ba856169a2650afdfc3fdb",
       "status": "ready",
-      "score": 3,
+      "score": 4,
       "town": "Charlestown",
       "body": "Charlestown Town Council",
       "date": "2026-12-14",
@@ -332,16 +315,12 @@
     },
     "1097110": {
       "bullets": [
-        "Trustees will take up the FY28 budget as new business.",
-        "The Freedom to Read Act and collection development policy return under old business.",
-        "The director's report covers the Champlin Grant, a guard rail and the Sunken Garden railings.",
-        "Hoopla and furniture are also listed under old business."
+        "Library trustees will take up the library budget for fiscal year 2028.",
+        "Trustees will return to the library's policy on choosing books and other materials under the state Freedom to Read Act."
       ],
       "evidence": [
-        "a. FY28 Budget",
-        "a. Freedom to Read Act/Collection Development Policy",
-        "e. Sunken Garden railings",
-        "b. Hoopla"
+        "New Business a. FY28 Budget",
+        "Freedom to Read Act/Collection Development Policy"
       ],
       "flags": [
         "budget"
@@ -358,21 +337,26 @@
     },
     "1097130": {
       "bullets": [
-        "The council will consider another $114,832.64 for the high school replacement project, including design changes and help managing the move.",
-        "A public hearing will cover who qualifies for an exemption from snow shoveling."
+        "The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.",
+        "A public hearing will consider changing who qualifies for an exemption from the town's sidewalk snow shoveling rule.",
+        "The council may act on the development fees the town charges for accessory dwelling units, the small extra homes some owners add to their property.",
+        "Fourth of July fireworks in 2027 and 2028 would cost $29,000 a year under a proposed contract with Central Maine Pyrotechnics."
       ],
       "evidence": [
         "for a combined additional expenditure of $114,832.64",
-        "to refine the eligibility criteria for a snow shoveling exemption"
+        "to refine the eligibility criteria for a snow shoveling exemption",
+        "Fair Share Development Fees for Accessory Dwelling Units (ADU)",
+        "for Fourth of July fireworks displays in 2027 and 2028"
       ],
       "flags": [
         "hearing",
         "contract",
-        "money"
+        "money",
+        "major_project"
       ],
       "fingerprint": "9561b852b9cc9593e3b3e43254718f7e4417e3383b467a2aaee44b6e3d1b78f8",
       "status": "ready",
-      "score": 8,
+      "score": 13,
       "town": "South Kingstown",
       "body": "South Kingstown Town Council",
       "date": "2026-12-14",
@@ -382,20 +366,23 @@
     },
     "1097020": {
       "bullets": [
-        "The board may act on playground surfacing, safety grants, ski trip fundraising and the meeting schedule.",
-        "Receive updates on the capital budget, the Heinz Field baseball diamond, gymnastics, off-island basketball, and RISD adult art education."
+        "The board may act on playground surfacing and on grants for safety improvements.",
+        "The board will get updates on the recreation capital budget, the Heinz Field baseball diamond, gymnastics, off-island basketball and an adult art class with the Rhode Island School of Design.",
+        "Members may also act on fundraising for a ski trip."
       ],
       "evidence": [
-        "New Business to discuss and act on:\na. Rec Meeting Schedule\nb. Ski Trip Fundraising\nc. Playground Surfacing\nd. Safety Enhancement Grants",
-        "Old Business - Receive Updates on:\na. Gymnastics Program\nb. Off island basketball\nc. Heinz Field Baseball Diamond\nd. RISD Art Adult Education\ne. Capital Budget"
+        "Playground Surfacing d. Safety Enhancement Grants",
+        "Heinz Field Baseball Diamond",
+        "Ski Trip Fundraising"
       ],
       "flags": [
+        "vote",
         "money",
         "budget"
       ],
       "fingerprint": "c08774d58f7bfa4e74e4fe9788e445d7d6b1033228e319ffe7fe3f227a4f0ee9",
       "status": "ready",
-      "score": 4,
+      "score": 5,
       "town": "New Shoreham",
       "body": "Block Island Recreation Board",
       "date": "2026-12-15",
@@ -405,23 +392,22 @@
     },
     "1097036": {
       "bullets": [
-        "Review the 2027-2028 budget.",
-        "Discuss and act on the town's Comprehensive Plan regarding the future for seniors and updates from the age-friendly task force.",
-        "Discuss and act on appointing a committee co-chair.",
-        "Discuss and act on upcoming senior programs, including a Newport trip to the Breakers Mansion, lunch outings, classic movies, and a Hanukkah party."
+        "The committee may weigh in on what the town's comprehensive plan should say about the future for seniors.",
+        "Members will take up a budget for 2027-2028.",
+        "The committee may act on upcoming senior programs, including a trip to the Breakers mansion in Newport, lunch outings, classic movies and a Hanukkah party."
       ],
       "evidence": [
-        "8. Budget for 2027-2028.",
-        "6. Discuss and Act on Latest information from the age friendly task force.\n7. Discuss and act on Town’s Comprehensive Plan- Future for Seniors",
-        "4. Discuss and act on SAC Co-Chair appointment",
-        "Discuss and act on programs\n Lunch bunch - Betsey’s Fishtastic\n Chuck’s Classic movie- the best time of our lives and rear window\n Lunch Bunch- Clerk’s office\n Newport off island trip to Breakers Mansion\n Hanukah party"
+        "Comprehensive Plan- Future for Seniors",
+        "Budget for 2027-2028.",
+        "Newport off island trip to Breakers Mansion"
       ],
       "flags": [
+        "vote",
         "budget"
       ],
       "fingerprint": "898196a31bb457a862e18693b9aa67a0420a5f72a2b57973162be037df7a2878",
       "status": "ready",
-      "score": 3,
+      "score": 4,
       "town": "New Shoreham",
       "body": "New Shoreham Senior Advisory Committee",
       "date": "2026-12-15",
@@ -431,19 +417,17 @@
     },
     "1097003": {
       "bullets": [
-        "Discuss and act on replacing the side door and repairing the front door.",
-        "Discuss and act on the library's annual strategic plan review.",
-        "Receive a fiscal year 2028 capital budget update.",
-        "Review the November 2026 treasurer's report covering monthly receipts, expenses, and account balances."
+        "Island Free Library trustees may act on replacing the side door and repairing the front door.",
+        "Trustees will get an update on the library's capital budget for fiscal year 2028.",
+        "Trustees may also act on the annual review of the library's strategic plan."
       ],
       "evidence": [
-        "Building & Grounds - Discuss and Act on the Following:\nSide Door Replacement; Front Door Repair",
-        "Discuss and Act on Strategic Plan Annual Review",
+        "Side Door Replacement; Front Door Repair",
         "Capital Budget Update for FY 2028",
-        "Treasurer’s Report (Monthly Receipts, Expenses, Account Balances): November 2026"
+        "Discuss and Act on Strategic Plan Annual Review"
       ],
       "flags": [
-        "money",
+        "vote",
         "budget"
       ],
       "fingerprint": "d79fca7da30d5607f767c19e70ea5d3d8e5d9f1c4ae998fba59c9218e181f710",
@@ -458,22 +442,19 @@
     },
     "1096957": {
       "bullets": [
-        "Discuss and possibly vote on audited financials.",
-        "Discuss and possibly vote on internal control procedures.",
-        "Hear reports from ex-officio trustees representing Stonington, Westerly, and the Friends of Westerly Library and Wilcox Park."
+        "Westerly Library trustees may vote on the library's audited financial statements.",
+        "Trustees may also vote on the library's internal control procedures."
       ],
       "evidence": [
-        "4:45 PM Audited Financials Colleen Sullivan\nDiscussion with Possible Vote for Action",
-        "4:50 PM Internal Control Procedures Colleen Sullivan\nDiscussion with Possible Vote for Action",
-        "4:35 PM Ex-Officio Trustees Reports\nTown of Stonington Deb Norman\nTown of Westerly Mary Scialabba\nFriends of Westerly Library & Wilcox Park Susan Rosen"
+        "Audited Financials",
+        "Internal Control Procedures"
       ],
       "flags": [
-        "vote",
-        "money"
+        "vote"
       ],
       "fingerprint": "766eebfb3900fbdd8f0297890e12d496321631907b0b38c33bee86d9f48e1859",
       "status": "ready",
-      "score": 2,
+      "score": 1,
       "town": "Westerly",
       "body": "Westerly Library",
       "date": "2026-12-15",
@@ -483,23 +464,19 @@
     },
     "1097231": {
       "bullets": [
-        "Review the status of the request for proposals for the Old Library Building at 35 Kingston Road.",
-        "Receive an update on the placemaking grant application.",
-        "Discuss vendor outreach and a School Department agreement for the 2027 summer shuttle program.",
-        "Discuss URI Bay Campus commercial development outreach and an economic development stakeholder meeting for the Comprehensive Plan update."
+        "The committee will get a status report on the town's request for proposals for the Old Library Building at 35 Kingston Road.",
+        "Members will discuss the 2027 summer shuttle program, including outreach to vendors and an agreement with the School Department.",
+        "The committee will also discuss commercial development at the University of Rhode Island Bay Campus."
       ],
       "evidence": [
-        "C.1 Status of RFP for the Old Library Building, 35 Kingston Road",
-        "C.2 Placemaking Grant application update (P. Fradette)",
-        "C.3 2027 Summer Shuttle Program: vendor outreach and School Department agreement",
-        "C.4 URI Bay Campus commercial development: URI Innovations outreach and tour\nD . NEW BUSINESS\nD.1 Comprehensive Plan update: Economic Development stakeholder meeting"
+        "Status of RFP for the Old Library Building, 35 Kingston Road",
+        "2027 Summer Shuttle Program: vendor outreach and School Department agreement",
+        "URI Bay Campus commercial development"
       ],
-      "flags": [
-        "money"
-      ],
+      "flags": [],
       "fingerprint": "ea303361cd631e69412794b54ff0d3b4c2166b454c54619defb9f03ef7ca7022",
       "status": "ready",
-      "score": 1,
+      "score": 0,
       "town": "Narragansett",
       "body": "Narragansett Economic Development Committee",
       "date": "2026-12-15",
@@ -509,21 +486,20 @@
     },
     "1093755": {
       "bullets": [
-        "Fire commissioners will consider pay for firefighters on special assignments and the hourly rate for equipment.",
-        "Address payment of bills and receive treasurer, tax collector, and clerk reports.",
-        "Receive updates on LOSAP and per-call items under old business."
+        "Ashaway fire commissioners may set pay for firefighters working details and an hourly rate for fire trucks and other apparatus.",
+        "Commissioners will get an update on the Length of Service Award Program, a benefit for volunteer firefighters."
       ],
       "evidence": [
-        "(4) New Business Discuss and act on detail pay for Fire Fighters and hourly rate for apparatus.",
-        "Reports and/or business Treasurer Tax Collector Clerk (2) Payment of Bills",
-        "(3) Old Business LOSAP update Per Call update"
+        "Discuss and act on detail pay for Fire Fighters and hourly rate for apparatus.",
+        "LOSAP update"
       ],
       "flags": [
+        "vote",
         "money"
       ],
       "fingerprint": "4f41f2f2d5d2b1e9812b9b5f4ce2f2029a152b5a99aeaa81e19ede7d88645af7",
       "status": "ready",
-      "score": 1,
+      "score": 2,
       "town": "Hopkinton",
       "body": "Ashaway Fire District",
       "date": "2026-12-15",
@@ -533,14 +509,12 @@
     },
     "1096302": {
       "bullets": [
-        "A public hearing and possible vote concern Nordic Realty’s request to build a replacement home closer to the property lines than normally allowed.",
-        "The proposal at 176 Nordic Trail seeks an 8.3-foot left side setback instead of 25 feet and an 18.6-foot rear setback instead of 60 feet.",
-        "Public comments will only be accepted in person, though written testimony may be submitted in advance to the Zoning Office."
+        "Nordic Realty LLC wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
+        "The home would sit 8.3 feet from the side line instead of the required 25 feet and 18.6 feet from the rear line instead of 60 feet."
       ],
       "evidence": [
-        "VI. PUBLIC HEARINGS – Discussion and/or potential action and/or vote:\nZ-1692 Nordic Realty, LLC\nRequesting a Dimensional Variance in accordance with Article IV, Section 218-24 and\nArticle VII, Section 218-41 Dimensional Table and Section 218-43A(2)(a) Pre-existing\nSubstandard Lots for the construction of a replacement dwelling",
-        "closer in the left side\nyard setback than permitted, 25; permitted, 8.3’ requested; and closer in the rear yard\nsetback than permitted, 60’ permitted, 18.6’ requested. Premises are located at 176\nNordic Trail",
-        "Comments from the Public will not be accepted virtually, during the meeting;\nhowever, written testimony may be submitted in advance of the meeting to the Zoning\nOffice"
+        "for the construction of a replacement dwelling closer in the left side yard setback than permitted",
+        "closer in the rear yard setback than permitted, 60’ permitted, 18.6’ requested"
       ],
       "flags": [
         "vote",
@@ -559,26 +533,23 @@
     },
     "1096923": {
       "bullets": [
-        "Review and vote on the fiscal year 2027-2028 Economic Development Commission budget, including whether to renew or cancel memberships in local organizations.",
-        "Discuss proposed changes to Section 18.16 of the town zoning ordinances and prepare an economic impact analysis.",
-        "Hear a briefing on using USPS direct mail for the commission's survey and the budget available to cover the expense.",
-        "Discuss commission input for the Town Comprehensive Plan."
+        "The commission will vote on its budget for fiscal year 2027-2028, including whether to keep or drop memberships in local organizations.",
+        "Members will discuss proposed changes to Section 18.16 of the town zoning ordinance and provide an analysis of their economic impact.",
+        "Members will hear how a commission survey could go out by direct mail through the Postal Service and what money is available to pay for it."
       ],
       "evidence": [
-        "1. Review and vote on the fiscal year 2027-2028 EDC budget, including discussion to renew\nor cancel EDC memberships in and affiliations with local organizations.",
-        "2. Discussion of the Town Zoning change proposals to Section 18.16 of the Ordinances and\nprovide an economic analysis of the impact of those changes.",
-        "3. EDC Survey:\na. Briefing on USPS \"Direct Mail\" course of action and the expense/ budget available to execute.",
-        "3. Discuss EDC inputs to the Town Comprehensive Plan."
+        "Review and vote on the fiscal year 2027-2028 EDC budget",
+        "Town Zoning change proposals to Section 18.16 of the Ordinances",
+        "the expense/ budget available to execute"
       ],
       "flags": [
         "vote",
-        "money",
         "zoning",
         "budget"
       ],
       "fingerprint": "5759b673814e3f875706231de83ceeb255bb6a85b80b4b87247e5edd129419d1",
       "status": "ready",
-      "score": 8,
+      "score": 7,
       "town": "Richmond",
       "body": "Richmond Economic Development Commission",
       "date": "2026-12-15",
@@ -588,16 +559,14 @@
     },
     "1096956": {
       "bullets": [
-        "Review a request from applicant Fliegauf to amend the Breakwater Village Special District zoning ordinance (Section 4.8.1) for 37 Shore Road.",
-        "Hear a presentation from Horsley Witten on an update to the Natural Hazard and Climate Resilience Ordinance.",
-        "Conduct a site review for the Marinelli property at 265 Bonnet Point Road.",
-        "Discuss the status of the Comprehensive Plan update."
+        "An applicant is asking to change the zoning rules for the Breakwater Village special district, and the board will take up the request.",
+        "The consulting firm Horsley Witten will present an update to the town's rules on natural hazards and climate resilience.",
+        "The board will also review a site plan for a property on Bonnet Point Road."
       ],
       "evidence": [
-        "E.1 Request for Amendment to Zoning Ordinance: Breakwater Village Special District,\nSection 4.8.1; Applicant: Fliegauf, Plat M, Lot 167-113, 37 Shore Road",
-        "C.1 Horsley Witten: Natural Hazard and Climate Resilience Ordinance Update",
-        "F . SITE REVIEWS\nF.1 Marinelli, Plat N-S, Lot 613, 265 Bonnet Point Road",
-        "D.1 Comprehensive Plan Update: Status / Discussion"
+        "Request for Amendment to Zoning Ordinance: Breakwater Village Special District, Section 4.8.1",
+        "Horsley Witten: Natural Hazard and Climate Resilience Ordinance Update",
+        "Lot 613, 265 Bonnet Point Road"
       ],
       "flags": [
         "zoning"
@@ -614,22 +583,26 @@
     },
     "1097095": {
       "bullets": [
-        "Maron LLC wants to expand light industrial zoning at 61 Tefft Hill Road from about 2.1 to 4 acres. The council may send the proposal to the Planning Board.",
-        "A continued public hearing concerns renewal of Wawaloam Campground’s seasonal recreation license.",
-        "The council may approve a contractor to install a submersible mixing system."
+        "Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.",
+        "Wawaloam Campground faces a continued public hearing on renewing its seasonal recreation license, and the council may also act on its food-service and holiday licenses.",
+        "The council may renew a task force on commercial growth and sign an agreement with CompeteRI to help seek funding for the town's priority projects.",
+        "The council may also pick a contractor to install a submersible mixing system."
       ],
       "evidence": [
-        "increase the area of Light Industrial (LI) zoned area from 2.1 +/- acres to 4 +/- acres",
+        "to increase the area of Light Industrial (LI) zoned area from 2.1 +/- acres to 4 +/- acres",
         "Seasonal Recreation License Renewal of Wawaloam RV LLC d/b/a Wawaloam Campground",
+        "enter into an agreement with CompeteRI to assist in soliciting for funding opportunities",
         "Approving the Contractor for the Installation of a Submersible Mixing System"
       ],
       "flags": [
+        "vote",
         "hearing",
-        "zoning"
+        "zoning",
+        "contract"
       ],
       "fingerprint": "456555e3da7d1fe140ec77910acab9d05683ec7358336e8b6d5ccd36144c513c",
       "status": "ready",
-      "score": 7,
+      "score": 11,
       "town": "Richmond",
       "body": "Richmond Town Council",
       "date": "2026-12-15",
@@ -639,25 +612,25 @@
     },
     "1097099": {
       "bullets": [
-        "The board will hold a public hearing on revised plans for Champlin Woods at 0 Shore Road, facing Newbury Drive.",
-        "A separate early proposal would replace a single-family property at 61 Old Post Road with about 20 condos in six buildings, including five affordable units.",
-        "Hear feasibility reports from Building Block Community Development on potentially developing 109 White Rock Road and 18 Springbrook Road for affordable housing through RI Housing's MTAP program.",
-        "Review and possibly act on the town's Capital Improvement Program."
+        "A revised preliminary plan for Champlin Woods, a major development on Shore Road facing Newbury Drive, is up for a public hearing that the board may act on or postpone.",
+        "An early proposal would turn a single-family property on Old Post Road into about 20 condominiums in six buildings, five of them affordable; the board will only discuss it.",
+        "Building Block Community Development will report on whether sites on White Rock Road and Springbrook Road could become affordable housing through a Rhode Island Housing program.",
+        "The board may act on the town's Capital Improvement Program, its plan for major public projects."
       ],
       "evidence": [
-        "2. Champlin Woods Preliminary Plan Revision (0 Shore Road; fronting Newbury Drive,\nAssessor’s Map 139-1E)\nReview, discussion and possible action and/or continuance of a public hearing to a future\nmeeting by the Planning Board on a revised preliminary plan for a major land development\nplan.",
-        "3. Pre-application meeting for Redevelopment of Existing Single-Family Property (61 Old\nPost Road)\nReview and discussion by the Planning Board on a pre-application review of a proposed\nredevelopment of an existing single-family property into a multi-unit residential condominium\ncommunity that is expected to provide approximately 20 units within 6 buildings. This project\nwill provide twenty-five percent (25%) affordable units (5 units).",
-        "Presentation by Peter Erhartic, of Building Block Community Development, on feasibility reports\nfor potentially developing 109 White Rock Road and 18 Springbrook Road for affordable\nhousing through the RI Housing MTAP Pipeline Development Program.",
-        "1. Capital Improvement Program\nReview, discussion and possible action and/or continuance of the item to a future meeting by\nthe Planning Board."
+        "on a revised preliminary plan for a major land development plan",
+        "expected to provide approximately 20 units within 6 buildings",
+        "feasibility reports for potentially developing 109 White Rock Road and 18 Springbrook Road for affordable housing",
+        "Capital Improvement Program Review, discussion and possible action"
       ],
       "flags": [
         "hearing",
-        "budget",
-        "major_project"
+        "zoning",
+        "budget"
       ],
       "fingerprint": "920d7f41f99af56c7466cbae89d902d1f4a9d1e28f124d7810a696fa7e0568a1",
       "status": "ready",
-      "score": 12,
+      "score": 10,
       "town": "Westerly",
       "body": "Westerly Planning Board",
       "date": "2026-12-15",
@@ -677,19 +650,25 @@
     },
     "1097013": {
       "bullets": [
-        "The commission may advise the state on a proposed 208-megawatt battery storage facility at Quonset Business Park.",
-        "Members may also act on changes to the business park’s development rules."
+        "The commission may vote on advice to the state Energy Facility Siting Board about a proposed 208-megawatt battery storage facility at Quonset Business Park.",
+        "Precision Park, a proposed multi-unit and possibly mixed-use project on Frenchtown Road, gets an early review under the state's affordable housing permit process.",
+        "Dina Realty LLC seeks approval for a commercial building with tenant spaces on Dry Bridge Road, in an area that protects drinking water wells.",
+        "Members may also act on changes to the development rules for Quonset Business Park."
       ],
       "evidence": [
-        "Advisory Opinion - Energy Facility Siting Board Docket No. SB-2026-02, Application of Quonset Development Corporation and GDQ ESS, LLC for a License to Construct a 208 MW Battery Energy Storage Facility in the Quonset Business Park",
+        "a License to Construct a 208 MW Battery Energy Storage Facility in the Quonset Business Park",
+        "Pre-application review of a comprehensive permit major land development project application of Frenchtown Investors, LLC for Precision Park",
+        "for the construction of a commercial building with tenant spaces",
         "Amendments to the Quonset Development Corporation Quonset Business Park Development Package (Uniform Regulations)"
       ],
       "flags": [
+        "vote",
+        "zoning",
         "major_project"
       ],
       "fingerprint": "20cbbbed551fa7192cdf0ced99f5bbf58b293713924779df7ce686d796f83f71",
       "status": "ready",
-      "score": 5,
+      "score": 9,
       "town": "North Kingstown",
       "body": "North Kingstown Planning Commission",
       "date": "2026-12-15",
@@ -699,14 +678,12 @@
     },
     "1097150": {
       "bullets": [
-        "Consider the library's fiscal year 2028 town funding request.",
-        "Follow up on the Community Learning Center grant and the annual fund drive.",
-        "Discuss a bylaws review."
+        "Cross Mills Public Library trustees will take up the library's request for town funding for fiscal year 2028.",
+        "Trustees will also follow up on a Community Learning Center grant and the annual fund drive."
       ],
       "evidence": [
-        "NEW BUSINESS\nTown Funding Request for FY28",
-        "Community Learning Center grant\nAnnual fund drive",
-        "Bylaws review"
+        "Town Funding Request for FY28",
+        "Community Learning Center grant Annual fund drive"
       ],
       "flags": [
         "money",
@@ -724,20 +701,23 @@
     },
     "1097180": {
       "bullets": [
-        "The school committee will review spending against the fiscal 2027 budget and first-quarter financial reports.",
-        "A redistricting update explains how class size limits, usable classrooms and special education space affect how many students each school can serve."
+        "Elementary school boundaries could change for the 2027-28 school year; an advisory group reports on options moving 258 or 197 students, ahead of a March 16, 2027, vote.",
+        "The committee may act on the courses North Kingstown High School will offer in the 2027-2028 school year.",
+        "A revised student suicide prevention policy is up for its third reading.",
+        "The committee will meet in closed session on personnel matters and safety plans for Wickford Middle School."
       ],
       "evidence": [
-        "Year To Date Fiscal Year 27 Budget Actuals and Fiscal Year 27-Q1 Quarterly Reports",
-        "Each building's capacity depends on three things: the grade-level class size caps in the teacher contract (K: 19; Grades 1–2: 24; Grades 3–5: 26), the number of usable classrooms, and the rooms used for district special education programs."
+        "Version 1: 258 students affected (17% of elementary enrollment). Version 2: 197 students affected (13%).",
+        "North Kingstown High School Program of Studies School Year 2027/2028 School Year Proposal",
+        "Third Read Revised Policy JLDBA - SUICIDE PREVENTION POLICY",
+        "Revised Emergency/Safety Plans for Wickford Middle School"
       ],
       "flags": [
-        "budget",
-        "money"
+        "vote"
       ],
       "fingerprint": "ecdfe002db72085d061a7166f72aab53a74c663d1179df99fa8d40a07d7f8199",
       "status": "ready",
-      "score": 4,
+      "score": 1,
       "town": "North Kingstown",
       "body": "North Kingstown School Committee",
       "date": "2026-12-15",
@@ -747,19 +727,18 @@
     },
     "1097139": {
       "bullets": [
-        "Conduct bidder interviews for the Public Safety Complex project.",
-        "The meeting can also be watched on YouTube."
+        "The committee overseeing the Public Safety Complex project will interview companies that bid on the work."
       ],
       "evidence": [
-        "1. Bidder interviews for the Public Safety Complex Project",
-        "The meeting can be watched on Youtube:\nhttps://www.youtube.com/channel/UCmvoSBIQ0bsFRg1kxPgNVCA"
+        "Bidder interviews for the Public Safety Complex Project"
       ],
       "flags": [
-        "contract"
+        "contract",
+        "major_project"
       ],
       "fingerprint": "2aa13f7536e117a215f1c5739017196d994f94a937f9aa6a39e044950c877578",
       "status": "ready",
-      "score": 3,
+      "score": 8,
       "town": "New Shoreham",
       "body": "New Shoreham Building Committee for Public Safety Complex",
       "date": "2026-12-16",
@@ -769,14 +748,14 @@
     },
     "1097196": {
       "bullets": [
-        "Receive a pension fund update from Janney Montgomery Scott.",
-        "Review the NYHART pension valuation report.",
-        "Consider a pension refund request from DiSano."
+        "The board will get an update on the town's pension fund from the investment firm Janney Montgomery Scott.",
+        "Members will review a valuation report on the pension plan from the firm NYHART.",
+        "A plan member's request for a pension refund is also on the agenda."
       ],
       "evidence": [
-        "C.1 Janney Montgomery Scott Pension Fund Update",
-        "C.2 NYHART Pension Valuation Report",
-        "C.4 DiSano Request for Pension Refund"
+        "Janney Montgomery Scott Pension Fund Update",
+        "NYHART Pension Valuation Report",
+        "Request for Pension Refund"
       ],
       "flags": [
         "money"
@@ -793,13 +772,11 @@
     },
     "1096970": {
       "bullets": [
-        "The board will review how the November 3, 2026 general election went.",
-        "A reorganization of the board, held over from June, is up for discussion and possible action.",
-        "The registrar will report on voter record changes."
+        "The Board of Canvassers will look back at how the Nov. 3, 2026, general election went and may take action.",
+        "The registrar will report on changes to voter records, including address changes reported to the Postal Service."
       ],
       "evidence": [
         "Review of the November 3, 2026 General Election",
-        "Board of Canvassers Reorganization",
         "NCOA & Voter Change Report"
       ],
       "flags": [],
@@ -815,13 +792,13 @@
     },
     "1097190": {
       "bullets": [
-        "The council will review the town's police and employee union contracts.",
-        "Members will get briefings on open meetings, public records, ethics and ordinances.",
-        "The council will also go over the town's organizational structure and its current projects and major initiatives."
+        "The council will review the town's contracts with its police officers union and its town employees union.",
+        "Members will get briefings on open meetings and public records laws, ethics, town ordinances and how town government is organized.",
+        "The council will also review the town's current projects and major initiatives."
       ],
       "evidence": [
         "Review the contracts of the International Brotherhood of Police Officers (IBPO) Local 720",
-        "Access to public records",
+        "b) Open Meetings c) Open Records",
         "Review current projects and major initiatives"
       ],
       "flags": [
@@ -839,21 +816,23 @@
     },
     "1096941": {
       "bullets": [
-        "The commission will consider a request to replace the front door and sidelights and remove porch lattice at 91 Old North Road.",
-        "Members will review a draft Stone Wall Ordinance and may recommend it to the Planning Board.",
-        "They will discuss preserving historic cement street markers, including the 1936 Tercentenary markers.",
-        "Public workshops to explain historic zoning and National Register listing to residents are under discussion."
+        "A property owner on Old North Road seeks approval to replace the front door and side windows of a historic house and remove porch lattice.",
+        "A draft ordinance protecting the town's stone walls is up for review, and the commission may recommend it to the Planning Board.",
+        "Members will discuss preserving the town's historic cement street markers, including the 1936 Tercentenary markers.",
+        "The commission will also discuss holding public workshops on historic zoning and on listing properties on the state and national historic registers."
       ],
       "evidence": [
-        "proposed alterations to the front facade of the historic structure",
-        "draft Stone Wall Ordinance and potential recommendation to the Planning Board",
+        "removal and replacement of the front door and sidelights and removal of the porch lattice",
+        "Review of the draft Stone Wall Ordinance and potential recommendation to the Planning Board",
         "including the 1936 Tercentenary markers",
-        "Discussion of a potential community engagement event"
+        "Public Workshops on Historic Zoning, Certificates of Appropriateness, and National Register Listing"
       ],
-      "flags": [],
+      "flags": [
+        "zoning"
+      ],
       "fingerprint": "47aac66ae77e974e2824a4c4676db742e78e233d6a005ddb711afb1d72cb796b",
       "status": "ready",
-      "score": 0,
+      "score": 3,
       "town": "South Kingstown",
       "body": "South Kingstown Historic District Commission",
       "date": "2026-12-16",
@@ -863,21 +842,18 @@
     },
     "1097079": {
       "bullets": [
-        "The committee may vote on a schedule of meetings for the FY2028 budget.",
-        "Home school approvals are on the consent agenda.",
-        "The 2027 School Committee meeting schedule is up for a possible vote."
+        "The School Committee may vote on a schedule of meetings for building the school budget for fiscal year 2028."
       ],
       "evidence": [
-        "FY2028 Budget Meeting Schedule",
-        "Home School Approvals",
-        "2027 School Committee Meeting Schedule"
+        "FY2028 Budget Meeting Schedule"
       ],
       "flags": [
-        "vote"
+        "vote",
+        "budget"
       ],
       "fingerprint": "768a3ef709b73a59c6d7bc26989e2e44e3913c6fc54597fd913773780e20c585",
       "status": "ready",
-      "score": 1,
+      "score": 4,
       "town": "Westerly",
       "body": "Westerly School Committee",
       "date": "2026-12-16",
@@ -887,9 +863,9 @@
     },
     "1097229": {
       "bullets": [
-        "The council will vote on whether to approve the Playground project.",
-        "A vote is planned on approving the use of Fire District assets for any event.",
-        "Members will get an update on the Wesquage Pond request for proposals."
+        "The Bonnet Shores Fire District council will vote on whether to approve a playground project.",
+        "Council members will also vote on approving the use of fire district property for events.",
+        "Members will get an update on the district's request for proposals for Wesquage Pond."
       ],
       "evidence": [
         "Motion, discuss, vote to approve the Playground project",
@@ -911,21 +887,23 @@
     },
     "1096612": {
       "bullets": [
-        "The committee will consider approving the 2027-2028 Program of Studies.",
-        "A District Cardiac Emergency Response Plan is up for approval.",
-        "Two high school trips need approval: a Disney music trip in spring 2028 and an overnight girls hockey tournament.",
-        "Members will discuss the 2027-2028 school calendar."
+        "The committee may approve the 2027-2028 program of studies, the list of courses offered to students.",
+        "Members will discuss the 2027-2028 school calendar.",
+        "A district plan for responding to cardiac emergencies is up for approval.",
+        "Two Narragansett High School trips are up for approval: a music trip to Disney in spring 2028 and an overnight girls hockey tournament on Martha's Vineyard."
       ],
       "evidence": [
         "Approval of 2027-2028 Program of Studies",
+        "Discussion on 2027-2028 School Calendar",
         "Approval of District Cardiac Emergency Response Plan",
-        "Approval of NHS Disney Music Trip in Spring of 2028",
-        "Discussion on 2027-2028 School Calendar"
+        "Approval of NHS Disney Music Trip in Spring of 2028"
       ],
-      "flags": [],
+      "flags": [
+        "vote"
+      ],
       "fingerprint": "4a13d7d5c2b2ebba8c6a3d3943cd24cf382c91836ffd61fead07c643b067378f",
       "status": "ready",
-      "score": 0,
+      "score": 1,
       "town": "Narragansett",
       "body": "Narragansett School Committee",
       "date": "2026-12-16",
@@ -935,20 +913,16 @@
     },
     "1096777": {
       "bullets": [
-        "A public hearing will be held on changes to the approved plans for the Shoreline Plaza redevelopment at 3769 Old Post Road.",
-        "The commission may approve, approve with conditions or deny the Shoreline Plaza changes, or continue the hearing.",
-        "Holly Hill Farm, a residential compound, is asking for a waiver from zoning rules on ownership and maintenance of a private way.",
-        "The commission will elect officers and welcome new members."
+        "Shoreline Plaza on Old Post Road is seeking changes to its approved redevelopment plans; the commission holds a public hearing and may approve, deny or continue it.",
+        "Holly Hill Farm, a residential compound, seeks a waiver from zoning rules on who owns and maintains its private road, and the commission may vote."
       ],
       "evidence": [
-        "Public Hearing for Shoreline Plaza Redevelopment",
-        "Approval, approval with conditions or denial of proposed modification",
-        "Waiver Request for Holly Hill Farm - Residential Compound",
-        "Election of Officers"
+        "Public Hearing for Shoreline Plaza Redevelopment – Major Land Development – Modification to the Approved Final Plan and Preliminary Plan",
+        "Waiver Request for Holly Hill Farm - Residential Compound"
       ],
       "flags": [
-        "hearing",
         "vote",
+        "hearing",
         "zoning"
       ],
       "fingerprint": "e1d8d4dc4e1e9c2e374f23b49a446396ff361a0e5e3064f0fe2e4a67227ce1fb",
@@ -973,21 +947,21 @@
     },
     "1096953": {
       "bullets": [
-        "The committee will discuss updates on the Old Tower Hill Road Form-Based Code and possible next steps.",
-        "Members will look at how waitlists work for low-to-moderate income housing in town and the region.",
-        "The status of surplus town properties is on the agenda for discussion.",
-        "Possible outreach includes an op-ed in local papers."
+        "Members will discuss how waitlists work for low- and moderate-income housing in South Kingstown and the region, and whether to create guides about them.",
+        "The committee will discuss updates on the form-based zoning code for Old Tower Hill Road, which sets rules for building design and layout.",
+        "Members will also discuss the status of surplus town properties and possible advocacy."
       ],
       "evidence": [
-        "Discussion of any updates on the Old Tower Hill Road Form-Based",
-        "process for low-to-moderate income housing in South Kingstown and the wider region",
-        "Discussion of the status of surplus town properties",
-        "potential for an Op-Ed in local papers"
+        "Discussion of the waitlist process for low-to-moderate income housing in South Kingstown and the wider region",
+        "Old Tower Hill Road Form-Based Code",
+        "Discussion of the status of surplus town properties and potential advocacy"
       ],
-      "flags": [],
+      "flags": [
+        "zoning"
+      ],
       "fingerprint": "fc743edb836422c7948a852aebb701178f600a951774e8e2c47e6661d61571f7",
       "status": "ready",
-      "score": 0,
+      "score": 3,
       "town": "South Kingstown",
       "body": "South Kingstown Affordable Housing Collaborative Committee",
       "date": "2026-12-16",
@@ -997,16 +971,16 @@
     },
     "1097232": {
       "bullets": [
-        "The board may review or vote on the state-mandated 10-year update to the town's Comprehensive Plan.",
-        "A reorganization of the Zoning Ordinance and the Subdivision Regulations is up for review.",
-        "The board may vote on recommendations for changing growth management rules, including building permit priorities and quarterly limits.",
-        "Proposed impact fee changes cover exemptions, assessment policies and which municipal facilities the fees can fund."
+        "Limits on how many building permits the town issues each quarter, and which projects get priority, are up for possible recommendations by the board.",
+        "The board may also recommend changes to development impact fees, the charges on new construction that help pay for town facilities, including exemptions.",
+        "The board may review or vote on the state-required 10-year update of the town's comprehensive plan, including its timeline and public engagement.",
+        "Members will also look at a reorganized outline of the zoning ordinance and subdivision rules."
       ],
       "evidence": [
-        "state-mandated 10-year update",
-        "Zoning Ordinance reorganization and outline",
         "Building permit priorities and quarterly limitations",
-        "Municipal facilities eligible to be considered for impact fee funding"
+        "Impact fee exemptions",
+        "state-mandated 10-year update to the town’s Comprehensive Plan",
+        "Zoning Ordinance reorganization and outline"
       ],
       "flags": [
         "vote",
@@ -1035,12 +1009,10 @@
     },
     "1097140": {
       "bullets": [
-        "The coalition will hear reports from the coordinator, the town's schools, police and Parks & Rec.",
-        "Regional coalition reports and new business round out the agenda; the meeting is on Zoom."
+        "The Narragansett Prevention and Wellness Coalition will hear reports from its coordinator, local schools, police and the parks and recreation department."
       ],
       "evidence": [
-        "Narragansett Police Report",
-        "Regional Coalition Reports"
+        "Coordinator Report NHS Report NPS Report NES Report Narragansett Police Report Parks & Rec Report"
       ],
       "flags": [],
       "fingerprint": "a85c28d2fae6d62a7d5759e990f335a6c53a8db3301b51065a845780ff65980f",
@@ -1055,19 +1027,21 @@
     },
     "1096946": {
       "bullets": [
-        "The trust will discuss a draft HVAC feasibility study for the Kinney Bungalow.",
-        "Members plan a closed session to discuss acquiring land for public purposes.",
-        "The trust may appoint a new member to the Sunset Farm Management Plan subcommittee."
+        "The trust may act on a draft study of heating and air conditioning options for the Kinney Bungalow.",
+        "Trustees plan a closed session on buying land for public use.",
+        "The trust may appoint a member to the Sunset Farm management plan subcommittee."
       ],
       "evidence": [
-        "Discussion and possible action regarding the DRAFT HVAC",
-        "for discussion and possible action regarding land acquisition for",
-        "a member to the Sunset Farm Management Plan subcommittee to replace a former Trust"
+        "Kinney Bungalow HVAC: Discussion and possible action regarding the DRAFT HVAC feasibility study",
+        "land acquisition for public purposes",
+        "appoint a member to the Sunset Farm Management Plan subcommittee"
       ],
-      "flags": [],
+      "flags": [
+        "vote"
+      ],
       "fingerprint": "efeff97e9102419eb7cd1915f4181866f727ef49bb92626c8c7b1b2cd1bfa8e9",
       "status": "ready",
-      "score": 0,
+      "score": 1,
       "town": "Narragansett",
       "body": "Narragansett Land Conservancy Trust",
       "date": "2026-12-17",
@@ -1077,16 +1051,16 @@
     },
     "1096940": {
       "bullets": [
-        "Public hearings cover requests to build cabanas with pools at 304 Col. John Gardner Road and 150 Boston Neck Road.",
-        "The owner of 75 Allagash Trail seeks a permit to allow two unpermitted bedrooms, for a total of five.",
-        "The board will continue four appeals by the owners of 404 Ocean Road over town decisions on 40 Newton Avenue.",
-        "Other appeals challenge violation notices at 0 Tern Road and 14 Greenacres Drive and a lot-merger decision at 16 Pocono Road."
+        "Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.",
+        "A homeowner on Allagash Trail seeks a special permit to keep two bedrooms added without permits, bringing the home to five.",
+        "The board will take up four continued appeals by the owners of an Ocean Road property over town permit and zoning decisions about a Newton Avenue property.",
+        "Other appeals challenge town violation notices on Tern Road and Greenacres Drive and a decision about merging lots on Pocono Road."
       ],
       "evidence": [
-        "construct a cabana pool",
-        "to permit two unpermitted bedrooms",
-        "appealing the issuance of Permit Number B-25-",
-        "Recorded Determination of Relief from the Merger Provision"
+        "construct a cabana pool house with an associated inground pool and bluestone patio",
+        "to permit two unpermitted bedrooms, resulting in a total of five bedrooms",
+        "appealing the Zoning Determination made by the Building and Zoning Official",
+        "of the issuance of a Notice of Violation dated May 14, 2026"
       ],
       "flags": [
         "hearing",
@@ -1104,14 +1078,12 @@
     },
     "1097047": {
       "bullets": [
-        "The commission will discuss its budget request for FY 2027-28.",
-        "Members will hear a report on the Tree Lighting festival and talk about future recreation events.",
-        "A RICH Taskforce update is on the agenda."
+        "The commission will discuss its budget request for fiscal year 2027-28.",
+        "Members will hear a report on the Tree Lighting festival and discuss future recreation events."
       ],
       "evidence": [
         "Discussion of FY 2027-28 budget request",
-        "Report on Tree Lighting festival",
-        "RICH Taskforce Update"
+        "Report on Tree Lighting festival"
       ],
       "flags": [
         "budget"
@@ -1128,22 +1100,19 @@
     },
     "1097237": {
       "bullets": [
-        "The board will hear a request for a 34-foot exception to zoning rules to build a greenhouse.",
-        "The property is 165 Ashaway Road in Ashaway, owned by Edward Sherman.",
-        "A decision on the petition is listed after the hearing and discussion."
+        "A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide."
       ],
       "evidence": [
-        "A Petition for a Dimensional Variance of 34 feet to construct a greenhouse",
-        "property owned by Edward Sherman located at 165 Ashaway Rd",
-        "Decision."
+        "A Petition for a Dimensional Variance of 34 feet to construct a greenhouse."
       ],
       "flags": [
+        "vote",
         "hearing",
         "zoning"
       ],
       "fingerprint": "56797694dc74bdfb464ebc99cb2d2f7fe489784dbd52800a38c1970d8aff8ac7",
       "status": "ready",
-      "score": 7,
+      "score": 8,
       "town": "Hopkinton",
       "body": "Hopkinton Zoning Board of Review",
       "date": "2026-12-17",
@@ -1153,20 +1122,17 @@
     },
     "1097052": {
       "bullets": [
-        "The board will hold one hearing on a taxpayer's appeal of an assessed property value.",
-        "The appeal, scheduled for 10:00 a.m., concerns Plat M, Lot 210."
+        "A taxpayer is appealing the town's assessed value of a property, and the board will hold a hearing on the appeal."
       ],
       "evidence": [
-        "ONE hearing has been scheduled concerning the amount of his/her assessed value",
-        "10:00am Donato, Dana M-210"
+        "ONE hearing has been scheduled concerning the amount of his/her assessed value as determined by the Tax Assessor"
       ],
       "flags": [
-        "hearing",
-        "money"
+        "hearing"
       ],
       "fingerprint": "ead1c80974da5f2e0287e3af9aab041be3a220fb03bee96e299701739cbf5a1a",
       "status": "ready",
-      "score": 5,
+      "score": 4,
       "town": "Narragansett",
       "body": "Narragansett Assessment Board of Review",
       "date": "2026-12-18",

@@ -1,16 +1,22 @@
 {% extends 'council/base.html' %}
 {% block title %}Upcoming town council meetings{% endblock %}
 {% block header %}
+<p class="kicker">Town councils</p>
 <h1>What your town council takes up next</h1>
-<p class="lede">Council agendas for {{ town_links|map('first')|join(', ') }}, previewed in plain English. Unofficial and independent. No town or state agency runs this site.</p>
+<p class="lede">Council agendas for {{ town_links|map('first')|list|listing }}, item by item in plain English.</p>
 {% endblock %}
 {% block main %}
 <section>
 <h2>Upcoming meetings</h2>
+{% if meetings %}
 {% include 'council/list.html' %}
+<p class="label">Previews are AI-generated from the posted agendas and may contain errors.</p>
+{% else %}<p class="note">No council agendas are posted yet.</p>{% endif %}
 </section>
-<section style="border:0">
+{% if past %}
+<section>
 <h2>Recent meetings</h2>
 {% set meetings = past %}{% include 'council/list.html' %}
 </section>
+{% endif %}
 {% endblock %}

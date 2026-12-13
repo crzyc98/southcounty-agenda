@@ -70,3 +70,28 @@ def test_missing_summary_keeps_notice(tmp_path):
     result = json.loads((tmp_path / "summaries.json").read_text())
     assert result["meetings"]["1"]["status"] == "review"
     assert result["worth_watching"] == []
+
+
+@pytest.mark.parametrize(
+    "bullet",
+    [
+        "Review the budget.",
+        "The meeting can be watched on YouTube.",
+        "A hearing is set for 1/11/27.",
+        "The board will review its budget",
+    ],
+)
+def test_bullets_read_as_plain_sentences(bullet):
+    with pytest.raises(ValueError):
+        validate(
+            {**DRAFT, "bullets": [bullet, DRAFT["bullets"][1]]},
+            "budget review and parking hearing",
+        )
+    one = {
+        "bullets": DRAFT["bullets"][:1],
+        "evidence": DRAFT["evidence"][:1],
+        "flags": [],
+    }
+    assert (
+        validate(one, "budget review and parking hearing")["bullets"] == one["bullets"]
+    )

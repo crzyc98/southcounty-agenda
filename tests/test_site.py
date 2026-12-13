@@ -19,20 +19,23 @@ def test_saved_week(tmp_path):
     source = json.loads(Path(f"data/{week}/summaries.json").read_text())
     path = tmp_path / f"archive/{week}/index.html"
     page = BeautifulSoup(path.read_text(), "html.parser")
-    assert len(page.select(".town")) == 9
-    assert len(page.select(".m")) == 49
-    assert len(page.select(".m.hot")) == len(page.select(".card")) == 4
-    assert len(page.select(".town article ul")) == 45
-    assert len(page.select(".town article .none")) == 4
-    assert "unofficial" in page.footer.text.lower()
+    assert len(page.select(".chips button")) == 10
+    assert len(page.select(".row")) == 49
+    assert len(page.select(".row.hot")) == len(page.select(".card")) == 4
+    assert len(page.select(".row ul")) == 45
+    assert len(page.select(".row .none")) == 4
+    assert "Unofficial" in page.footer.text
     assert "unofficial" in page.select_one("#about").text
+    assert "No meetings posted this week: Exeter." in page.text
     assert not re.search(r"\bofficial\b", page.text, re.IGNORECASE)
+    assert not re.search(r"\b0\d{4}\b|, RI\b", page.select_one("#week").text)
     assert page.select_one('link[rel="canonical"]')["href"] == f"{BASE}archive/{week}/"
-    for card in page.select(".m"):
-        article = page.select_one(card["href"])
-        entry = source["meetings"][article["id"].removeprefix("meeting-")]
-        assert article.select_one(".src a")["href"] == entry["agenda_url"]
-        assert [li.text for li in article.select("li")] == entry.get("bullets", [])
+    for card in page.select(".card a"):
+        assert page.select_one(card["href"])["class"] == ["row", "hot"]
+    for row in page.select(".row"):
+        entry = source["meetings"][row["id"].removeprefix("meeting-")]
+        assert row.select_one("a.src")["href"] == entry["agenda_url"]
+        assert [li.text for li in row.select("li")] == entry.get("bullets", [])
     for link in page.select("a[href],link[href]"):
         url = urlsplit(link["href"])
         if not url.scheme:

@@ -7,16 +7,17 @@
 <meta name="description" content="{% block description %}Town council meetings in South County, Rhode Island, previewed in plain English with links to the agendas.{% endblock %}">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
-<style>{% include 'style.css' %}{% include 'council/council.css' %}</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>{% include 'style.css' %}</style>
 </head>
 <body>
-<header><div class="wrap">
-<nav><b><a href="{{ root }}index.html">South County Agenda</a></b>{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}<a href="{{ root }}about/index.html">How this works</a>{% if digest %}<a href="{{ root }}../index.html">Weekly digest</a>{% endif %}</nav>
-{% block header %}{% endblock %}
+<header class="top"><div class="wrap bar">
+<a class="brand" href="{{ root }}{{ '../' if digest }}index.html">South County Agenda</a><span class="pill">Unofficial community site</span>
+<nav><a href="{{ root }}index.html">Town councils</a>{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}<a href="{{ root }}about/index.html">How this works</a></nav>
 </div></header>
 <main class="wrap">
+<div class="hero">{% block header %}{% endblock %}</div>
 {% block main %}{% endblock %}
 </main>
-<footer><div class="wrap">Unofficial community site. Not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. Previews are AI-generated from public agendas and may contain errors. Agendas can change. Always check the original posting.</div></footer>
+<footer><div class="wrap">Unofficial community site. Not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. Previews are written by AI from public agendas and may contain errors. Agendas can change. Always check the original posting.</div></footer>
 </body></html>

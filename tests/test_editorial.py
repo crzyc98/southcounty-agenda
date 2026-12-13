@@ -73,7 +73,7 @@ def test_valid_preview():
     assert [i["kind"] for i in preview["items"]] == ["summary", "summary", "title_only"]
     assert preview["source_version"] == "abc"
     assert preview["document"] == RECORD["document"]
-    assert preview["prompt"] == "prompt-v2"
+    assert preview["prompt"] == "prompt-v3"
     assert preview["label"].startswith("AI-generated")
     assert "sha256" not in preview
 
@@ -145,3 +145,27 @@ def test_kill_switches():
             validate_preview(DRAFT, RECORD, settings)
     with pytest.raises(ValueError, match="disabled"):
         validate_preview(DRAFT, {**RECORD, "town": "Exeter"}, SETTINGS)
+
+
+def test_plain_dates_streets_and_agenda_speak():
+    record = {
+        **RECORD,
+        "text": TEXT + " Stop Signs (Esker Lane) Public Hearing on 1/11/27",
+        "items": [*ITEMS, "Stop Signs (Esker Lane) Public Hearing on 1/11/27"],
+    }
+
+    def last(line):
+        row = {"line": line, "evidence": "Stop Signs (Esker Lane)"}
+        draft = {**copy.deepcopy(DRAFT), "items": [*DRAFT["items"], row]}
+        return validate_preview(draft, record, SETTINGS)["items"][-1]["line"]
+
+    good = "A public hearing on stop signs for Esker Lane is set for Jan. 11, 2027."
+    assert last(good) == good
+    for bad in (
+        "A public hearing on stop signs is set for 1/11/27.",  # raw date
+        "A public hearing on stop signs is set for Jan. 12, 2027.",  # wrong date
+        "A public hearing on stop signs for Kettle Court is planned.",  # not in source
+        "Stop signs are covered under a rule cited on the agenda.",  # agenda-speak
+    ):
+        with pytest.raises(ValueError):
+            last(bad)

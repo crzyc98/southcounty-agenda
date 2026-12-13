@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca.build.site import COLORS, web_url
+from sca.build.site import listing, web_url
 
 
 def slug(text):
@@ -26,27 +26,33 @@ def long_date(value):
     return f"{day:%A, %B} {day.day}, {day.year}"
 
 
-def meeting(doc, root):
+def short_date(value):
+    day = date.fromisoformat(value[:10])
+    return f"{day:%b}. {day.day}" if len(f"{day:%B}") > 5 else f"{day:%B} {day.day}"
+
+
+def meeting(doc):
     clock = (doc.get("state") or {}).get("time") or doc.get("time")
     when = long_date(doc["date"])
     if clock:
         hour, minute = map(int, clock.split(":"))
         when += f" · {hour % 12 or 12}:{minute:02} {'AM' if hour < 12 else 'PM'}"
     shown = doc.get("preview") if doc.get("status") == "reviewed" else None
-    text = root / "text" / f"{doc.get('sha256')}.json"
-    titles = json.loads(text.read_text())["items"] if text.exists() else []
-    rows = [{"kind": "title_only", "title": " ".join(t.split())} for t in titles]
+    # Only reviewed text is shown. Raw agenda titles can name private residents.
+    items = shown["items"] if shown else []
+    label = None
     if shown:
-        rows = [
-            {**row, "kind": item["kind"], "line": item["line"]}
-            for row, item in zip(rows, shown["items"], strict=True)
-        ]
+        label = (
+            f"AI preview · written {short_date(shown['generated_on'])} from the agenda"
+            f" retrieved {short_date(doc['versions'][-1]['seen'])}"
+            f" (version {doc['sha256'][:8]}) · may contain errors"
+            " · not a record of what happened"
+        )
     town = slug(doc["town"])
     return {
         "town": doc["town"],
         "town_slug": town,
         "body": doc["body"],
-        "color": COLORS[doc["town"]],
         "date": doc["date"],
         "day": long_date(doc["date"]),
         "when": when,
@@ -55,12 +61,10 @@ def meeting(doc, root):
         "state_url": web_url(doc["state"]["source"]) if doc.get("state") else None,
         "revised": doc.get("revised", False),
         "preview": shown,
-        "rows": rows,
-        "version": doc.get("sha256", "")[:12],
-        "generated": long_date(shown["generated_on"]) if shown else None,
-        "retrieved": long_date(doc["versions"][-1]["seen"])
-        if doc.get("versions")
-        else None,
+        "summaries": [i["line"] for i in items if i["kind"] == "summary"],
+        "routine": [i["line"] for i in items if i["kind"] == "title_only"],
+        "withheld": sum(i["kind"] == "withheld" for i in items),
+        "label": label,
     }
 
 
@@ -77,7 +81,7 @@ def build(
     path = root / "corrections.json"
     corrections = json.loads(path.read_text()) if path.exists() else []
     meetings = sorted(
-        (meeting(doc, root) for doc in documents.values()),
+        (meeting(doc) for doc in documents.values()),
         key=lambda m: (m["date"], m["path"]),
     )
     for m in meetings:
@@ -89,6 +93,7 @@ def build(
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    env.filters["listing"] = listing
     env.globals.update(
         town_links=[(town, slug(town)) for town in settings["towns"]],
         digest=digest,  # link back to the weekly digest when published beside it
