@@ -28,16 +28,16 @@
   "warnings": [],
   "counts": {
     "awaiting_draft": 0,
-    "awaiting_manual_review": 4,
-    "reviewed": 0,
+    "awaiting_manual_review": 2,
+    "reviewed": 2,
     "source_only": 0
   },
   "metrics": {
     "documents": 4,
     "previews_screened": 4,
-    "drafts_rejected": 3,
+    "drafts_rejected": 5,
     "median_hours_posted_to_seen": null,
-    "median_hours_seen_to_preview": 2.2,
+    "median_hours_seen_to_preview": 2.3,
     "mean_review_minutes": 2.0,
     "paid_api_cost_usd": 0
   },
