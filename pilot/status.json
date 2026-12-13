@@ -44,17 +44,17 @@
     "North Kingstown Town Council 2026-12-14: Draft rejected 3 times: Review: rule 6: Overview bullet 4 (\"Public safety technology contracts of $572,852.46 for network equipment and $553,505.51 for servers are among the routine items.\") characterizes over $1.1 million in contracts as \"the routine items\" in the preview's own voice without attributing that view to the Town Council or explaining they are on the consent agenda grouped for one motion unless pulled; the agenda says consent agenda items \"are considered to be routine by the Town Council\" (also a misleading omission of what that grouping means).; rule 6: Item 14 (\"Routine tax abatements on list 894 total $495.70 and are grouped with other routine items for one vote.\") characterizes the tax abatements and consent agenda items as \"routine\" in the preview's own voice rather than attributing \"considered to be routine\" to the Town Council.; rule 6: Item 15 (\"Councilors may formally receive donations totaling $3,375.00 as a routine item.\") characterizes the item as \"a routine item\" in the preview's own voice rather than stating it is on the consent agenda (which the Town Council considers routine).; rule 6: Item 16 (\"A letter of resignation from a member of the leisure services advisory committee is among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating it is on the consent agenda (which the Town Council considers routine).; rule 6: Item 25 (\"The detective license renewals for 2027-2028 are among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating they are on the consent agenda (which the Town Council considers routine).; rule 1: Item 26 (\"Businesses that collect commercial trash for hire have license renewals among the routine items.\") states that the businesses collect \"commercial trash\", which the agenda does not support; the agenda lists \"Refuse Collector – Commercial For Hire License Renewals\", where \"Commercial For Hire\" describes the refuse collector license category rather than limiting the refuse collected to commercial trash.; rule 6: Item 26 (\"Businesses that collect commercial trash for hire have license renewals among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating they are on the consent agenda (which the Town Council considers routine)."
   ],
   "counts": {
-    "awaiting_draft": 1,
+    "awaiting_draft": 0,
     "awaiting_manual_review": 0,
-    "reviewed": 2,
+    "reviewed": 3,
     "source_only": 2
   },
   "metrics": {
     "documents": 5,
-    "previews_screened": 2,
-    "drafts_rejected": 8,
+    "previews_screened": 3,
+    "drafts_rejected": 9,
     "median_hours_posted_to_seen": 63.9,
-    "median_hours_seen_to_preview": 2.5,
+    "median_hours_seen_to_preview": 2.4,
     "mean_review_minutes": 2.0,
     "paid_api_cost_usd": 0
   },
