@@ -39,7 +39,8 @@ Develop and test privately now. Verify the live release after publication.
 - [x] Show the notice venue beside the time. Link weekly rows to published council pages only on matching state meeting IDs.
 - [x] Check in a private build that previews show an overview, one line per covered item, short definitions and a dated AI warning with the source version. Count sensitive items without displaying titles or summaries that could identify residents.
 - [ ] After launch, verify automatic deployment under `/council/` for all five councils as reviewed records become available (#22).
-- [ ] Test revisions and corrections. Withdraw stale previews immediately, show the revised agenda during review and keep only the source after three failures. Publish dated corrections within 48 hours without exposing reader messages.
+- [x] Test revisions and corrections with synthetic private reports. Withdraw stale previews immediately, show the revised agenda during review and keep only the source after three failures. Check dated corrections against the 48-hour deadline without exposing reader messages.
+- [ ] After launch, verify correction delivery times from the weekly deployment summaries.
 
 ## 1a. Priority town connectors
 - [x] Narragansett Town Council: the town's Granicus index bars all robots, so agendas come from the copy the town files with the state. The yearly meeting schedule, which is filed as a meeting, is skipped.
