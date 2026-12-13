@@ -104,7 +104,8 @@ towns:
   Narragansett:
     enabled: true
     places: [Narragansett Town Hall, North Beach Pavilion, Galilee]
-    boards: [Town Council, School Committee, Planning Board, Finance Committee]
+    boards: [Town Council, School Committee, Planning Board, Zoning Board, Finance Committee]
+    coverage: [School Committee, Planning Board, Zoning Board]
     staff: [James R. Tierney, Sarah Masson, James M. Callaghan]
     officials:
       - Jesse Pugh
