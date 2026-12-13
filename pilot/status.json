@@ -1,0 +1,49 @@
+{
+  "run_at": "2026-12-12T19:08:20-05:00",
+  "seconds": 125.6,
+  "towns": {
+    "Charlestown": {
+      "ok": true,
+      "documents": 1,
+      "new": 1,
+      "revised": 0,
+      "last_new": "2026-12-12"
+    },
+    "North Kingstown": {
+      "ok": true,
+      "documents": 1,
+      "new": 1,
+      "revised": 0,
+      "last_new": "2026-12-12"
+    },
+    "Westerly": {
+      "ok": true,
+      "documents": 2,
+      "new": 2,
+      "revised": 0,
+      "last_new": "2026-12-12"
+    }
+  },
+  "alerts": [],
+  "warnings": [],
+  "counts": {
+    "awaiting_draft": 0,
+    "awaiting_manual_review": 4,
+    "reviewed": 0,
+    "source_only": 0
+  },
+  "metrics": {
+    "documents": 4,
+    "previews_screened": 4,
+    "drafts_rejected": 0,
+    "median_hours_posted_to_seen": null,
+    "median_hours_seen_to_preview": 0.1,
+    "mean_review_minutes": null,
+    "paid_api_cost_usd": 0
+  },
+  "gate": {
+    "streak": 0,
+    "needed": 20,
+    "passed": false
+  }
+}

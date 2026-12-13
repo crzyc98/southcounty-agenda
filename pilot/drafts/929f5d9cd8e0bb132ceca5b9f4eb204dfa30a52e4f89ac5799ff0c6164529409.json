@@ -1,0 +1,21 @@
+{
+  "sha256": "929f5d9cd8e0bb132ceca5b9f4eb204dfa30a52e4f89ac5799ff0c6164529409",
+  "generated_on": "2026-12-12",
+  "overview": [
+    "The Westerly Town Council holds a special joint meeting with the School Committee for a pre-budget meeting under a state law cited on the agenda.",
+    "The meeting starts at 5:30 p.m. in the Council Chambers."
+  ],
+  "evidence": [
+    "a. Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)",
+    "5:30 P.M."
+  ],
+  "items": [
+    {"line": "1. CALL TO ORDER", "evidence": "1. CALL TO ORDER"},
+    {"line": "Members of the council meet jointly with the School Committee for a pre-budget meeting under a state law cited on the agenda.", "evidence": "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)"},
+    {"line": "3. ADJOURNMENT", "evidence": "3. ADJOURNMENT"}
+  ],
+  "terms": {
+    "pre-budget meeting": "A pre-budget meeting is an early session where officials discuss spending needs before a budget is prepared."
+  },
+  "tags": ["budget", "schools"]
+}
