@@ -63,7 +63,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
 ## 3. Expanded pilot
-- [ ] Add school, planning and zoning coverage, starting with North Kingstown, then Narragansett, then South Kingstown.
+- [ ] Add school, planning and zoning coverage, starting with North Kingstown, then Narragansett, then South Kingstown. North Kingstown is built and tested on saved filings (#25). Its board previews release with council publication and need their own independent review. They earn no credit toward the council gate.
 - [ ] Add “How to weigh in” beside items with explicit notice instructions. Show the channel, registration steps and deadline. Remove expired instructions. Link only when unclear. General comment and livestream links do not establish item-specific participation.
 - [ ] Then add hearings, bids and road closures with issuer, area, dates and town link. Expire notices automatically. On failed checks show only the last successful check time and link.
 - [ ] Recap gate, owner decision, December 13, 2026: each minutes format passes automated tests for discussion, deferral and approval, and an independent model checks every action, amount and vote against the cited passage. Links only on disagreement.

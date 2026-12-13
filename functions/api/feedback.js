@@ -3,8 +3,9 @@ const reply = (status) => new Response(null, { status });
 
 function meetingPath(page) {
   if (typeof page !== "string" || page.length > 90) return false;
-  // Council pages without a confirmed time use "agenda" in place of HHMM.
-  const match = /^\/council\/[a-z]+(?:-[a-z]+)*\/(\d{4}-\d{2}-\d{2})-(?:(?:[01]\d|2[0-3])[0-5]\d|agenda)\/$/.exec(page);
+  // Pages without a confirmed time use "agenda" in place of HHMM. A board
+  // other than the council adds its name after the time.
+  const match = /^\/council\/[a-z]+(?:-[a-z]+)*\/(\d{4}-\d{2}-\d{2})-(?:(?:[01]\d|2[0-3])[0-5]\d|agenda)(?:-[a-z]+)*\/$/.exec(page);
   if (!match) return false;
   const date = new Date(match[1]);
   return Number.isFinite(date.valueOf()) && date.toISOString().startsWith(match[1]);

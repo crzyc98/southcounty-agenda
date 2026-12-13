@@ -53,7 +53,7 @@ def save(path, data):
 
 
 def state_filings(get, towns, start, end):
-    """Council filings on the state list: {(town, date): [(time, source)]}."""
+    """Filings on the state list: {(town, body in lower case, date): [(time, source)]}."""
     page = BeautifulSoup(
         get(ri.BASE + "/openmeetings"), "html.parser", from_encoding="utf-8"
     )
@@ -61,10 +61,8 @@ def state_filings(get, towns, start, end):
     monday = start - timedelta(days=start.weekday())
     while monday <= end:
         for town, body, when, source, _ in ri.listings(page, monday, towns, []):
-            if body.lower() == f"{town} {BOARD}".lower():
-                found.setdefault((town, when.date().isoformat()), []).append(
-                    (f"{when:%H:%M}", source)
-                )
+            key = (town, body.lower(), when.date().isoformat())
+            found.setdefault(key, []).append((f"{when:%H:%M}", source))
         monday += timedelta(days=7)
     return found
 
@@ -78,7 +76,8 @@ def fetch_document(doc, get, filings, root, now):
     doc.update(sha256=version, revised=len(doc["versions"]) > 1)
     if filings is None:
         raise ValueError("State listing unavailable")
-    rows = filings.get((doc["town"], doc["date"]), [])
+    body = doc.get("state_body", doc["body"]).lower()
+    rows = filings.get((doc["town"], body, doc["date"]), [])
     if doc["time"]:
         rows = [row for row in rows if row[0] == doc["time"]]
     if len(rows) != 1:
@@ -124,7 +123,12 @@ def screen(doc, settings, root, now):
     doc["status"] = "source_only"
     if doc.get("problem"):
         doc["reason"] = doc["problem"]
-    elif not settings.get("content", {}).get("preview") or not town.get("enabled"):
+    elif (
+        not settings.get("content", {}).get("preview")
+        or not town.get("enabled")
+        # Boards other than the council are switched on one by one.
+        or board_of(doc) not in (BOARD, *town.get("coverage", []))
+    ):
         doc.pop("preview", None)
         doc["reason"] = "Summaries disabled"
     elif len(rejected) >= ATTEMPTS:
@@ -176,6 +180,10 @@ def screen(doc, settings, root, now):
             )
 
 
+def board_of(doc):
+    return doc["body"].removeprefix(doc["town"] + " ")
+
+
 def independent(drafter, reviewer, *, role="automated"):
     def model(value):
         return (value or "").partition("(")[0].strip().casefold()
@@ -187,9 +195,15 @@ def independent(drafter, reviewer, *, role="automated"):
 
 
 def gate(reviews, *, historical=False):
-    """A retry cannot earn credit, even after a reset or a change of URL."""
+    """A retry cannot earn credit, even after a reset or a change of URL.
+
+    The gate is council evidence. Other boards are released after it and each
+    of their previews still needs its own independent review.
+    """
     streak, peak, seen = 0, 0, set()
     for entry in reviews:
+        if not entry["body"].endswith(f" {BOARD}"):
+            continue
         filing = entry.get("meeting_id")
         identities = {("url", entry["url"]), ("hash", entry["sha256"])}
         if filing:
@@ -304,26 +318,40 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
         for town in settings["towns"]:
             entry = health[town] = {"ok": True, "documents": 0, "new": 0, "revised": 0}
             seen = state["towns"].setdefault(town, {"last_new": today.isoformat()})
-            try:
-                # A town may use a different source for council agendas.
-                source = towns[town].get("council", towns[town])
-                found = discover(
-                    town, source, get, today, today + timedelta(days=WINDOW)
-                )
-            except Exception as exc:  # noqa: BLE001 - one broken index must not stop the rest
-                entry.update(ok=False, error=str(exc) or type(exc).__name__)
-                alerts.append(f"{town} discovery failed: {entry['error']}")
-                found = []
-            for row in found:
+            # A town may use a different source for council agendas, and for
+            # each further board it lists.
+            sources = {BOARD: towns[town].get("council", towns[town])}
+            for board, spec in towns[town].get("boards", {}).items():
+                sources[board] = {**towns[town], **(spec or {})}
+            found = []
+            for board, source in sources.items():
+                try:
+                    rows = discover(
+                        town,
+                        source,
+                        get,
+                        today,
+                        today + timedelta(days=WINDOW),
+                        board=board,
+                    )
+                except Exception as exc:  # noqa: BLE001 - one broken index must not stop the rest
+                    entry.update(ok=False, error=str(exc) or type(exc).__name__)
+                    name = town if board == BOARD else f"{town} {board}"
+                    alerts.append(f"{name} discovery failed: {entry['error']}")
+                    continue
+                found += [(board, source, row) for row in rows]
+            for board, source, row in found:
                 key = row.pop("key", row["url"])
                 doc = documents.get(key)
                 if doc is None:
                     doc = documents[key] = {
                         "town": town,
-                        "body": f"{town} {BOARD}",
+                        "body": f"{town} {board}",
                         "first_seen": now.isoformat(),
                         "versions": [],
                     }
+                    if "state_body" in source:
+                        doc["state_body"] = source["state_body"]
                     if first_run:
                         doc["backfill"] = True
                 doc.update(row)

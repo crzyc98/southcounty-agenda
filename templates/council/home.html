@@ -3,7 +3,7 @@
 {% block header %}
 <p class="kicker">Town councils</p>
 <h1>What your town council takes up next</h1>
-<p class="lede">Council agendas for {{ town_links|map('first')|list|listing }}, item by item in plain English.</p>
+<p class="lede">Council{% if expanded %} and board{% endif %} agendas for {{ town_links|map('first')|list|listing }}, item by item in plain English.</p>
 {% endblock %}
 {% block main %}
 <section>

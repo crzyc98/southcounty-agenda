@@ -25,6 +25,15 @@ North Kingstown:
   platform: CivicPlus
   rss: https://www.northkingstownri.gov/RSSFeed.aspx?ModID=65&CID=All-0
   agenda_url: https://www.northkingstownri.gov/AgendaCenter
+  # Boards beyond the council, named as filed with the state. Each entry may
+  # override the town source. config/pilot.yaml switches their previews on.
+  boards:
+    # The school department's Granicus index bars robots, so read the state filing.
+    School Committee:
+      platform: State
+    Planning Commission:
+    Zoning Board of Review:
+      category: Zoning Board # the Agenda Center's heading
 Richmond:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Richmond-RI

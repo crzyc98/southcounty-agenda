@@ -5,7 +5,7 @@
 {% block main %}
 <section class="prose">
 <h2>What this is</h2>
-<p>South County Agenda is an unofficial, independent community project. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. It previews town council meetings in {{ town_links|map('first')|list|listing }} so residents can see what is coming up without reading every agenda.</p>
+<p>South County Agenda is an unofficial, independent community project. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. It previews town council meetings in {{ town_links|map('first')|list|listing }}{% if expanded %}, and some school, planning and zoning meetings,{% endif %} so residents can see what is coming up without reading every agenda.</p>
 <p>A South County resident runs the site. It is fully automated and has no staff.</p>
 </section>
 <section class="prose">
