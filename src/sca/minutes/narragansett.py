@@ -20,6 +20,31 @@ APPROVAL = re.compile(
 DISCUSSION = re.compile(
     r"\b(?:Update|noted\s+the\s+following|stated\s+that|provided\s+an\s+overview|discussed)\b"
 )
+ROLL_CALL_PARTS = re.compile(
+    r"\(Motion\s*[–-]\s*([^/)\n]+?)/Second\s*[–-]\s*([^;)\n]+?);\s*Vote:\s*(\d+-\d+)\)"
+)
+INDIVIDUAL = re.compile(
+    r"((?:President|Councilor)\s+[A-Za-z.'’-]+(?:\s+[A-Za-z.'’-]+)?)\s+"
+    r"(voted\s+(?:no|nay|aye|yes)|recused|abstained)",
+    re.IGNORECASE,
+)
+
+
+def extract_vote(text):
+    """Extract roll-call tally directly from Narragansett Town Council minutes."""
+    if not isinstance(text, str) or not text.strip():
+        return None
+    matches = ROLL_CALL_PARTS.findall(text)
+    if not matches:
+        return None
+    mover, seconder, tally = matches[-1]
+    individual = [f"{who}: {stance}" for who, stance in INDIVIDUAL.findall(text)]
+    return {
+        "tally": tally.strip(),
+        "mover": mover.strip(),
+        "seconder": seconder.strip(),
+        "individual": individual,
+    }
 
 
 def classify(text):

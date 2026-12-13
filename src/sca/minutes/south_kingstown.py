@@ -15,6 +15,31 @@ APPROVAL = re.compile(
     r"|that\b[^.]*\b(?:accepted|approved|adopted)\b)"
 )
 DISCUSSION = re.compile(r"\bDiscussion ensues\.")
+UNANIMOUS = re.compile(r"\bUNANIMOUSLY\s+VOTED:")
+TALLY = re.compile(r"\b(\d+-\d+)\b")
+INDIVIDUAL = re.compile(
+    r"((?:Council\s+(?:President|Vice\s+President|Member))\s+[A-Za-z.'’-]+)\s+"
+    r"(votes?\s+(?:no|nay|yes|aye)|abstains?|recuses?)\b",
+    re.IGNORECASE,
+)
+
+
+def extract_vote(text):
+    """Extract vote tally and individual votes directly from South Kingstown minutes."""
+    if not isinstance(text, str) or not text.strip():
+        return None
+    tally = "Unanimous" if UNANIMOUS.search(text) else None
+    if not tally and ANY_VOTE.search(text) and (match := TALLY.search(text)):
+        tally = match.group(1)
+    individual = [f"{who}: {stance}" for who, stance in INDIVIDUAL.findall(text)]
+    if not tally and not individual:
+        return None
+    return {
+        "tally": tally,
+        "mover": None,
+        "seconder": None,
+        "individual": individual,
+    }
 
 
 def classify(text):
