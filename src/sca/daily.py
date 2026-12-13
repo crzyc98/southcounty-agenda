@@ -33,6 +33,15 @@ ATTEMPTS = 3  # rejected drafts per document version before giving up
 GATE = 20
 ROOT = Path("pilot")
 
+# Public text comes from fixed categories, never a reader or model message.
+CORRECTIONS = {
+    "figure": "The preview misstated a figure.",
+    "stage": "The preview misstated the stage of a proposed action.",
+    "privacy": "The preview included details that should have been omitted.",
+    "scope": "The preview misstated what the agenda covers.",
+    "other": "The preview contained an unsupported statement.",
+}
+
 
 def load(path, default):
     return json.loads(path.read_text()) if path.exists() else default
@@ -107,7 +116,10 @@ def screen(doc, settings, root, now):
     if doc.get("preview", {}).get("source_version") != version:
         doc.pop("preview", None)
         doc.pop("draft", None)
+        doc.pop("review", None)
+        doc.pop("drafter", None)
     path = root / "drafts" / f"{version}.json"
+    rejected = [r for r in doc.get("rejected", []) if r["sha256"] == version]
     town = settings.get("towns", {}).get(doc["town"], {})
     doc["status"] = "source_only"
     if doc.get("problem"):
@@ -115,13 +127,17 @@ def screen(doc, settings, root, now):
     elif not settings.get("content", {}).get("preview") or not town.get("enabled"):
         doc.pop("preview", None)
         doc["reason"] = "Summaries disabled"
+    elif len(rejected) >= ATTEMPTS:
+        # The limit belongs to this agenda version, even if its draft is
+        # deleted after review or replaced with a previously unseen draft.
+        doc.pop("preview", None)
+        doc["reason"] = f"Draft rejected {ATTEMPTS} times: {rejected[-1]['reason']}"
     elif not path.exists():
         doc.pop("preview", None)
         doc.update(status="awaiting_draft", reason="Awaiting draft")
     else:
         raw = path.read_bytes()
         digest = sha256(raw).hexdigest()
-        rejected = [r for r in doc.get("rejected", []) if r["sha256"] == version]
         if "preview" in doc and doc.get("draft") == digest:
             doc["status"] = doc.get("review", "awaiting_manual_review")
             doc["reason"] = None
@@ -160,19 +176,19 @@ def screen(doc, settings, root, now):
             )
 
 
-def independent(drafter, reviewer):
+def independent(drafter, reviewer, *, role="automated"):
     def model(value):
         return (value or "").partition("(")[0].strip().casefold()
 
     author, judge = model(drafter), model(reviewer)
     return bool(
-        author and judge and author != judge and reviewer.endswith(" (automated)")
+        author and judge and author != judge and reviewer.endswith(f" ({role})")
     )
 
 
-def gate(reviews):
+def gate(reviews, *, historical=False):
     """A retry cannot earn credit, even after a reset or a change of URL."""
-    streak, seen = 0, set()
+    streak, peak, seen = 0, 0, set()
     for entry in reviews:
         filing = entry.get("meeting_id")
         identities = {("url", entry["url"]), ("hash", entry["sha256"])}
@@ -188,6 +204,9 @@ def gate(reviews):
         ):
             streak += 1
         seen.update(identities)
+        peak = max(peak, streak)
+    if historical:
+        streak = peak
     return {"streak": streak, "needed": GATE, "passed": streak >= GATE}
 
 
@@ -387,14 +406,28 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
     return status
 
 
-def review(root, prefix, minutes, violations, now, reviewer="owner", correction=None):
+def review(
+    root,
+    prefix,
+    minutes,
+    violations,
+    now,
+    reviewer="owner",
+    correction=None,
+    reported_at=None,
+):
     """Record one review. Evidence is kept for passes and failures alike.
 
-    With correction, a public note, the review is of a published preview that a
+    With a correction category, the review is of a published preview that a
     reader reported. A confirmed violation withdraws it and logs the note.
     """
-    if correction and not violations:
-        raise ValueError("A correction needs the violation it fixes")
+    if correction is not None:
+        if correction not in CORRECTIONS or not violations:
+            raise ValueError("A correction needs a category and a confirmed violation")
+        if not reported_at or reported_at.utcoffset() is None or reported_at > now:
+            raise ValueError("Use the report creation time with its UTC offset")
+    elif reported_at:
+        raise ValueError("Report time requires a correction")
     wanted = "reviewed" if correction else "awaiting_manual_review"
     state = load(root / "state.json", {"documents": {}})
     matches = [
@@ -406,6 +439,8 @@ def review(root, prefix, minutes, violations, now, reviewer="owner", correction=
         raise ValueError(f"{len(matches)} {wanted} previews match {prefix}")
     doc = matches[0]
     drafter = doc.get("drafter")
+    if correction and not independent(drafter, reviewer, role="reader report"):
+        raise ValueError("A correction requires an independent reader report reviewer")
     if not violations and not independent(drafter, reviewer):
         raise ValueError("A clean review requires a different automated model")
     query = parse_qs(urlsplit(doc["state"]["source"]).query)
@@ -443,7 +478,12 @@ def review(root, prefix, minutes, violations, now, reviewer="owner", correction=
                 {
                     "url": doc["url"],
                     "date": now.date().isoformat(),
-                    "note": " ".join(correction.split()),
+                    "meeting_id": reviews[-1]["meeting_id"],
+                    "note": CORRECTIONS[correction] + " We withdrew that preview.",
+                    "reported_at": reported_at.isoformat(),
+                    "withdrawn_at": now.isoformat(),
+                    "within_48_hours": now.timestamp() - reported_at.timestamp()
+                    <= 48 * 3600,
                 }
             )
             save(root / "corrections.json", log)
@@ -467,7 +507,11 @@ def main():
     recorder.add_argument("--violation", action="append", default=[])
     recorder.add_argument(
         "--correction",
-        help="Public note. Withdraws a published preview after a reader report",
+        choices=CORRECTIONS,
+        help="Withdraw a published preview using a standard correction category",
+    )
+    recorder.add_argument(
+        "--reported-at", type=datetime.fromisoformat, help="GitHub issue createdAt"
     )
     check = commands.add_parser("check", help="Dry-run one draft. Records nothing")
     check.add_argument("version", help="Start of the document sha256")
@@ -501,6 +545,7 @@ def main():
             now,
             args.reviewer,
             args.correction,
+            args.reported_at,
         )
         run(settings, towns, None, now, offline=True)
         print(f"Recorded. Gate streak {result['streak']} of {result['needed']}.")
@@ -523,7 +568,8 @@ def main():
     if args.command != "screen" and os.environ.get("GITHUB_OUTPUT"):
         with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
             print(f"alerts={len(alerts)}", file=output)
-            print(f"gate={str(status['gate']['passed']).lower()}", file=output)
+            launched = gate(load(ROOT / "reviews.json", []), historical=True)["passed"]
+            print(f"republish={str(launched).lower()}", file=output)
             print(f"alert_text={' | '.join(alerts)[:900]}", file=output)
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as summary:
             summary.write("```\n" + "\n".join(report) + "\n```\n")

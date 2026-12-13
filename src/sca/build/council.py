@@ -105,7 +105,7 @@ def public_preview(doc, root):
     }
 
 
-def meeting(doc, root):
+def meeting(doc, root, previews):
     clock = (doc.get("state") or {}).get("time") or doc.get("time")
     when = long_date(doc["date"])
     if clock:
@@ -125,7 +125,7 @@ def meeting(doc, root):
         "url": web_url(doc["url"]),
         "state_url": web_url(doc["state"]["source"]) if doc.get("state") else None,
         "revised": doc.get("revised", False),
-        "preview": public_preview(doc, root),
+        "preview": public_preview(doc, root) if previews else None,
         "clock": clock or "",
     }
 
@@ -149,6 +149,7 @@ def build(
     *,
     venues=None,
     published=None,
+    previews=True,
 ):
     today = (today or datetime.now(ZoneInfo("America/New_York")).date()).isoformat()
     settings = settings or yaml.safe_load(Path("config/pilot.yaml").read_text())
@@ -156,7 +157,7 @@ def build(
     path = root / "corrections.json"
     corrections = json.loads(path.read_text()) if path.exists() else []
     meetings = sorted(
-        (meeting(doc, root) for doc in documents.values()),
+        (meeting(doc, root, previews) for doc in documents.values()),
         key=lambda m: (m["date"], m["clock"], m["path"]),
     )
     # A town can have several meetings on one day. Never infer a match from
@@ -164,7 +165,15 @@ def build(
     paths = Counter(m["path"] for m in meetings)
     for m in meetings:
         m["id"] = filing_id(m["state_url"])
-        m["corrections"] = [c for c in corrections if c["url"] == m["url"]]
+        m["corrections"] = [
+            c
+            for c in corrections
+            if (
+                c["meeting_id"] == m["id"]
+                if c.get("meeting_id")
+                else c["url"] == m["url"]
+            )
+        ]
     filings = Counter(m["id"] for m in meetings)
     for m in meetings:
         key = m["id"]

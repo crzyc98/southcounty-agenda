@@ -7,6 +7,7 @@ import pytest
 from test_editorial import DRAFT, ITEMS, SETTINGS, TEXT
 
 from sca import daily
+from sca.build import council
 from sca.weekly import council_gate_passed
 
 URL = "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm"
@@ -224,6 +225,10 @@ def test_independent_review_and_gate(world):
     assert daily.gate([clean, *other, failed, clean])["streak"] == 0
     daily.save(root / "reviews.json", [clean, *other, failed])
     assert not council_gate_passed(root)
+    assert not council_gate_passed(root, historical=True)  # stale status
+    daily.save(root / "status.json", {"gate": daily.gate([clean, *other, failed])})
+    assert not council_gate_passed(root)
+    assert council_gate_passed(root, historical=True)
 
 
 def test_failed_review_withholds_the_preview_and_requeues(world):
@@ -240,23 +245,79 @@ def test_failed_review_withholds_the_preview_and_requeues(world):
     assert saved["preview"]["source_version"] == version  # evidence is kept
 
 
-def test_reader_report_withdraws_a_published_preview(world):
+@pytest.mark.parametrize("hours", [48, 49])
+def test_reader_report_withdraws_a_published_preview(world, hours):
+    root = world["root"]
     world["run"]()
     version = write_draft(world)
     world["run"](offline=True)
-    daily.review(world["root"], version[:12], None, [], NOW, "model-b (automated)")
-    with pytest.raises(ValueError):  # a correction must name what was wrong
-        daily.review(world["root"], version[:12], None, [], NOW, "r", "Fixed.")
-    result = daily.review(
-        world["root"], version[:12], None, ["rule 1: wrong figure"], NOW, "r", "Fixed."
-    )
-    assert result["streak"] == 0
-    world["run"](offline=True)
-    doc = world["doc"]()
-    assert "preview" not in doc and doc["status"] == "awaiting_draft"
-    assert json.loads((world["root"] / "corrections.json").read_text()) == [
-        {"url": URL, "date": "2026-12-12", "note": "Fixed."}
+    daily.review(root, version, None, [], NOW, "model-b (automated)")
+    report = {"createdAt": NOW.isoformat(), "body": "Private reader text"}
+    reported = datetime.fromisoformat(report["createdAt"])
+    now = NOW + timedelta(hours=hours)
+
+    def correct(reviewer="model-b (reader report)", category="figure", violations=None):
+        return daily.review(
+            root,
+            version,
+            None,
+            ["rule 1: wrong figure"] if violations is None else violations,
+            now,
+            reviewer,
+            category,
+            reported,
+        )
+
+    for invalid in ("model-a (reader report)", "owner", "model-b (automated)"):
+        with pytest.raises(ValueError, match="independent"):
+            correct(reviewer=invalid)
+    with pytest.raises(ValueError):
+        correct(category=report["body"])
+    with pytest.raises(ValueError):
+        correct(violations=[])
+    assert world["doc"]()["status"] == "reviewed"
+    assert len(daily.load(root / "reviews.json", [])) == 1
+    assert correct()["streak"] == 0
+    world["run"](now, offline=True)
+    assert "preview" not in world["doc"]()
+    assert daily.load(root / "queue.json", [])[0]["sha256"] == version
+    (note,) = daily.load(root / "corrections.json", [])
+    assert note["date"] == "2026-12-14"
+    assert note["meeting_id"] == "1097106"
+    assert note["within_48_hours"] is (hours <= 48)
+    assert note["withdrawn_at"] == now.isoformat()
+    assert note["reported_at"] == report["createdAt"]
+
+    def render(*, previews=True):
+        out = root / "site"
+        council.build(root, out, now.date(), digest=True, previews=previews)
+        for path in out.rglob("*"):
+            if path.is_file():
+                text = path.read_text()
+                assert report["body"] not in text and "rule 1: wrong figure" not in text
+        page = (out / "westerly/2026-12-14-1800/index.html").read_text()
+        assert "2026-12-14: The preview misstated a figure." in page
+        return page
+
+    assert "No preview yet" in render()
+    write_draft(world, tags=[])
+    world["run"](now, offline=True)
+    assert "No preview yet" in render()
+    daily.review(root, version, None, [], now, "model-b (automated)")
+    assert "AI preview" in render()
+    assert "No preview yet" in render(previews=False)
+    # The dated note follows the state filing when the town moves its PDF.
+    world["rows"] = [
+        {
+            "key": URL,
+            "date": "2026-12-14",
+            "time": "18:00",
+            "url": "https://example.org/revision.pdf",
+        }
     ]
+    world["bytes"] = b"revision"
+    world["run"](now)
+    assert "revision.pdf" in render()
 
 
 def test_audit_detects_disagreement_without_rewriting_status(tmp_path, monkeypatch):
