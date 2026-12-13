@@ -103,6 +103,7 @@ def test_withheld_item():
         overview("The council will review $90127 in spending."),
         overview("The council said “yes” to its rules."),
         overview("The council will likely discuss its rules."),
+        overview("The council will discuss its rules as a routine item."),
         overview("The council will discuss its rules. It may act."),
         overview("The council will discuss its rules"),
         overview("The council will discuss " + "rules " * 40 + "."),
