@@ -35,7 +35,7 @@
 {% endif %}
 <section>
 <h2>Corrections</h2>
-{% if m.corrections %}<ul class="prose">{% for c in m.corrections %}<li>{{ c.date }}: {{ c.note }}</li>{% endfor %}</ul>
+{% if m.corrections %}<ul class="prose corrections">{% for c in m.corrections %}<li>{{ c.date }}: {{ c.note }}</li>{% endfor %}</ul>
 {% else %}<p class="note">No corrections have been made to this page.</p>{% endif %}
 {% if digest %}
 <details class="fold"><summary>Report a mistake</summary>

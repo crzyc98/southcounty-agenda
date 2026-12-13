@@ -61,20 +61,29 @@ def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "report"))
     monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "outputs"))
     assert not weekly.council_gate_passed(tmp_path)
-    for passed in (False, True):
-        public = tmp_path / str(passed)
+    for passed, launched in [(False, False), (False, True), (True, True)]:
+        public = tmp_path / f"{passed}-{launched}"
         monkeypatch.setenv("PUBLISH_DIR", str(public))
-        monkeypatch.setattr(weekly, "council_gate_passed", lambda passed=passed: passed)
+        monkeypatch.setattr(
+            weekly,
+            "council_gate_passed",
+            lambda historical=False, passed=passed, launched=launched: (
+                launched if historical else passed
+            ),
+        )
         weekly.main()
-        assert (public / "council/index.html").exists() == passed
-        assert ("council/index.html" in (public / "index.html").read_text()) == passed
+        assert (public / "council/index.html").exists() == launched
+        assert ("council/index.html" in (public / "index.html").read_text()) == launched
         weekly_page = (public / "index.html").read_text()
         for clock in ("1730", "1800"):
             target = f"council/westerly/2026-12-14-{clock}/index.html"
-            assert (target in weekly_page) == passed
-            assert (public / target).is_file() == passed
-            if passed:
-                assert "PM · 45 Broad Street" in (public / target).read_text()
+            assert (target in weekly_page) == launched
+            assert (public / target).is_file() == launched
+            if launched:
+                page = (public / target).read_text()
+                assert "PM · 45 Broad Street" in page
+                if not passed:
+                    assert "AI preview" not in page
     assert "../index.html" in (public / "council/index.html").read_text()
 
 

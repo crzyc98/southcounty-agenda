@@ -1,5 +1,8 @@
 name: Weekly digest
 on:
+  push:
+    branches: [main]
+    paths: ['pilot/corrections.json']
   schedule:
     - cron: '17 8 * * 6'
       timezone: America/New_York
@@ -27,7 +30,7 @@ jobs:
     permissions:
       contents: write
     env:
-      MODE: ${{ inputs.mode || (github.event.schedule == '17 8 * * 6' && 'weekly' || 'refresh') }}
+      MODE: ${{ inputs.mode || (github.event_name == 'push' && 'publish_saved') || (github.event.schedule == '17 8 * * 6' && 'weekly' || 'refresh') }}
       PROJECT: ${{ vars.CLOUDFLARE_PROJECT || 'southcounty-agenda' }}
       SITE_URL: ${{ vars.SITE_URL || 'https://southcounty-agenda.pages.dev/' }}
     outputs:
@@ -96,6 +99,25 @@ jobs:
           [ -n "${live:-}" ] || { echo "Live home page does not show: $title"; exit 1; }
           curl -fsS -o /dev/null "$base/feed.xml"
           curl -fsS -o /dev/null "$base/archive/$WEEK/index.html"
+
+      - name: Verify published correction pages match the withdrawal build
+        if: github.event_name == 'push'
+        working-directory: ${{ runner.temp }}/public
+        run: |
+          set -euo pipefail
+          # Check the entire page so an old preview cannot accompany a new note.
+          mapfile -t pages < <(grep -rlF --include='index.html' 'class="prose corrections"' council)
+          (( ${#pages[@]} > 0 )) || { echo 'Missing public corrections'; exit 1; }
+          for page in "${pages[@]}"; do
+            for attempt in 1 2 3 4 5 6; do
+              if curl -fsSL "${SITE_URL%/}/${page%index.html}" | cmp -s "$page" -; then
+                echo "Verified $page at $(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
+                break
+              fi
+              (( attempt < 6 )) || { echo "Stale correction page $page"; exit 1; }
+              sleep 10
+            done
+          done
 
   alert:
     needs: digest
