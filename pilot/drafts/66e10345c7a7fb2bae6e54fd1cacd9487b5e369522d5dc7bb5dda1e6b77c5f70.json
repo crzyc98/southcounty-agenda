@@ -3,13 +3,13 @@
   "generated_on": "2026-12-12",
   "overview": [
     "The council holds public hearings and second readings on a zoning amendment about data centers and on stop sign amendments.",
-    "The consent agenda includes first readings of a new municipal immigrant protection article and a $300,000 septic system loan note.",
+    "The consent agenda includes first readings of an amendment adding a municipal immigrant protection article and an amendment to an ordinance authorizing a septic system loan agreement and a $300,000 note.",
     "The consent agenda also includes public safety technology contracts of $572,852.46 and $553,505.51.",
     "The council also holds a joint pre-budget consultation with the School Committee and gives an update on asphalt smell complaints in the West Davisville area."
   ],
   "evidence": [
     "(relative to Data Centers)",
-    "Municipal Immigrant Protection",
+    "Amendment to an Uncodified Ordinance",
     "Public Safety Network Infrastructure Project",
     "Pre-budget Consultation"
   ],
@@ -99,7 +99,7 @@
       "evidence": "Award of Sole Source Contract - Department of Water Supply"
     },
     {
-      "line": "A consent agenda change to the number of seats under a full liquor license and victualling license for a restaurant at 7659 Post Road.",
+      "line": "A consent agenda amendment to the number of seats under a full liquor license and victualling license for a restaurant at 7659 Post Road.",
       "evidence": "(amendment to number of seats)"
     },
     {
@@ -123,8 +123,8 @@
       "evidence": "Refuse Collector – Commercial Not For Hire License Renewals"
     },
     {
-      "line": "A consent agenda first reading of a new administration article on municipal immigrant protection, with purpose, definitions and policy sections.",
-      "evidence": "Municipal Immigrant Protection"
+      "line": "A consent agenda first reading of an amendment to the administration chapter adding an article on municipal immigrant protection, with purpose, definitions and policy sections.",
+      "evidence": "Amendment to Chapter 2, entitled, \"Administration\" by adding Article X"
     },
     {
       "line": "A consent agenda first reading of an amendment to an ordinance authorizing a loan agreement with the Rhode Island Infrastructure Bank and a $300,000 note for the community septic system loan program.",
@@ -196,9 +196,9 @@
     }
   ],
   "terms": {
-    "consent agenda": "A group of routine items the council handles together in one motion unless a member or resident asks to take one up separately.",
-    "first reading": "The first formal presentation of a proposed ordinance, which comes before a public hearing and final action.",
-    "second reading": "The second formal presentation of a proposed ordinance, the stage at which a council may take final action on it.",
+    "consent agenda": "A consent agenda groups routine items so a board can take them up together in one motion.",
+    "first reading": "A first reading is the formal introduction of a proposed ordinance before any later hearing or final action.",
+    "second reading": "A second reading is a later formal presentation of a proposed ordinance, usually the stage when final action may be taken.",
     "victualling license": "A local license to serve food to the public.",
     "sole source": "A purchase made from a single supplier without competitive bidding."
   },
