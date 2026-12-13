@@ -2,6 +2,8 @@
 
 [Product requirements](South%20County%20Agenda%20PRD.md) · [Previous weekly build checklist](docs/weekly-plan.md)
 
+Owner decision, December 12, 2026: nothing in this project may depend on the owner doing anything. No manual reviews, approvals or publishing steps. Reader feedback is the only human input. Gates that needed people are replaced by automated checks and pass or fail on their own.
+
 Owner decision, December 12, 2026: the pilot is public. Keep the repository private and the existing nine-town site running. Upgrade three councils first. The current weekly digest does not establish that any new quality gate has passed. Preserve subscription-based editorial work without a paid model key. Do not start a later phase until the preceding gate passes.
 
 ## 0. Source audit
@@ -21,9 +23,9 @@ Owner decision, December 12, 2026: the pilot is public. Keep the repository priv
 
 ## 2. Public site pilot
 - [x] Build home, town, meeting and methodology pages from reviewed pipeline state with `uv run python -m sca.build.council`. Dated AI labels, source version, agenda wording, source links, corrections history and limitations. No project traces. Output goes to `site-council/`, which is not deployed.
-- [ ] Set `corrections_email` in `config/pilot.yaml` once the owner creates the dedicated address. The Spot a mistake link stays hidden until then.
-- [ ] Publish these pages only after the Phase 1 gate passes.
-- [ ] Gate: five outside readers each locate a meeting and source in under a minute.
+- [x] Publish automatically. Once the Phase 1 gate passes, each pipeline run republishes the site with council pages under `/council/`. No approval step.
+- [ ] Reader feedback: a Spot a mistake form on every meeting page, handled automatically. A report triggers an independent re-review against the agenda. A confirmed error is redrafted and logged on the page.
+- [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
 
 ## 3. Expanded pilot
 - [ ] Add school, planning and zoning coverage. Add minutes-first recaps, verified caption fallback, notices and data-only vote extraction.

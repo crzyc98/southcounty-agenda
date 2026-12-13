@@ -51,3 +51,19 @@ def test_manual_test_mode_is_offline(tmp_path, monkeypatch):
     assert "https://example.org/archive/" in (tmp_path / "public/feed.xml").read_text()
     assert not list((tmp_path / "public").rglob("*.json"))
     assert "warnings=" in (tmp_path / "outputs").read_text()
+
+
+def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
+    monkeypatch.setenv("MODE", "test")
+    monkeypatch.setenv("SITE_URL", "https://example.org/")
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "report"))
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "outputs"))
+    assert not weekly.council_gate_passed(tmp_path)
+    for passed in (False, True):
+        public = tmp_path / str(passed)
+        monkeypatch.setenv("PUBLISH_DIR", str(public))
+        monkeypatch.setattr(weekly, "council_gate_passed", lambda passed=passed: passed)
+        weekly.main()
+        assert (public / "council/index.html").exists() == passed
+        assert ("council/index.html" in (public / "index.html").read_text()) == passed
+    assert "../index.html" in (public / "council/index.html").read_text()

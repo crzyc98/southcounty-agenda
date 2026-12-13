@@ -101,7 +101,9 @@ def load_week(path):
     }
 
 
-def build_site(data=Path("data"), output=Path("site"), base=DEFAULT_BASE):
+def build_site(
+    data=Path("data"), output=Path("site"), base=DEFAULT_BASE, councils=False
+):
     base = web_url(base).rstrip("/") + "/"
     weeks = [
         load_week(p)
@@ -116,7 +118,7 @@ def build_site(data=Path("data"), output=Path("site"), base=DEFAULT_BASE):
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    env.globals.update(base=base, colors=COLORS, weeks=weeks)
+    env.globals.update(base=base, colors=COLORS, weeks=weeks, councils=councils)
     page = env.get_template("index.html")
     for issue in weeks:
         directory = output / "archive" / issue["week"]

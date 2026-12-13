@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      actions: write
     outputs:
       alerts: ${{ steps.run.outputs.alerts }}
       alert_text: ${{ steps.run.outputs.alert_text }}
@@ -46,6 +47,13 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      # No person approves publication. Once the automated review gate has
+      # passed, every pipeline update republishes the site with council pages.
+      - name: Republish when the review gate has passed
+        if: steps.run.outputs.gate == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run weekly.yml --ref main -f mode=publish_saved
 
   alert:
     needs: pipeline
