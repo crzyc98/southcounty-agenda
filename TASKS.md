@@ -39,6 +39,7 @@ Follow-up checks after publication, without changing the launch gate
 - [x] Narragansett Town Council: the town's Granicus index bars all robots, so agendas come from the copy the town files with the state. The yearly meeting schedule, which is filed as a meeting, is skipped.
 - [x] South Kingstown Town Council: agendas come from the town's CivicClerk portal, newest published agenda file per meeting, cross-checked against the state filing.
 - [x] Both towns' local names lists are in `config/pilot.yaml`, with saved fixtures for their index pages and agenda formats. A revised agenda at a new address stays one meeting.
+- [x] [Replay both December 7 Narragansett agenda versions](docs/sources.md#narragansett-verification-december-13-2026) through screening and simulated review.
 - [ ] Confirm Narragansett end to end on its first real agenda. None was on file on December 13, 2026; the next regular meeting is expected in January.
 
 ## 2a. Weekly list improvements
