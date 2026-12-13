@@ -1,6 +1,6 @@
 // Cached pages start with just the notice link. Recheck when a tab resumes.
 (() => {
-  const items = document.querySelectorAll(".participation[data-expires]");
+  const items = document.querySelectorAll("[data-expires]");
   let timer;
   function refresh() {
     clearTimeout(timer);

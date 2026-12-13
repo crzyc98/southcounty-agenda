@@ -130,6 +130,10 @@ summary.sum:hover .who{color:var(--accent)}
 .notice-link{display:block;width:fit-content;margin-top:4px;font-size:15px}
 .participation{margin-top:8px;border-left:3px solid var(--accent);padding:10px 14px;background:var(--well);font-size:16px;overflow-wrap:anywhere}
 .participation h3{font-size:16px;margin-bottom:4px}
+.dated-notice{max-width:68ch;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.dated-notice h3{line-height:1.35}
+.dated-notice p{margin:4px 0 0}
+.notice-source{margin:10px 0 0}
 .items+.note{border-top:1px solid var(--line);padding-top:12px}
 details.fold{border-top:1px solid var(--line);padding:12px 0;max-width:70ch}
 details.fold summary{cursor:pointer;font-weight:600}

@@ -46,7 +46,7 @@
 {% endif %}
 {% if m.preview.unsummarized %}<p class="note prose">{{ m.preview.unsummarized }} other agenda item{{ ' is' if m.preview.unsummarized == 1 else 's are' }} not summarized here. See the agenda for omitted items. We leave out titles that could identify residents.</p>{% endif %}
 {% if m.preview.participation | select | first is defined %}
-<script>{% include 'council/participation.js' %}</script>
+<script>{% include 'council/expiry.js' %}</script>
 {% endif %}
 </section>
 {% if m.preview.terms %}
