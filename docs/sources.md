@@ -44,6 +44,24 @@ Sources are set in `config/towns.yaml` under `boards`. `coverage` in `config/pil
 
 Planning and zoning agendas name private applicants with addresses, and zoning lists appeals of violation notices. The school agenda has four executive-session items. These stay on the linked agenda.
 
+## South Kingstown boards · December 13, 2026
+
+The council continues to use CivicClerk. The three boards use copies filed
+with the state. Check the exact body and entity before fetching an agenda.
+
+| Board | State entity | Meeting (Eastern) | Extraction |
+|---|---|---|---|
+| School Committee | 3349 | [1096839](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096839), Dec 8, 5 p.m. | 21 items. Ignore the BoardDocs export timestamp. The 6 p.m. session is a reconvening. |
+| Planning Board | 3343 | [1096646](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096646), Dec 8, 6:30 p.m. | 9 items. Stop at adjournment before the streaming link. |
+| Zoning Board of Review | 3356 | [1096915](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096915), Dec 16, 7 p.m. | 8 items. The scan has three separate cases under one heading. |
+
+The private fixtures in `tests/fixtures/sk_boards/` contain state PDFs and
+trimmed detail pages. The replay reconstructs the expired December 8 index
+rows from state records and uses the saved December 16 row. CI replays
+saved OCR text for the scan. Production uses Tesseract with the existing
+confidence checks. Missing, canceled or unreadable filings earn no preview.
+Use [the board instructions](../pilot/board-v1.md) for drafting and review.
+
 ## Pilot choice
 
 Charlestown, North Kingstown and Westerly each supplied current council documents in the December 14 issue. They exercise IQM2, CivicPlus and ClerkBase respectively. Westerly had two sessions on one date, a useful check against attaching the wrong document. All three have minutes indexes and video leads. Confirm captions and permissions separately before recap work.

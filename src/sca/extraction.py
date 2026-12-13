@@ -47,7 +47,7 @@ _TRAILING_PAGE_NUM = re.compile(r"\s+\d{1,3}$")
 _LONG_PAREN = re.compile(r"\s*\([^)]{31,}\)")
 _ADJOURNMENT = re.compile(
     r"^(?:(?:[IVX]+|\d{1,2}|[A-Z])[.)]\s+|\d{1,2}\s+)?"
-    r"(?:motion\s+to\s+)?adjourn(?:ment)?\.?$",
+    r"(?:motion\s+to\s+)?adjourn(?:ment)?[.:]?$",
     re.IGNORECASE,
 )
 
@@ -70,6 +70,10 @@ _ROMAN_SECTION = re.compile(
 )
 _SEQ_NUM_ITEM = re.compile(r"^(\d{1,2})\.?\s+(\S.*)$")
 _TOP_NUM_SECTION = re.compile(r"^(\d{1,2})\.\s+(.+)$")
+_BOARDDOCS_STAMP = re.compile(
+    r"^\d{1,2}/\d{1,2}/\d{2}, \d{1,2}:\d{2} [AP]M BoardDocs®? Pro$",
+    re.MULTILINE,
+)
 _SUB_LOWER = re.compile(r"^([a-z])[.)]\s+(.+)$")
 _SUB_NUM = re.compile(r"^(\d{1,2})[.)]\s+(.+)$")
 _CAPS_ITEM = re.compile(r'^(?:["“”]CA["“”]\s+)?([A-Z])[.)]\s+(.+)$')
@@ -140,7 +144,13 @@ def _check_time(text: str, meeting_time: str | None) -> None:
     if not meeting_time:
         return
     hour, minute = map(int, meeting_time.split(":"))
-    found = clerk.TIME.search(text[:650])
+    if _BOARDDOCS_STAMP.match(text):
+        # BoardDocs prints the export time above the meeting date. The first
+        # numbered section follows a long public-access notice.
+        header = _BOARDDOCS_STAMP.sub("", text).split("\n2. ", 1)[0]
+        found = clerk.TIME.search(header)
+    else:
+        found = clerk.TIME.search(text[:650])
     if not found:
         return
     parsed = (
@@ -560,6 +570,31 @@ def _split_caps_lettered(lines: list[str]) -> list[str]:
     return []
 
 
+def _split_boarddocs(lines: list[str]) -> list[str]:
+    """Numbered headings with capital-letter items restarting in each section."""
+    items = []
+    section = None
+    body = []
+    for line in lines:
+        if line.startswith("https://go.boarddocs.com/") or _BOARDDOCS_STAMP.match(line):
+            continue
+        if _TOP_NUM_SECTION.match(line):
+            if section:
+                items.append(_format_item(body, section) if body else section)
+            section, body = line, []
+            if _is_adjournment(line):
+                items.append(line)
+                return items
+        elif section:
+            if _TOP_UPPER.match(line) and body:
+                items.append(_format_item(body, section))
+                body = []
+            body.append(line)
+    if section:
+        items.append(_format_item(body, section) if body else section)
+    return items
+
+
 def _split_numbered_sections(lines: list[str]) -> list[str]:
     """Split agendas with 1., 2., 3. sections and optional a., b., c. sub-items."""
     sections: list[tuple[str, list[str]]] = []
@@ -635,7 +670,7 @@ def _split_numbered_sections(lines: list[str]) -> list[str]:
 
 
 def _split_lettered_sections(lines: list[str]) -> list[str]:
-    """Split agendas with top-level A., B., C. sections and optional 1) sub-items."""
+    """Split A., B., C. sections with numbered or Roman numeral sub-items."""
     sections: list[tuple[str, list[str]]] = []
     expected_letter = "A"
 
@@ -656,6 +691,21 @@ def _split_lettered_sections(lines: list[str]) -> list[str]:
     items: list[str] = []
     for header, body in sections:
         prefix = _short_heading(header)
+        # South Kingstown zoning scans use Roman numerals under both headings.
+        # OCR confuses I with l or 1 and can repeat labels. Preserve the source
+        # label and separate cases by position rather than renumbering them.
+        roman = re.match(r"^[A-Z]\. (?:Agenda|Other) Items\b", header, re.IGNORECASE)
+        if roman and body and re.match(r"^[Il]\.\s", body[0]):
+            cases: list[list[str]] = []
+            for line in body:
+                if re.match(r"^[Il1VX]+\.\s", line):
+                    cases.append([line])
+                    if _is_adjournment(line.replace("l", "I").replace("1", "I")):
+                        break
+                else:
+                    cases[-1].append(line)
+            items.extend(_format_item(case, prefix=roman[0]) for case in cases)
+            continue
         sub_items: list[list[str]] = []
         expected_num = 1
         for line in body:
@@ -815,6 +865,8 @@ def split_items(text: str, row: dict | None = None) -> list[str]:
     lines = _clean_lines(text)
     if not lines:
         return []
+    if _BOARDDOCS_STAMP.match(text):
+        return _split_boarddocs(lines)
     for strategy in (
         _split_dotted_lettered,
         _split_roman_restarting,
