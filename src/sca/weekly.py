@@ -13,7 +13,7 @@ from sca.__main__ import collect
 from sca.agendas import enrich
 from sca.build import council
 from sca.build.site import build_site
-from sca.summaries import build
+from sca.summaries import build, fingerprint, meeting_id
 
 
 def council_gate_passed(root=Path("pilot")):
@@ -57,13 +57,18 @@ def refresh(folder, client, now=None):
     """Collect a week. With `now`, update a saved week that is under way."""
     monday = date.fromisoformat(folder.name)
     kept = {}
+    versions = None
     if now:
+        versions = {
+            meeting_id(row["source"]): fingerprint(row)
+            for row in read(folder, "meetings.json")
+        }
         # Fetch everything again, but leave meetings that have started alone.
         shutil.rmtree(folder / "raw", ignore_errors=True)
         kept = {
             entry["source"]: entry
             for entry in read(folder, "agendas.json")
-            if f"{entry['date']}T{entry['time']}" < now
+            if f"{entry['date']}T{entry['time']}" <= now
         }
     count, _ = collect(monday, folder, client, now)
     if not count:
@@ -71,7 +76,7 @@ def refresh(folder, client, now=None):
             "No meetings collected. Check the state portal before publishing."
         )
     enrich(folder, client, kept)
-    build(folder)
+    build(folder, now=now, versions=versions)
     return warnings(folder)
 
 
@@ -109,7 +114,7 @@ def main():
         summary.write(report)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
         print(f"week={folder.name}", file=output)
-        # A mid-week refresh has no drafter, so pending previews are expected.
+        # The subscription drafter runs after the refresh.
         count = 0 if mode == "refresh" else len(problems)
         print(f"warnings={count}", file=output)
 

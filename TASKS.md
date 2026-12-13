@@ -50,7 +50,8 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Build town pages with current and past weeks. Link to the state portal when no meetings are listed.
 - [x] Publish town RSS feeds and town and county calendar subscriptions, keyed by filing ID.
 - [x] Refresh the weekly list, feeds and calendars every morning from Sunday to Friday, so a time change, new filing or cancellation reaches subscribers mid-week. Meetings that have started are left as saved. A meeting is marked canceled only when the state notice says so; one that just leaves the listing is dropped.
-- [ ] Draft previews for meetings that are filed or revised mid-week. Until then they show the agenda link with no preview.
+- [x] Queue and validate [midweek previews](docs/midweek.md) for new and revised upcoming filings. Keep links available while pending or on failure.
+- [ ] Verify the first scheduled midweek draft and publication on live data.
 - [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
 ## 3. Expanded pilot
