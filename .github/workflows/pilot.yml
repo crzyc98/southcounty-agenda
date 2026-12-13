@@ -27,6 +27,9 @@ jobs:
       - name: Install OCR for scanned agendas
         run: sudo apt-get install -y --no-install-recommends tesseract-ocr
       - run: uv sync --locked --python 3.12
+      # Main has no branch protection, so the pipeline checks the code itself
+      # before it runs anything or commits state.
+      - run: uv run pytest -q
       # Raw downloads stay out of git. The cache lets later runs revalidate
       # with conditional requests instead of downloading again.
       - uses: actions/cache@v4

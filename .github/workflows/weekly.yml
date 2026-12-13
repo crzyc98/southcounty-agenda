@@ -49,6 +49,7 @@ jobs:
           git add -- "data/$WEEK"/{meetings,failures,agendas,summaries}.json
           if ! git diff --cached --quiet; then
             git commit -m "Update weekly digest for $WEEK"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
       - uses: actions/upload-artifact@v4
@@ -75,6 +76,23 @@ jobs:
             printf '%s' "$GITHUB_REPOSITORY" | npx --yes wrangler@4.173.1 pages secret put GITHUB_REPO --project-name="$PROJECT"
           fi
           npx --yes wrangler@4.173.1 pages deploy public --project-name="$PROJECT" --branch=main
+      # A failure here reaches the alert job like any other failed step.
+      - name: Check the live site serves this build
+        if: env.MODE != 'test'
+        env:
+          WEEK: ${{ steps.build.outputs.week }}
+        working-directory: ${{ runner.temp }}
+        run: |
+          base="${SITE_URL%/}"
+          title="$(grep -o -m1 '<title>[^<]*</title>' public/index.html)"
+          for attempt in 1 2 3 4 5 6; do
+            page="$(curl -fsS "$base/" || true)"
+            if grep -qF -- "$title" <<<"$page"; then live=1; break; fi
+            sleep 10
+          done
+          [ -n "${live:-}" ] || { echo "Live home page does not show: $title"; exit 1; }
+          curl -fsS -o /dev/null "$base/feed.xml"
+          curl -fsS -o /dev/null "$base/archive/$WEEK/index.html"
 
   alert:
     needs: digest
