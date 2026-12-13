@@ -28,21 +28,21 @@
   "warnings": [],
   "counts": {
     "awaiting_draft": 0,
-    "awaiting_manual_review": 3,
-    "reviewed": 1,
+    "awaiting_manual_review": 0,
+    "reviewed": 4,
     "source_only": 0
   },
   "metrics": {
     "documents": 4,
     "previews_screened": 4,
-    "drafts_rejected": 0,
+    "drafts_rejected": 3,
     "median_hours_posted_to_seen": null,
-    "median_hours_seen_to_preview": 0.1,
+    "median_hours_seen_to_preview": 0.4,
     "mean_review_minutes": 2.0,
     "paid_api_cost_usd": 0
   },
   "gate": {
-    "streak": 1,
+    "streak": 0,
     "needed": 20,
     "passed": false
   }

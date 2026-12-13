@@ -87,7 +87,7 @@
       "evidence": "Ordering Advertised for Public Hearing on January 11, 2027, at 7:00 P.M., the Following Application Received for General Entertainment Licenses"
     },
     {
-      "line": "The council will consider the introduction and first reading of ordinance #438 on zoning for battery energy storage systems, with possible referral to the Planning Commission and a hearing to be advertised.",
+      "line": "The council will consider the first reading of ordinance #438, a zoning amendment for battery energy storage systems, and may refer it to the Planning Commission and order a hearing advertised.",
       "evidence": "Introduction and First Reading of Ordinance #438, an Ordinance Amending Chapter 218 – Zoning (Battery Energy Storage Systems)"
     },
     {
@@ -124,7 +124,6 @@
   },
   "tags": [
     "zoning",
-    "hearing",
     "licenses",
     "appointments",
     "taxes"
