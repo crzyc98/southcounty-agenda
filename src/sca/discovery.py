@@ -28,8 +28,8 @@ STATE_FILED = re.compile(
 )
 
 
-def discover(town, config, get, start, end):
-    """Council agenda documents for meetings dated start..end inclusive.
+def discover(town, config, get, start, end, board=BOARD):
+    """One board's agenda documents for meetings dated start..end inclusive.
 
     Returns dicts sorted by date, time and url: date (ISO), time (HH:MM or
     None), url (absolute town document) and, where the index states it,
@@ -41,7 +41,7 @@ def discover(town, config, get, start, end):
     except KeyError:
         raise ValueError(f"No discovery for {town}: {config['platform']}") from None
     found = {}
-    for row in platform({**config, "town": town}, get, start, end):
+    for row in platform({**config, "town": town, "board": board}, get, start, end):
         if start.isoformat() <= row["date"] <= end.isoformat():
             found.setdefault(row["url"], row)
     return sorted(found.values(), key=lambda r: (r["date"], r["time"] or "", r["url"]))
@@ -66,7 +66,7 @@ def _iqm(config, get, start, end):
             when = meeting.select_one(".RowLink a")
             if not details or not when:
                 continue
-            if details.get_text(" ", strip=True).split(" - ")[0] != BOARD:
+            if details.get_text(" ", strip=True).split(" - ")[0] != config["board"]:
                 continue
             held = datetime.strptime(when.get_text(" ", strip=True), STAMP)
             for link in meeting.select("a[href]"):
@@ -89,19 +89,21 @@ def _iqm(config, get, start, end):
 
 
 def _civic(config, get, start, end):
-    """CivicPlus Agenda Center: the council category, one request per earlier year."""
+    """CivicPlus Agenda Center: the board's category, one request per earlier year."""
     base = config["agenda_url"]
+    # The town's heading for a board can differ from the name filed with the state.
+    heading = config.get("category", config["board"])
     page = BeautifulSoup(get(base), "html.parser")
     section = next(
         (
             div
             for div in page.select("div.listing[id^=cat]")
-            if div.h2 and div.h2.get_text(" ", strip=True) == BOARD
+            if div.h2 and div.h2.get_text(" ", strip=True) == heading
         ),
         None,
     )
     if section is None:
-        raise ValueError("Missing Agenda Center council category")
+        raise ValueError(f"Missing Agenda Center category: {heading}")
     category = section["id"].removeprefix("cat")
     listed = {int(y) for y in re.findall(r"changeYear\((\d{4}),", str(section))}
     current = section.select_one("ul.years li.current")
@@ -134,8 +136,8 @@ def _civic(config, get, start, end):
                 "time": None,  # the Agenda Center lists no meeting time
                 "url": urljoin(base, link["href"]),
             }
-            heading = " ".join(item.h3.stripped_strings) if item.h3 else ""
-            if stamp := CIVIC_POSTED.search(heading):
+            title = " ".join(item.h3.stripped_strings) if item.h3 else ""
+            if stamp := CIVIC_POSTED.search(title):
                 try:
                     row["posted_at"] = datetime.strptime(stamp[1], STAMP).isoformat(
                         timespec="minutes"
@@ -200,6 +202,7 @@ def _clerk(config, get, start, end):
 def _state(config, get, start, end):
     """The agenda a town files with the state, for towns whose own index bars robots."""
     town = config["town"]
+    wanted = config.get("state_body", f"{town} {config['board']}").lower()
     page = BeautifulSoup(
         get(ri.BASE + "/openmeetings"), "html.parser", from_encoding="utf-8"
     )
@@ -207,7 +210,7 @@ def _state(config, get, start, end):
     while monday <= end:
         rows = ri.listings(page, monday, {town: config}, [])
         for _, body, when, source, mid in rows:
-            if body.lower() != f"{town} {BOARD}".lower():
+            if body.lower() != wanted or not start <= when.date() <= end:
                 continue
             detail = BeautifulSoup(
                 get(
@@ -239,7 +242,7 @@ def _civicclerk(config, get, start, end):
     """CivicClerk: published council events and their newest agenda file."""
     api = config["agenda_url"].rstrip("/")
     query = (
-        f"categoryName eq '{BOARD}' and startDateTime ge {start.isoformat()}"
+        f"categoryName eq '{config['board']}' and startDateTime ge {start.isoformat()}"
         f" and startDateTime le {end.isoformat()}T23:59:59Z"
     )
     events = json.loads(

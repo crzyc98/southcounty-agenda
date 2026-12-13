@@ -20,6 +20,18 @@ The seven CivicPlus calendar links were read from each town's iCalendar.aspx dir
 
 Narragansett: `narragansettri.granicus.com/robots.txt` disallows everything for unnamed robots, so the council pipeline reads the agenda the town files with the state. South Kingstown: the CivicClerk portal and its API allow fetching. Their robots file carries content signals of `search=yes, ai-train=no, use=reference` and sets none for AI input. The site links back to each agenda and trains nothing on it. Recheck both files before adding any other board.
 
+## North Kingstown boards · December 13, 2026
+
+| Board, as filed with the state | Agendas read from | Notes |
+|---|---|---|
+| North Kingstown School Committee (entity 2290) | State filing | The school department links to `nksd.granicus.com`, whose robots file disallows everything. No request was made to it. Subcommittees file as separate bodies and are not covered. |
+| North Kingstown Planning Commission (entity 2287) | Agenda Center category “Planning Commission” | The index gives dates only. The time comes from the state filing. |
+| North Kingstown Zoning Board of Review (entity 2303) | Agenda Center category “Zoning Board” | The town heading is shorter than the filed name. |
+
+The town’s robots file sets a 10-second crawl delay, which the fetcher follows. Sample filings are saved in `tests/fixtures/nk_boards/`: planning 1097013 (Dec. 15, 6:30 p.m.), zoning 1096498 (Dec. 8, 6 p.m.) and school 1097180 (Dec. 15, 7 p.m.). Planning and zoning agendas name private applicants with addresses. School agendas list executive sessions, personnel items and homeschooling requests. These stay on the linked agenda.
+
+Sources are set in `config/towns.yaml` under `boards`. `coverage` in `config/pilot.yaml` switches each board’s previews on. A board missing from `coverage`, a failed index or an unmatched state filing leaves the agenda link alone.
+
 ## Pilot choice
 
 Charlestown, North Kingstown and Westerly each supplied current council documents in the December 14 issue. They exercise IQM2, CivicPlus and ClerkBase respectively. Westerly had two sessions on one date, a useful check against attaching the wrong document. All three have minutes indexes and video leads. Confirm captions and permissions separately before recap work.

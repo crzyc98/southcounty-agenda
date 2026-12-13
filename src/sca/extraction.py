@@ -76,6 +76,13 @@ _CAPS_ITEM = re.compile(r'^(?:["“”]CA["“”]\s+)?([A-Z])[.)]\s+(.+)$')
 _TOP_UPPER = re.compile(r"^([A-Z])[.)]\s+(.+)$")
 _DOTTED_ITEM = re.compile(r"^([A-Z])\.(\d{1,2})\s+(\S.*)$")
 _DOTTED_SECTION = re.compile(r"^([A-Z])\s?\.\s+([A-Z][A-Z /&',-]+)$")
+_NUM_DOTTED_SUB = re.compile(r"^(\d{1,2})\s?\.\s?([a-z])\s+(\S.*)$")
+_ROMANS = (*_ROMAN_NUMERALS, "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX")
+_ROMAN_ANY = re.compile(r"^([IVX]+)\.\s*(\S.*)$")
+_ROMAN_SUB = re.compile(r"^([IVX]+)\.([A-Z])(?:\s+(\S.*))?$")
+_ATTACHMENTS = re.compile(r"^attachments:$", re.IGNORECASE)
+_FILE_NAME = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?)$", re.IGNORECASE)
+_END_MARKER = re.compile(r"^end of consent(?: agenda)?$", re.IGNORECASE)
 
 _KNOWN_SECTIONS = (
     "CALL TO ORDER",
@@ -290,9 +297,18 @@ def _normalize_footer_sig(line: str) -> str:
     return _TRAILING_PAGE_NUM.sub("", line).strip().lower()
 
 
+def _edge_sig(lines: list[str]) -> str:
+    # Word order is ignored so a footer that wraps differently still matches.
+    return " ".join(sorted(_normalize_footer_sig(" ".join(lines)).split()))
+
+
 def _clean_lines(text: str) -> list[str]:
     pages = [
-        [line.strip() for line in page.splitlines() if line.strip()]
+        [
+            line.strip()
+            for line in page.splitlines()
+            if line.strip() and not _PAGE_MARKER.match(line.strip())
+        ]
         for page in text.split("\n\n")
     ]
     pages = [page for page in pages if page]
@@ -301,12 +317,8 @@ def _clean_lines(text: str) -> list[str]:
     if len(pages) >= 2:
         counts: Counter[str] = Counter()
         for page in pages:
-            edge_sigs = {
-                _normalize_footer_sig(line)
-                for line in (*page[:2], *page[-2:])
-                if not _PAGE_MARKER.match(line)
-            }
-            for sig in edge_sigs:
+            edges = [[line] for line in (*page[:2], *page[-2:])]
+            for sig in {_edge_sig(group) for group in (*edges, page[:2], page[-2:])}:
                 if len(sig) >= 8:
                     counts[sig] += 1
         threshold = max(2, len(pages) // 2)
@@ -314,12 +326,20 @@ def _clean_lines(text: str) -> list[str]:
 
     cleaned: list[str] = []
     for page in pages:
-        for line in page:
-            if _PAGE_MARKER.match(line):
-                continue
-            if _normalize_footer_sig(line) in repeated_edges:
-                continue
-            cleaned.append(line)
+        drop = {
+            i
+            for span in (
+                range(min(2, len(page))),
+                range(max(0, len(page) - 2), len(page)),
+            )
+            if _edge_sig([page[i] for i in span]) in repeated_edges
+            for i in span
+        }
+        cleaned.extend(
+            line
+            for i, line in enumerate(page)
+            if i not in drop and _edge_sig([line]) not in repeated_edges
+        )
     return cleaned
 
 
@@ -636,6 +656,107 @@ def _split_dotted_lettered(lines: list[str]) -> list[str]:
     return items if len(items) >= 3 else []
 
 
+def _split_numbered_dotted(lines: list[str]) -> list[str]:
+    """Split agendas with "1 Title" items and "1.a" (or "1. a") sub-items."""
+    sections: list[tuple[str, list[str]]] = []
+    for line in lines:
+        match = _SEQ_NUM_ITEM.match(line)
+        if match and int(match[1]) == len(sections) + 1:
+            sections.append((line, []))
+            if _is_adjournment(line):
+                break
+        elif sections:
+            sections[-1][1].append(line)
+
+    items: list[str] = []
+    sub_count = 0
+    for header, body in sections:
+        num = _SEQ_NUM_ITEM.match(header)[1]
+        subs: list[list[str]] = []
+        for line in body:
+            match = _NUM_DOTTED_SUB.match(line)
+            if match and match[1] == num and ord(match[2]) == ord("a") + len(subs):
+                subs.append([f"{num}.{match[2]} {match[3]}"])
+            elif subs:
+                subs[-1].append(line)
+        sub_count += len(subs)
+        prefix = _short_heading(header)
+        items.extend(_format_item(sub, prefix=prefix) for sub in subs)
+        if not subs:
+            items.append(_format_item([header, *body]))
+    return items if len(sections) >= 3 and sub_count else []
+
+
+def _repair_roman(line: str) -> str:
+    """Rejoin split labels such as "XIII.N ew Business" and "VIII.E . Personnel"."""
+    line = re.sub(r"^([IVX]+)\.([A-Z]) ([a-z])", r"\1. \2\3", line)
+    return re.sub(r"^([IVX]+\.[A-Z])\s+\.", r"\1.", line)
+
+
+def _split_roman_lettered(lines: list[str]) -> list[str]:
+    """Split agendas with "I." sections and "I.A" (or bare "A.") lettered items.
+
+    A timed block before section I that lists numbered topics (such as an
+    executive session held before the business meeting) is kept as one item.
+    """
+    items: list[str] = []
+    preamble: list[str] | None = None
+    sections: list[tuple[str, list[str], list[list[str]]]] = []
+    roman_subs = 0
+    last_letter = ""
+    skipping = False
+
+    for raw in lines:
+        line = _repair_roman(raw)
+        roman = _ROMAN_ANY.match(line)
+        if roman and roman[1] == _ROMANS[len(sections)]:
+            if (
+                not sections
+                and preamble
+                and any(re.match(r"1\.\s", x) for x in preamble)
+            ):
+                items.append(_format_item(preamble))
+            sections.append((re.sub(r"(\w)\(", r"\1 (", line), [], []))
+            last_letter = ""
+            skipping = False
+            if _is_adjournment(line) or len(sections) == len(_ROMANS):
+                break
+            continue
+        if not sections:
+            if clerk.TIME.match(line):
+                preamble = [line]
+            elif preamble is not None:
+                preamble.append(line)
+            continue
+
+        _, body, subs = sections[-1]
+        sub = _ROMAN_SUB.match(line)
+        bare = _TOP_UPPER.match(line)
+        letter = (
+            sub[2] if sub and sub[1] == _ROMANS[len(sections) - 1] else bare and bare[1]
+        )
+        if letter and letter > last_letter:
+            subs.append([line])
+            last_letter = letter
+            roman_subs += bool(sub)
+            skipping = False
+        elif _ATTACHMENTS.match(line):
+            skipping = True
+        elif skipping:
+            skipping = not _FILE_NAME.search(line)
+        elif not (_END_MARKER.match(line) or _LONG_PAREN.fullmatch(line)):
+            (subs[-1] if subs else body).append(line)
+
+    if len(sections) < 2 or roman_subs < 2:
+        return []
+    for header, body, subs in sections:
+        prefix = _short_heading(header)
+        items.extend(_format_item(sub, prefix=prefix) for sub in subs)
+        if not subs:
+            items.append(_format_item([prefix, *body]))
+    return items
+
+
 def split_items(text: str, row: dict | None = None) -> list[str]:
     """Deterministically split agenda text into individual items where format allows."""
     del row  # Format detection is driven purely by document structure.
@@ -647,9 +768,11 @@ def split_items(text: str, row: dict | None = None) -> list[str]:
     for strategy in (
         _split_dotted_lettered,
         _split_roman_numbered,
+        _split_roman_lettered,
         _split_caps_lettered,
         _split_numbered_sections,
         _split_lettered_sections,
+        _split_numbered_dotted,
     ):
         items = strategy(lines)
         if items:

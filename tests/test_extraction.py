@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from sca import extraction
+from sca.editorial import SENSITIVE
 from sca.extraction import extract, ocr_pdf, split_items
 from sca.summaries import meeting_id
 
@@ -169,6 +170,94 @@ def test_charlestown_caps_sections_and_consent_items():
     ord_item = next(i for i in items if "Ordinance #438" in i)
     assert ord_item.startswith("ORDINANCES AND RESOLUTIONS — A.")
     assert "Battery Energy Storage Systems" in ord_item
+
+
+NK_BOARDS = FIXTURES / "nk_boards"
+
+
+def test_north_kingstown_planning_numbered_dotted_items():
+    content = (NK_BOARDS / "planning_1097013.pdf").read_bytes()
+    row = {"town": "North Kingstown", "date": "2026-12-15", "time": "18:30"}
+    result = extract(content, row)
+    items = result["items"]
+
+    assert result["method"] == "pdf_text"
+    assert len(items) == 11
+    assert items[0] == "1 Call to Order"
+    assert items[2].startswith("3 General Business — 3.a Development plan review")
+    # "3. c" in the PDF is normalized to "3.c"; the page footer does not leak.
+    assert items[4].startswith("3 General Business — 3.c Discussion and Possible")
+    assert items[4].endswith("(Uniform Regulations).")
+    assert (
+        items[6]
+        == "3 General Business — 3.e Surety Reduction: The Preserve at Rolling Greens"
+    )
+    assert items[7] == "4 Administrative Actions Report"
+    assert items[9] == "5 Minutes — 5.b December 3, 2026 Site Visit"
+    assert items[-1] == "6 Adjournment"
+    assert not any("DOCKET" in i or "COMMISSION" in i for i in items)
+
+    with pytest.raises(ValueError, match="differs"):
+        extract(content, {**row, "time": "19:00"})
+    with pytest.raises(ValueError, match="differs"):
+        extract(content, {**row, "date": "2026-12-08"})
+
+
+def test_north_kingstown_zoning_numbered_dotted_items():
+    content = (NK_BOARDS / "zoning_1096498.pdf").read_bytes()
+    row = {"town": "North Kingstown", "date": "2026-12-08", "time": "18:00"}
+    items = extract(content, row)["items"]
+
+    assert len(items) == 7
+    assert items[0] == "1 Call to Order"
+    assert items[3] == "4 Minutes — 4.a November 10, 2026"
+    assert items[4] == "5 New Business"
+    assert items[5].startswith("6 Old Business — 6.a Request by Bob Mohr")
+    # The footer wraps differently on each page and is still removed.
+    assert items[5].endswith("(continued from 11/10/2026).")
+    assert items[-1] == "7 Adjournment"
+
+    with pytest.raises(ValueError, match="differs"):
+        extract(content, {**row, "time": "18:30"})
+
+
+def test_north_kingstown_school_roman_lettered_items():
+    content = (NK_BOARDS / "school_1097180.pdf").read_bytes()
+    row = {"town": "North Kingstown", "date": "2026-12-15", "time": "19:00"}
+    items = extract(content, row)["items"]
+
+    assert len(items) == 26
+    # The 6:30 PM executive session before section I stays one separate item.
+    assert items[0].startswith("6:30 PM - Executive Session")
+    assert "job performance" in items[0] and "Wickford Middle School" in items[0]
+    assert (
+        items[1]
+        == "I. Meeting Organization — A. Call to Order to Reconvene into Open Session"
+    )
+    assert (
+        items[5]
+        == "II. Presentations/Recognitions — II.A Presentation on Fall Athletic's Teams"
+    )
+    personnel = [i for i in items if i.startswith("VIII.E. Personnel Items — ")]
+    assert [p.split(" — ")[1] for p in personnel] == [
+        "VIII.A Leave of Absence – Teacher Assistant to Serve as a Long-Term Substitute Teacher",
+        "VIII.B Leave of Absence Request of Certified Employee A",
+    ]
+    for sensitive in (items[0], *personnel):
+        assert SENSITIVE.search(sensitive)
+    assert items[21] == (
+        "XII. Unfinished Business — XII.D Fiscal Year 28 Budget Calendar - "
+        "Potential Addition of Meeting"
+    )
+    # Split labels are rejoined and attachment file names are dropped.
+    assert items[22].startswith("XIII. New Business — XIII.A North Kingstown High")
+    assert items[24].startswith("XIV. Correspondence This agenda item")
+    assert items[-1] == "XV. Adjourn"
+    assert not any(".pdf" in i or "Attachments" in i or "Educate" in i for i in items)
+
+    # The 6:30 PM executive session is later in the header than the 7:00 PM meeting.
+    with pytest.raises(ValueError, match="differs"):
+        extract(content, {**row, "time": "18:30"})
 
 
 def test_other_known_and_unstructured_formats():

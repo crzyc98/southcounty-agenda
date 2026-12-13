@@ -16,6 +16,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from sca.build.site import filing_id, listing, place, web_url
+from sca.discovery import BOARD
 from sca.editorial import SENSITIVE
 
 
@@ -112,6 +113,12 @@ def meeting(doc, root, previews):
         hour, minute = map(int, clock.split(":"))
         when += f" · {hour % 12 or 12}:{minute:02} {'AM' if hour < 12 else 'PM'}"
     town = slug(doc["town"])
+    path = f"{town}/{doc['date']}-{(clock or 'agenda').replace(':', '')}"
+    # Council addresses stay as they were. Another board adds its own name,
+    # since two boards in one town can meet at the same time.
+    board = doc["body"].removeprefix(doc["town"] + " ")
+    if board != BOARD:
+        path += "-" + slug(board)
     return {
         "town": doc["town"],
         "town_slug": town,
@@ -121,7 +128,7 @@ def meeting(doc, root, previews):
         "month": f"{date.fromisoformat(doc['date'][:10]):%b}",
         "dom": date.fromisoformat(doc["date"][:10]).day,
         "when": when,
-        "path": f"{town}/{doc['date']}-{(clock or 'agenda').replace(':', '')}/",
+        "path": path + "/",
         "url": web_url(doc["url"]),
         "state_url": web_url(doc["state"]["source"]) if doc.get("state") else None,
         "revised": doc.get("revised", False),
@@ -193,6 +200,7 @@ def build(
     env.globals.update(
         town_links=[(town, slug(town)) for town in settings["towns"]],
         digest=digest,  # link back to the weekly digest when published beside it
+        expanded=any(t.get("coverage") for t in settings["towns"].values()),
     )
 
     def write(target, template, root_path, **context):
@@ -212,7 +220,8 @@ def build(
     write("about", "about", "../")
     for town in settings["towns"]:
         local = [m for m in meetings if m["town"] == town]
-        write(slug(town), "town", "../", town=town, **split(local))
+        boards = settings["towns"][town].get("coverage", [])
+        write(slug(town), "town", "../", town=town, boards=boards, **split(local))
     if published is not None:
         published.clear()
     for m in meetings:

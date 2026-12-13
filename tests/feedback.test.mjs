@@ -46,7 +46,7 @@ test("rejects invalid input locally and ignores the honeypot", async (t) => {
   for (const from of [null, "null", "https://other.example", "http://digest.example"]) {
     await submit({ page, message }, 403, from);
   }
-  for (const path of ["/council/", "/council/about/", page + "extra", page.replace("1800", "2460"),
+  for (const path of ["/council/", "/council/about/", page + "extra", page.replace("1800/", "1800-Board/"), page.replace("1800", "2460"),
     page.replace("12-14", "02-30"), page.replace("north-kingstown", "north/kingstown")]) {
     await submit({ page: path, message }, 400);
   }
@@ -77,4 +77,13 @@ test("upstream failures do not expose private data or retry uncertain writes", a
   fetch.mock.mockImplementation(async () => { throw new Error(message); });
   await submit({ page, message }, 502);
   assert.equal(fetch.mock.callCount(), 3);
+});
+
+test("accepts a board page, which adds the board after the time", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async (url) =>
+    url === repo ? Response.json({ private: true }) : Response.json({ number: 1 }, { status: 201 })
+  );
+  const board = page.replace("1800/", "1800-zoning-board-of-review/");
+  await submit({ page: board, message }, 204);
+  assert.ok(JSON.parse(fetch.mock.calls[1].arguments[1].body).body.startsWith("Page: " + board + "\n"));
 });

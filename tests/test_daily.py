@@ -20,10 +20,10 @@ def world(tmp_path, monkeypatch):
     """One Westerly agenda at a fake town index, with a matching state filing."""
     world = {"bytes": b"agenda v1", "extracted": 0, "broken": set(), "rows": None}
 
-    def discover(town, config, get, start, end):
+    def discover(town, config, get, start, end, board=daily.BOARD):
         if town in world["broken"]:
             raise ValueError("index moved")
-        if town != "Westerly":
+        if town != "Westerly" or board != daily.BOARD:
             return []
         if world["rows"] is not None:
             return world["rows"]
@@ -40,7 +40,9 @@ def world(tmp_path, monkeypatch):
         daily,
         "state_filings",
         lambda *_: {
-            ("Westerly", "2026-12-14"): [("18:00", "https://state/?MeetingID=1097106")]
+            ("Westerly", "westerly town council", "2026-12-14"): [
+                ("18:00", "https://state/?MeetingID=1097106")
+            ]
         },
     )
     world["run"] = lambda now=NOW, settings=SETTINGS, offline=False: daily.run(
