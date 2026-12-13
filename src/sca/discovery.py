@@ -212,6 +212,10 @@ def _state(config, get, start, end):
         for _, body, when, source, mid in rows:
             if body.lower() != wanted or not start <= when.date() <= end:
                 continue
+            if "entity" in config and parse_qs(urlsplit(source).query).get(
+                "EntityID"
+            ) != [str(config["entity"])]:
+                continue
             detail = BeautifulSoup(
                 get(
                     f"{ri.BASE}/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID={mid}"
@@ -221,6 +225,8 @@ def _state(config, get, start, end):
             )
             text = " ".join(detail.get_text(" ").split())
             url = ri.agenda_url(detail)
+            if detail.select_one('#HdnCancelMeetingFlag[value="1"]'):
+                continue
             # The yearly schedule is filed as a meeting. It is not an agenda.
             if not url or re.search(r"Annual Calendar:\s*Yes", text):
                 continue
