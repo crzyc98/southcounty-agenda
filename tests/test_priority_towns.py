@@ -1,12 +1,15 @@
 """Council agendas for Narragansett (state filing) and South Kingstown (CivicClerk)."""
 
-from datetime import date
+from datetime import date, datetime
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
 import yaml
 
+from sca import daily
 from sca.discovery import discover
+from sca.editorial import WITHHELD
 from sca.extraction import extract
 from sca.pilot_http import HOSTS
 
@@ -92,3 +95,73 @@ def test_agendas_extract_and_split():
     )
     assert len(south["items"]) == 15
     assert south["items"][9].startswith("10. Public Hearings")
+
+
+def test_narragansett_revision_through_review(tmp_path):
+    """Replay the two state PDFs in isolation. No live gate credit."""
+    settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
+    settings["towns"] = {"Narragansett": settings["towns"]["Narragansett"]}
+    dashboard = (
+        f"{STATE}/OpenMeetingsPublic/OpenMeetingDashboard"
+        "?subtopmenuId=201&EntityID=2104&MeetingID=1096781"
+    )
+    # Reconstruct the expired listing and the detail before and after revision.
+    listing = f"""<table id="lstUpcomingMeetings"><tbody><tr>
+        <td><a href="{dashboard}">Narragansett Town Council</a></td>
+        <td><div id="hdnCompletedDateSeq">20261207190000</div></td>
+        </tr></tbody></table>"""
+    detail = f"{STATE}/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096781"
+    pages = {f"{STATE}/openmeetings": listing.encode()}
+    links = ""
+    for day, file_id, stamp, suffix in [
+        (3, "573108", "05:13PM", "_original"),
+        (4, "573220", "03:22PM", ""),
+    ]:
+        now = datetime(2026, 12, day, 18, tzinfo=daily.EASTERN)
+        pdf = (FIXTURES / f"extraction_narragansett_1096781{suffix}.pdf").read_bytes()
+        digest = sha256(pdf).hexdigest()
+        url = f"{STATE}/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C{file_id}.pdf"
+        pages[url] = pdf
+        links = (
+            rf"""<a onclick="DownloadMeetingFiles('\\Notices\\4815\\2026\\{file_id}.pdf')">Agenda filed on Dec  {day} 2026, {stamp}</a>"""
+            + links
+        )
+        pages[detail] = ("Annual Calendar: No " + links).encode()
+        status = daily.run(settings, TOWNS, pages.__getitem__, now, tmp_path)
+        assert not status["alerts"]
+        assert (
+            status["towns"]["Narragansett"]["revised" if suffix == "" else "new"] == 1
+        )
+        docs = daily.load(tmp_path / "state.json", {})["documents"]
+        assert list(docs) == [dashboard]
+        doc = docs[dashboard]
+        assert doc["state"] == {"source": dashboard, "time": "19:00"}
+        assert doc["url"] == url and doc["sha256"] == digest
+        assert doc["status"] == "awaiting_draft" and "preview" not in doc
+        (queued,) = daily.load(tmp_path / "queue.json", [])
+        assert queued["sha256"] == digest
+        extracted = daily.load(tmp_path / "text" / f"{digest}.json", {})
+        assert extracted["method"] == "pdf_text" and len(extracted["items"]) == 41
+        draft = {
+            "sha256": digest,
+            "drafter": "fixture-writer",
+            "generated_on": now.date().isoformat(),
+            "overview": ["The council may approve a road race."],
+            "evidence": [
+                "A MOTION TO APPROVE the Bobby Doyle 5 Mile Summer Classic Road Race"
+            ],
+            "items": [{"line": WITHHELD, "evidence": ""} for _ in extracted["items"]],
+            "terms": {},
+            "tags": [],
+        }
+        daily.save(tmp_path / "drafts" / f"{digest}.json", draft)
+        screened = daily.run(settings, TOWNS, None, now, tmp_path, offline=True)
+        assert screened["counts"]["awaiting_manual_review"] == 1
+        result = daily.review(
+            tmp_path, digest[:12], None, [], now, "fixture-judge (automated)"
+        )
+        assert result["streak"] == 0
+    reviews = daily.load(tmp_path / "reviews.json", [])
+    assert [r["meeting_id"] for r in reviews] == ["1096781", "1096781"]
+    assert [r["sha256"] for r in reviews] == [v["sha256"] for v in doc["versions"]]
+    assert len({r["sha256"] for r in reviews}) == 2

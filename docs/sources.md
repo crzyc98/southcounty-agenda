@@ -23,3 +23,28 @@ Narragansett: `narragansettri.granicus.com/robots.txt` disallows everything for 
 ## Pilot choice
 
 Charlestown, North Kingstown and Westerly each supplied current council documents in the December 14 issue. They exercise IQM2, CivicPlus and ClerkBase respectively. Westerly had two sessions on one date, a useful check against attaching the wrong document. All three have minutes indexes and video leads. Confirm captions and permissions separately before recap work.
+
+### Narragansett verification, December 13, 2026
+
+The [state index](https://opengov.sos.ri.gov/openmeetings) returned one
+Narragansett council filing in the December 13–January 3 discovery window.
+[1097051](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1097051)
+was the January 1 annual calendar. Discovery correctly returned no agendas.
+No Granicus requests were made.
+
+For a historical check, the [December 7 meeting](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096781)
+at 7 p.m. Eastern had two state PDFs. Both were retrieved from the state.
+The revised file matched the existing fixture byte for byte.
+
+| Filing time (Eastern) | PDF | SHA-256 |
+| --- | --- | --- |
+| Dec 3, 5:13 p.m. | 573108.pdf | `6d90ecdcde34e6d171c31e82a83869595ceb0417a17ff397658d8cdf4dbb3503` |
+| Dec 4, 3:22 p.m. | 573220.pdf | `4293cd0ce5fe1505a53f950db9422074742e11448b8becfd7da2b78881e2982b` |
+
+Run `uv run pytest tests/test_priority_towns.py -k narragansett_revision`
+to replay the reconstructed listing and detail pages against the actual PDFs.
+Both versions yielded 41 items using PDF text. The revision kept MeetingID
+1096781, withdrew the old preview and queued the new hash. The test uses
+synthetic draft and review records in a temporary directory. It earns no
+gate credit. Issue #20 still needs an upcoming agenda with a real draft and
+independent review.
