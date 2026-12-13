@@ -16,6 +16,14 @@ Narragansett:
   # The town's Granicus index bars robots, so council agendas come from the state filing.
   council:
     platform: State
+  # Granicus bars robots for these boards too. Names are as filed with the state.
+  boards:
+    School Committee:
+      platform: State
+    Planning Board:
+      platform: State
+    Zoning Board:
+      platform: State
   entities: [284] # Bonnet Shores Fire District Council
 New Shoreham:
   platform: ClerkBase

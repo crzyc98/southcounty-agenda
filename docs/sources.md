@@ -32,6 +32,18 @@ The town’s robots file sets a 10-second crawl delay, which the fetcher follows
 
 Sources are set in `config/towns.yaml` under `boards`. `coverage` in `config/pilot.yaml` switches each board’s previews on. A board missing from `coverage`, a failed index or an unmatched state filing leaves the agenda link alone.
 
+## Narragansett boards · December 13, 2026
+
+| Board, as filed with the state | Agendas read from | Sample filing |
+|---|---|---|
+| Narragansett School Committee (entity 2101) | State filing | 1096612, Dec. 16, 7 p.m. |
+| Narragansett Planning Board (entity 2097) | State filing | 1096956, Dec. 15, 6 p.m. |
+| Narragansett Zoning Board (entity 2107) | State filing | 1096940, Dec. 17, 6:30 p.m. |
+
+`narragansettri.granicus.com` disallows all robots, so no request was made to it. The town site’s Agenda Center is empty. Its Archive Center carries current School Committee agendas, but planning and zoning there stopped in April 2026, and the pipeline has no connector for it. The school department’s robots file redirects to plain http, so that host was not read. The samples are saved in `tests/fixtures/narragansett_boards/`.
+
+Planning and zoning agendas name private applicants with addresses, and zoning lists appeals of violation notices. The school agenda has four executive-session items. These stay on the linked agenda.
+
 ## Pilot choice
 
 Charlestown, North Kingstown and Westerly each supplied current council documents in the December 14 issue. They exercise IQM2, CivicPlus and ClerkBase respectively. Westerly had two sessions on one date, a useful check against attaching the wrong document. All three have minutes indexes and video leads. Confirm captions and permissions separately before recap work.
