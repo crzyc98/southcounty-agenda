@@ -113,7 +113,7 @@
         "time": "17:30"
       },
       "method": "clerk_html",
-      "status": "awaiting_manual_review",
+      "status": "reviewed",
       "reason": null,
       "draft": "570b60ca92afe332d4340b08fb5eb3ef1fc38144b27f4fa7c348016e76910bbc",
       "validated_at": "2026-12-12T21:47:24-05:00",
@@ -153,7 +153,8 @@
         "document": "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk2.htm",
         "label": "AI-generated preview. May contain errors.",
         "prompt": "prompt-v3"
-      }
+      },
+      "review": "reviewed"
     },
     "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm": {
       "town": "Westerly",
@@ -176,7 +177,7 @@
         "time": "18:00"
       },
       "method": "clerk_html",
-      "status": "awaiting_manual_review",
+      "status": "reviewed",
       "reason": null,
       "validated_at": "2026-12-12T21:47:36-05:00",
       "rejected": [
@@ -344,7 +345,8 @@
         "label": "AI-generated preview. May contain errors.",
         "prompt": "prompt-v3"
       },
-      "draft": "f15d59394d2b6ca8932de1ec42a2f4c869c12f1b8717ef96706cbeb6fcb91906"
+      "draft": "f15d59394d2b6ca8932de1ec42a2f4c869c12f1b8717ef96706cbeb6fcb91906",
+      "review": "reviewed"
     }
   },
   "towns": {
