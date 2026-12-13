@@ -4,7 +4,12 @@
 
 Owner decision, December 12, 2026: nothing in this project may depend on the owner doing anything. No manual reviews, approvals or publishing steps. Reader feedback is the only human input. Gates that needed people are replaced by automated checks and pass or fail on their own.
 
-Owner decision, December 12, 2026: the pilot is public. Keep the repository private and the existing nine-town site running. Upgrade three councils first. The current weekly digest does not establish that any new quality gate has passed. Preserve subscription-based editorial work without a paid model key. Do not start a later phase until the preceding gate passes.
+Owner decision, December 12, 2026: the pilot is public. Keep the repository private and the existing nine-town site running. Upgrade three councils first. The current weekly digest does not establish that any new quality gate has passed. Preserve subscription-based editorial work without a paid model key.
+
+Owner decision, December 13, 2026: development, testing and merges to `main` can proceed for phases 2–4. Use private builds and simulated sends until release. Fixtures and replays never satisfy live gates. Keep the nine-town weekly list independent.
+
+- Publish council pages only after #19. Release expanded boards after council publication, with the separate recap checks in #30.
+- Publish events and start Sunday delivery only after four live weeks without uncorrected errors (#32). Keep the county rollout for later, after four consecutive automated sends (#36).
 
 Owner decision, December 13, 2026: town priority is North Kingstown first, Narragansett second, South Kingstown third. Deeper coverage (council pages, other boards, participation, recaps) goes to these three first. The other six towns keep the weekly list and get lighter coverage, to be settled later. Charlestown and Westerly council connectors already work, so they keep running and their reviews still count toward the Phase 1 gate, but they get no new work ahead of the priority towns.
 
@@ -30,8 +35,8 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 - [x] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, this repository).
 - [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
 
-Follow-up checks after publication, without changing the launch gate
-- [ ] Show the notice venue beside the time. Link weekly rows to published council pages only on matching state meeting IDs.
+Develop and test privately now. Verify the live release after publication.
+- [x] Show the notice venue beside the time. Link weekly rows to published council pages only on matching state meeting IDs.
 - [ ] Check that previews show an overview, one line per covered item, short definitions and a dated AI warning with the source version. Count sensitive items without displaying titles or summaries that could identify residents.
 - [ ] Test revisions and corrections. Withdraw stale previews immediately, show the revised agenda during review and keep only the source after three failures. Publish dated corrections within 48 hours without exposing reader messages.
 
