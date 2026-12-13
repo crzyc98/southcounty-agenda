@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Sunday Digest Archive · South County Agenda · Rhode Island{% endblock %}
+{% block description %}Dated Sunday web editions of South County Agenda for Washington County, Rhode Island.{% endblock %}
+{% block head %}
+<link rel="canonical" href="{{ base_url }}digest/">
+{% endblock %}
+{% block main %}
+<div class="hero">
+<p class="kicker">Archive</p>
+<h1>Sunday digest archive</h1>
+<p class="stats">Dated weekly web editions built from published meeting previews, open deadlines, verified outcomes and community events.</p>
+</div>
+<section class="plain">
+{% if editions %}
+<ul class="pastlist" role="list">
+{% for item in editions %}
+<li>
+<span class="meta">{{ item.date }}</span>
+<h3><a href="{{ item.date }}/index.html">{{ item.label }}</a></h3>
+<p class="note">Covers {{ item.towns|listing }}.</p>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="note">No Sunday editions have been archived yet.</p>
+{% endif %}
+</section>
+{% endblock %}

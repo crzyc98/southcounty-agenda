@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ edition.subject }}</title>
+</head>
+<body style="margin:0;padding:20px;background:#faf8f4;color:#1b2225;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<div style="max-width:640px;margin:0 auto">
+<p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#566267">South County Agenda · Washington County, Rhode Island</p>
+<h1 style="margin:0 0 8px;font:700 28px/1.15 Georgia,serif">Sunday Digest · {{ edition.label }}</h1>
+<p style="margin:0 0 6px;color:#566267">Covers {{ edition.towns|listing }}.</p>
+<p style="margin:0 0 18px;font-size:13.5px;color:#566267">Unofficial community digest. Previews and recaps are written by AI from posted records and may contain errors. Check the linked record before acting. <a href="{{ edition.url }}" style="color:#0e5a6b">Read this edition on the web</a>.</p>
+{% if edition.decisions %}
+<h2 style="margin:22px 0 8px;padding-top:14px;border-top:1px solid #e2ddd2;font:700 20px/1.2 Georgia,serif">Upcoming decisions</h2>
+<ul style="list-style:none;padding:0;margin:0">
+{% for item in edition.decisions %}
+<li class="digest-entry" style="margin:0 0 12px">
+<div style="font-size:13px;font-weight:600;color:#566267">{{ item.when }} · {{ item.town }}</div>
+<div><a href="{{ item.url }}" style="color:#0e5a6b;font-weight:700">{{ item.body }}</a></div>
+{% if item.summary %}<div>{{ item.summary }}</div>{% endif %}
+{% if item.agenda_url %}<div style="font-size:14px"><a href="{{ item.agenda_url }}" style="color:#0e5a6b">Read the agenda</a></div>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if edition.deadlines %}
+<h2 style="margin:22px 0 8px;padding-top:14px;border-top:1px solid #e2ddd2;font:700 20px/1.2 Georgia,serif">Open deadlines</h2>
+<ul style="list-style:none;padding:0;margin:0">
+{% for item in edition.deadlines %}
+<li class="digest-entry" style="margin:0 0 12px">
+<div style="font-size:13px;font-weight:600;color:#566267">{{ item.town }} · {{ item.kind|capitalize }} · Due {{ item.deadline }}</div>
+<div><a href="{{ item.url }}" style="color:#0e5a6b;font-weight:700">{{ item.title }}</a></div>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if edition.outcomes %}
+<h2 style="margin:22px 0 8px;padding-top:14px;border-top:1px solid #e2ddd2;font:700 20px/1.2 Georgia,serif">Verified outcomes</h2>
+<ul style="list-style:none;padding:0;margin:0">
+{% for item in edition.outcomes %}
+<li class="digest-entry" style="margin:0 0 12px">
+<div style="font-size:13px;font-weight:600;color:#566267">{{ item.date }} · {{ item.town }} · {{ item.action }}</div>
+<div><a href="{{ item.url }}" style="color:#0e5a6b;font-weight:700">{{ item.body }}</a></div>
+<div>{{ item.summary }}</div>
+{% if item.proposed_amount %}<div style="font-size:14px;color:#566267">Proposed cost: {{ item.proposed_amount }}</div>{% endif %}
+{% if item.approved_amount %}<div style="font-size:14px;color:#566267">Approved spending: {{ item.approved_amount }}</div>{% endif %}
+{% if item.vote %}<div style="font-size:14px;color:#566267">Vote from minutes: {{ item.vote }}</div>{% endif %}
+<div style="font-size:14px"><a href="{{ item.minutes_url }}" style="color:#0e5a6b">Cited in minutes</a></div>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if edition.events %}
+<h2 style="margin:22px 0 8px;padding-top:14px;border-top:1px solid #e2ddd2;font:700 20px/1.2 Georgia,serif">Community events</h2>
+<ul style="list-style:none;padding:0;margin:0">
+{% for item in edition.events %}
+<li class="digest-entry" style="margin:0 0 12px">
+<div style="font-size:13px;font-weight:600;color:#566267">{{ item.when }} · {{ item.town }} · {{ item.category }}</div>
+<div><a href="{{ item.url }}" style="color:#0e5a6b;font-weight:700">{{ item.title }}</a></div>
+<div style="font-size:14px;color:#566267">{{ item.organizer }}{% if item.location %} · {{ item.location }}{% endif %}</div>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if edition.news %}
+<h2 style="margin:22px 0 8px;padding-top:14px;border-top:1px solid #e2ddd2;font:700 20px/1.2 Georgia,serif">Local news headlines</h2>
+<ul style="list-style:none;padding:0;margin:0">
+{% for item in edition.news %}
+<li class="digest-entry" style="margin:0 0 12px">
+<div style="font-size:13px;font-weight:600;color:#566267">{{ item.source }}{% if item.town %} · {{ item.town }}{% endif %} · {{ item.date }}</div>
+<div><a href="{{ item.url }}" style="color:#0e5a6b;font-weight:700">{{ item.headline }}</a></div>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+<p style="margin:24px 0 0;padding-top:14px;border-top:2px solid #1b2225;font-size:13px;color:#566267">South County Agenda · <a href="{{ edition.archive_url }}" style="color:#0e5a6b">Past Sunday editions</a> · <a href="{{ edition.base_url }}" style="color:#0e5a6b">Full weekly site</a></p>
+</div>
+</body>
+</html>

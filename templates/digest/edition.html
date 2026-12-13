@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Sunday Digest · {{ edition.label }} · South County Agenda · Rhode Island{% endblock %}
+{% block description %}Sunday digest for {{ edition.label }} covering {{ edition.towns|listing }}: upcoming decisions, open deadlines, verified outcomes and community events.{% endblock %}
+{% block head %}
+<meta property="og:title" content="Sunday Digest · {{ edition.label }} · South County Agenda · Rhode Island">
+<link rel="canonical" href="{{ edition.url }}">
+{% endblock %}
+{% block main %}
+<div class="hero">
+<p class="kicker">Sunday digest · <a href="{{ edition.archive_url }}">All editions</a></p>
+<h1>{{ edition.label }}</h1>
+<p class="stats">Covers {{ edition.towns|listing }}.</p>
+</div>
+{% if edition.decisions %}
+<section id="decisions">
+<h2>Upcoming decisions</h2>
+<ul class="pastlist" role="list">
+{% for item in edition.decisions %}
+<li class="digest-entry">
+<span class="meta">{{ item.when }} · {{ item.town }}</span>
+<h3><a href="{{ item.url }}">{{ item.body }}</a></h3>
+{% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+{% if item.agenda_url %}<p><a href="{{ item.agenda_url }}">Read the agenda <span aria-hidden="true">↗</span></a></p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% if edition.deadlines %}
+<section id="deadlines">
+<h2>Open deadlines</h2>
+<ul class="pastlist" role="list">
+{% for item in edition.deadlines %}
+<li class="digest-entry">
+<span class="meta">{{ item.town }} · {{ item.kind|capitalize }} · Due {{ item.deadline }}</span>
+<h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% if edition.outcomes %}
+<section id="outcomes">
+<h2>Verified outcomes</h2>
+<ul class="pastlist" role="list">
+{% for item in edition.outcomes %}
+<li class="digest-entry">
+<span class="meta">{{ item.date }} · {{ item.town }} · <span class="tag">{{ item.action }}</span></span>
+<h3><a href="{{ item.url }}">{{ item.body }}</a></h3>
+<p>{{ item.summary }}</p>
+{% if item.proposed_amount %}<p class="note">Proposed cost: {{ item.proposed_amount }}</p>{% endif %}
+{% if item.approved_amount %}<p class="note">Approved spending: {{ item.approved_amount }}</p>{% endif %}
+{% if item.vote %}<p class="note">Vote from minutes: {{ item.vote }}</p>{% endif %}
+<p><a href="{{ item.minutes_url }}">Cited in minutes <span aria-hidden="true">↗</span></a></p>
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% if edition.events %}
+<section id="events">
+<h2>Community events</h2>
+<ul class="pastlist" role="list">
+{% for item in edition.events %}
+<li class="digest-entry">
+<span class="meta">{{ item.when }} · {{ item.town }} · <span class="tag">{{ item.category }}</span></span>
+<h3><a href="{{ item.url }}">{{ item.title }} <span aria-hidden="true">↗</span></a></h3>
+<p class="note">{{ item.organizer }}{% if item.location %} · {{ item.location }}{% endif %}</p>
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% if edition.news %}
+<section id="news">
+<h2>Local news headlines</h2>
+<ul class="pastlist" role="list">
+{% for item in edition.news %}
+<li class="digest-entry">
+<span class="meta">{{ item.source }}{% if item.town %} · {{ item.town }}{% endif %} · {{ item.date }}</span>
+<h3><a href="{{ item.url }}">{{ item.headline }} <span aria-hidden="true">↗</span></a></h3>
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% endblock %}
