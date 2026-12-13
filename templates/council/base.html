@@ -6,17 +6,19 @@
 <title>{% block title %}{% endblock %} · South County Agenda</title>
 <meta name="description" content="{% block description %}Town council meetings in South County, Rhode Island, previewed in plain English with links to the agendas.{% endblock %}">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>{% include 'style.css' %}</style>
 </head>
-<body>
-<header class="top"><div class="wrap bar">
-<a class="brand" href="{{ root }}{{ '../' if digest }}index.html">South County Agenda</a><span class="pill">Unofficial community site</span>
+<body class="narrow">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<div class="bar">
+<a class="brand" href="{{ root }}{{ '../' if digest }}index.html">South County Agenda</a>
 <nav><a href="{{ root }}index.html">Town councils</a><a href="{{ root }}about/index.html">How this works</a></nav>
 </div>
-<div class="wrap"><nav class="towns" aria-label="Towns">{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}</nav></div></header>
-<main class="wrap">
+<p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
+<nav class="towns" aria-label="Towns">{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}</nav>
+</div></header>
+<main class="wrap" id="main">
 <div class="hero">{% block header %}{% endblock %}</div>
 {% block main %}{% endblock %}
 </main>

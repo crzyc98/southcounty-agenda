@@ -21,21 +21,25 @@ def test_saved_week(tmp_path):
     page = BeautifulSoup(path.read_text(), "html.parser")
     assert len(page.select(".chips button")) == 10
     assert len(page.select(".row")) == 49
-    assert len(page.select(".row.hot")) == len(page.select(".card")) == 4
-    assert len(page.select(".row ul")) == 45
-    assert len(page.select(".row .none")) == 4
+    assert len(page.select(".row.hot")) == len(page.select(".picks li")) == 4
+    assert len(page.select("details.row")) == 45
+    assert len(page.select(".row.bare")) == 4
     assert "Unofficial" in page.footer.text
     assert "unofficial" in page.select_one("#about").text
     assert "No meetings were listed for Exeter that week." in page.text
     assert not re.search(r"\bofficial\b", page.text, re.IGNORECASE)
     assert not re.search(r"\b0\d{4}\b|, RI\b", page.select_one("#week").text)
     assert page.select_one('link[rel="canonical"]')["href"] == f"{BASE}archive/{week}/"
-    for card in page.select(".card a"):
+    for card in page.select(".picks a"):
         assert page.select_one(card["href"])["class"] == ["row", "hot"]
     for row in page.select(".row"):
         entry = source["meetings"][row["id"].removeprefix("meeting-")]
         assert row.select_one("a.src")["href"] == entry["agenda_url"]
-        assert [li.text for li in row.select("li")] == entry.get("bullets", [])
+        bullets = entry.get("bullets", [])
+        shown = [li.text for li in row.select("li")]
+        if bullets:  # the lead sentence sits in the row, the rest open below it
+            shown.append(row.select_one(".gist").text)
+        assert sorted(shown) == sorted(bullets)
     for link in page.select("a[href],link[href]"):
         url = urlsplit(link["href"])
         if not url.scheme:
@@ -65,7 +69,7 @@ def test_weekend_archive_and_escaping(tmp_path):
     assert build_site(data, site, BASE) == 2
     html = (site / "index.html").read_text()
     assert "December 28, 2026 – January 3, 2027" in html
-    assert "Sun, Jan 3" in html and "Sat, Jan 2" not in html
+    assert 'id="day-6"' in html and 'id="day-5"' not in html
     assert "&lt;script&gt; &amp; Board" in html
     assert 'href="https://example.org/?MeetingID=1"' in html
     assert (site / "archive/2026-12-21/index.html").exists()

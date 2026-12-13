@@ -10,90 +10,112 @@
 <link rel="canonical" href="{{ base }}archive/{{ week }}/">
 <link rel="alternate" type="application/rss+xml" title="South County Agenda" href="{{ root }}feed.xml">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>{% include 'style.css' %}</style>
 </head>
 <body>
-<header class="top"><div class="wrap bar">
-<a class="brand" href="{{ root }}index.html">South County Agenda</a><span class="pill">Unofficial community site</span>
+{% macro count(n, word) %}{{ n }} {{ word }}{{ '' if n == 1 else 's' }}{% endmacro %}
+{% set hearings = meetings|selectattr('hearing')|list|length %}
+{% set active = town_names|length - quiet|length %}
+<a class="skip" href="#main">Skip to the meetings</a>
+<header class="top"><div class="wrap">
+<div class="bar">
+<a class="brand" href="{{ root }}index.html">South County Agenda</a>
 <nav>{% if councils %}<a href="{{ root }}council/index.html">Town councils</a>{% endif %}<a href="#about">About</a></nav>
+</div>
+<p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main">
 <div class="hero">
-<p class="kicker">{{ 'Archive' if archive else 'This week' }} · {{ label }}{% if archive %} · <a href="{{ root }}index.html">Latest week</a>{% endif %}</p>
-<h1>{{ 'South County town meetings' if archive else 'This week at South County town meetings' }}</h1>
-<p class="lede">Meeting times, what is on each agenda in plain English, and links to the original postings for nine towns.</p>
+<p class="kicker">{{ 'Archive' if archive else 'This week' }} · South County town meetings{% if archive %} · <a href="{{ root }}index.html">Latest week</a>{% endif %}</p>
+<h1>{{ label }}</h1>
+<p class="stats" id="stats" role="status">{% if meetings %}{{ count(meetings|length, 'meeting') }} in {{ count(active, 'town') }}{% if hearings %} · {{ hearings }} with a public hearing{% endif %}{% else %}No meetings were listed {{ 'that' if archive else 'this' }} week.{% endif %}</p>
 <div class="chips" id="towns" role="group" aria-label="Show meetings for one town" hidden>
-<button type="button" aria-pressed="true" data-town="">All towns</button>
-{% for town in town_names %}<button type="button" aria-pressed="false" data-town="{{ town }}">{{ town }}</button>{% endfor %}
+<button type="button" aria-pressed="true" data-town="">All towns <span class="n">{{ meetings|length }}</span></button>
+{% for town in town_names %}<button type="button" aria-pressed="false" data-town="{{ town }}">{{ town }} <span class="n">{{ counts[town] }}</span></button>{% endfor %}
 </div>
+<nav class="dayjump" aria-label="Jump to a day">
+{% for d in days %}<a href="#day-{{ d.offset }}"><b>{{ d.short }} {{ d.num }}</b><span class="n">{{ meetings|selectattr('day','equalto',d.offset)|list|length }}</span></a>{% endfor %}
+</nav>
 </div>
+<div class="layout">
 {% if watch %}
-<section id="watch">
-<h2>Worth watching</h2>
-<p class="note">AI-generated previews of posted agendas. They may contain errors.</p>
-<div class="cards">
+<aside id="watch" aria-labelledby="watch-h">
+<h2 id="watch-h">Worth watching</h2>
+<ul class="picks">
 {% for m in watch %}
-<article class="card" data-town="{{ m.town }}">
-{% if m.hearing %}<span class="badge">Public hearing</span>{% endif %}
-<h3><a href="#meeting-{{ m.id }}">{{ m.body if m.names_town else m.town ~ ' ' ~ m.body }}</a></h3>
-<p>{{ m.lead }}</p>
-<p class="when">{{ m.when }}</p>
-</article>
+<li data-town="{{ m.town }}"><a href="#meeting-{{ m.id }}"><span class="meta">{{ m.when }}{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}</span><b class="who">{{ m.body if m.names_town else m.town ~ ' ' ~ m.body }}</b><span class="lead">{{ m.lead }}</span></a></li>
 {% endfor %}
-</div>
-</section>
+</ul>
+<p class="fine">Picked by AI from the posted agendas.</p>
+</aside>
 {% endif %}
-<section id="week">
-<h2>All meetings</h2>
-<p class="note">Previews are AI-generated from the posted agendas and may contain errors. Agendas can change. Open a meeting for its full preview and agenda link.</p>
-{% for offset,day in days %}
-{% set events = meetings|selectattr('day','equalto',offset)|list %}
-<div class="daygroup">
-<h3 class="day">{{ day }}</h3>
+<section id="week" aria-labelledby="week-h">
+<h2 id="week-h" class="vh">All meetings</h2>
+{% for d in days %}
+{% set events = meetings|selectattr('day','equalto',d.offset)|list %}
+<div class="daygroup" id="day-{{ d.offset }}" data-date="{{ d.iso }}">
+<h3 class="day"><span class="num">{{ d.num }}</span><span class="name">{{ d.name }}<span class="mon"> · {{ d.month }}</span></span><span class="today" hidden>Today</span><span class="n">{{ count(events|length, 'meeting') }}</span></h3>
 {% for m in events %}
-<details class="row{{ ' hot' if m.hot }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
-<summary><span class="time">{{ m.time }}</span><span class="who">{% if m.names_town %}{{ m.body }}{% else %}<b>{{ m.town }}</b> {{ m.body }}{% endif %}{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}</span><span class="gist">{{ m.lead or 'No preview. Open for the agenda link.' }}</span></summary>
-<div class="more">
 {% if m.bullets %}
-<ul>{% for bullet in m.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
-{% elif m.pending %}
-<p class="none note">No preview yet. See the agenda for what is scheduled.</p>
-{% else %}
-<p class="none note">No preview. The posted agenda could not be read or did not match the meeting date. See the posting for what is scheduled.</p>
-{% endif %}
-<p class="when">{% if m.location %}{{ m.location }} · {% endif %}<a class="src" href="{{ m.url }}">{{ m.link }}</a>{% if m.bullets %} · AI-generated preview{% endif %}</p>
+<details class="row{{ ' hot' if m.hot }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}"{% if m.hearing %} data-hearing{% endif %}>
+<summary class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span>{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}{% if m.hot %} <span class="pick">Worth watching</span>{% endif %}</span><span class="who">{{ m.body }}</span><span class="gist">{{ m.lead }}</span></summary>
+<div class="more">
+{% if m.rest %}<ul>{% for bullet in m.rest %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
+{% if m.location %}<p class="where">{{ m.location }}</p>{% endif %}
+<p><a class="btn src" href="{{ m.url }}">{{ m.link }} ↗</a></p>
+<p class="fine">AI preview of the posted agenda. May contain errors.</p>
 </div>
 </details>
+{% else %}
+<div class="row bare" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
+<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who">{{ m.body }}</span><span class="gist"><i>{{ 'No preview yet.' if m.pending else 'The posted agenda could not be read.' }}</i> <a class="src" href="{{ m.url }}">{{ m.link }} ↗</a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
+</div>
+{% endif %}
 {% endfor %}
-<p class="note empty"{% if events %} hidden{% endif %}>No meetings listed.</p>
+{% if not events %}<p class="note empty">No meetings listed.</p>{% endif %}
 </div>
 {% endfor %}
-{% if quiet %}<p class="note" style="margin-top:22px">No meetings were listed for {{ quiet|listing }} {{ 'that' if archive else 'this' }} week.</p>{% endif %}
+{% if quiet %}<p class="note quiet">No meetings were listed for {{ quiet|listing }} {{ 'that' if archive else 'this' }} week.</p>{% endif %}
 </section>
-<section id="about" class="prose">
+</div>
+<section id="about" class="about">
+<div class="prose">
 <h2>About</h2>
 <p>South County Agenda is an unofficial community site for {{ town_names|listing }}. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island.</p>
 <p>Meetings come from Rhode Island’s <a href="https://opengov.sos.ri.gov/openmeetings">Open Meetings portal</a> and town agenda pages. AI drafts each preview from the posted agenda. A preview says what is scheduled, never what was decided. Late postings may be missing, and agendas can change, so check the original posting before you go.</p>
 <p><a href="{{ root }}feed.xml">RSS feed</a></p>
-<h3 style="margin:22px 0 8px">Past weeks</h3>
-<div class="archive">{% for issue in weeks %}<a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a>{% endfor %}</div>
+</div>
+<div>
+<h3>Past weeks</h3>
+<ul class="archive">{% for issue in weeks %}<li><a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a></li>{% endfor %}</ul>
+</div>
 </section>
 </main>
 <footer><div class="wrap">Unofficial community site. Previews are written by AI from public meeting agendas and may contain errors or leave out details. Always check the original posting before attending.</div></footer>
 <script>
-const chips = document.getElementById('towns');
+const chips = document.getElementById('towns'), stats = document.getElementById('stats'), all = stats.textContent;
+const groups = [...document.querySelectorAll('.daygroup')], jumps = [...document.querySelectorAll('.dayjump a')];
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 const show = town => {
   for (const chip of chips.children) chip.setAttribute('aria-pressed', chip.dataset.town === town);
   for (const item of document.querySelectorAll('[data-town]:not(button)')) item.hidden = town !== '' && item.dataset.town !== town;
-  for (const group of document.querySelectorAll('.daygroup')) group.querySelector('.empty').hidden = !!group.querySelector('.row:not([hidden])');
+  groups.forEach((group, i) => {
+    const n = group.querySelectorAll('.row:not([hidden])').length;
+    group.querySelector('.n').textContent = plural(n, 'meeting');
+    jumps[i].querySelector('.n').textContent = n;
+    group.hidden = jumps[i].hidden = town !== '' && !n;
+  });
   const watch = document.getElementById('watch');
-  if (watch) watch.hidden = !watch.querySelector('.card:not([hidden])');
+  if (watch) watch.hidden = !watch.querySelector('li:not([hidden])');
+  const n = document.querySelectorAll('.row:not([hidden])').length, h = document.querySelectorAll('.row[data-hearing]:not([hidden])').length;
+  stats.textContent = town === '' ? all : n ? plural(n, 'meeting') + ' in ' + town + (h ? ' · ' + h + ' with a public hearing' : '') : 'No meetings were listed for ' + town + '.';
 };
 const open = () => {
   const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target && target.matches('details')) { if (target.hidden) show(''); target.open = true; target.scrollIntoView(); }
+  if (!target || !target.matches('.row')) return;
+  if (target.hidden) show('');
+  if (target.matches('details')) target.open = true;
+  target.scrollIntoView();
 };
 chips.hidden = false;
 chips.addEventListener('click', event => {
@@ -105,6 +127,8 @@ chips.addEventListener('click', event => {
 let saved = '';
 try { saved = localStorage.getItem('town') || ''; } catch {}
 if ([...chips.children].some(chip => chip.dataset.town === saved)) show(saved);
+const today = new Date().toLocaleDateString('en-CA', {timeZone: 'America/New_York'});
+for (const group of groups) if (group.dataset.date === today) group.querySelector('.today').hidden = false;
 addEventListener('hashchange', open);
 open();
 </script>
