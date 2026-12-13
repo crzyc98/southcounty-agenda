@@ -59,6 +59,9 @@ towns:
     enabled: true
     places: [Boston Neck Road, West Davisville]
     boards: [Town Council, School Committee]
+    # Boards beyond the council that get previews. Remove one to fall back to
+    # its agenda link. Sources are in config/towns.yaml.
+    coverage: [School Committee, Planning Commission, Zoning Board of Review]
     staff: [Gregory A. Mancini, Linnea M. Drew]
     officials:
       - Gregory A. Mancini
