@@ -46,6 +46,34 @@
 <h2>Corrections</h2>
 {% if m.corrections %}<ul>{% for c in m.corrections %}<li>{{ c.date }}: {{ c.note }}</li>{% endfor %}</ul>
 {% else %}<p class="note">No corrections have been made to this page.</p>{% endif %}
-{% if corrections_email %}<p><a href="mailto:{{ corrections_email }}?subject={{ m.subject|urlencode }}"><b>Spot a mistake?</b></a> Tell us and we will fix it within 48 hours and note the change here.</p>{% endif %}
+{% if digest %}
+<h3 style="margin-top:22px">Spot a mistake?</h3>
+<p class="note">Tell us what is wrong. An automated reviewer checks every report against the agenda. A confirmed error is fixed within 48 hours and noted here. Please do not include personal information.</p>
+<form id="report" data-page="/council/{{ m.path }}">
+<label for="message">What is wrong on this page?</label>
+<textarea id="message" name="message" required minlength="10" maxlength="2000" rows="4"></textarea>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+<button>Send report</button> <span id="sent" role="status" class="note"></span>
+</form>
+<script>
+document.getElementById("report").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.target, note = document.getElementById("sent");
+  note.textContent = "Sending.";
+  try {
+    const result = await fetch("/api/feedback", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({page: form.dataset.page, message: form.message.value, website: form.website.value}),
+    });
+    if (!result.ok) throw new Error();
+    form.reset();
+    note.textContent = "Thank you. Your report was received.";
+  } catch {
+    note.textContent = "That did not send. Please try again later.";
+  }
+});
+</script>
+{% endif %}
 </section>
 {% endblock %}

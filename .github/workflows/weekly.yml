@@ -62,10 +62,18 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          FEEDBACK_GITHUB_TOKEN: ${{ secrets.FEEDBACK_GITHUB_TOKEN }}
         working-directory: ${{ runner.temp }}
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare token}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID}"
+          # The reader report function is deployed beside the pages. It files
+          # private issues with a token limited to this repository's issues.
+          cp -r "$GITHUB_WORKSPACE/functions" functions
+          if [ -n "$FEEDBACK_GITHUB_TOKEN" ]; then
+            printf '%s' "$FEEDBACK_GITHUB_TOKEN" | npx --yes wrangler@4.173.1 pages secret put GITHUB_TOKEN --project-name="$PROJECT"
+            printf '%s' "$GITHUB_REPOSITORY" | npx --yes wrangler@4.173.1 pages secret put GITHUB_REPO --project-name="$PROJECT"
+          fi
           npx --yes wrangler@4.173.1 pages deploy public --project-name="$PROJECT" --branch=main
 
   alert:

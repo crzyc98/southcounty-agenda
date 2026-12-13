@@ -24,7 +24,8 @@ Owner decision, December 12, 2026: the pilot is public. Keep the repository priv
 ## 2. Public site pilot
 - [x] Build home, town, meeting and methodology pages from reviewed pipeline state with `uv run python -m sca.build.council`. Dated AI labels, source version, agenda wording, source links, corrections history and limitations. No project traces. Output goes to `site-council/`, which is not deployed.
 - [x] Publish automatically. Once the Phase 1 gate passes, each pipeline run republishes the site with council pages under `/council/`. No approval step.
-- [ ] Reader feedback: a Spot a mistake form on every meeting page, handled automatically. A report triggers an independent re-review against the agenda. A confirmed error is redrafted and logged on the page.
+- [x] Reader feedback: a Spot a mistake form on every published meeting page files a private issue through `functions/api/feedback.js`. The scheduled agent follows [docs/feedback.md](docs/feedback.md): an independent re-review, and a confirmed error is withdrawn, logged on the page and redrafted.
+- [ ] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, this repository). Until then the form answers that it could not send.
 - [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
 
 ## 3. Expanded pilot

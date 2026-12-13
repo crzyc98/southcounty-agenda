@@ -356,17 +356,23 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
     return status
 
 
-def review(root, prefix, minutes, violations, now, reviewer="owner"):
-    """Record one review. Evidence is kept for passes and failures alike."""
+def review(root, prefix, minutes, violations, now, reviewer="owner", correction=None):
+    """Record one review. Evidence is kept for passes and failures alike.
+
+    With correction, a public note, the review is of a published preview that a
+    reader reported. A confirmed violation withdraws it and logs the note.
+    """
+    if correction and not violations:
+        raise ValueError("A correction needs the violation it fixes")
+    wanted = "reviewed" if correction else "awaiting_manual_review"
     state = load(root / "state.json", {"documents": {}})
     matches = [
         d
         for d in state["documents"].values()
-        if d.get("sha256", "").startswith(prefix)
-        and d["status"] == "awaiting_manual_review"
+        if d.get("sha256", "").startswith(prefix) and d["status"] == wanted
     ]
     if len(matches) != 1:
-        raise ValueError(f"{len(matches)} previews awaiting review match {prefix}")
+        raise ValueError(f"{len(matches)} {wanted} previews match {prefix}")
     doc = matches[0]
     reviews = load(root / "reviews.json", [])
     reviews.append(
@@ -391,7 +397,18 @@ def review(root, prefix, minutes, violations, now, reviewer="owner"):
             }
         )
         del doc["preview"]
+        doc.pop("review", None)
         doc.update(status="awaiting_draft", reason="Failed review")
+        if correction:
+            log = load(root / "corrections.json", [])
+            log.append(
+                {
+                    "url": doc["url"],
+                    "date": now.date().isoformat(),
+                    "note": " ".join(correction.split()),
+                }
+            )
+            save(root / "corrections.json", log)
     else:
         doc.update(status="reviewed", review="reviewed")
     save(root / "reviews.json", reviews)
@@ -409,6 +426,10 @@ def main():
     recorder.add_argument("--minutes", type=float)
     recorder.add_argument("--reviewer", default="owner")
     recorder.add_argument("--violation", action="append", default=[])
+    recorder.add_argument(
+        "--correction",
+        help="Public note. Withdraws a published preview after a reader report",
+    )
     check = commands.add_parser("check", help="Dry-run one draft. Records nothing")
     check.add_argument("version", help="Start of the document sha256")
     args = parser.parse_args()
@@ -427,7 +448,13 @@ def main():
         return
     if args.command == "review":
         result = review(
-            ROOT, args.version, args.minutes, args.violation, now, args.reviewer
+            ROOT,
+            args.version,
+            args.minutes,
+            args.violation,
+            now,
+            args.reviewer,
+            args.correction,
         )
         run(settings, towns, None, now, offline=True)
         print(f"Recorded. Gate streak {result['streak']} of {result['needed']}.")
