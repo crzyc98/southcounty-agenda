@@ -18,7 +18,7 @@ OUTCOME = re.compile(
     re.IGNORECASE,
 )
 SENSITIVE = re.compile(
-    r"\b(personnel|litigation|executive session|closed session|minors?|candidates?)\b",
+    r"\b(personnel(?!\s+administration\b)|litigation|executive session|closed session|minors?|candidates?)\b",
     re.IGNORECASE,
 )
 
