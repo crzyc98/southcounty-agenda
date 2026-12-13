@@ -115,7 +115,13 @@ summary.sum:hover .who{color:var(--accent)}
 .btn.main{background:var(--accent);color:var(--onaccent)}
 .ai{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:16px 20px 10px;max-width:70ch}
 .ai li{font-size:17px}
-.label{font-size:13px;font-style:italic;color:var(--soft);margin:0 0 12px}
+.label,.recap-label{font-size:13px;font-style:italic;color:var(--soft);margin:0 0 12px}
+.recap-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:8px;padding:16px 20px 10px;max-width:70ch}
+.recap-summary{margin-left:6px}
+.recap-meta{font-size:14.5px;color:var(--soft);margin-top:4px}
+.captions{margin-top:16px;border-left:3px solid var(--line);padding:10px 14px;background:var(--well);max-width:68ch}
+.captions h3{font-size:16px;margin-bottom:4px}
+.captions ul{margin:8px 0;padding-left:20px}
 .list{list-style:none;padding:0;margin:0}
 .list li{display:grid;grid-template-columns:3.4rem minmax(0,1fr);column-gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .list li:first-child{border-top:0;padding-top:0}

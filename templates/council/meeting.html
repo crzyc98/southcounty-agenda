@@ -56,6 +56,43 @@
 </section>
 {% endif %}
 {% endif %}
+{% if m.recap %}
+<section id="recap">
+<h2>What happened</h2>
+{% if m.recap.status == 'verified' %}
+<div class="recap-card">
+<p class="recap-label">{{ m.recap.label }}</p>
+<p class="acts"><a class="btn main" href="{{ m.recap.minutes_url }}">Read the minutes <span aria-hidden="true">↗</span></a></p>
+<ul class="items recap-items" role="list">
+{% for item in m.recap['items'] %}
+<li>
+<span class="tag">{{ item.action_label }}</span>
+{% if item.summary %}<span class="recap-summary">{{ item.summary }}</span>{% endif %}
+{% if item.proposed_amount %}<div class="recap-meta">Proposed cost: {{ item.proposed_amount }}</div>{% endif %}
+{% if item.approved_amount %}<div class="recap-meta">Approved spending: {{ item.approved_amount }}</div>{% endif %}
+{% if item.vote %}<div class="recap-meta">Vote from minutes: {{ item.vote }}</div>{% endif %}
+<a class="notice-link" href="{{ item.minutes_url }}">Cited in minutes <span aria-hidden="true">↗</span></a>
+</li>
+{% endfor %}
+</ul>
+</div>
+{% elif m.recap.status == 'pending' %}
+<p class="note">Minutes not yet posted for this meeting.</p>
+<p><a href="{{ m.recap.index_url }}">Minutes index <span aria-hidden="true">↗</span></a></p>
+{% else %}
+<p class="note">Check the minutes index for posted minutes.</p>
+<p><a href="{{ m.recap.index_url }}">Minutes index <span aria-hidden="true">↗</span></a></p>
+{% endif %}
+{% if m.recap.captions %}
+<div class="captions">
+<h3>Discussion notes from verified captions</h3>
+<p class="fine">Discussion only — actions, amounts and votes come from posted minutes.</p>
+<ul>{% for line in m.recap.captions.notes %}<li>{{ line }}</li>{% endfor %}</ul>
+<p><a href="{{ m.recap.captions.url }}">Verified captions <span aria-hidden="true">↗</span></a></p>
+</div>
+{% endif %}
+</section>
+{% endif %}
 <section>
 <h2>Corrections</h2>
 {% if m.corrections %}<ul class="prose corrections">{% for c in m.corrections %}<li>{{ c.date }}: {{ c.note }}</li>{% endfor %}</ul>
