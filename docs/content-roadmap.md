@@ -2,7 +2,7 @@
 
 Help a resident answer three questions in order. **What’s coming up? Can I weigh in? What happened?**
 
-The [weekly page](https://southcounty-agenda.pages.dev/) covers all boards listed on Rhode Island’s Open Meetings portal across nine towns. The December 14–20, 2026 edition has 48 listings with times, venues where known and official links. Of those, 44 have one to four AI preview bullets. Readers can filter by town, jump to a day, scan hearing badges, topic labels and AI picks under “Worth watching,” open a town page, search past weeks, add a meeting to their calendar, or follow a town or the county by RSS or calendar subscription.
+The [weekly page](https://southcountyagenda.org/) covers all boards listed on Rhode Island’s Open Meetings portal across nine towns. The December 14–20, 2026 edition has 48 listings with times, venues where known and official links. Of those, 44 have one to four AI preview bullets. Readers can filter by town, jump to a day, scan hearing badges, topic labels and AI picks under “Worth watching,” open a town page, search past weeks, add a meeting to their calendar, or follow a town or the county by RSS or calendar subscription.
 
 Make it easy to compare meetings and comment deadlines across town lines. Link to the town and state records, not to other local sites.
 

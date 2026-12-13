@@ -9,7 +9,7 @@ from urllib.robotparser import RobotFileParser
 import httpx
 
 BOT = "SouthCountyAgenda"
-AGENT = f"{BOT}/1.0 (independent meeting digest; https://southcounty-agenda.pages.dev/)"
+AGENT = f"{BOT}/1.0 (independent meeting digest; https://southcountyagenda.org/)"
 HOSTS = {
     "clerkshq.com",
     "www.clerkshq.com",

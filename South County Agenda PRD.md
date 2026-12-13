@@ -144,8 +144,8 @@ The site is a static site rebuilt by a scheduled pipeline. There is no server an
 ## Hosting, privacy, and operations
 
 - **Repository.** Private. It stays private permanently.
-- **Hosting.** Cloudflare Pages, deployed from the private repository. It runs on the default host subdomain. No custom domain is planned. Access is granted to this one repository only.
-- **No repository traces in the built site.** No source links, account handles, or author fields in footers, meta tags, or generated files. Source maps are off in production. The default host subdomain uses the site name.
+- **Hosting.** Cloudflare Pages, deployed from the private repository, served at `https://southcountyagenda.org` (`southcountyagenda.com` and `www.` redirect to it). Access is granted to this one repository only.
+- **No repository traces in the built site.** No source links, account handles, or author fields in footers, meta tags, or generated files. Source maps are off in production.
 - **Secrets.** There is no model API key. The deploy and reader-report tokens, and later the email service key, live in the scheduler's encrypted secrets, never in the repository.
 - **Reader data.** Email addresses for the digest are the only personal data collected, held by the email service. No analytics that track individuals; aggregate page counts only.
 - **Scraping conduct.** Identify the bot in the user agent, respect robots rules, cache aggressively, and fetch each source at most a few times per day.
@@ -207,4 +207,4 @@ Release council pages only after 20 consecutive clean independent first reviews.
 - [ ] Which email service? The site generator stays Python and Jinja.
 - [ ] Is the news-links section in the MVP, or does it wait for the digest?
 - [x] What disclaimer and terms language is needed? A short plain-language terms section on the About page: provided as is, not legal notice, not legal advice, the town or state posting is the record that counts. The pages never use the word "official" for themselves or their wording. No legal review, and launch does not wait on one. Decided 2026-12-13.
-- [x] Domain name. None. The site stays on its Cloudflare Pages address. A domain can be added later without blocking launch. Decided 2026-12-13.
+- [x] Domain name. `southcountyagenda.org` is the primary domain on Cloudflare Pages, with `southcountyagenda.com` and `www.` redirecting to it. Decided 2026-12-13.
