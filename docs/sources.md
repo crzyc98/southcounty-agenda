@@ -106,3 +106,15 @@ Coverage is selective. The feed must explicitly name the hearing body, affected 
 The run replaces each source’s records in `pilot/notices.json`. A failed check drops that source’s details and keeps its previous successful check time, if any. The build and browser hide hearings at their start, bids at their deadline and closures at their end. Details also disappear after 24 hours without a successful check, covering a missed pipeline run. The source links remain available without JavaScript. Publication follows the council gate and a reset hides the entire notices section.
 
 The December 13, 2026 samples in `tests/fixtures/bids/` and `tests/fixtures/notices/` include one qualifying North Kingstown clubhouse bid. No saved hearing or closure met all requirements. Synthetic feed entries exercise those positive cases.
+
+## Minutes recap gate (#30)
+
+`src/sca/recaps.py` qualifies each council minutes format privately before any recap facts can be released. Each registered body pairs a dedicated parser under `src/sca/minutes/` with three verbatim, source-backed control passages (`discussion`, `deferral`, `approval`) under `tests/fixtures/minutes/`.
+
+| Body | Source of approved minutes controls | Control fixture |
+| --- | --- | --- |
+| North Kingstown Town Council | State filing [1096248](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096248) (Nov. 23, 2026 regular meeting) | `tests/fixtures/minutes/north_kingstown_council.json` |
+| Narragansett Town Council | State filings [1094808](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1094808) (Oct. 19, 2026) and [1095326](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1095326) (Nov. 2, 2026); no Granicus requests were made | `tests/fixtures/minutes/narragansett_council.json` |
+| South Kingstown Town Council | CivicClerk approved minutes files 7042 (July 13, 2026), 8386 (Oct. 26, 2026) and 8438 (Nov. 9, 2026) | `tests/fixtures/minutes/south_kingstown_council.json` |
+
+Qualification hashes the parser source and its three controls into `pilot/recap-gate.json`. During evaluation, every passage in the source document must classify cleanly under that format, sensitive passages are rejected, every claimed amount and vote must match its cited passage with strict boundaries, and a different automated model must confirm every claim. Any reviewer disagreement, signature change or unrecognized passage layout immediately revokes qualification for that format and returns links only until the format is requalified and re-reviewed.
