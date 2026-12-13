@@ -1,0 +1,26 @@
+{% macro count(n, word) %}{{ n }} {{ word }}{{ '' if n == 1 else 's' }}{% endmacro %}
+{% macro row(m, root) %}
+{% if m.bullets %}
+<details class="row{{ ' hot' if m.hot }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}"{% if m.hearing %} data-hearing{% endif %}>
+<summary class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span>{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}{% if m.hot %} <span class="pick">Worth watching</span>{% endif %}{% for label in m.labels %} <span class="tag">{{ label }}</span>{% endfor %}</span><span class="who"{% if m.full != m.body %} title="{{ m.full }}"{% endif %}>{{ m.body }}</span><span class="gist">{{ m.lead }}</span></summary>
+<div class="more">
+{% for other in m.also %}<span id="meeting-{{ other.id }}"></span>{% endfor %}
+{% if m.rest %}<ul>{% for bullet in m.rest %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
+{% if m.location %}<p class="where">{{ m.location }}</p>{% endif %}
+<p class="acts"><a class="btn src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% for other in m.also %}<a class="btn" href="{{ other.url }}">{{ other.body }}: {{ other.link|lower }} <span aria-hidden="true">↗</span></a>{% endfor %}{% if m.ics %}<a href="{{ root }}cal/{{ m.id }}.ics">Add to calendar</a>{% endif %}</p>
+<p class="fine">AI preview of the posted agenda. May contain errors.{% if m.ics %} A saved calendar entry will not update if the meeting changes.{% endif %}</p>
+</div>
+</details>
+{% else %}
+<div class="row bare" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
+<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who"{% if m.full != m.body %} title="{{ m.full }}"{% endif %}>{{ m.body }}</span><span class="gist"><i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i> <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
+</div>
+{% endif %}
+{% endmacro %}
+{% macro day(d, events, root) %}
+<div class="daygroup" id="day-{{ d.offset }}" data-date="{{ d.iso }}">
+<h3 class="day"><span class="num">{{ d.num }}</span><span class="name">{{ d.name }}<span class="mon"> · {{ d.month }}</span></span><span class="today" hidden>Today</span><span class="n">{{ count(events|length, 'meeting') }}</span></h3>
+{% for m in events %}{{ row(m, root) }}{% endfor %}
+{% if not events %}<p class="note empty">No meetings listed.</p>{% endif %}
+</div>
+{% endmacro %}

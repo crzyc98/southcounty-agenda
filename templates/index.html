@@ -1,34 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>South County Agenda · {{ label }}</title>
-<meta name="description" content="Public meetings in nine South County, Rhode Island towns for {{ label }}. Find meeting times, plain-English previews and links to the agendas.">
+{% extends 'base.html' %}
+{% import 'rows.html' as rows %}
+{% set hearings = meetings|selectattr('hearing')|list|length %}
+{% set active = town_names|length - quiet|length %}
+{% block title %}South County Agenda · {{ label }}{% endblock %}
+{% block description %}Public meetings in nine South County, Rhode Island towns for {{ label }}. Find meeting times, plain-English previews and links to the agendas.{% endblock %}
+{% block head %}
 <meta property="og:title" content="South County Agenda · {{ label }}">
 <meta property="og:type" content="website">
 <link rel="canonical" href="{{ base }}archive/{{ week }}/">
-<link rel="alternate" type="application/rss+xml" title="South County Agenda" href="{{ root }}feed.xml">
-<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
-<style>{% include 'style.css' %}</style>
-</head>
-<body>
-{% macro count(n, word) %}{{ n }} {{ word }}{{ '' if n == 1 else 's' }}{% endmacro %}
-{% set hearings = meetings|selectattr('hearing')|list|length %}
-{% set active = town_names|length - quiet|length %}
-<a class="skip" href="#main">Skip to the meetings</a>
-<header class="top"><div class="wrap">
-<div class="bar">
-<a class="brand" href="{{ root }}index.html">South County Agenda</a>
-<nav>{% if councils %}<a href="{{ root }}council/index.html">Town councils</a>{% endif %}<a href="#about">About</a></nav>
-</div>
-<p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
-</div></header>
-<main class="wrap" id="main">
+{% endblock %}
+{% block main %}
 <div class="hero">
 <p class="kicker">{{ 'Archive' if archive else 'This week' }} · South County town meetings{% if archive %} · <a href="{{ root }}index.html">Latest week</a>{% endif %}</p>
 <h1>{{ label }}</h1>
-<p class="stats" id="stats" role="status">{% if meetings %}{{ count(meetings|length, 'meeting') }} in {{ count(active, 'town') }}{% if hearings %} · {{ hearings }} with a public hearing{% endif %}{% else %}No meetings were listed {{ 'that' if archive else 'this' }} week.{% endif %}</p>
+<p class="stats"><span id="stats" role="status">{% if meetings %}{{ rows.count(meetings|length, 'meeting') }} in {{ rows.count(active, 'town') }}{% if hearings %} · {{ hearings }} with a public hearing{% endif %}{% else %}No meetings were listed {{ 'that' if archive else 'this' }} week.{% endif %}</span> <a id="townlink" hidden></a></p>
 <div class="chips" id="towns" role="group" aria-label="Show meetings for one town" hidden>
 <button type="button" aria-pressed="true" data-town="">All towns <span class="n">{{ meetings|length }}</span></button>
 {% for town in town_names %}<button type="button" aria-pressed="false" data-town="{{ town }}">{{ town }} <span class="n">{{ counts[town] }}</span></button>{% endfor %}
@@ -52,28 +37,7 @@
 <section id="week" aria-labelledby="week-h">
 <h2 id="week-h" class="vh">All meetings</h2>
 {% for d in days %}
-{% set events = meetings|selectattr('day','equalto',d.offset)|list %}
-<div class="daygroup" id="day-{{ d.offset }}" data-date="{{ d.iso }}">
-<h3 class="day"><span class="num">{{ d.num }}</span><span class="name">{{ d.name }}<span class="mon"> · {{ d.month }}</span></span><span class="today" hidden>Today</span><span class="n">{{ count(events|length, 'meeting') }}</span></h3>
-{% for m in events %}
-{% if m.bullets %}
-<details class="row{{ ' hot' if m.hot }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}"{% if m.hearing %} data-hearing{% endif %}>
-<summary class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span>{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}{% if m.hot %} <span class="pick">Worth watching</span>{% endif %}</span><span class="who">{{ m.body }}</span><span class="gist">{{ m.lead }}</span></summary>
-<div class="more">
-{% if m.rest %}<ul>{% for bullet in m.rest %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
-{% if m.location %}<p class="where">{{ m.location }}</p>{% endif %}
-<p><a class="btn src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a></p>
-<p class="fine">AI preview of the posted agenda. May contain errors.</p>
-</div>
-</details>
-{% else %}
-<div class="row bare" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
-<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who">{{ m.body }}</span><span class="gist"><i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i> <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
-</div>
-{% endif %}
-{% endfor %}
-{% if not events %}<p class="note empty">No meetings listed.</p>{% endif %}
-</div>
+{{ rows.day(d, meetings|selectattr('day','equalto',d.offset)|list, root) }}
 {% endfor %}
 {% if quiet %}<p class="note quiet">No meetings were listed for {{ quiet|listing }} {{ 'that' if archive else 'this' }} week.</p>{% endif %}
 </section>
@@ -83,16 +47,19 @@
 <h2>About</h2>
 <p>South County Agenda is an unofficial community site for {{ town_names|listing }}. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island.</p>
 <p>Meetings come from Rhode Island’s <a href="https://opengov.sos.ri.gov/openmeetings">Open Meetings portal</a> and town agenda pages. AI drafts each preview from the posted agenda. A preview says what is scheduled, never what was decided. Late postings may be missing, and agendas can change, so check the original posting before you go.</p>
-<p><a href="{{ root }}feed.xml">RSS feed</a></p>
+<p><a href="{{ root }}feed.xml">RSS feed</a> · <a href="{{ webcal }}calendar.ics">Subscribe to the calendar</a> · <a href="{{ root }}search/index.html">Search past weeks</a></p>
 </div>
 <div>
-<h3>Past weeks</h3>
+<h3>Town pages</h3>
+<ul class="archive" role="list">{% for town in town_names %}<li><a href="{{ root }}towns/{{ town|slug }}/index.html">{{ town }}</a></li>{% endfor %}</ul>
+<h3 style="margin-top:18px">Past weeks</h3>
 <ul class="archive" role="list">{% for issue in weeks %}<li><a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a></li>{% endfor %}</ul>
 </div>
 </section>
-</main>
-<footer><div class="wrap">Unofficial community site. Previews are written by AI from public meeting agendas and may contain errors or leave out details. Always check the original posting before attending.</div></footer>
+{% endblock %}
+{% block script %}
 <script>
+const ROOT = {{ root|tojson }};
 const chips = document.getElementById('towns'), stats = document.getElementById('stats'), all = stats.textContent;
 const groups = [...document.querySelectorAll('.daygroup')], jumps = [...document.querySelectorAll('.dayjump a')];
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
@@ -112,6 +79,10 @@ const show = town => {
   const watch = document.getElementById('watch');
   if (watch) watch.hidden = !watch.querySelector('li:not([hidden])');
   const n = document.querySelectorAll('.row:not([hidden])').length, h = document.querySelectorAll('.row[data-hearing]:not([hidden])').length;
+  const link = document.getElementById('townlink');
+  link.hidden = town === '';
+  link.textContent = town + ' page and feeds';
+  link.href = ROOT + 'towns/' + town.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '/index.html';
   stats.textContent = town === '' ? all : n ? plural(n, 'meeting') + ' in ' + town + (h ? ' · ' + h + ' with a public hearing' : '') : 'No meetings were listed for ' + town + '.';
 };
 const open = () => {
@@ -140,4 +111,4 @@ chips.addEventListener('focusin', event => event.target.scrollIntoView({block: '
 addEventListener('hashchange', open);
 open();
 </script>
-</body></html>
+{% endblock %}

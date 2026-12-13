@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>South County Agenda · {{ town }}</title>
+<link>{{ base }}towns/{{ town|slug }}/</link>
+<atom:link href="{{ base }}towns/{{ town|slug }}/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Unofficial previews of public meetings in {{ town }}, Rhode Island. Written by AI from posted agendas and may contain errors.</description>
+<language>en-us</language>
+{% for m in items %}
+<item>
+<title>{{ m.body }} · {{ m.when }}</title>
+<link>{{ base }}archive/{{ m.week }}/#meeting-{{ m.id }}</link>
+<guid isPermaLink="false">meeting-{{ m.id }}</guid>
+<description>{% if m.bullets %}{{ m.bullets|join(' ') }}{% else %}No preview. See the posting.{% endif %} {{ m.source }}</description>
+</item>
+{% endfor %}
+</channel></rss>

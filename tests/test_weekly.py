@@ -49,7 +49,9 @@ def test_manual_test_mode_is_offline(tmp_path, monkeypatch):
     monkeypatch.setattr(weekly, "refresh", lambda *_: pytest.fail("Unexpected refresh"))
     weekly.main()
     assert "https://example.org/archive/" in (tmp_path / "public/feed.xml").read_text()
-    assert not list((tmp_path / "public").rglob("*.json"))
+    # The search index holds only text already on the pages. No data files.
+    published = [p.name for p in (tmp_path / "public").rglob("*.json")]
+    assert published == ["search.json"]
     assert "warnings=" in (tmp_path / "outputs").read_text()
 
 

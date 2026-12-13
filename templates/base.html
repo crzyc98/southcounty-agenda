@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+{% block head %}{% endblock %}
+<link rel="alternate" type="application/rss+xml" title="South County Agenda" href="{{ root }}feed.xml">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<style>{% include 'style.css' %}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<div class="bar">
+<a class="brand" href="{{ root }}index.html">South County Agenda</a>
+<nav>{% if councils %}<a href="{{ root }}council/index.html">Town councils</a>{% endif %}<a href="{{ root }}towns/index.html">Towns</a><a href="{{ root }}search/index.html">Search</a><a href="{{ root }}index.html#about">About</a></nav>
+</div>
+<p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
+</div></header>
+<main class="wrap" id="main">
+{% block main %}{% endblock %}
+</main>
+<footer><div class="wrap">Unofficial community site. Previews are written by AI from public meeting agendas and may contain errors or leave out details. Always check the original posting before attending.</div></footer>
+{% block script %}{% endblock %}
+</body></html>

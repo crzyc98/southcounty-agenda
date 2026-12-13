@@ -20,9 +20,9 @@ def test_saved_week(tmp_path):
     path = tmp_path / f"archive/{week}/index.html"
     page = BeautifulSoup(path.read_text(), "html.parser")
     assert len(page.select(".chips button")) == 10
-    assert len(page.select(".row")) == 49
+    assert len(page.select(".row")) == 48  # one joint session is a single row
     assert len(page.select(".row.hot")) == len(page.select(".picks li")) == 4
-    assert len(page.select("details.row")) == 45
+    assert len(page.select("details.row")) == 44
     assert len(page.select(".row.bare")) == 4
     assert "Unofficial" in page.footer.text
     assert "unofficial" in page.select_one("#about").text
@@ -46,6 +46,77 @@ def test_saved_week(tmp_path):
             assert (path.parent / url.path).exists()
             if url.fragment:
                 assert page.find(id=url.fragment)
+
+
+def test_joint_session_labels_and_shorter_names(tmp_path):
+    build_site(output=tmp_path, base=BASE)
+    page = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser")
+    joint = page.select_one("#meeting-1097107").find_parent(class_="row")
+    assert joint.select_one(".who").text == "School Committee and Town Council"
+    links = [a["href"] for a in joint.select("a.btn")]
+    assert len(links) == 2 and len(set(links)) == 2
+    # Two councils that meet at different times stay separate rows.
+    for separate in ("#meeting-1097146", "#meeting-1097010"):
+        assert "row" in page.select_one(separate)["class"]
+    short = page.find(
+        class_="who", string="School Committee budget and finance subcommittee"
+    )
+    assert short["title"].endswith("Budget and Finance Advisory Sub-Committee")
+    tags = {t.text for t in page.select(".tag")}
+    assert tags == {"Budget", "Proposed spending", "Possible vote"}
+    source = json.loads(Path("data/2026-12-14/summaries.json").read_text())["meetings"]
+    for row in page.select(".row"):
+        flags = source[row["id"].removeprefix("meeting-")].get("flags", [])
+        for tag in row.select(".tag"):
+            flag = {"Budget": "budget", "Proposed spending": "money"}.get(
+                tag.text, "vote"
+            )
+            assert flag in flags
+
+
+def test_town_pages_feeds_calendars_and_search(tmp_path):
+    build_site(output=tmp_path, base=BASE)
+    towns = BeautifulSoup((tmp_path / "towns/index.html").read_text(), "html.parser")
+    assert len(towns.select(".townlist a")) == 9
+    page = BeautifulSoup(
+        (tmp_path / "towns/north-kingstown/index.html").read_text(), "html.parser"
+    )
+    rows = page.select(".row")
+    assert rows and {row["data-town"] for row in rows} == {"North Kingstown"}
+    assert not re.search(r"\bofficial\b", page.text, re.IGNORECASE)
+    for link in page.select("a[href],link[href]"):
+        url = urlsplit(link["href"])
+        if not url.scheme:
+            assert (tmp_path / "towns/north-kingstown" / url.path).resolve().exists()
+    quiet = (tmp_path / "towns/exeter/index.html").read_text()
+    assert (
+        "No meetings were listed for Exeter" in quiet and "opengov.sos.ri.gov" in quiet
+    )
+
+    feed = ElementTree.parse(tmp_path / "towns/north-kingstown/feed.xml")
+    guids = [node.text for node in feed.findall("./channel/item/guid")]
+    assert len(guids) == len(set(guids)) == len(rows)
+    assert all(guid.startswith("meeting-") for guid in guids)
+
+    one = (tmp_path / "cal/1097146.ics").read_bytes().decode()
+    assert one.count("BEGIN:VEVENT") == 1 and "\r\n" in one
+    assert "DTSTART:20261214T230000Z" in one  # 6:00 PM Eastern
+    assert "UID:meeting-1097146@southcounty-agenda" in one
+    assert "will not update" in one.replace("\r\n ", "")
+    assert all(len(line.encode()) <= 75 for line in one.split("\r\n"))
+    county = (tmp_path / "calendar.ics").read_text()
+    town = (tmp_path / "towns/north-kingstown/calendar.ics").read_text()
+    assert county.count("BEGIN:VEVENT") == 48
+    assert town.count("BEGIN:VEVENT") == len(rows)
+    assert "CANCELLED" not in county
+
+    index = json.loads((tmp_path / "search.json").read_text())
+    assert len(index) == 48
+    hit = next(e for e in index if "snow shoveling" in e["find"])
+    assert hit["title"] == "South Kingstown Town Council"
+    assert (tmp_path / hit["url"].split("#")[0]).exists()
+    assert set(index[0]) == {"url", "title", "when", "text", "find"}
+    assert "Covers December 14" in (tmp_path / "search/index.html").read_text()
 
 
 def test_weekend_archive_and_escaping(tmp_path):

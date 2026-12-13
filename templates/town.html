@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% import 'rows.html' as rows %}
+{% block title %}{{ town }} public meetings · South County Agenda{% endblock %}
+{% block description %}Public meetings in {{ town }}, Rhode Island for {{ label }}, with plain-English previews and links to the agendas.{% endblock %}
+{% block head %}
+<link rel="canonical" href="{{ base }}towns/{{ town|slug }}/">
+<link rel="alternate" type="application/rss+xml" title="{{ town }} meetings" href="feed.xml">
+{% endblock %}
+{% block main %}
+<div class="hero">
+<p class="kicker">Town · <a href="{{ root }}index.html">All towns</a></p>
+<h1>{{ town }}</h1>
+<p class="stats">{% if meetings %}{{ rows.count(meetings|length, 'meeting') }} listed for {{ label }}{% else %}No meetings were listed for {{ town }} for {{ label }}. Check the <a href="{{ portal }}">state meetings portal</a> for late postings.{% endif %}</p>
+<p class="follow"><a href="feed.xml">RSS feed</a> · <a href="{{ webcal }}towns/{{ town|slug }}/calendar.ics">Subscribe to the calendar</a></p>
+</div>
+<div class="layout">
+<section id="week" aria-labelledby="week-h">
+<h2 id="week-h" class="vh">This week</h2>
+{% for d in days %}
+{% set events = meetings|selectattr('day','equalto',d.offset)|list %}
+{% if events %}{{ rows.day(d, events, root) }}{% endif %}
+{% endfor %}
+</section>
+</div>
+{% if past %}
+<section>
+<h2>Past weeks</h2>
+{% for issue in past %}
+<h3 class="pastweek">{{ issue.label }}</h3>
+<ul class="pastlist" role="list">
+{% for m in issue.meetings %}<li><span class="meta">{{ m.when }}</span> <a href="{{ root }}archive/{{ issue.week }}/index.html#meeting-{{ m.id }}">{{ m.body }}</a></li>
+{% endfor %}
+</ul>
+{% endfor %}
+</section>
+{% endif %}
+{% endblock %}
