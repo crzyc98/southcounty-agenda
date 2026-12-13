@@ -4,7 +4,7 @@ import json
 import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -72,6 +72,7 @@ def join_sessions(meetings, texts):
             if (
                 not same
                 or first["full"] == second["full"]
+                or second["cancelled"]
                 or not first["bullets"]
                 or not place_
                 or place_ != street(second["location"])
@@ -150,6 +151,12 @@ def listing(names):
     """A, B and C."""
     names = list(names)
     return " and ".join(filter(None, [", ".join(names[:-1]), names[-1]]))
+
+
+def filing_id(source):
+    query = urlsplit(source or "").query
+    ids = parse_qs(query, keep_blank_values=True).get("MeetingID", [])
+    return ids[0] if len(ids) == 1 and ids[0].isdecimal() else None
 
 
 def place(location):
@@ -285,7 +292,12 @@ def load_week(path):
 
 
 def build_site(
-    data=Path("data"), output=Path("site"), base=DEFAULT_BASE, councils=False
+    data=Path("data"),
+    output=Path("site"),
+    base=DEFAULT_BASE,
+    councils=False,
+    *,
+    published=None,
 ):
     base = web_url(base).rstrip("/") + "/"
     weeks = [
@@ -312,7 +324,17 @@ def build_site(
         councils=councils,
     )
     everything = [m for issue in weeks for m in issue["meetings"]]
+    # Only this build's council pages qualify. A joint row can carry the
+    # council filing under the other board's primary ID.
+    pages = published if councils and published else {}
     for m in everything:
+        m["council_pages"] = [
+            pages[filing["id"]]
+            for filing in (m, *m["also"])
+            if not m["cancelled"]
+            and filing["id"] in pages
+            and filing_id(filing["source"]) == filing["id"]
+        ]
         m["ics"] = m["start"].time().isoformat() != "00:00:00"
 
     def write(target, text):

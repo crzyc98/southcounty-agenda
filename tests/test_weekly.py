@@ -68,6 +68,13 @@ def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
         weekly.main()
         assert (public / "council/index.html").exists() == passed
         assert ("council/index.html" in (public / "index.html").read_text()) == passed
+        weekly_page = (public / "index.html").read_text()
+        for clock in ("1730", "1800"):
+            target = f"council/westerly/2026-12-14-{clock}/index.html"
+            assert (target in weekly_page) == passed
+            assert (public / target).is_file() == passed
+            if passed:
+                assert "PM · 45 Broad Street" in (public / target).read_text()
     assert "../index.html" in (public / "council/index.html").read_text()
 
 

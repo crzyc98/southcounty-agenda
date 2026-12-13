@@ -164,12 +164,14 @@ def test_cancelled_meeting_is_marked_not_dropped(tmp_path):
     path = data / "2026-12-14/meetings.json"
     rows = json.loads(path.read_text())
     row = next(r for r in rows if r["source"].endswith("=1097146"))
+    council = {"1097146": "north-kingstown/2026-12-14-1800/index.html"}
     row["cancelled"] = True
     path.write_text(json.dumps(rows))
-    build_site(data, tmp_path / "site", BASE)
+    build_site(data, tmp_path / "site", BASE, councils=True, published=council)
     page = BeautifulSoup((tmp_path / "site/index.html").read_text(), "html.parser")
     shown = page.select_one("#meeting-1097146")
     assert shown["class"] == ["row", "bare", "off"]
+    assert not shown.select("a.council")
     assert "Canceled" in shown.text and not shown.select("li")
     assert shown.select_one("a.src")["href"] == row["source"]
     assert not page.select('.picks a[href="#meeting-1097146"]')
@@ -177,3 +179,30 @@ def test_cancelled_meeting_is_marked_not_dropped(tmp_path):
     assert "STATUS:CANCELLED" in event and "SUMMARY:Canceled: " in event
     feed = (tmp_path / "site/towns/north-kingstown/feed.xml").read_text()
     assert "<title>Canceled: Town Council" in feed
+
+
+def test_weekly_rows_link_only_to_published_council_filing_ids(tmp_path):
+    joint = "westerly/2026-12-14-1730/index.html"
+    evening = "westerly/2026-12-14-1800/index.html"
+    published = {"1097107": joint, "1097106": evening}
+    for councils, pages in [(False, published), (True, {}), (True, {"9999999": joint})]:
+        build_site(output=tmp_path, councils=councils, published=pages)
+        page = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser")
+        assert not page.select(".row a.council")
+
+    build_site(output=tmp_path, councils=True, published=published)
+    for file, root in [
+        ("index.html", ""),
+        ("archive/2026-12-14/index.html", "../../"),
+        ("towns/westerly/index.html", "../../"),
+    ]:
+        page = BeautifulSoup((tmp_path / file).read_text(), "html.parser")
+        assert len(page.select(".row a.council")) == 2
+        # The 5:30 council filing is nested inside the school committee row.
+        combined = page.select_one("#meeting-1097049")
+        assert combined.select_one("#meeting-1097107")
+        assert len(combined.select("a.btn")) == 2
+        assert combined.select_one("a.council")["href"] == root + "council/" + joint
+        later = page.select_one("#meeting-1097106")
+        assert later.select_one("a.council")["href"] == root + "council/" + evening
+        assert later.select_one("a.src")["href"].startswith("https://")

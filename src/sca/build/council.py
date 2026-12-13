@@ -7,6 +7,7 @@ links to the agenda the town posted.
 import argparse
 import json
 import re
+from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -14,7 +15,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca.build.site import listing, web_url
+from sca.build.site import filing_id, listing, place, web_url
 
 
 def slug(text):
@@ -74,12 +75,25 @@ def meeting(doc):
     }
 
 
+def notice_venues(data):
+    """Use the newest saved notice for each filing, even if its venue was removed."""
+    venues = {}
+    for summary in sorted(data.glob("????-??-??/summaries.json")):
+        for row in json.loads(summary.with_name("meetings.json").read_text()):
+            if key := filing_id(row["source"]):
+                venues[key] = None if row.get("cancelled") else row.get("location")
+    return venues
+
+
 def build(
     root=Path("pilot"),
     output=Path("site-council"),
     today=None,
     settings=None,
     digest=False,
+    *,
+    venues=None,
+    published=None,
 ):
     today = (today or datetime.now(ZoneInfo("America/New_York")).date()).isoformat()
     settings = settings or yaml.safe_load(Path("config/pilot.yaml").read_text())
@@ -90,8 +104,20 @@ def build(
         (meeting(doc) for doc in documents.values()),
         key=lambda m: (m["date"], m["clock"], m["path"]),
     )
+    # A town can have several meetings on one day. Never infer a match from
+    # the town, date, clock or page slug alone.
+    paths = Counter(m["path"] for m in meetings)
     for m in meetings:
+        m["id"] = filing_id(m["state_url"])
         m["corrections"] = [c for c in corrections if c["url"] == m["url"]]
+    filings = Counter(m["id"] for m in meetings)
+    for m in meetings:
+        key = m["id"]
+        if not key or filings[key] > 1 or paths[m["path"]] > 1:
+            m["id"] = None
+            continue
+        if venue := place((venues or {}).get(key)):
+            m["when"] += f" · {venue}"
     env = Environment(
         loader=FileSystemLoader("templates"),
         autoescape=True,
@@ -123,8 +149,12 @@ def build(
     for town in settings["towns"]:
         local = [m for m in meetings if m["town"] == town]
         write(slug(town), "town", "../", town=town, **split(local))
+    if published is not None:
+        published.clear()
     for m in meetings:
         write(m["path"], "meeting", "../../", m=m)
+        if published is not None and m["id"]:
+            published[m["id"]] = m["path"] + "index.html"
     (output / "favicon.svg").write_text(env.get_template("favicon.svg").render())
     return len(meetings)
 
@@ -132,5 +162,5 @@ def build(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("site-council"))
-    count = build(output=parser.parse_args().out)
+    count = build(output=parser.parse_args().out, venues=notice_venues(Path("data")))
     print(f"Built {count} council meeting pages. Not published.")
