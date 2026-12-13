@@ -10,7 +10,7 @@
 <section class="prose">
 <h2>How previews are made</h2>
 <p>Twice a day the site checks each town’s own agenda page for new or changed council agendas and matches each one to the state’s open meetings notice. Every page links to both.</p>
-<p>An AI model drafts a preview from the agenda text and nothing else. Automated checks then reject any draft that uses a figure or name not in the agenda, reports an outcome, quotes anyone, or is too long. A second, different AI model reviews what remains against the agenda. A preview that fails is rewritten or dropped, and the page shows the agenda items as the town wrote them.</p>
+<p>An AI model drafts a preview from the agenda text and nothing else. Automated checks then reject any draft that uses a figure or name not in the agenda, reports an outcome, quotes anyone, or is too long. A second, different AI model reviews what remains against the agenda. A preview that fails is rewritten or dropped, and the page links to the town’s agenda instead.</p>
 <p>No person reads each preview before it appears. Every preview is labeled as AI-generated, with the date it was written and the version of the agenda it came from. If a town changes an agenda, the old preview is removed and a new one is written from the new version.</p>
 </section>
 <section class="prose">
@@ -19,13 +19,13 @@
 <li>It does not report votes or outcomes. A preview says what is scheduled. A proposal can change before a vote.</li>
 <li>It does not quote anyone.</li>
 <li>It does not name private residents, including applicants, appointees and people who comment. Officials and staff are named only in their public roles.</li>
-<li>It does not summarize personnel matters, litigation, closed sessions or items involving minors. Those appear by agenda title only.</li>
+<li>It does not summarize personnel matters, litigation, closed sessions or items involving minors. Those are left to the agenda.</li>
 <li>It does not cover candidates or campaigns.</li>
 <li>It does not replace the agenda. Previews leave things out and can be wrong.</li>
 </ul>
 </section>
 <section class="prose">
 <h2>Corrections</h2>
-<p>Every meeting page has a form for reporting a mistake. An automated reviewer checks each report against the agenda. A confirmed error is fixed within 48 hours, and the correction is noted on the page it affects.</p>
+<p>Meeting pages have a form for reporting a mistake. An automated reviewer checks each report against the agenda. A confirmed error is fixed within 48 hours, and the correction is noted on the page it affects.</p>
 </section>
 {% endblock %}

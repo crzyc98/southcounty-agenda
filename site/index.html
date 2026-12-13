@@ -17,7 +17,6 @@
 --line:light-dark(#e2ddd2,#27323a);--card:light-dark(#ffffff,#171f24);
 --accent:light-dark(#0e5a6b,#74c8d8);--onaccent:light-dark(#ffffff,#0f1417);
 --hear:light-dark(#a3411d,#f0906a);--hearbg:light-dark(#fbeee8,#33201a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
@@ -32,7 +31,7 @@ p{margin:0 0 12px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:14px;padding-bottom:14px}
 .brand{font:800 19px Archivo,system-ui,sans-serif;color:var(--ink);text-decoration:none}
 .pill{font-size:13px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.bar nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
 .bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline}
 .hero{padding:36px 0 8px}
 .kicker{font-size:14px;font-weight:600;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
@@ -41,10 +40,10 @@ section{padding:32px 0;border-top:1px solid var(--line)}
 .hero+section,section.plain{border-top:0}
 .prose{max-width:66ch}
 .note{color:var(--soft);font-size:15px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:20px 0 6px;scrollbar-width:thin}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 6px}
 .chips button{flex:none;font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
-.chips button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a:focus-visible,textarea:focus-visible,.chips button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 .card h3{margin:8px 0 6px}.card h3 a{color:var(--ink)}
@@ -53,7 +52,10 @@ section{padding:32px 0;border-top:1px solid var(--line)}
 .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--hear);background:var(--hearbg);border-radius:4px;padding:2px 7px}
 .day{margin:26px 0 6px;font-size:15px;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
 .row{border-top:1px solid var(--line);scroll-margin-top:12px}
-.row summary{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 14px;padding:12px 0;cursor:pointer;list-style:none}
+.row summary{position:relative;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 14px;padding:12px 30px 12px 0;cursor:pointer;list-style:none}
+.row summary::after{content:"";position:absolute;right:6px;top:18px;width:8px;height:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .15s}
+.row[open] summary::after{transform:rotate(-135deg);top:22px}
+.row summary:hover .who{color:var(--accent)}
 .row summary::-webkit-details-marker{display:none}
 .row .time{font-weight:600;font-variant-numeric:tabular-nums;color:var(--soft)}
 .row .who{font-weight:600}.row .who b{font-weight:700}
@@ -83,7 +85,8 @@ dl.terms{max-width:66ch;margin:0}dl.terms dt{font-weight:700}dl.terms dd{margin:
 #report label{font-weight:600}
 #report textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 #report .trap{position:absolute;left:-9999px}
-footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color:var(--soft)}</style>
+footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color:var(--soft)}
+.towns{display:flex;flex-wrap:wrap;gap:2px 16px;padding:0 0 12px;font-size:15px}.towns a{text-decoration:none;color:var(--soft)}.towns a:hover{color:var(--accent)}</style>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -101,20 +104,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </div>
 <section id="watch">
 <h2>Worth watching</h2>
+<p class="note">AI-generated previews of posted agendas. They may contain errors.</p>
 <div class="cards">
 <article class="card" data-town="South Kingstown">
 <span class="badge">Public hearing</span><h3><a href="#meeting-1097130">South Kingstown Town Council</a></h3>
-<p>The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.</p>
+<p>A public hearing will consider changing who qualifies for an exemption from the town&#39;s sidewalk snow shoveling rule.</p>
 <p class="when">Mon, Dec 14 · 7:00 PM</p>
 </article>
 <article class="card" data-town="North Kingstown">
 <span class="badge">Public hearing</span><h3><a href="#meeting-1097146">North Kingstown Town Council</a></h3>
-<p>Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and second reading.</p>
+<p>Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and a second reading, a later step in passing an ordinance.</p>
 <p class="when">Mon, Dec 14 · 6:00 PM</p>
 </article>
 <article class="card" data-town="Richmond">
 <span class="badge">Public hearing</span><h3><a href="#meeting-1097095">Richmond Town Council</a></h3>
-<p>Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.</p>
+<p>A continued public hearing covers renewing Wawaloam Campground&#39;s seasonal recreation license, and the council may also act on its food-service and holiday licenses.</p>
 <p class="when">Tue, Dec 15 · 6:00 PM</p>
 </article>
 <article class="card" data-town="Westerly">
@@ -126,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </section>
 <section id="week">
 <h2>All meetings</h2>
-<p class="note">Previews are AI-generated from the posted agendas and may contain errors. Agendas can change. Select a meeting for details.</p>
+<p class="note">Previews are AI-generated from the posted agendas and may contain errors. Agendas can change. Open a meeting for its full preview and agenda link.</p>
 <div class="daygroup">
 <h3 class="day">Mon, Dec 14</h3>
 <details class="row" id="meeting-1096973" data-town="Narragansett">
@@ -139,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 <details class="row" id="meeting-1097076" data-town="North Kingstown">
 <summary><span class="time">4:30 PM</span><span class="who"><b>North Kingstown</b> School Committee - Budget and Finance Advisory Sub-Committee</span><span class="gist">The subcommittee may vote to recommend funding for optional additions at Wickford Middle School, including ball fields, theater equipment and lighting, lightning protection and solar panels.</span></summary>
 <div class="more">
-<ul><li>The subcommittee may vote to recommend funding for optional additions at Wickford Middle School, including ball fields, theater equipment and lighting, lightning protection and solar panels.</li><li>The subcommittee may also vote to recommend funding for optional additions at Davisville Middle School, including seventh- and eighth-grade science labs, STEAM wing renovations and media center woodwork.</li><li>Members will also review school spending so far in fiscal year 2027 and the calendar for building the fiscal year 2028 budget.</li></ul>
+<ul><li>The subcommittee may vote to recommend funding for optional additions at Wickford Middle School, including ball fields, theater equipment and lighting, lightning protection and solar panels.</li><li>The subcommittee may also vote to recommend funding for additions at Davisville Middle School, including science labs, renovations to the STEAM (science, technology, engineering, arts and math) wing and woodwork.</li><li>Members will also review school spending so far in fiscal year 2027 and the calendar for building the fiscal year 2028 budget.</li></ul>
 <p class="when">North Kingstown School Dept. Administration Building, 100 Romano Way, Suite 120, North Kingstown · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8671%5C2026%5C573701.pdf">View agenda</a> · AI-generated preview</p>
 </div>
 </details>
@@ -165,7 +169,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </div>
 </details>
 <details class="row" id="meeting-1096441" data-town="Hopkinton">
-<summary><span class="time">6:00 PM</span><span class="who"><b>Hopkinton</b> Ashaway Free Library</span></summary>
+<summary><span class="time">6:00 PM</span><span class="who"><b>Hopkinton</b> Ashaway Free Library</span><span class="gist">No preview. Open for the agenda link.</span></summary>
 <div class="more">
 <p class="none note">No preview. The posted agenda could not be read or did not match the meeting date. See the posting for what is scheduled.</p>
 <p class="when">15 Knight St, Ashaway · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5314%5C2026%5C572518.pdf">View agenda</a></p>
@@ -179,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </div>
 </details>
 <details class="row" id="meeting-1097097" data-town="South Kingstown">
-<summary><span class="time">6:00 PM</span><span class="who"><b>South Kingstown</b> Union Fire District of South Kingstown</span><span class="gist">Union Fire District wardens will discuss the district budget for fiscal year 2027-2028, which may include staffing, equipment and building needs.</span></summary>
+<summary><span class="time">6:00 PM</span><span class="who">Union Fire District of South Kingstown</span><span class="gist">Union Fire District wardens will discuss the district budget for fiscal year 2027-2028, which may include staffing, equipment and building needs.</span></summary>
 <div class="more">
 <ul><li>Union Fire District wardens will discuss the district budget for fiscal year 2027-2028, which may include staffing, equipment and building needs.</li><li>Possible topics include new fire vehicles and projects at the stations and the administration building.</li><li>Wardens may also discuss firefighter and emergency medical technician courses for students at South Kingstown High School.</li></ul>
 <p class="when">131 Asa Pond Road, South Kingstown · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C573751.pdf">View agenda</a> · AI-generated preview</p>
@@ -188,14 +192,14 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 <details class="row" id="meeting-1097106" data-town="Westerly">
 <summary><span class="time">6:00 PM</span><span class="who"><b>Westerly</b> Town Council</span><span class="gist">Older and totally disabled residents could see changes to their property tax exemption, and the council may schedule a public hearing on the proposal for Jan. 11, 2027.</span></summary>
 <div class="more">
-<ul><li>Older and totally disabled residents could see changes to their property tax exemption, and the council may schedule a public hearing on the proposal for Jan. 11, 2027.</li><li>The council will interview and may appoint two assistant town solicitors, a municipal court judge, a probate court judge and a town sergeant.</li><li>Two routine resolutions on the consent list would delete $19,108.35 from the tax rolls and add $29,476.11 to the prorated tax rolls.</li></ul>
+<ul><li>Older and totally disabled residents could see changes to their property tax exemption, and the council may schedule a public hearing on the proposal for Jan. 11, 2027.</li><li>The council will interview and may appoint two assistant town solicitors, a municipal court judge, a probate court judge and a town sergeant.</li><li>Two resolutions on the consent calendar, a group of items handled in a single vote, would delete $19,108.35 from the tax rolls and add $29,476.11 to the prorated tax rolls.</li></ul>
 <p class="when">45 Broad Street, Council Chambers - 2nd Floor, Westerly · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4479%5C2026%5C573766.pdf">View agenda</a> · AI-generated preview</p>
 </div>
 </details>
 <details class="row hot" id="meeting-1097146" data-town="North Kingstown">
-<summary><span class="time">6:00 PM</span><span class="who"><b>North Kingstown</b> Town Council <span class="badge">Public hearing</span></span><span class="gist">Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and second reading.</span></summary>
+<summary><span class="time">6:00 PM</span><span class="who"><b>North Kingstown</b> Town Council <span class="badge">Public hearing</span></span><span class="gist">Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and a second reading, a later step in passing an ordinance.</span></summary>
 <div class="more">
-<ul><li>Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and second reading.</li><li>The council will give a continued update on complaints about an asphalt smell in the West Davisville area.</li><li>Proposed contracts on the consent list would spend $572,852.46 on public safety network equipment from Envision Technology Advisors and $553,505.51 on replacement servers from Envision and Dell Technologies.</li><li>A proposed town immigrant protection policy gets a first reading on the consent agenda.</li></ul>
+<ul><li>Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and a second reading, a later step in passing an ordinance.</li><li>The council will give another update on complaints about an asphalt smell in the West Davisville area.</li><li>Proposed contracts on the consent agenda would spend $572,852.46 on public safety network equipment from Envision Technology Advisors and $553,505.51 on replacement servers from Envision and Dell Technologies.</li><li>A proposed town immigrant protection policy gets a first reading, an early step in passing an ordinance, on the consent agenda, a group of items handled in a single vote.</li></ul>
 <p class="when">Town Hall Council Chambers, 80 Boston Neck Rd, North Kingstown · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C573832.pdf">View agenda</a> · AI-generated preview</p>
 </div>
 </details>
@@ -228,7 +232,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </div>
 </details>
 <details class="row hot" id="meeting-1097130" data-town="South Kingstown">
-<summary><span class="time">7:00 PM</span><span class="who"><b>South Kingstown</b> Town Council <span class="badge">Public hearing</span></span><span class="gist">The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.</span></summary>
+<summary><span class="time">7:00 PM</span><span class="who"><b>South Kingstown</b> Town Council <span class="badge">Public hearing</span></span><span class="gist">A public hearing will consider changing who qualifies for an exemption from the town&#39;s sidewalk snow shoveling rule.</span></summary>
 <div class="more">
 <ul><li>The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.</li><li>A public hearing will consider changing who qualifies for an exemption from the town&#39;s sidewalk snow shoveling rule.</li><li>The council may act on the development fees the town charges for accessory dwelling units, the small extra homes some owners add to their property.</li><li>Fourth of July fireworks in 2027 and 2028 would cost $29,000 a year under a proposed contract with Central Maine Pyrotechnics.</li></ul>
 <p class="when">180 High St, Town Council Chambers, Wakefield · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C573811.pdf">View agenda</a> · AI-generated preview</p>
@@ -281,9 +285,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </div>
 </details>
 <details class="row" id="meeting-1096302" data-town="Charlestown">
-<summary><span class="time">6:00 PM</span><span class="who"><b>Charlestown</b> Zoning Board of Review <span class="badge">Public hearing</span></span><span class="gist">Nordic Realty LLC wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.</span></summary>
+<summary><span class="time">6:00 PM</span><span class="who"><b>Charlestown</b> Zoning Board of Review <span class="badge">Public hearing</span></span><span class="gist">A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.</span></summary>
 <div class="more">
-<ul><li>Nordic Realty LLC wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.</li><li>The home would sit 8.3 feet from the side line instead of the required 25 feet and 18.6 feet from the rear line instead of 60 feet.</li></ul>
+<ul><li>A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.</li><li>The home would sit 8.3 feet from the side line instead of the required 25 feet and 18.6 feet from the rear line instead of 60 feet.</li></ul>
 <p class="when">4540 South County Trail, Charlestown · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C1495%5C2026%5C572228.pdf">View agenda</a> · AI-generated preview</p>
 </div>
 </details>
@@ -302,7 +306,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </div>
 </details>
 <details class="row hot" id="meeting-1097095" data-town="Richmond">
-<summary><span class="time">6:00 PM</span><span class="who"><b>Richmond</b> Town Council <span class="badge">Public hearing</span></span><span class="gist">Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.</span></summary>
+<summary><span class="time">6:00 PM</span><span class="who"><b>Richmond</b> Town Council <span class="badge">Public hearing</span></span><span class="gist">A continued public hearing covers renewing Wawaloam Campground&#39;s seasonal recreation license, and the council may also act on its food-service and holiday licenses.</span></summary>
 <div class="more">
 <ul><li>Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.</li><li>A continued public hearing covers renewing Wawaloam Campground&#39;s seasonal recreation license, and the council may also act on its food-service and holiday licenses.</li><li>The council may renew the Richmond Investment for Commercial Health Task Force or make it a commission, and may sign an agreement with CompeteRI to help seek funding for the town&#39;s priority projects.</li><li>The council may also consider approving a contractor to install a submersible mixing system.</li></ul>
 <p class="when">5 Richmond Townhouse Road, Wyoming · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6007%5C2026%5C573749.pdf">View agenda</a> · AI-generated preview</p>
@@ -316,7 +320,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </div>
 </details>
 <details class="row" id="meeting-1096587" data-town="Richmond">
-<summary><span class="time">6:30 PM</span><span class="who"><b>Richmond</b> Clark Memorial Library</span></summary>
+<summary><span class="time">6:30 PM</span><span class="who"><b>Richmond</b> Clark Memorial Library</span><span class="gist">No preview. Open for the agenda link.</span></summary>
 <div class="more">
 <p class="none note">No preview. The posted agenda could not be read or did not match the meeting date. See the posting for what is scheduled.</p>
 <p class="when">7 Pinehurst Dr., Carolina · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5142%5C2026%5C572727.pdf">View agenda</a></p>
@@ -411,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </div>
 </details>
 <details class="row" id="meeting-1096915" data-town="South Kingstown">
-<summary><span class="time">7:00 PM</span><span class="who"><b>South Kingstown</b> Zoning Board of Review</span></summary>
+<summary><span class="time">7:00 PM</span><span class="who"><b>South Kingstown</b> Zoning Board of Review</span><span class="gist">No preview. Open for the agenda link.</span></summary>
 <div class="more">
 <p class="none note">No preview. The posted agenda could not be read or did not match the meeting date. See the posting for what is scheduled.</p>
 <p class="when">180 High Street, Town Council Chambers, Wakefield · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3952%5C2026%5C573389.pdf">View agenda</a></p>
@@ -436,7 +440,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 <div class="daygroup">
 <h3 class="day">Thu, Dec 17</h3>
 <details class="row" id="meeting-1097144" data-town="New Shoreham">
-<summary><span class="time">9:00 AM</span><span class="who"><b>New Shoreham</b> Building Committee for Public Safety Complex</span></summary>
+<summary><span class="time">9:00 AM</span><span class="who"><b>New Shoreham</b> Building Committee for Public Safety Complex</span><span class="gist">No preview. Open for the agenda link.</span></summary>
 <div class="more">
 <p class="none note">No preview. The posted agenda could not be read or did not match the meeting date. See the posting for what is scheduled.</p>
 <p class="when">New Shoreham Town Hall, 16 Old Town Road, Block Island · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C573830.pdf">View agenda</a></p>
@@ -459,7 +463,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 <details class="row" id="meeting-1096940" data-town="Narragansett">
 <summary><span class="time">6:30 PM</span><span class="who"><b>Narragansett</b> Zoning Board <span class="badge">Public hearing</span></span><span class="gist">Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.</span></summary>
 <div class="more">
-<ul><li>Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.</li><li>A homeowner on Allagash Trail seeks a special permit to keep two bedrooms added without permits, bringing the home to five.</li><li>The board will take up four continued appeals by the owners of an Ocean Road property over town permit and zoning decisions about a Newton Avenue property.</li><li>Other appeals challenge town violation notices on Tern Road and Greenacres Drive and a decision about merging lots on Pocono Road.</li></ul>
+<ul><li>Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.</li><li>A homeowner seeks a special permit for a five-bedroom home, which would cover two bedrooms added without permits.</li><li>The board will take up four continued appeals by the owners of an Ocean Road property over town permit and zoning decisions about a Newton Avenue property.</li><li>Other appeals challenge town violation notices on Tern Road and Greenacres Drive and a decision about merging lots on Pocono Road.</li></ul>
 <p class="when">25 Fifth Avenue, Narragansett · <a class="src" href="https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4251%5C2026%5C573441.pdf">View agenda</a> · AI-generated preview</p>
 </div>
 </details>
@@ -490,7 +494,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 </details>
 <p class="note empty" hidden>No meetings listed.</p>
 </div>
-<p class="note" style="margin-top:22px">No meetings posted this week: Exeter.</p></section>
+<p class="note" style="margin-top:22px">Exeter posted no meetings this week.</p></section>
 <section id="about" class="prose">
 <h2>About</h2>
 <p>South County Agenda is an unofficial community site for Charlestown, Exeter, Hopkinton, Narragansett, New Shoreham, North Kingstown, Richmond, South Kingstown and Westerly. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island.</p>
@@ -512,7 +516,7 @@ const show = town => {
 };
 const open = () => {
   const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target && target.matches('details')) { show(''); target.open = true; target.scrollIntoView(); }
+  if (target && target.matches('details')) { if (target.hidden) show(''); target.open = true; target.scrollIntoView(); }
 };
 chips.hidden = false;
 chips.addEventListener('click', event => {

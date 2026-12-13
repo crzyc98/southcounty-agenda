@@ -61,19 +61,19 @@ def read(path):
 def test_reviewed_preview_is_labeled_and_sourced(tmp_path):
     out = site(tmp_path, "reviewed", digest=True)
     page = read(out / "westerly/2026-12-14-1800/index.html")
-    label = page.select_one(".ai .label").text
+    label = page.select_one(".label").text
     assert label.startswith(
         "AI preview · written Dec. 12 from the agenda retrieved Dec. 12"
     )
     assert "abcdef01" in label and "may contain errors" in label
-    assert len(page.select(".label")) == 3  # every AI block carries the label
+    assert len(page.select(".label")) == 1
     assert page.select_one(".btn.main")["href"] == URL
     assert "Monday, December 14, 2026 · 6:00 PM" in page.text
     assert [li.text for li in page.select(".items li")] == [
         "A change to the tax rolls."
     ]
-    assert [li.text for li in page.select(".fold ul li")] == ["1. CALL TO ORDER"]
-    assert "1 item on the agenda is not summarized here" in page.text
+    assert "2 other items on the agenda are not summarized here" in page.text
+    assert "CALL TO ORDER" not in page.text
     # Raw agenda titles are never printed: they can name private residents.
     assert "Private Resident" not in page.text and "3. Tax rolls" not in page.text
     assert "Fixed a figure." in page.text

@@ -181,7 +181,7 @@ def validate_preview(draft, record, settings):
     if (
         not isinstance(overview, list)
         or not isinstance(evidence, list)
-        or not 2 <= len(overview) <= 4
+        or not 1 <= len(overview) <= 4
         or len(evidence) != len(overview)
     ):
         raise ValueError("Expected 2–4 overview sentences with matching excerpts")

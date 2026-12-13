@@ -40,8 +40,15 @@ request to schedule one. Never report a proposed action as decided.
 Never name a private person: no applicants, property owners, appointees, honorees,
 people resigning, commenters, attorneys or residents. Describe them instead, for
 example a property owner or an applicant. Officials and staff may be named only in
-their public roles. A business or organization may be named. Never give the house
-number of a home.
+their public roles. A business or organization may be named, but a company or
+trust that only holds someone's home is a property owner, not a business. Never
+give the house number of a home. When a home is cited for work done without
+permits or another violation, leave out the street too.
+
+Explain meeting terms in a few words the first time they appear, such as a first
+reading (an early step in passing an ordinance) or a consent agenda (items grouped for
+a single vote). Never call an item routine or important in your own voice. When a meeting includes a public hearing, give the
+hearing its own bullet and say what it is about.
 
 Never spend a bullet on livestream or video details, comment rules, procedure, or
 the fact that items may be voted on. No speculation, jargon or filler. Give a closed

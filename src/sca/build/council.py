@@ -1,7 +1,7 @@
 """Render council pages from the reviewed pipeline state. Offline and unpublished.
 
 Only previews that passed independent review are shown. Every other meeting
-lists its agenda items as the town wrote them.
+links to the agenda the town posted.
 """
 
 import argparse
@@ -38,7 +38,8 @@ def meeting(doc):
         hour, minute = map(int, clock.split(":"))
         when += f" · {hour % 12 or 12}:{minute:02} {'AM' if hour < 12 else 'PM'}"
     shown = doc.get("preview") if doc.get("status") == "reviewed" else None
-    # Only reviewed text is shown. Raw agenda titles can name private residents.
+    # Only reviewed sentences are shown. Agenda titles can name private residents,
+    # so items left as titles are counted, never printed.
     items = shown["items"] if shown else []
     label = None
     if shown:
@@ -62,8 +63,8 @@ def meeting(doc):
         "revised": doc.get("revised", False),
         "preview": shown,
         "summaries": [i["line"] for i in items if i["kind"] == "summary"],
-        "routine": [i["line"] for i in items if i["kind"] == "title_only"],
-        "withheld": sum(i["kind"] == "withheld" for i in items),
+        "unsummarized": sum(i["kind"] != "summary" for i in items),
+        "clock": clock or "",
         "label": label,
     }
 
@@ -82,7 +83,7 @@ def build(
     corrections = json.loads(path.read_text()) if path.exists() else []
     meetings = sorted(
         (meeting(doc) for doc in documents.values()),
-        key=lambda m: (m["date"], m["path"]),
+        key=lambda m: (m["date"], m["clock"], m["path"]),
     )
     for m in meetings:
         m["corrections"] = [c for c in corrections if c["url"] == m["url"]]

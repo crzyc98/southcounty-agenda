@@ -3,7 +3,6 @@
 --line:light-dark(#e2ddd2,#27323a);--card:light-dark(#ffffff,#171f24);
 --accent:light-dark(#0e5a6b,#74c8d8);--onaccent:light-dark(#ffffff,#0f1417);
 --hear:light-dark(#a3411d,#f0906a);--hearbg:light-dark(#fbeee8,#33201a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
@@ -18,7 +17,7 @@ p{margin:0 0 12px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:14px;padding-bottom:14px}
 .brand{font:800 19px Archivo,system-ui,sans-serif;color:var(--ink);text-decoration:none}
 .pill{font-size:13px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.bar nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
 .bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline}
 .hero{padding:36px 0 8px}
 .kicker{font-size:14px;font-weight:600;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
@@ -27,10 +26,10 @@ section{padding:32px 0;border-top:1px solid var(--line)}
 .hero+section,section.plain{border-top:0}
 .prose{max-width:66ch}
 .note{color:var(--soft);font-size:15px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:20px 0 6px;scrollbar-width:thin}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 6px}
 .chips button{flex:none;font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
-.chips button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a:focus-visible,textarea:focus-visible,.chips button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 .card h3{margin:8px 0 6px}.card h3 a{color:var(--ink)}
@@ -39,7 +38,10 @@ section{padding:32px 0;border-top:1px solid var(--line)}
 .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--hear);background:var(--hearbg);border-radius:4px;padding:2px 7px}
 .day{margin:26px 0 6px;font-size:15px;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
 .row{border-top:1px solid var(--line);scroll-margin-top:12px}
-.row summary{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 14px;padding:12px 0;cursor:pointer;list-style:none}
+.row summary{position:relative;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 14px;padding:12px 30px 12px 0;cursor:pointer;list-style:none}
+.row summary::after{content:"";position:absolute;right:6px;top:18px;width:8px;height:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .15s}
+.row[open] summary::after{transform:rotate(-135deg);top:22px}
+.row summary:hover .who{color:var(--accent)}
 .row summary::-webkit-details-marker{display:none}
 .row .time{font-weight:600;font-variant-numeric:tabular-nums;color:var(--soft)}
 .row .who{font-weight:600}.row .who b{font-weight:700}
@@ -70,3 +72,4 @@ dl.terms{max-width:66ch;margin:0}dl.terms dt{font-weight:700}dl.terms dd{margin:
 #report textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 #report .trap{position:absolute;left:-9999px}
 footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color:var(--soft)}
+.towns{display:flex;flex-wrap:wrap;gap:2px 16px;padding:0 0 12px;font-size:15px}.towns a{text-decoration:none;color:var(--soft)}.towns a:hover{color:var(--accent)}

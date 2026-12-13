@@ -22,8 +22,8 @@
         "time": "19:00"
       },
       "method": "pdf_text",
-      "status": "awaiting_manual_review",
-      "reason": null,
+      "status": "source_only",
+      "reason": "Draft rejected 3 times: Review: rule 1: Overview bullet 1 (\"Proposed zoning changes for battery energy storage systems get a first reading, so no final decision on them is possible at this meeting.\") states that no final decision is possible at this meeting, which the agenda does not support; the agenda lists discussion and potential action on introduction and first reading (including potentially forwarding to the Planning Commission and ordering advertised for public hearing) without stating that a final decision is impossible.; rule 6: Overview bullet 4 (\"Routine tax abatements totaling $2,898.71 are among the items grouped for a single vote.\") characterizes the tax abatements as \"routine\", a characterizing word that does not appear anywhere in the Charlestown agenda (also unsupported under rule 1).; rule 1: Item 3 (\"Councilors may act on a certificate of honor and recognition for a town councilor, along with citations from a state representative and a state senator.\") identifies the legislators as a state representative and state senator, which the agenda does not state (it only lists a House Citation from Representative Tina Spears and a Senate Citation from Senator Victoria Gu).; rule 1: Item 4 (\"Councilors may act on the same recognition for a second town councilor, with citations from a state representative and a state senator.\") identifies the legislators as a state representative and state senator, which the agenda does not state (it only lists a House Citation from Representative Tina Spears and a Senate Citation from Senator Victoria Gu).; rule 6: Item 9 (\"Routine reports from the town administrator, building official, ambulance service, police chief, public works director and town clerk, plus the October 2026 treasurer's report, are up for one vote.\") characterizes the reports as \"routine\", a word that does not appear anywhere in the Charlestown agenda (also unsupported under rule 1).; rule 6: Item 11 (\"Routine tax abatements totaling $2,898.71, requested by the tax assessor, are grouped with other routine items for one vote.\") characterizes the abatements and consent agenda items as \"routine\", a word that does not appear anywhere in the Charlestown agenda (also unsupported under rule 1).; rule 6: Item 12 (\"An appointment to the Chariho unified elementary campus building committee is grouped with other routine items for one vote.\") characterizes the consent agenda items as \"routine\", a word that does not appear anywhere in the Charlestown agenda (also unsupported under rule 1).",
       "validated_at": "2026-12-12T21:32:31-05:00",
       "rejected": [
         {
@@ -37,169 +37,14 @@
           "draft": "7558e658156b279299e3ed6bd0089b74a98625060b9af50e7ba24badee26930e",
           "reason": "Review: rule 1: Item 3 ('Councilors may present a certificate of honor and recognition to a town councilor, along with house and senate citations.') says councilors may present the House and Senate citations, which the agenda says are from a state representative and a state senator, and only lists discussion and potential action regarding them.; rule 1: Item 22 ('...addressing the loss of local control.') omits 'the concerns regarding' from the agenda's 'Address the Concerns Regarding the Loss of Local Control in State Law', turning attributed concerns into a statement of fact.",
           "at": "2026-12-12T21:23:58-05:00"
-        }
-      ],
-      "preview": {
-        "overview": [
-          "Proposed zoning changes for battery energy storage systems get a first reading, so no final decision on them is possible at this meeting.",
-          "Councilors may set a Jan. 11, 2027 public hearing on entertainment licenses for Hungry Haven on South County Trail.",
-          "The red light camera program returns for an update and possible action.",
-          "Routine tax abatements totaling $2,898.71 are among the items grouped for a single vote."
-        ],
-        "evidence": [
-          "Introduction and First Reading of Ordinance #438, an Ordinance Amending Chapter 218 – Zoning (Battery Energy Storage Systems)",
-          "Ordering Advertised for Public Hearing on January 11, 2027",
-          "Update on the Red Light Camera Program",
-          "Request from the Tax Assessor for Abatements in the Amount of $2,898.71"
-        ],
-        "items": [
-          {
-            "line": "CALL TO ORDER, Pledge of Allegiance",
-            "evidence": "CALL TO ORDER, Pledge of Allegiance",
-            "kind": "title_only"
-          },
-          {
-            "line": "ROLL CALL",
-            "evidence": "ROLL CALL",
-            "kind": "title_only"
-          },
-          {
-            "line": "Councilors may act on a certificate of honor and recognition for a town councilor, along with citations from a state representative and a state senator.",
-            "evidence": "Certificate of Honor and Recognition for Town Councilor",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may act on the same recognition for a second town councilor, with citations from a state representative and a state senator.",
-            "evidence": "Certificate of Honor and Recognition for Town Councilor",
-            "kind": "summary"
-          },
-          {
-            "line": "Members of the Charlestown 250th semiquincentennial committee may be honored for a year of celebratory events.",
-            "evidence": "Members of the Charlestown 250Th Semiquincentennial Committee",
-            "kind": "summary"
-          },
-          {
-            "line": "Changes to the council's rules and procedures are up for discussion and a possible vote.",
-            "evidence": "Amendment and Approval of the Council Rules and Procedures",
-            "kind": "summary"
-          },
-          {
-            "line": "The 2027 calendar of council meetings is up for discussion and a possible vote.",
-            "evidence": "Town Council’s 2027 Annual Meeting Calendar",
-            "kind": "summary"
-          },
-          {
-            "line": "CONSENT AGENDA — “CA” A. Minutes 1. November 9, 2026 (Executive Session) 2. November 9, 2026 (Regular Session)",
-            "evidence": "“CA” A. Minutes",
-            "kind": "title_only"
-          },
-          {
-            "line": "Routine reports from the town administrator, building official, ambulance service, police chief, public works director and town clerk, plus the October 2026 treasurer's report, are up for one vote.",
-            "evidence": "“CA\" B. Reports",
-            "kind": "summary"
-          },
-          {
-            "line": "A firearms business on Hilltop Drive seeks renewal of its retail firearms dealer's license, subject to required local approvals and state and federal licenses.",
-            "evidence": "Renewal of a Retail Firearms Dealer’s License for the Following Businesses, Subject to Receipt of All Required Local Approvals and State and Federal Licenses",
-            "kind": "summary"
-          },
-          {
-            "line": "Routine tax abatements totaling $2,898.71, requested by the tax assessor, are grouped with other routine items for one vote.",
-            "evidence": "Request from the Tax Assessor for Abatements in the Amount of $2,898.71",
-            "kind": "summary"
-          },
-          {
-            "line": "An appointment to the Chariho unified elementary campus building committee is grouped with other routine items for one vote.",
-            "evidence": "to the Chariho Unified Elementary Campus Building Committee",
-            "kind": "summary"
-          },
-          {
-            "line": "PUBLIC COMMENT (For items not on the Agenda)",
-            "evidence": "PUBLIC COMMENT (For items not on the Agenda)",
-            "kind": "title_only"
-          },
-          {
-            "line": "Councilors may name council liaisons to boards and commissions, including ex-officio members of the Budget Commission and the Planning Commission.",
-            "evidence": "Appointments of Town Council Liaisons to Boards and Commissions, to Include the Appointment of Ex-Officio Members to the Budget Commission",
-            "kind": "summary"
-          },
-          {
-            "line": "Four ad hoc committees, including a bikeway subcommittee, a disc golf committee and a charter revision committee, may be reinstated and their vacancies announced.",
-            "evidence": "Reinstatement of the Following Ad Hoc Committees and Announcement of the Vacancies",
-            "kind": "summary"
-          },
-          {
-            "line": "Two councilors may be chosen to meet with the Rhode Island Department of Transportation, town staff and the bikeway committee about sharrows on Old Post Road.",
-            "evidence": "Regarding the Sharrows on Old Post Road in the Area of Mills Creek",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may fill two seats on the Economic Improvement Commission, with terms ending in September 2028 and September 2029.",
-            "evidence": "Two Appointments to the Economic Improvement Commission, Terms to Expire in September of 2028 and September of 2029",
-            "kind": "summary"
-          },
-          {
-            "line": "A Jan. 11, 2027 public hearing may be scheduled on Hungry Haven's request for indoor and outdoor entertainment, Wednesday to Monday, 6:30 a.m. to 2:00 p.m., plus special events.",
-            "evidence": "Ordering Advertised for Public Hearing on January 11, 2027, at 7:00 P.M., the Following Application Received for General Entertainment Licenses",
-            "kind": "summary"
-          },
-          {
-            "line": "Proposed zoning changes for battery energy storage systems get a first reading, and councilors may send them to the Planning Commission for an advisory opinion and schedule a public hearing.",
-            "evidence": "Introduction and First Reading of Ordinance #438, an Ordinance Amending Chapter 218 – Zoning (Battery Energy Storage Systems)",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors get an update on the red light camera program and may act on it.",
-            "evidence": "Discussion and Potential Action Concerning an Update on the Red Light Camera Program",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may act on another town's resolution supporting cities and towns working together to review and respond to the 2025 affordable housing laws.",
-            "evidence": "in Support of Municipalities Collaborating in Reviewing, Analyzing, and Responding to the 2025 Affordable Housing Laws",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may ask the Town Solicitor or Town Planner for written advice on possible state law changes that would address concerns about the loss of local control.",
-            "evidence": "Request a Written Advisory from the Town Solicitor / Town Planner Regarding Potential Amendments to State Law",
-            "kind": "summary"
-          },
-          {
-            "line": "ANNOUNCEMENTS — A. Board, Commission, and Committee Vacancies: Affordable Housing Commission - 3 Term Expirations (2-September 2024; 1-September 2025); 3 Vacancies Building Commission - 4 Vacancies; 1 Term Expiration (November 2017) Chariho Unified Elementary Campus Building Committee - 3 Vacancies Coastal Ponds Management Commission - 2 Term Expirations (1 - March 2025; 1 - March 2026) Conservation Commission - 1 Vacancy Economic Improvement Commission - 3 Term Expirations (1 - September 2025; 2 - September 2026) Employee Appeal Board - 3 Vacancies Friends of Ninigret Park Subcommittee - 2 Term Expirations (members at large - March 2017; March 2020; 2 Vacancies (Parks and Rec members); 1 Vacancy (EIC member) Juvenile Hearing Board - 5 Term Expirations (1 - February 2022; 2 - January 2023; 2 - February 2025); 2 Vacancies Ninigret Park Dog Park Facility Sub-Committee - 2 Term Expirations (November 2026) Parks and Recreation Commission - 1 Vacancy Senior Citizens Commission - 3 Term Expirations (1-January 2025, 2-January 2026); 3 Vacancies Tax Assessment Board of Review - up to 2 Alternates Tree Warden - 1 Vacancy Wastewater Management Commission - 2 Vacancies Zoning Board of Review - 2 Vacancies (Alternates #1 and #3)",
-            "evidence": "Board, Commission, and Committee Vacancies",
-            "kind": "title_only"
-          },
-          {
-            "line": "The next regular council meeting is Monday, Jan. 11, 2027, at 7:00 p.m. at Charlestown Town Hall.",
-            "evidence": "Town Council Regular Monthly Meeting Monday, January 11, 2027, 7:00 p.m. at Charlestown Town Hall",
-            "kind": "summary"
-          },
-          {
-            "line": "ADJOURNMENT",
-            "evidence": "ADJOURNMENT",
-            "kind": "title_only"
-          }
-        ],
-        "terms": {
-          "first reading": "A first reading is the formal introduction of a proposed ordinance before any later hearing or final action.",
-          "abatements": "An abatement is a reduction or cancellation of a tax bill that was already issued.",
-          "sharrows": "A sharrow is a pavement marking showing that cyclists may share a travel lane with drivers.",
-          "ex-officio": "An ex-officio member serves on a board because of another position they hold.",
-          "advisory opinion": "An advisory opinion is a formal recommendation from one board to another that does not bind the board receiving it."
         },
-        "tags": [
-          "zoning",
-          "licenses",
-          "public-safety",
-          "taxes",
-          "appointments"
-        ],
-        "generated_on": "2026-12-12",
-        "source_version": "e31dfec2efd43e2d2fc1076a16c4ebd0568167bb66d49233d9f3e86933251484",
-        "document": "https://charlestownri.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3605",
-        "label": "AI-generated preview. May contain errors.",
-        "prompt": "prompt-v3"
-      },
-      "draft": "280401327857fccb60ee9d935402b9f94973b10301f8079354701bf554b71fd6"
+        {
+          "sha256": "e31dfec2efd43e2d2fc1076a16c4ebd0568167bb66d49233d9f3e86933251484",
+          "draft": "280401327857fccb60ee9d935402b9f94973b10301f8079354701bf554b71fd6",
+          "reason": "Review: rule 1: Overview bullet 1 (\"Proposed zoning changes for battery energy storage systems get a first reading, so no final decision on them is possible at this meeting.\") states that no final decision is possible at this meeting, which the agenda does not support; the agenda lists discussion and potential action on introduction and first reading (including potentially forwarding to the Planning Commission and ordering advertised for public hearing) without stating that a final decision is impossible.; rule 6: Overview bullet 4 (\"Routine tax abatements totaling $2,898.71 are among the items grouped for a single vote.\") characterizes the tax abatements as \"routine\", a characterizing word that does not appear anywhere in the Charlestown agenda (also unsupported under rule 1).; rule 1: Item 3 (\"Councilors may act on a certificate of honor and recognition for a town councilor, along with citations from a state representative and a state senator.\") identifies the legislators as a state representative and state senator, which the agenda does not state (it only lists a House Citation from Representative Tina Spears and a Senate Citation from Senator Victoria Gu).; rule 1: Item 4 (\"Councilors may act on the same recognition for a second town councilor, with citations from a state representative and a state senator.\") identifies the legislators as a state representative and state senator, which the agenda does not state (it only lists a House Citation from Representative Tina Spears and a Senate Citation from Senator Victoria Gu).; rule 6: Item 9 (\"Routine reports from the town administrator, building official, ambulance service, police chief, public works director and town clerk, plus the October 2026 treasurer's report, are up for one vote.\") characterizes the reports as \"routine\", a word that does not appear anywhere in the Charlestown agenda (also unsupported under rule 1).; rule 6: Item 11 (\"Routine tax abatements totaling $2,898.71, requested by the tax assessor, are grouped with other routine items for one vote.\") characterizes the abatements and consent agenda items as \"routine\", a word that does not appear anywhere in the Charlestown agenda (also unsupported under rule 1).; rule 6: Item 12 (\"An appointment to the Chariho unified elementary campus building committee is grouped with other routine items for one vote.\") characterizes the consent agenda items as \"routine\", a word that does not appear anywhere in the Charlestown agenda (also unsupported under rule 1).",
+          "at": "2026-12-12T21:39:57-05:00"
+        }
+      ]
     },
     "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12142026-3006": {
       "town": "North Kingstown",
@@ -223,8 +68,8 @@
         "time": "18:00"
       },
       "method": "pdf_text",
-      "status": "awaiting_manual_review",
-      "reason": null,
+      "status": "source_only",
+      "reason": "Draft rejected 3 times: Review: rule 6: Overview bullet 4 (\"Public safety technology contracts of $572,852.46 for network equipment and $553,505.51 for servers are among the routine items.\") characterizes over $1.1 million in contracts as \"the routine items\" in the preview's own voice without attributing that view to the Town Council or explaining they are on the consent agenda grouped for one motion unless pulled; the agenda says consent agenda items \"are considered to be routine by the Town Council\" (also a misleading omission of what that grouping means).; rule 6: Item 14 (\"Routine tax abatements on list 894 total $495.70 and are grouped with other routine items for one vote.\") characterizes the tax abatements and consent agenda items as \"routine\" in the preview's own voice rather than attributing \"considered to be routine\" to the Town Council.; rule 6: Item 15 (\"Councilors may formally receive donations totaling $3,375.00 as a routine item.\") characterizes the item as \"a routine item\" in the preview's own voice rather than stating it is on the consent agenda (which the Town Council considers routine).; rule 6: Item 16 (\"A letter of resignation from a member of the leisure services advisory committee is among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating it is on the consent agenda (which the Town Council considers routine).; rule 6: Item 25 (\"The detective license renewals for 2027-2028 are among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating they are on the consent agenda (which the Town Council considers routine).; rule 1: Item 26 (\"Businesses that collect commercial trash for hire have license renewals among the routine items.\") states that the businesses collect \"commercial trash\", which the agenda does not support; the agenda lists \"Refuse Collector – Commercial For Hire License Renewals\", where \"Commercial For Hire\" describes the refuse collector license category rather than limiting the refuse collected to commercial trash.; rule 6: Item 26 (\"Businesses that collect commercial trash for hire have license renewals among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating they are on the consent agenda (which the Town Council considers routine).",
       "validated_at": "2026-12-12T21:32:31-05:00",
       "rejected": [
         {
@@ -238,269 +83,14 @@
           "draft": "a973ea499a036420224cb3357d9f32e3a773ab08d47b3125b641f7cbab921c79",
           "reason": "Review: rule 1: Item 31 ('Councilors take up a revised Coastal Resources Management Council application...') says the application itself is revised, whereas the agenda says 'Application Number 2026-07-017 (revised notice)', which indicates a revised notice rather than a revised application.; rule 1: Item 37 ('An at-large alternate seat on the information technology advisory committee is open, with a term to March 1, 2029.') states the seat is currently open and omits that it is a New Business appointment item; the agenda does not state whether the seat is vacant or up for reappointment.; rule 1: Item 40 ('The sewer appeals board needs two alternate members, with terms to Oct. 1, 2029.') states the board needs two alternate members and omits that it is a New Business appointment item; the agenda does not state whether the seats are vacant or up for reappointment.; rule 1: Item 43 ('An alternate seat for a business property owner on the Wickford village design guidelines committee is open, with a term to Dec. 31, 2027.') states the seat is currently open and omits that it is a New Business appointment item; the agenda does not state that the seat is vacant.",
           "at": "2026-12-12T21:24:03-05:00"
-        }
-      ],
-      "preview": {
-        "overview": [
-          "Proposed zoning changes for data centers get a public hearing, as do stop sign changes for Park Place, Esker Lane, Kettle Court and Pine Tree Circle.",
-          "The asphalt smell in the West Davisville area returns for a continued update on complaints to the town and the state.",
-          "Two measures get only a first reading, one adding municipal immigrant protection rules and one amending an ordinance on a $300,000 note for the community septic system loan program.",
-          "Public safety technology contracts of $572,852.46 for network equipment and $553,505.51 for servers are among the routine items."
-        ],
-        "evidence": [
-          "(relative to Data Centers)",
-          "asphalt smell in the West Davisville area",
-          "First Reading - Amendment to Chapter 2",
-          "Public Safety Network Infrastructure Project"
-        ],
-        "items": [
-          {
-            "line": "1 Call to Order",
-            "evidence": "Call to Order",
-            "kind": "title_only"
-          },
-          {
-            "line": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
-            "evidence": "notice of this meeting has been posted",
-            "kind": "title_only"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "4 Salute to Flag",
-            "evidence": "Salute to Flag",
-            "kind": "title_only"
-          },
-          {
-            "line": "Councilors meet with the School Committee for the joint pre-budget consultation required under state law.",
-            "evidence": "Joint Meeting with the School Committee in accordance with RIGL 16-2-21 - Pre-budget Consultation",
-            "kind": "summary"
-          },
-          {
-            "line": "The Town Manager gives a report that includes the regular update on Quonset issues.",
-            "evidence": "Report by the Town Manager",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors continue their update on complaints to the town and the Rhode Island Department of Environmental Management about an asphalt smell in the West Davisville area.",
-            "evidence": "Continued update by the Town Council on the numerous complaints",
-            "kind": "summary"
-          },
-          {
-            "line": "A public hearing covers renewing the liquor license and victualling license of a tea room on Main Street.",
-            "evidence": "Class C Alcoholic Beverage License and Victualling License (renewal)",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors hold a public hearing and second reading on stop sign changes for Park Place.",
-            "evidence": "Second Reading - Amendment to Section 11-66, entitled, \"Stop Signs\" (Park Place)",
-            "kind": "summary"
-          },
-          {
-            "line": "Proposed stop sign changes for Esker Lane, Kettle Court and Pine Tree Circle get a public hearing and second reading.",
-            "evidence": "(Esker Lane), (Kettle Court), and (Pine Tree Circle)",
-            "kind": "summary"
-          },
-          {
-            "line": "Changes to the zoning definitions and land use table covering data centers get a public hearing and second reading.",
-            "evidence": "Article I, Section 21-22, entitled, \"Definitions\", and Article III, entitled, \"Land Use Table\" (relative to Data Centers)",
-            "kind": "summary"
-          },
-          {
-            "line": "III. PUBLIC HEARING — 12 Public Comment Those wishing to speak are respectfully requested to limit their comments to 3 minutes",
-            "evidence": "Public Comment",
-            "kind": "title_only"
-          },
-          {
-            "line": "IV. CONSENT AGENDA – Items 13 thru 29 — 13 Approval of Minutes Regular Meeting - December 7, 2026",
-            "evidence": "Approval of Minutes Regular Meeting - December 7, 2026",
-            "kind": "title_only"
-          },
-          {
-            "line": "Routine tax abatements on list 894 total $495.70 and are grouped with other routine items for one vote.",
-            "evidence": "Tax Abatement List #894 - $495.70",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may formally receive donations totaling $3,375.00 as a routine item.",
-            "evidence": "Receipt of Donations - $3,375.00",
-            "kind": "summary"
-          },
-          {
-            "line": "A letter of resignation from a member of the leisure services advisory committee is among the routine items.",
-            "evidence": "Letter of Resignation",
-            "kind": "summary"
-          },
-          {
-            "line": "The fire department would spend $78,111.00 from the rescue billing account to move fiber optic lines used for radios and the town network.",
-            "evidence": "Fire Department - Relocation of Fiber Optic Communication Lines for Radios and Town Network",
-            "kind": "summary"
-          },
-          {
-            "line": "Public safety network equipment, including switching, firewall and wireless gear, would cost $572,852.46, paid from the public safety complex bond and two other funds.",
-            "evidence": "Public Safety Network Infrastructure Project including Fortinet Switching, Firewall, and Wireless Equipment",
-            "kind": "summary"
-          },
-          {
-            "line": "The replacement of public safety server infrastructure would cost $553,505.51, paid from the public safety complex bond and two other funds.",
-            "evidence": "Public Safety Server Infrastructure Replacement Project",
-            "kind": "summary"
-          },
-          {
-            "line": "The information technology department's server upgrade project would cost $12,350.00 from the software account.",
-            "evidence": "Upgrade Project",
-            "kind": "summary"
-          },
-          {
-            "line": "The water supply department would replace control equipment at well 4 under a $28,900.00 sole source contract.",
-            "evidence": "Award of Sole Source Contract - Department of Water Supply",
-            "kind": "summary"
-          },
-          {
-            "line": "A restaurant on Post Road seeks to change the number of seats under its full liquor license and victualling license.",
-            "evidence": "(amendment to number of seats)",
-            "kind": "summary"
-          },
-          {
-            "line": "A pizza place on Brown Street requests an increase in the limit on one class of liquor license.",
-            "evidence": "License Limits increase",
-            "kind": "summary"
-          },
-          {
-            "line": "A band's annual entertainment license for indoor and outdoor concerts at various locations is up for renewal.",
-            "evidence": "Annual Entertainment License (renewal)",
-            "kind": "summary"
-          },
-          {
-            "line": "The detective license renewals for 2027-2028 are among the routine items.",
-            "evidence": "Detective License Renewals 2027-2028",
-            "kind": "summary"
-          },
-          {
-            "line": "Businesses that collect commercial trash for hire have license renewals among the routine items.",
-            "evidence": "Refuse Collector – Commercial For Hire License Renewals",
-            "kind": "summary"
-          },
-          {
-            "line": "Some commercial refuse collectors that do not work for hire also have license renewals up.",
-            "evidence": "Refuse Collector – Commercial Not For Hire License Renewals",
-            "kind": "summary"
-          },
-          {
-            "line": "A new article on municipal immigrant protection, with a purpose, definitions and a policy, would be added to the administration chapter, and it gets only a first reading.",
-            "evidence": "by adding Article X, entitled, \"Municipal Immigrant Protection\"",
-            "kind": "summary"
-          },
-          {
-            "line": "An amendment to the ordinance for the community septic system loan program, covering a loan agreement with the Rhode Island Infrastructure Bank and a $300,000 note, gets only a first reading.",
-            "evidence": "Community Septic System Loan Program and to issue a note in the amount of $300,000",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors take up liquor license limits for 2026-2027.",
-            "evidence": "Alcoholic Beverage License Limits for 2026-2027",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors take up a Coastal Resources Management Council application, listed with a revised notice, for the Department of Environmental Management to replace and improve its timber pier on Fowler Street.",
-            "evidence": "replace and improve the existing timber pier",
-            "kind": "summary"
-          },
-          {
-            "line": "Three Arts Council seats may be filled, one with a term to March 1, 2027 and two with terms to March 1, 2028.",
-            "evidence": "Arts Council - one (1) member to March 1, 2027",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may appoint one member to the assessment board of review for a term to Dec. 1, 2029.",
-            "evidence": "Assessment Board of Review – one (1) member to December 1, 2029",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may name seven members to the Charter Review Commission for terms to Dec. 31, 2028.",
-            "evidence": "Charter Review Commission - seven (7) members to December 31, 2028",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may appoint one member to the economic development advisory board for a term to Dec. 1, 2029.",
-            "evidence": "Economic Development Advisory Board - one (1) member to December 1, 2029",
-            "kind": "summary"
-          },
-          {
-            "line": "Two members and a first alternate may join the Historic District Commission, with terms to Dec. 31, 2029.",
-            "evidence": "Historic District Commission - two (2) members and one (1) First Alternate to December 31, 2029",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may appoint one at-large alternate member to the information technology advisory committee for a term to March 1, 2029.",
-            "evidence": "Information Technology Advisory Committee - one (1) Alternate At-Large Member to March 1, 2029",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may fill two leisure services advisory committee seats, one with a term to July 1, 2029 and one to July 1, 2027.",
-            "evidence": "Leisure Services Advisory Committee - one (1) member to July 1, 2029",
-            "kind": "summary"
-          },
-          {
-            "line": "V. NEW BUSINESS — 39 Personnel Board - one (1) member to March 1, 2029",
-            "evidence": "Personnel Board - one (1) member to March 1, 2029",
-            "kind": "title_only"
-          },
-          {
-            "line": "Councilors may appoint two alternate members to the sewer appeals board for terms to Oct. 1, 2029.",
-            "evidence": "Sewer Appeals Board - two (2) Alternate Members to October 1, 2029",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may fill one seat on the veteran's memorial scholarship fund committee, with a term to July 1, 2027.",
-            "evidence": "Veteran's Memorial Scholarship Fund Committee - one (1) member to July 1, 2027",
-            "kind": "summary"
-          },
-          {
-            "line": "A Wickford village resident may be appointed to the Wickford advisory committee for a term to Oct. 1, 2029.",
-            "evidence": "Wickford Advisory Committee - one (1) Wickford Village Resident to October 1, 2029",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may appoint one alternate member who is a business property owner to the Wickford village design guidelines committee for a term to Dec. 31, 2027.",
-            "evidence": "Wickford Village Design Guidelines Committee - one (1) Alternate Business Property Owner to December 31, 2027",
-            "kind": "summary"
-          },
-          {
-            "line": "V. NEW BUSINESS — 44 Correspondence",
-            "evidence": "Correspondence",
-            "kind": "title_only"
-          },
-          {
-            "line": "VI. ADJOURNMENT",
-            "evidence": "VI. ADJOURNMENT",
-            "kind": "title_only"
-          }
-        ],
-        "terms": {
-          "first reading": "A first reading is the formal introduction of a proposed ordinance before any later hearing or final action.",
-          "second reading": "A second reading is a later formal presentation of a proposed ordinance, often the stage when a board may take final action.",
-          "victualling license": "A victualling license is a local license to serve food to the public.",
-          "sole source": "A sole source contract is a purchase from a single supplier without competitive bidding.",
-          "abatement": "An abatement is a reduction or cancellation of a tax bill that was already issued."
         },
-        "tags": [
-          "zoning",
-          "hearing",
-          "roads",
-          "public-safety",
-          "licenses"
-        ],
-        "generated_on": "2026-12-12",
-        "source_version": "66e10345c7a7fb2bae6e54fd1cacd9487b5e369522d5dc7bb5dda1e6b77c5f70",
-        "document": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12142026-3006",
-        "label": "AI-generated preview. May contain errors.",
-        "prompt": "prompt-v3"
-      },
-      "draft": "f041bd8bb637d018485ede474a46680a4481828eb120d8313d7864e2cff27f1a"
+        {
+          "sha256": "66e10345c7a7fb2bae6e54fd1cacd9487b5e369522d5dc7bb5dda1e6b77c5f70",
+          "draft": "f041bd8bb637d018485ede474a46680a4481828eb120d8313d7864e2cff27f1a",
+          "reason": "Review: rule 6: Overview bullet 4 (\"Public safety technology contracts of $572,852.46 for network equipment and $553,505.51 for servers are among the routine items.\") characterizes over $1.1 million in contracts as \"the routine items\" in the preview's own voice without attributing that view to the Town Council or explaining they are on the consent agenda grouped for one motion unless pulled; the agenda says consent agenda items \"are considered to be routine by the Town Council\" (also a misleading omission of what that grouping means).; rule 6: Item 14 (\"Routine tax abatements on list 894 total $495.70 and are grouped with other routine items for one vote.\") characterizes the tax abatements and consent agenda items as \"routine\" in the preview's own voice rather than attributing \"considered to be routine\" to the Town Council.; rule 6: Item 15 (\"Councilors may formally receive donations totaling $3,375.00 as a routine item.\") characterizes the item as \"a routine item\" in the preview's own voice rather than stating it is on the consent agenda (which the Town Council considers routine).; rule 6: Item 16 (\"A letter of resignation from a member of the leisure services advisory committee is among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating it is on the consent agenda (which the Town Council considers routine).; rule 6: Item 25 (\"The detective license renewals for 2027-2028 are among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating they are on the consent agenda (which the Town Council considers routine).; rule 1: Item 26 (\"Businesses that collect commercial trash for hire have license renewals among the routine items.\") states that the businesses collect \"commercial trash\", which the agenda does not support; the agenda lists \"Refuse Collector – Commercial For Hire License Renewals\", where \"Commercial For Hire\" describes the refuse collector license category rather than limiting the refuse collected to commercial trash.; rule 6: Item 26 (\"Businesses that collect commercial trash for hire have license renewals among the routine items.\") characterizes the consent agenda items as \"the routine items\" in the preview's own voice rather than stating they are on the consent agenda (which the Town Council considers routine).",
+          "at": "2026-12-12T21:40:08-05:00"
+        }
+      ]
     },
     "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk2.htm": {
       "town": "Westerly",

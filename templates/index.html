@@ -22,7 +22,7 @@
 <main class="wrap">
 <div class="hero">
 <p class="kicker">{{ 'Archive' if archive else 'This week' }} · {{ label }}{% if archive %} · <a href="{{ root }}index.html">Latest week</a>{% endif %}</p>
-<h1>This week at South County town meetings</h1>
+<h1>{{ 'South County town meetings' if archive else 'This week at South County town meetings' }}</h1>
 <p class="lede">Meeting times, what is on each agenda in plain English, and links to the original postings for nine towns.</p>
 <div class="chips" id="towns" role="group" aria-label="Show meetings for one town" hidden>
 <button type="button" aria-pressed="true" data-town="">All towns</button>
@@ -32,12 +32,13 @@
 {% if watch %}
 <section id="watch">
 <h2>Worth watching</h2>
+<p class="note">AI-generated previews of posted agendas. They may contain errors.</p>
 <div class="cards">
 {% for m in watch %}
 <article class="card" data-town="{{ m.town }}">
 {% if m.hearing %}<span class="badge">Public hearing</span>{% endif %}
-<h3><a href="#meeting-{{ m.id }}">{{ m.town }} {{ m.body }}</a></h3>
-<p>{{ m.bullets[0] }}</p>
+<h3><a href="#meeting-{{ m.id }}">{{ m.body if m.names_town else m.town ~ ' ' ~ m.body }}</a></h3>
+<p>{{ m.lead }}</p>
 <p class="when">{{ m.when }}</p>
 </article>
 {% endfor %}
@@ -46,14 +47,14 @@
 {% endif %}
 <section id="week">
 <h2>All meetings</h2>
-<p class="note">Previews are AI-generated from the posted agendas and may contain errors. Agendas can change. Select a meeting for details.</p>
+<p class="note">Previews are AI-generated from the posted agendas and may contain errors. Agendas can change. Open a meeting for its full preview and agenda link.</p>
 {% for offset,day in days %}
 {% set events = meetings|selectattr('day','equalto',offset)|list %}
 <div class="daygroup">
 <h3 class="day">{{ day }}</h3>
 {% for m in events %}
 <details class="row{{ ' hot' if m.hot }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
-<summary><span class="time">{{ m.time }}</span><span class="who"><b>{{ m.town }}</b> {{ m.body }}{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}</span>{% if m.bullets %}<span class="gist">{{ m.bullets[0] }}</span>{% endif %}</summary>
+<summary><span class="time">{{ m.time }}</span><span class="who">{% if m.names_town %}{{ m.body }}{% else %}<b>{{ m.town }}</b> {{ m.body }}{% endif %}{% if m.hearing %} <span class="badge">Public hearing</span>{% endif %}</span><span class="gist">{{ m.lead or 'No preview. Open for the agenda link.' }}</span></summary>
 <div class="more">
 {% if m.bullets %}
 <ul>{% for bullet in m.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
@@ -69,7 +70,7 @@
 <p class="note empty"{% if events %} hidden{% endif %}>No meetings listed.</p>
 </div>
 {% endfor %}
-{% if quiet %}<p class="note" style="margin-top:22px">No meetings posted this week: {{ quiet|listing }}.</p>{% endif %}
+{% if quiet %}<p class="note" style="margin-top:22px">{{ quiet|listing }} posted no meetings {{ 'that' if archive else 'this' }} week.</p>{% endif %}
 </section>
 <section id="about" class="prose">
 <h2>About</h2>
@@ -92,7 +93,7 @@ const show = town => {
 };
 const open = () => {
   const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target && target.matches('details')) { show(''); target.open = true; target.scrollIntoView(); }
+  if (target && target.matches('details')) { if (target.hidden) show(''); target.open = true; target.scrollIntoView(); }
 };
 chips.hidden = false;
 chips.addEventListener('click', event => {

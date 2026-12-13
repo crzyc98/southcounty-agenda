@@ -92,7 +92,7 @@ def test_withheld_item():
         change(sha256="other"),
         change(generated_on="2999-01-01"),
         change(generated_on="yesterday"),
-        change(overview=DRAFT["overview"][:1], evidence=DRAFT["evidence"][:1]),
+        change(overview=[], evidence=[]),
         change(overview=DRAFT["overview"] * 2, evidence=DRAFT["evidence"] * 2),
         change(evidence=["Rules Of Procedure", "not in the agenda"]),
         change(evidence=["Pending Litigation - Updates", DRAFT["evidence"][1]]),

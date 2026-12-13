@@ -26,7 +26,7 @@ def test_saved_week(tmp_path):
     assert len(page.select(".row .none")) == 4
     assert "Unofficial" in page.footer.text
     assert "unofficial" in page.select_one("#about").text
-    assert "No meetings posted this week: Exeter." in page.text
+    assert "Exeter posted no meetings that week." in page.text
     assert not re.search(r"\bofficial\b", page.text, re.IGNORECASE)
     assert not re.search(r"\b0\d{4}\b|, RI\b", page.select_one("#week").text)
     assert page.select_one('link[rel="canonical"]')["href"] == f"{BASE}archive/{week}/"
