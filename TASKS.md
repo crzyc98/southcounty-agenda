@@ -72,7 +72,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours.
 
 ## 4. Digest and events
-- [ ] Filter verified library, recreation and land trust events by date, town and category. Link to organizers and drop canceled, expired or stale entries.
+- [x] Filter verified [library, recreation and land trust events](docs/sources.md#community-event-feeds-33) by date, town and category. Link to organizers and drop canceled, expired or stale entries.
 - [x] Build the Sunday web archive and email from published entries. Name covered towns. Lead with upcoming decisions and open deadlines, then verified outcomes and events. Keep news links deferred pending scope confirmation.
 - [ ] After town feeds and calendar subscriptions are live, configure signup, delivery and unsubscribe once. Skip stale or over-budget editions and never retry uncertain delivery.
 - [ ] Gate: four consecutive weekly sends without manual edits.
