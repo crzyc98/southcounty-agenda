@@ -1,5 +1,6 @@
 import json
 import re
+import shutil
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -155,3 +156,24 @@ def test_weekend_archive_and_escaping(tmp_path):
     (folder / "meetings.json").write_text(json.dumps([row]))
     with pytest.raises(ValueError, match="web URL"):
         build_site(data, site, BASE)
+
+
+def test_cancelled_meeting_is_marked_not_dropped(tmp_path):
+    data = tmp_path / "data"
+    shutil.copytree("data/2026-12-14", data / "2026-12-14", ignore=lambda *_: ["raw"])
+    path = data / "2026-12-14/meetings.json"
+    rows = json.loads(path.read_text())
+    row = next(r for r in rows if r["source"].endswith("=1097146"))
+    row["cancelled"] = True
+    path.write_text(json.dumps(rows))
+    build_site(data, tmp_path / "site", BASE)
+    page = BeautifulSoup((tmp_path / "site/index.html").read_text(), "html.parser")
+    shown = page.select_one("#meeting-1097146")
+    assert shown["class"] == ["row", "bare", "off"]
+    assert "Canceled" in shown.text and not shown.select("li")
+    assert shown.select_one("a.src")["href"] == row["source"]
+    assert not page.select('.picks a[href="#meeting-1097146"]')
+    event = (tmp_path / "site/cal/1097146.ics").read_text()
+    assert "STATUS:CANCELLED" in event and "SUMMARY:Canceled: " in event
+    feed = (tmp_path / "site/towns/north-kingstown/feed.xml").read_text()
+    assert "<title>Canceled: Town Council" in feed

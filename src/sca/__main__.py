@@ -12,7 +12,12 @@ from sca.models import Meeting
 from sca.sources.ri import BASE, agenda_url, details, fetch, listings
 
 
-def collect(monday, folder, client):
+def collect(monday, folder, client, now=None):
+    """Save the week's state listings. With `now`, refresh a week under way.
+
+    The state lists only upcoming meetings, so a refresh keeps saved meetings
+    that have already started and replaces the rest with the current listing.
+    """
     towns = yaml.safe_load(Path("config/towns.yaml").read_text())
     raw = folder / "raw"
     raw.mkdir(parents=True, exist_ok=True)
@@ -28,19 +33,16 @@ def collect(monday, folder, client):
     else:
         for town, body, start, source, mid in entries:
             location = agenda = None
+            cancelled = False
             stamp = path.stat().st_mtime
             try:
                 detail = details(client, raw, mid)
                 stamp = (raw / f"detail-{mid}.html").stat().st_mtime
-                if detail.select_one('#HdnCancelMeetingFlag[value="1"]'):
-                    errors.append(
-                        {"source": source, "body": body, "error": "Cancelled, omitted"}
-                    )
-                    continue
+                cancelled = bool(detail.select_one('#HdnCancelMeetingFlag[value="1"]'))
                 cell = detail.select_one("#trMeetingAddress td:nth-of-type(2)")
                 location = cell.get_text(" ", strip=True) if cell else None
                 agenda = agenda_url(detail)
-                if not agenda or not location:
+                if not cancelled and (not agenda or not location):
                     missing = [
                         k
                         for k, v in (("agenda", agenda), ("location", location))
@@ -61,6 +63,7 @@ def collect(monday, folder, client):
                         None,
                         source,
                         datetime.fromtimestamp(stamp, UTC).isoformat(),
+                        cancelled,
                     )
                 )
             )
@@ -73,6 +76,25 @@ def collect(monday, folder, client):
                 old = existing.get(row["source"])
                 if old and {**old, "agenda_text": None} == row:
                     row["agenda_text"] = old["agenda_text"]
+            if now:
+                # Meetings that have started are history. Keep them as saved.
+                started = [
+                    row for row in previous if f"{row['date']}T{row['time']}" < now
+                ]
+                done = {row["source"] for row in started}
+                listed = {row["source"] for row in meetings}
+                for row in previous:
+                    if row["source"] not in done | listed:
+                        errors.append(
+                            {
+                                "source": row["source"],
+                                "body": row["body"],
+                                "error": "No longer listed by the state, omitted",
+                            }
+                        )
+                meetings = started + [
+                    row for row in meetings if row["source"] not in done
+                ]
             if previous != meetings:
                 (folder / "agendas.json").unlink(missing_ok=True)
         save(output, meetings)

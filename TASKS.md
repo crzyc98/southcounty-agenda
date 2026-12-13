@@ -48,8 +48,9 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Require agenda evidence for budget, proposed spending and possible vote labels. Reserve hearing badges for hearings at that meeting.
 - [x] Offer an ICS download only for confirmed local times. Include the notice link and known venue. Warn that saved copies do not update. Events run one hour and say the length is a placeholder, because notices give no end time.
 - [x] Build town pages with current and past weeks. Link to the state portal when no meetings are listed.
-- [x] Publish town RSS feeds and town and county calendar subscriptions, keyed by filing ID. Meetings the state marks canceled are dropped at the next build.
-- [ ] Refresh the weekly list, feeds and calendars between Saturday builds, so a time change or cancellation reaches subscribers mid-week. Mark a meeting canceled, instead of dropping it, only on an explicit notice.
+- [x] Publish town RSS feeds and town and county calendar subscriptions, keyed by filing ID.
+- [x] Refresh the weekly list, feeds and calendars every morning from Sunday to Friday, so a time change, new filing or cancellation reaches subscribers mid-week. Meetings that have started are left as saved. A meeting is marked canceled only when the state notice says so; one that just leaves the listing is dropped.
+- [ ] Draft previews for meetings that are filed or revised mid-week. Until then they show the agenda link with no preview.
 - [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
 ## 3. Expanded pilot

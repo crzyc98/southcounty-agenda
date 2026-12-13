@@ -3,13 +3,16 @@ on:
   schedule:
     - cron: '17 8 * * 6'
       timezone: America/New_York
+    # Sunday to Friday: pick up time changes, cancellations and new filings.
+    - cron: '41 6 * * 0-5'
+      timezone: America/New_York
   workflow_dispatch:
     inputs:
       mode:
-        description: Test saved data, publish the latest saved issue, or fetch and publish next week
+        description: Test saved data, publish the latest saved issue, refresh the current week, or fetch and publish next week
         type: choice
         default: test
-        options: [test, publish_saved, weekly]
+        options: [test, publish_saved, refresh, weekly]
 
 concurrency:
   group: weekly-digest
@@ -24,7 +27,7 @@ jobs:
     permissions:
       contents: write
     env:
-      MODE: ${{ inputs.mode || 'weekly' }}
+      MODE: ${{ inputs.mode || (github.event.schedule == '17 8 * * 6' && 'weekly' || 'refresh') }}
       PROJECT: ${{ vars.CLOUDFLARE_PROJECT || 'southcounty-agenda' }}
       SITE_URL: ${{ vars.SITE_URL || 'https://southcounty-agenda.pages.dev/' }}
     outputs:
@@ -40,7 +43,7 @@ jobs:
           PUBLISH_DIR: ${{ runner.temp }}/public
         run: uv run python -m sca.weekly
       - name: Commit weekly data
-        if: env.MODE == 'weekly'
+        if: env.MODE == 'weekly' || env.MODE == 'refresh'
         env:
           WEEK: ${{ steps.build.outputs.week }}
         run: |

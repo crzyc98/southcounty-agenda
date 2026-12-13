@@ -12,8 +12,8 @@
 </div>
 </details>
 {% else %}
-<div class="row bare" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
-<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who"{% if m.full != m.body %} title="{{ m.full }}"{% endif %}>{{ m.body }}</span><span class="gist"><i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i> <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
+<div class="row bare{{ ' off' if m.cancelled }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
+<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who"{% if m.full != m.body %} title="{{ m.full }}"{% endif %}>{{ m.body }}</span><span class="gist">{% if m.cancelled %}<b class="badge">Canceled</b> <i>The state notice marks this meeting canceled.</i>{% else %}<i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i>{% endif %} <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %}</span></div>
 </div>
 {% endif %}
 {% endmacro %}

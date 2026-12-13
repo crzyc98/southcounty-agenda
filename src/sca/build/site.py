@@ -116,6 +116,9 @@ def calendar(events, base, name, single=False):
         if single:
             note += " This saved copy will not update."
         title = m["full"] if m["names_town"] else f"{m['town']} {m['full']}"
+        if m["cancelled"]:
+            title = "Canceled: " + title
+            note = f"The state notice marks this meeting canceled. {m['source']}"
         lines += [
             "BEGIN:VEVENT",
             f"UID:meeting-{m['id']}@southcounty-agenda",
@@ -123,6 +126,7 @@ def calendar(events, base, name, single=False):
             f"DTSTART:{m['start'].astimezone(UTC):%Y%m%dT%H%M%SZ}",
             f"DTEND:{m['start'].astimezone(UTC) + timedelta(hours=1):%Y%m%dT%H%M%SZ}",
             f"SUMMARY:{escape_ics(title)}",
+            *(["STATUS:CANCELLED"] if m["cancelled"] else []),
             *([f"LOCATION:{escape_ics(m['location'])}"] if m["location"] else []),
             f"DESCRIPTION:{escape_ics(note)}",
             f"URL:{m['source']}",
@@ -187,7 +191,7 @@ def load_week(path):
             ) != fingerprint(row):
                 raise ValueError(f"Duplicate changed for {key}")
             continue
-        ready = entry["status"] == "ready"
+        ready = entry["status"] == "ready" and not row.get("cancelled")
         if ready and entry["fingerprint"] != fingerprint(row):
             raise ValueError(f"Stale summary for {key}")
         when = datetime.fromisoformat(row["date"] + "T" + row["time"])
@@ -200,6 +204,7 @@ def load_week(path):
         agenda = row.get("agenda_text") or ""
         texts[key] = agenda
         bullets = entry["bullets"] if ready else []
+        notice = row.get("cancelled") or not row["agenda_url"]
         # The badge needs a bullet about a hearing at this meeting, not a later one.
         about = next(
             (b for b in bullets if "hearing" in b.lower() and not LATER.search(b)),
@@ -228,12 +233,13 @@ def load_week(path):
                 and proof.search(" ".join(bullets))
             ],
             "location": place(row["location"]),
-            "url": web_url(row["agenda_url"] or row["source"]),
-            "link": "View agenda" if row["agenda_url"] else "View meeting notice",
+            "url": web_url(notice and row["source"] or row["agenda_url"]),
+            "link": "View meeting notice" if notice else "View agenda",
             "day": offset,
             "time": when.strftime("%-I:%M %p"),
             "when": when.strftime("%a, %b %-d · %-I:%M %p"),
             "pending": entry["status"] == "review",
+            "cancelled": bool(row.get("cancelled")),
             "bullets": bullets,
             "lead": lead,
             "rest": [b for b in bullets if b is not lead],
