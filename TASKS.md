@@ -43,13 +43,13 @@ Follow-up checks after publication, without changing the launch gate
 
 ## 2a. Weekly list improvements
 Owner decision, December 13, 2026: these use data the weekly site already holds and do not wait for the Phase 1 gate. The [content roadmap](docs/content-roadmap.md) gives the publication rule for each. No links to other local sites.
-- [ ] Shorten board names only when distinct. Keep full filing names available.
-- [ ] Group joint sessions only when both agendas confirm the same session, time and place. Retain both IDs and links. Otherwise keep separate rows.
-- [ ] Require agenda evidence for budget, proposed spending and possible vote labels. Reserve hearing badges for hearings at that meeting.
-- [ ] Offer an ICS download only for confirmed local times. Include the notice link and known venue. Warn that saved copies do not update.
-- [ ] Build town pages with current and past weeks. Link to the state portal when no meetings are listed.
-- [ ] Publish town RSS feeds and town and county calendar subscriptions. Update by filing ID and mark cancellations only from explicit notices.
-- [ ] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
+- [x] Shorten board names only when distinct. Keep full filing names available.
+- [x] Group joint sessions only when both agendas confirm the same session, time and place. Retain both IDs and links. Otherwise keep separate rows.
+- [x] Require agenda evidence for budget, proposed spending and possible vote labels. Reserve hearing badges for hearings at that meeting.
+- [x] Offer an ICS download only for confirmed local times. Include the notice link and known venue. Warn that saved copies do not update.
+- [x] Build town pages with current and past weeks. Link to the state portal when no meetings are listed.
+- [x] Publish town RSS feeds and town and county calendar subscriptions. Update by filing ID and mark cancellations only from explicit notices.
+- [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
 ## 3. Expanded pilot
 - [ ] Add school, planning and zoning coverage, starting with North Kingstown, then Narragansett, then South Kingstown.
