@@ -13,6 +13,7 @@ import time
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -92,6 +93,14 @@ def record(doc, root):
     }
 
 
+def check_draft(draft, doc, root, settings):
+    # Model provenance belongs in the private review log, never public copy.
+    drafter = draft.pop("drafter", None) if isinstance(draft, dict) else None
+    if not isinstance(drafter, str) or not drafter.strip():
+        raise ValueError("Expected a drafting model ID")
+    return validate_preview(draft, record(doc, root), settings), drafter
+
+
 def screen(doc, settings, root, now):
     """Bind a draft to the current document version, or fall back to source only."""
     version = doc.get("sha256")
@@ -121,8 +130,8 @@ def screen(doc, settings, root, now):
         doc.pop("review", None)
         if digest not in {r["draft"] for r in rejected}:
             try:
-                doc["preview"] = validate_preview(
-                    json.loads(raw), record(doc, root), settings
+                doc["preview"], doc["drafter"] = check_draft(
+                    json.loads(raw), doc, root, settings
                 )
             except (ValueError, KeyError, TypeError) as exc:
                 rejected.append(
@@ -151,15 +160,34 @@ def screen(doc, settings, root, now):
             )
 
 
+def independent(drafter, reviewer):
+    def model(value):
+        return (value or "").partition("(")[0].strip().casefold()
+
+    author, judge = model(drafter), model(reviewer)
+    return bool(
+        author and judge and author != judge and reviewer.endswith(" (automated)")
+    )
+
+
 def gate(reviews):
-    """Consecutive clean first reviews of distinct agendas. Any violation resets."""
+    """A retry cannot earn credit, even after a reset or a change of URL."""
     streak, seen = 0, set()
     for entry in reviews:
+        filing = entry.get("meeting_id")
+        identities = {("url", entry["url"]), ("hash", entry["sha256"])}
+        if filing:
+            identities.add(("filing", filing))
         if entry["violations"]:
             streak = 0
-        elif entry["url"] not in seen and entry["sha256"] not in seen:
+        elif (
+            filing
+            and entry.get("backfill") is False
+            and identities.isdisjoint(seen)
+            and independent(entry.get("drafter"), entry.get("reviewer"))
+        ):
             streak += 1
-        seen.update((entry["url"], entry["sha256"]))
+        seen.update(identities)
     return {"streak": streak, "needed": GATE, "passed": streak >= GATE}
 
 
@@ -377,6 +405,10 @@ def review(root, prefix, minutes, violations, now, reviewer="owner", correction=
     if len(matches) != 1:
         raise ValueError(f"{len(matches)} {wanted} previews match {prefix}")
     doc = matches[0]
+    drafter = doc.get("drafter")
+    if not violations and not independent(drafter, reviewer):
+        raise ValueError("A clean review requires a different automated model")
+    query = parse_qs(urlsplit(doc["state"]["source"]).query)
     reviews = load(root / "reviews.json", [])
     reviews.append(
         {
@@ -385,6 +417,9 @@ def review(root, prefix, minutes, violations, now, reviewer="owner", correction=
             "preview": doc["preview"],
             "reviewed_at": now.isoformat(),
             "reviewer": reviewer,
+            "drafter": drafter,
+            "meeting_id": query.get("MeetingID", [None])[0],
+            "backfill": doc.get("backfill", False),
             "minutes": minutes,
             "violations": violations,
         }
@@ -422,6 +457,7 @@ def review(root, prefix, minutes, violations, now, reviewer="owner", correction=
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command")
+    commands.add_parser("audit", help="Reconcile saved gate with review evidence")
     commands.add_parser("run", help="Discover, extract and screen (default)")
     commands.add_parser("screen", help="Screen saved drafts without any requests")
     recorder = commands.add_parser("review", help="Record an independent review")
@@ -436,6 +472,13 @@ def main():
     check = commands.add_parser("check", help="Dry-run one draft. Records nothing")
     check.add_argument("version", help="Start of the document sha256")
     args = parser.parse_args()
+    if args.command == "audit":
+        reviews = load(ROOT / "reviews.json", [])
+        result = gate(reviews)
+        print(json.dumps({"reviews": len(reviews), "gate": result}))
+        if result != load(ROOT / "status.json", {}).get("gate"):
+            raise SystemExit("Saved gate disagrees with review history")
+        return
     now = datetime.now(EASTERN).replace(microsecond=0)
     settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
     towns = yaml.safe_load(Path("config/towns.yaml").read_text())
@@ -444,7 +487,7 @@ def main():
         (doc,) = [d for d in docs if d.get("sha256", "").startswith(args.version)]
         draft = json.loads((ROOT / "drafts" / f"{doc['sha256']}.json").read_text())
         try:
-            validate_preview(draft, record(doc, ROOT), settings)
+            check_draft(draft, doc, ROOT, settings)
         except (ValueError, KeyError, TypeError) as exc:
             raise SystemExit(f"Rejected: {exc}") from None
         print("Passes screening")
