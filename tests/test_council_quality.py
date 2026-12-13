@@ -120,6 +120,16 @@ def test_all_councils_render_reviewed_public_fields_only(tmp_path):
     assert all(town in about.main.text for town in TOWNS)
     assert "different AI model" in about.main.text
     assert "without printing their titles" in about.main.text
+    # Owner decisions for #24: unnamed, form-only contact, plain terms.
+    for phrase in (
+        "A South County resident runs the site",
+        "Reports are private and never published",
+        "the report form is the only way to contact it",
+        "provided as is",
+        "not legal advice",
+    ):
+        assert phrase in about.main.text
+    assert "@" not in about.main.text and "mailto:" not in str(about)
     for path in out.rglob("*"):
         if path.is_file():
             markup = path.read_text()
