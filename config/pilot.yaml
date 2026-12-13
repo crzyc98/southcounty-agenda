@@ -128,6 +128,7 @@ towns:
       - Probate Court
   South Kingstown:
     enabled: true
+    coverage: [School Committee, Planning Board, Zoning Board of Review]
     places: [Town Council Chambers, South Kingstown High School, Wakefield, Kingston, Peace Dale, Matunuck]
     boards: [Town Council, School Committee, Planning Board, Zoning Board of Review]
     staff: [James M. Manni, Amy H. Goins, Emily R. Houle]

@@ -53,6 +53,10 @@ South Kingstown:
   council:
     platform: CivicClerk
     agenda_url: https://southkingstownri.api.civicclerk.com
+  boards:
+    School Committee: {platform: State, entity: 3349}
+    Planning Board: {platform: State, entity: 3343}
+    Zoning Board of Review: {platform: State, entity: 3356}
 Westerly:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Westerly-RI

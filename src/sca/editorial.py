@@ -8,6 +8,7 @@ import re
 from datetime import date
 
 PROMPT = "prompt-v3"
+BOARD_PROMPT = "board-v1"
 LABEL = "AI-generated preview. May contain errors."
 WITHHELD = "Withheld pending review."
 KEYS = {"sha256", "generated_on", "overview", "evidence", "items", "terms", "tags"}
@@ -30,6 +31,24 @@ SENSITIVE = re.compile(
     r"|candidates?|campaigns?)\b",
     re.IGNORECASE,
 )
+BOARD_PRIVATE = re.compile(
+    r"\b(?:approval to hire|appointment of personnel|zoning enforcement|notice of violation|violation notice)\b",
+    re.IGNORECASE,
+)
+BOARD_IDENTIFIER = re.compile(
+    r"\b(?:\d+[a-z]?(?:-\d+)?\s+(?:[a-z.'’-]+\s+){1,5}"
+    r"(?:street|road|lane|court|circle|avenue|drive|way|trail|place|boulevard|highway|extension|st|rd|ln|ave|dr|blvd)"
+    r"|(?:map|lot|plat|parcel|ap)\s*#?\s*\d+|(?:zbr|za)[:-]+\d+)",
+    re.IGNORECASE,
+)
+
+
+def sensitive_item(body, text):
+    return SENSITIVE.search(text) or (
+        not body.endswith(" Town Council") and BOARD_PRIVATE.search(text)
+    )
+
+
 TONE = re.compile(
     r"\b(controversial|contentious|embattled|heated|shocking|slams?|blasts?|likely"
     r"|probably|presumably|apparently|reportedly|rumou?rs?|allegedly)\b",
@@ -187,7 +206,7 @@ def validate_preview(draft, record, settings):
     text = " ".join(record["text"].split())
     titles = [_clean(item) for item in record["items"]]
     names = _names(record, settings)
-    closed = [t for t in titles if SENSITIVE.search(t)]
+    closed = [t for t in titles if sensitive_item(record["body"], t)]
 
     overview, evidence = draft["overview"], draft["evidence"]
     if (
@@ -220,7 +239,7 @@ def validate_preview(draft, record, settings):
             items.append({"line": WITHHELD, "evidence": "", "kind": "withheld"})
             continue
         quote = _excerpt(row["evidence"], title)
-        if SENSITIVE.search(title):
+        if sensitive_item(record["body"], title):
             if PERSON.search(title):
                 raise ValueError("Sensitive title may name a person. Withhold it.")
             if line != title:
@@ -251,6 +270,19 @@ def validate_preview(draft, record, settings):
         _prose(meaning, term + " " + meaning.lower(), names)
         glossary[term] = meaning
 
+    if not record["body"].endswith(" Town Council"):
+        public = [
+            *overview,
+            *(i["line"] for i in items if i["kind"] == "summary"),
+            *glossary,
+            *glossary.values(),
+        ]
+        if any(
+            BOARD_IDENTIFIER.search(line) or BOARD_PRIVATE.search(line)
+            for line in public
+        ):
+            raise ValueError("Private board detail in preview")
+
     tags = draft["tags"]
     allowed = settings.get("tags", [])
     if (
@@ -271,5 +303,5 @@ def validate_preview(draft, record, settings):
         "source_version": record["sha256"],
         "document": record["document"],
         "label": LABEL,
-        "prompt": PROMPT,
+        "prompt": PROMPT if record["body"].endswith(" Town Council") else BOARD_PROMPT,
     }

@@ -1,6 +1,6 @@
 {% macro count(n, word) %}{{ n }} {{ word }}{{ '' if n == 1 else 's' }}{% endmacro %}
 {% macro council_links(m, root) -%}
-{% for path in m.council_pages %} <a class="council" href="{{ root }}council/{{ path }}">Council meeting details</a>{% endfor %}
+{% for path in m.council_pages %} <a class="council" href="{{ root }}council/{{ path }}">Meeting details</a>{% endfor %}
 {%- endmacro %}
 {% macro row(m, root) %}
 {% if m.bullets %}

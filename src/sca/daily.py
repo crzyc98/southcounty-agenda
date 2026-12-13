@@ -21,7 +21,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from sca.discovery import BOARD, discover
-from sca.editorial import PROMPT, validate_preview
+from sca.editorial import validate_preview
 from sca.extraction import extract
 from sca.pilot_http import AGENT, Fetcher
 from sca.sources import ri
@@ -340,6 +340,24 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
                     alerts.append(f"{name} discovery failed: {entry['error']}")
                     continue
                 found += [(board, source, row) for row in rows]
+            # A missing or canceled state filing must not leave yesterday's
+            # board preview online. Retain the notice for source-only fallback.
+            current = {row.get("key", row["url"]) for _, _, row in found}
+            state_boards = {
+                board
+                for board, spec in sources.items()
+                if board != BOARD and spec["platform"] == "State"
+            }
+            for key, saved in documents.items():
+                if (
+                    saved["town"] == town
+                    and board_of(saved) in state_boards
+                    and today.isoformat()
+                    <= saved["date"]
+                    <= (today + timedelta(days=WINDOW)).isoformat()
+                    and key not in current
+                ):
+                    saved["problem"] = "State agenda could not be confirmed"
             for board, source, row in found:
                 key = row.pop("key", row["url"])
                 doc = documents.get(key)
@@ -476,7 +494,7 @@ def review(
     reviews.append(
         {
             **{k: doc[k] for k in ("town", "body", "date", "url", "sha256")},
-            "prompt": PROMPT,
+            "prompt": doc["preview"]["prompt"],
             "preview": doc["preview"],
             "reviewed_at": now.isoformat(),
             "reviewer": reviewer,
