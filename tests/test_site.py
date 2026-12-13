@@ -101,6 +101,8 @@ def test_town_pages_feeds_calendars_and_search(tmp_path):
     one = (tmp_path / "cal/1097146.ics").read_bytes().decode()
     assert one.count("BEGIN:VEVENT") == 1 and "\r\n" in one
     assert "DTSTART:20261214T230000Z" in one  # 6:00 PM Eastern
+    assert "DTEND:20261215T000000Z" in one  # a one-hour placeholder
+    assert "placeholder" in one.replace("\r\n ", "")
     assert "UID:meeting-1097146@southcounty-agenda" in one
     assert "will not update" in one.replace("\r\n ", "")
     assert all(len(line.encode()) <= 75 for line in one.split("\r\n"))

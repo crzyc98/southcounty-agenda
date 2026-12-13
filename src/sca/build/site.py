@@ -110,7 +110,8 @@ def calendar(events, base, name, single=False):
             continue
         note = (
             "Unofficial listing from South County Agenda. Times and agendas can"
-            f" change. Check the meeting notice: {m['source']}"
+            " change. Notices give no end time, so the one-hour length is a"
+            f" placeholder. Check the meeting notice: {m['source']}"
         )
         if single:
             note += " This saved copy will not update."
@@ -120,6 +121,7 @@ def calendar(events, base, name, single=False):
             f"UID:meeting-{m['id']}@southcounty-agenda",
             f"DTSTAMP:{m['stamp']:%Y%m%dT%H%M%SZ}",
             f"DTSTART:{m['start'].astimezone(UTC):%Y%m%dT%H%M%SZ}",
+            f"DTEND:{m['start'].astimezone(UTC) + timedelta(hours=1):%Y%m%dT%H%M%SZ}",
             f"SUMMARY:{escape_ics(title)}",
             *([f"LOCATION:{escape_ics(m['location'])}"] if m["location"] else []),
             f"DESCRIPTION:{escape_ics(note)}",
