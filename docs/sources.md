@@ -120,3 +120,19 @@ The December 13, 2026 samples in `tests/fixtures/bids/` and `tests/fixtures/noti
 Qualification hashes the parser source and its three controls into `pilot/recap-gate.json`. During evaluation, every passage in the source document must classify cleanly under that format, sensitive passages are rejected, every claimed amount and vote must match its cited passage with strict boundaries, and a different automated model must confirm every claim. Any reviewer disagreement, signature change or unrecognized passage layout immediately revokes qualification for that format and returns links only until the format is requalified and re-reviewed.
 
 When `content.recap` is enabled in `config/pilot.yaml`, `sca.build.council` reads `pilot/recaps.json` and renders a separate **What happened** section below the original preview without rewriting preview copy (#31). “Minutes not yet posted” appears only when `check` confirms the exact board, date and session (state filing ID or local clock); uncertain or failed checks link to the minutes index alone. Verified actions cite the posted minutes link, keep proposed costs separate from approved spending (rejecting approved-spending claims on non-approval actions), extract vote tallies and individual dissents/recusals directly from minutes parsers rather than AI prose, and limit verified captions to discussion notes only.
+
+## Community event feeds (#33)
+
+`src/sca/events.py` ingests verified ICS and CivicPlus calendar RSS feeds audited against `robots.txt`. Every listing links directly to its organizer’s HTTPS domain.
+
+| Organizer | Town | Category | Verified feed |
+| --- | --- | --- | --- |
+| South Kingstown Public Library (Peace Dale) | South Kingstown | Library | `https://skpl.libcal.com/ical_subscribe.php?src=p&cid=18616` (`Crawl-delay: 10`) |
+| Town of North Kingstown / Recreation | North Kingstown | Recreation | `https://www.northkingstownri.gov/RSSFeed.aspx?ModID=58&CID=Events-68` and `CID=Recreation-31` |
+| Narragansett Parks & Recreation | Narragansett | Recreation | `https://www.narragansettri.gov/RSSFeed.aspx?ModID=58&CID=Parks-Recreation-33` |
+| South Kingstown Recreation Center | South Kingstown | Recreation | `https://www.southkingstownri.gov/RSSFeed.aspx?ModID=58&CID=Recreation-Center-58` |
+| Rhode Island Land Trust Council | Washington County | Land trust | `https://rilandtrusts.org/events/?ical=1` |
+
+Excluded during the December 13, 2026 audit: `northkingstown-ri.whofi.com` disallows all crawlers in `robots.txt` (`Disallow: /`), `westerlylandtrust.org` returned an anti-bot interstitial, and `narlib.org` and `sklt.org` did not expose a structured ICS or calendar RSS feed. No requests were made past disallowed paths.
+
+Canceled items (`STATUS:CANCELLED` or canceled wording in titles), expired listings (`ends <= now`) and stale or failed feeds (not refreshed within 48 hours) are dropped automatically at collection, build and browser render time. Saved real feed fixtures live in `tests/fixtures/events/`. Publication is gated behind `content.events` in `config/pilot.yaml` until the Phase 3 live gate (#32) passes.

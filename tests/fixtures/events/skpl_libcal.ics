@@ -1,0 +1,87 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Springshare//LibCal//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Peace Dale Library
+X-WR-CALDESC:
+X-WR-TIMEZONE:America/New_York
+X-PUBLISHED-TTL:PT15M
+BEGIN:VEVENT
+DTSTART:20261201T140000Z
+DTEND:20261201T220000Z
+DTSTAMP:20261201T000000Z
+SUMMARY:Children's Room Scavenger Hunt
+DESCRIPTION:December 1-12\n\nJoin us for the first two weeks of each month 
+ for a new scavenger hunt! Search the children's room\, find the clues\, 
+ solve the riddle!
+LOCATION:Peace Dale Children's Room\, Peace Dale Library
+ORGANIZER;CN="Brandi Fong":MAILTO:bfong@southkingstownri.gov
+CATEGORIES:Game Program
+UID:LibCal-18616-17820289
+URL:https://skpl.libcal.com/event/17820289
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T140000Z
+DTEND:20261214T220000Z
+DTSTAMP:20261214T000000Z
+SUMMARY:Drop-In Draw Along
+DESCRIPTION:Love drawing? Drop by the children's room and learn how to draw 
+ something new! Every Monday we'll put up new how-to-draw how to draw 
+ instructions. This month's theme: Cute Food
+LOCATION:Peace Dale Children's Room\, Peace Dale Library
+ORGANIZER;CN="Brandi Fong":MAILTO:bfong@southkingstownri.gov
+CATEGORIES:Artistic Program
+UID:LibCal-18616-17819433
+URL:https://skpl.libcal.com/event/17819433
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T150000Z
+DTEND:20261214T170000Z
+DTSTAMP:20261214T000000Z
+SUMMARY:Literacy Volunteers of Washington County Drop-In Hours
+DESCRIPTION:Mondays 10am-12pm & Thursdays 1-3pm\nSeptember 21st – 
+ December 17th (Library closed on Monday October 12th & Thursday November 
+ 26th)\n\n\nTwice a week drop by and learn about the services offered by the 
+ Literacy Volunteers of Washington County (LVWC). LVWC's mission is simple 
+ but powerful: to ensure that every adult in our community has the literacy 
+ skills needed to participate fully in family life\, employment\, and civic 
+ engagement. They do this by providing one-to-one tutoring for adult 
+ learners. LVWC matches volunteer tutors with adult learners to work on 
+ student-centered literacy-related goals such as learning to speak English\, 
+ reading\, writing\, math literacy\, GED support\, citizenship preparation\, 
+ and more. LVWC serves Washington County\, RI and Southeastern CT.
+LOCATION:CLC Multipurpose Room\, Peace Dale Library
+ORGANIZER;CN="Karyn Leahy":MAILTO:kleahy@southkingstownri.gov
+CATEGORIES:Educational Program
+UID:LibCal-18616-17569657
+URL:https://skpl.libcal.com/event/17569657
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T230000Z
+DTEND:20261215T000000Z
+DTSTAMP:20261214T000000Z
+SUMMARY:Make It Monday: Clay Lanterns
+DESCRIPTION:Kids in Grades 3-6 are invited to join us for Make-It Monday! 
+ Each month we'll have a different craft or activity. This month: Clay 
+ Lanterns\n\nNo registration needed.
+LOCATION:Peace Dale Meeting Room\, Peace Dale Library
+ORGANIZER;CN="Brandi Fong":MAILTO:bfong@southkingstownri.gov
+CATEGORIES:Artistic Program, Craft program
+UID:LibCal-18616-17194687
+URL:https://skpl.libcal.com/event/17194687
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T140000Z
+DTEND:20261215T220000Z
+DTSTAMP:20261215T000000Z
+SUMMARY:Community Art Board: Snowmen
+DESCRIPTION:Drop by the Children's Room during the month of December and 
+ create a snowman to either add to our Community Art Board or take home.
+LOCATION:Peace Dale Children's Room\, Peace Dale Library
+ORGANIZER;CN="Brandi Fong":MAILTO:bfong@southkingstownri.gov
+CATEGORIES:Craft program
+UID:LibCal-18616-17986154
+URL:https://skpl.libcal.com/event/17986154
+END:VEVENT
+END:VCALENDAR

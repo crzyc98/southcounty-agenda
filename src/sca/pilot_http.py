@@ -25,6 +25,9 @@ HOSTS = {
     "www.charlestownri.iqm2.com",
     "opengov.sos.ri.gov",
     "southkingstownri.api.civicclerk.com",
+    "skpl.libcal.com",
+    "rilandtrusts.org",
+    "www.rilandtrusts.org",
 }
 
 

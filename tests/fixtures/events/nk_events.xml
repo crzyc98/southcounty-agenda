@@ -1,0 +1,18 @@
+<?xml version="1.0"?><rss version="2.0" xmlns:calendarEvent="https://www.northkingstownri.gov/Calendar.aspx"><channel>
+	<title>North Kingstown, RI - Calendar - Events</title>
+	<link>https://www.northkingstownri.gov/Calendar.aspx</link>
+	<lastBuildDate>Sun, 13 Dec 2026 17:40:00 -0500</lastBuildDate>
+	<description>North Kingstown, RI - Get the latest events</description>
+	<language>en-us</language>
+	<item>
+		<title>Learn to Compost FREE COURSE</title>
+		<link>https://www.northkingstownri.gov/Calendar.aspx?EID=2239</link>
+		<pubDate>Fri, 04 Dec 2026 09:21:50 -0500</pubDate>
+		<description>&lt;strong&gt;Event date:&lt;/strong&gt; December 16, 2026 &lt;br&gt;&lt;strong&gt;Event Time: &lt;/strong&gt;05:00 PM - 06:00 PM&lt;br&gt;&lt;strong&gt;Location:&lt;/strong&gt; &lt;br&gt;80 Boston Neck Road&lt;br&gt;North Kingstown, RI 02852</description>
+		<calendarEvent:EventDates> December 16, 2026 </calendarEvent:EventDates>
+		<calendarEvent:EventTimes>05:00 PM - 06:00 PM</calendarEvent:EventTimes>
+		<calendarEvent:Location>80 Boston Neck RoadNorth Kingstown, RI 02852</calendarEvent:Location>
+		
+		<guid isPermaLink="false">https://www.northkingstownri.gov/Calendar.aspx?EID=2239/639319693100000000</guid>
+	</item>
+</channel></rss>
