@@ -1,7 +1,7 @@
 """Exercise a private five-council build without writing live review history."""
 
 import re
-from datetime import date
+from datetime import date, datetime
 from hashlib import sha256
 from pathlib import Path
 
@@ -31,12 +31,13 @@ LINES = [
 ]
 
 
-def reviewed_document(root, settings, town, mid):
+def reviewed_document(root, settings, town, mid, titles=TITLES, order=(0, 1, 2, 3)):
     body = f"{town} Town Council"
-    text = "\n".join([body, *TITLES])
+    ordered = [titles[i] for i in order]
+    text = "\n".join([body, *ordered])
     version = sha256(text.encode()).hexdigest()
     agenda = f"https://example.org/agenda/{mid}.pdf"
-    extracted = {"items": TITLES, "text": text}
+    extracted = {"items": ordered, "text": text}
     save(root / "text" / f"{version}.json", extracted)
     record = {
         **extracted,
@@ -59,6 +60,7 @@ def reviewed_document(root, settings, town, mid):
         "terms": {"tax rolls": "A list of taxable property."},
         "tags": ["taxes"],
     }
+    draft["items"] = [draft["items"][i] for i in order]
     return {
         "town": town,
         "body": body,
@@ -98,7 +100,7 @@ def test_all_councils_render_reviewed_public_fields_only(tmp_path):
             doc["state"]["source"],
         ]
         assert [li.text for li in page.select(".ai li")] == doc["preview"]["overview"]
-        assert [li.text for li in page.select(".items li")] == LINES
+        assert [li.text for li in page.select(".item-summary")] == LINES
         assert "2 other agenda items" in page.text
         assert page.select_one(".terms dt").text == "tax rolls"
         assert page.select_one(".terms dd").text == "A list of taxable property."
@@ -143,3 +145,68 @@ def test_all_councils_render_reviewed_public_fields_only(tmp_path):
                 page = BeautifulSoup(markup, "html.parser")
                 assert "Unofficial" in page.footer.text
                 assert not page.select('meta[name="author"],meta[name="generator"]')
+
+
+def test_item_notice_matches_reviewed_source_and_expires(tmp_path):
+    root, out = tmp_path / "pilot", tmp_path / "out"
+    settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
+    instruction = (
+        "To speak on this item in person, register with the town clerk "
+        "by December 14, 2026 at 4:00 PM ET."
+    )
+    titles = [
+        TITLES[0] + ". Watch the livestream.",
+        TITLES[1] + ". " + instruction,
+        TITLES[2],
+        TITLES[3] + ". " + instruction,
+    ]
+    # Omit an intervening item to catch indexing into the unfiltered source list.
+    doc = reviewed_document(root, settings, "North Kingstown", 1, titles, (0, 3, 1, 2))
+
+    def render(timestamp, previews=True):
+        save(root / "state.json", {"documents": {"1": doc}})
+        published = {}
+        build(
+            root,
+            out,
+            settings=settings,
+            now=datetime.fromisoformat(timestamp),
+            published=published,
+            previews=previews,
+        )
+        return BeautifulSoup((out / published["1"]).read_text(), "html.parser")
+
+    before = "2026-12-14T20:59:59+00:00"
+    page = render(before)
+    first, second = page.select(".items li")
+    assert [a["href"] for a in page.select(".notice-link")] == [doc["url"]] * 2
+    assert first.select_one("[data-expires]") is None
+    details = second.select_one("[data-expires]")
+    assert details.has_attr("hidden")
+    assert details["data-expires"] == "2026-12-14T16:00:00-05:00"
+    assert (
+        "In person" in details.text and "Register with the town clerk" in details.text
+    )
+    assert "December 14, 2026" in details.text
+    assert "Private Resident" not in str(page)
+    expired = render("2026-12-14T21:00:00+00:00")
+    assert "Register with" not in str(expired)
+    assert len(expired.select(".notice-link")) == 2
+    assert not render(before, previews=False).select(".notice-link")
+    doc["state"]["time"] = "15:00"
+    assert not render(before).select("[data-expires]")
+    doc["state"]["time"] = "19:00"
+    doc["versions"].append({"sha256": "revised"})
+    assert not render(before).select(".notice-link")
+
+    written = [
+        TITLES[0] + ". Deliver written comments on this item to the town clerk "
+        "by December 14, 2026 at 4 PM ET.",
+        *TITLES[1:],
+    ]
+    doc = reviewed_document(root, settings, "North Kingstown", 1, written)
+    details = render(before).select_one("[data-expires]")
+    assert "Deliver written comments to the town clerk" in details.text
+    assert "registration" not in details.text.lower()
+    doc = reviewed_document(root, settings, "Westerly", 1, written)
+    assert not render(before).select(".notice-link, [data-expires]")

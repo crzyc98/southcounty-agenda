@@ -15,6 +15,12 @@
 <p>The AI label shows when the preview was written and which agenda version it covers. If the agenda changes, we remove the old preview. The link to the agenda stays available while a new preview is checked or if it cannot be published.</p>
 </section>
 <section class="prose">
+{% if expanded %}
+<h2>How to weigh in</h2>
+<p>For towns with board coverage, we check each summarized agenda item for instructions about speaking in person or delivering written comments to the town clerk. We show instructions only when the item gives a clear deadline in Eastern time. After that deadline, or with JavaScript off, the notice link remains. Check the notice for other ways to participate and any changes.</p>
+</section>
+<section class="prose">
+{% endif %}
 <h2>Why some items are missing</h2>
 <p>Each covered item gets one line. We count omitted items without printing their titles because even a title can identify a private resident. We leave personnel and disciplinary matters, litigation, closed or executive sessions and matters involving minors to the linked agenda. We may also skip procedural items or items we cannot summarize reliably.</p>
 </section>

@@ -23,8 +23,31 @@
 {% if m.preview %}
 <section>
 <h2>Item by item</h2>
-{% if m.preview.summaries %}<ul class="items" role="list">{% for line in m.preview.summaries %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+{% if m.preview.summaries %}
+<ul class="items" role="list">
+{% for line in m.preview.summaries %}
+<li>
+<span class="item-summary">{{ line }}</span>
+{% if m.preview.participation %}
+{% set info = m.preview.participation[loop.index0] %}
+{% if info %}
+<div class="participation" data-expires="{{ info.expires }}" hidden>
+<h3>How to weigh in</h3>
+<div>{{ info.channel }}</div>
+{% if info.get('registration') %}<div>{{ info.registration }}</div>{% endif %}
+<div>Deadline · <time datetime="{{ info.expires }}">{{ info.deadline }}</time></div>
+</div>
+{% endif %}
+<a class="notice-link" href="{{ m.url }}">Read the meeting notice</a>
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% endif %}
 {% if m.preview.unsummarized %}<p class="note prose">{{ m.preview.unsummarized }} other agenda item{{ ' is' if m.preview.unsummarized == 1 else 's are' }} not summarized here. See the agenda for omitted items. We leave out titles that could identify residents.</p>{% endif %}
+{% if m.preview.participation | select | first is defined %}
+<script>{% include 'council/participation.js' %}</script>
+{% endif %}
 </section>
 {% if m.preview.terms %}
 <section>
