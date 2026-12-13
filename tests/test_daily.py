@@ -40,7 +40,9 @@ def world(tmp_path, monkeypatch):
         daily,
         "state_filings",
         lambda *_: {
-            ("Westerly", "westerly town council", "2026-12-14"): [("18:00", "https://state/?MeetingID=1097106")]
+            ("Westerly", "westerly town council", "2026-12-14"): [
+                ("18:00", "https://state/?MeetingID=1097106")
+            ]
         },
     )
     world["run"] = lambda now=NOW, settings=SETTINGS, offline=False: daily.run(
