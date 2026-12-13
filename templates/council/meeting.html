@@ -5,7 +5,7 @@
 <p class="kicker"><a href="{{ root }}{{ m.town_slug }}/index.html">{{ m.town }}</a></p>
 <div class="headline"><span class="tile" aria-hidden="true"><span>{{ m.month }}</span><b>{{ m.dom }}</b></span><h1>{{ m.body }}</h1></div>
 <p class="lede">{{ m.when }}</p>
-<p class="btns"><a class="btn main" href="{{ m.url }}">Read the agenda ↗</a>{% if m.state_url %}<a href="{{ m.state_url }}">State meeting notice ↗</a>{% endif %}</p>
+<p class="btns"><a class="btn main" href="{{ m.url }}">Read the agenda <span aria-hidden="true">↗</span></a>{% if m.state_url %}<a href="{{ m.state_url }}">State meeting notice <span aria-hidden="true">↗</span></a>{% endif %}</p>
 {% endblock %}
 {% block main %}
 <section>
@@ -23,7 +23,7 @@
 {% if m.preview %}
 <section>
 <h2>Item by item</h2>
-{% if m.summaries %}<ol class="items">{% for line in m.summaries %}<li><span>{{ line }}</span></li>{% endfor %}</ol>{% endif %}
+{% if m.summaries %}<ul class="items" role="list">{% for line in m.summaries %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
 {% if m.unsummarized %}<p class="note prose">{{ m.unsummarized }} other agenda item{{ ' is' if m.unsummarized == 1 else 's are' }} not summarized here. Some are procedural and others are left out on purpose. See the agenda.</p>{% endif %}
 </section>
 {% if m.preview.terms %}
