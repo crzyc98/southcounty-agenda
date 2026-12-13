@@ -24,16 +24,21 @@
       "method": "pdf_text",
       "status": "awaiting_manual_review",
       "reason": null,
-      "validated_at": "2026-12-12T21:19:08-05:00",
+      "validated_at": "2026-12-12T21:32:31-05:00",
       "rejected": [
         {
           "sha256": "e31dfec2efd43e2d2fc1076a16c4ebd0568167bb66d49233d9f3e86933251484",
           "draft": "14f236271bc252514fb653361674d2589d17684b340e38c98efd6c4c36f64986",
           "reason": "Review: rule 1: Tags includes 'hearing' with no substantive public hearing item at this December 14, 2026 meeting; items 18 and 19 only concern ordering or potentially ordering a public hearing advertised for a later meeting (January 11, 2027), misstating the meeting stage.",
           "at": "2026-12-12T19:31:11-05:00"
+        },
+        {
+          "sha256": "e31dfec2efd43e2d2fc1076a16c4ebd0568167bb66d49233d9f3e86933251484",
+          "draft": "7558e658156b279299e3ed6bd0089b74a98625060b9af50e7ba24badee26930e",
+          "reason": "Review: rule 1: Item 3 ('Councilors may present a certificate of honor and recognition to a town councilor, along with house and senate citations.') says councilors may present the House and Senate citations, which the agenda says are from a state representative and a state senator, and only lists discussion and potential action regarding them.; rule 1: Item 22 ('...addressing the loss of local control.') omits 'the concerns regarding' from the agenda's 'Address the Concerns Regarding the Loss of Local Control in State Law', turning attributed concerns into a statement of fact.",
+          "at": "2026-12-12T21:23:58-05:00"
         }
       ],
-      "draft": "7558e658156b279299e3ed6bd0089b74a98625060b9af50e7ba24badee26930e",
       "preview": {
         "overview": [
           "Proposed zoning changes for battery energy storage systems get a first reading, so no final decision on them is possible at this meeting.",
@@ -59,12 +64,12 @@
             "kind": "title_only"
           },
           {
-            "line": "Councilors may present a certificate of honor and recognition to a town councilor, along with house and senate citations.",
+            "line": "Councilors may act on a certificate of honor and recognition for a town councilor, along with citations from a state representative and a state senator.",
             "evidence": "Certificate of Honor and Recognition for Town Councilor",
             "kind": "summary"
           },
           {
-            "line": "A second town councilor may also receive a certificate of honor and recognition, with house and senate citations.",
+            "line": "Councilors may act on the same recognition for a second town councilor, with citations from a state representative and a state senator.",
             "evidence": "Certificate of Honor and Recognition for Town Councilor",
             "kind": "summary"
           },
@@ -154,7 +159,7 @@
             "kind": "summary"
           },
           {
-            "line": "Councilors may ask the Town Solicitor or Town Planner for written advice on possible state law changes addressing the loss of local control.",
+            "line": "Councilors may ask the Town Solicitor or Town Planner for written advice on possible state law changes that would address concerns about the loss of local control.",
             "evidence": "Request a Written Advisory from the Town Solicitor / Town Planner Regarding Potential Amendments to State Law",
             "kind": "summary"
           },
@@ -193,7 +198,8 @@
         "document": "https://charlestownri.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3605",
         "label": "AI-generated preview. May contain errors.",
         "prompt": "prompt-v3"
-      }
+      },
+      "draft": "280401327857fccb60ee9d935402b9f94973b10301f8079354701bf554b71fd6"
     },
     "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12142026-3006": {
       "town": "North Kingstown",
@@ -219,16 +225,21 @@
       "method": "pdf_text",
       "status": "awaiting_manual_review",
       "reason": null,
-      "validated_at": "2026-12-12T21:19:08-05:00",
+      "validated_at": "2026-12-12T21:32:31-05:00",
       "rejected": [
         {
           "sha256": "66e10345c7a7fb2bae6e54fd1cacd9487b5e369522d5dc7bb5dda1e6b77c5f70",
           "draft": "f7e0e0741f9b9d9377aa5a877643ce8e34d8572e706132cf68f41c059767d3cd",
           "reason": "Review: rule 1: Overview bullet 2 (\"The consent agenda includes first readings of a new municipal immigrant protection article and a $300,000 septic system loan note.\") omits that item 29 is an amendment to an uncodified ordinance authorizing a loan agreement and $300,000 note, misleadingly presenting it as a first reading of a standalone or new $300,000 loan note.; rule 1: Term definition for consent agenda (\"A group of routine items the council handles together in one motion unless a member or resident asks to take one up separately.\") states a fact about this town and its procedure (\"the council\" and the North Kingstown-specific rule from the agenda boilerplate that a resident may ask to take an item up separately) rather than a general definition.",
           "at": "2026-12-12T19:31:19-05:00"
+        },
+        {
+          "sha256": "66e10345c7a7fb2bae6e54fd1cacd9487b5e369522d5dc7bb5dda1e6b77c5f70",
+          "draft": "a973ea499a036420224cb3357d9f32e3a773ab08d47b3125b641f7cbab921c79",
+          "reason": "Review: rule 1: Item 31 ('Councilors take up a revised Coastal Resources Management Council application...') says the application itself is revised, whereas the agenda says 'Application Number 2026-07-017 (revised notice)', which indicates a revised notice rather than a revised application.; rule 1: Item 37 ('An at-large alternate seat on the information technology advisory committee is open, with a term to March 1, 2029.') states the seat is currently open and omits that it is a New Business appointment item; the agenda does not state whether the seat is vacant or up for reappointment.; rule 1: Item 40 ('The sewer appeals board needs two alternate members, with terms to Oct. 1, 2029.') states the board needs two alternate members and omits that it is a New Business appointment item; the agenda does not state whether the seats are vacant or up for reappointment.; rule 1: Item 43 ('An alternate seat for a business property owner on the Wickford village design guidelines committee is open, with a term to Dec. 31, 2027.') states the seat is currently open and omits that it is a New Business appointment item; the agenda does not state that the seat is vacant.",
+          "at": "2026-12-12T21:24:03-05:00"
         }
       ],
-      "draft": "a973ea499a036420224cb3357d9f32e3a773ab08d47b3125b641f7cbab921c79",
       "preview": {
         "overview": [
           "Proposed zoning changes for data centers get a public hearing, as do stop sign changes for Park Place, Esker Lane, Kettle Court and Pine Tree Circle.",
@@ -394,7 +405,7 @@
             "kind": "summary"
           },
           {
-            "line": "Councilors take up a revised Coastal Resources Management Council application for the Department of Environmental Management to replace and improve its timber pier on Fowler Street.",
+            "line": "Councilors take up a Coastal Resources Management Council application, listed with a revised notice, for the Department of Environmental Management to replace and improve its timber pier on Fowler Street.",
             "evidence": "replace and improve the existing timber pier",
             "kind": "summary"
           },
@@ -404,7 +415,7 @@
             "kind": "summary"
           },
           {
-            "line": "One seat on the assessment board of review is to be filled for a term to Dec. 1, 2029.",
+            "line": "Councilors may appoint one member to the assessment board of review for a term to Dec. 1, 2029.",
             "evidence": "Assessment Board of Review – one (1) member to December 1, 2029",
             "kind": "summary"
           },
@@ -414,7 +425,7 @@
             "kind": "summary"
           },
           {
-            "line": "The economic development advisory board has one seat to fill, with a term to Dec. 1, 2029.",
+            "line": "Councilors may appoint one member to the economic development advisory board for a term to Dec. 1, 2029.",
             "evidence": "Economic Development Advisory Board - one (1) member to December 1, 2029",
             "kind": "summary"
           },
@@ -424,7 +435,7 @@
             "kind": "summary"
           },
           {
-            "line": "An at-large alternate seat on the information technology advisory committee is open, with a term to March 1, 2029.",
+            "line": "Councilors may appoint one at-large alternate member to the information technology advisory committee for a term to March 1, 2029.",
             "evidence": "Information Technology Advisory Committee - one (1) Alternate At-Large Member to March 1, 2029",
             "kind": "summary"
           },
@@ -439,7 +450,7 @@
             "kind": "title_only"
           },
           {
-            "line": "The sewer appeals board needs two alternate members, with terms to Oct. 1, 2029.",
+            "line": "Councilors may appoint two alternate members to the sewer appeals board for terms to Oct. 1, 2029.",
             "evidence": "Sewer Appeals Board - two (2) Alternate Members to October 1, 2029",
             "kind": "summary"
           },
@@ -454,7 +465,7 @@
             "kind": "summary"
           },
           {
-            "line": "An alternate seat for a business property owner on the Wickford village design guidelines committee is open, with a term to Dec. 31, 2027.",
+            "line": "Councilors may appoint one alternate member who is a business property owner to the Wickford village design guidelines committee for a term to Dec. 31, 2027.",
             "evidence": "Wickford Village Design Guidelines Committee - one (1) Alternate Business Property Owner to December 31, 2027",
             "kind": "summary"
           },
@@ -488,7 +499,8 @@
         "document": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12142026-3006",
         "label": "AI-generated preview. May contain errors.",
         "prompt": "prompt-v3"
-      }
+      },
+      "draft": "f041bd8bb637d018485ede474a46680a4481828eb120d8313d7864e2cff27f1a"
     },
     "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk2.htm": {
       "town": "Westerly",
@@ -511,7 +523,7 @@
         "time": "17:30"
       },
       "method": "clerk_html",
-      "status": "awaiting_manual_review",
+      "status": "reviewed",
       "reason": null,
       "draft": "604dbf2eb58ab99ce55d3b04d977b1a9d26f346233f24d7bd0a0bc45f761cad6",
       "validated_at": "2026-12-12T21:19:08-05:00",
@@ -553,7 +565,8 @@
         "document": "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk2.htm",
         "label": "AI-generated preview. May contain errors.",
         "prompt": "prompt-v3"
-      }
+      },
+      "review": "reviewed"
     },
     "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm": {
       "town": "Westerly",
@@ -576,7 +589,7 @@
         "time": "18:00"
       },
       "method": "clerk_html",
-      "status": "awaiting_manual_review",
+      "status": "reviewed",
       "reason": null,
       "validated_at": "2026-12-12T21:19:08-05:00",
       "rejected": [
@@ -737,7 +750,8 @@
         "document": "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm",
         "label": "AI-generated preview. May contain errors.",
         "prompt": "prompt-v3"
-      }
+      },
+      "review": "reviewed"
     }
   },
   "towns": {
