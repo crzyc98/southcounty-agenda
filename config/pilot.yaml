@@ -2,6 +2,8 @@
 content:
   preview: true
   recap: false
+  digest: false
+  news_links: false
 # Topic tags a preview may carry. Anything else is rejected.
 tags:
   - appointments
