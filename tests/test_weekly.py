@@ -69,3 +69,28 @@ def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
         assert (public / "council/index.html").exists() == passed
         assert ("council/index.html" in (public / "index.html").read_text()) == passed
     assert "../index.html" in (public / "council/index.html").read_text()
+
+
+def test_refresh_updates_the_current_week_only(tmp_path, monkeypatch):
+    monkeypatch.setenv("SITE_URL", "https://example.org/")
+    monkeypatch.setenv("PUBLISH_DIR", str(tmp_path / "public"))
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "report"))
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "outputs"))
+    monkeypatch.setenv("MODE", "refresh")
+    calls = []
+    monkeypatch.setattr(weekly, "refresh", lambda folder, _, now: calls.append(now))
+
+    class Clock(weekly.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromisoformat(moment).replace(tzinfo=tz)
+
+    monkeypatch.setattr(weekly, "datetime", Clock)
+    moment = "2026-12-16T06:41"
+    weekly.main()
+    assert calls == ["2026-12-16T06:41"]
+    # Pending previews are expected mid-week and raise no alert.
+    assert "warnings=0" in (tmp_path / "outputs").read_text()
+    moment = "2026-12-21T06:41"  # the saved week is over
+    weekly.main()
+    assert len(calls) == 1

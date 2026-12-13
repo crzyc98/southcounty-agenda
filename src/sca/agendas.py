@@ -45,7 +45,9 @@ def resolve(meeting, config, get):
     return None, None, None, errors
 
 
-def enrich(folder, client):
+def enrich(folder, client, kept=None):
+    """Read each agenda. `kept` maps a source to its saved report, to leave as is."""
+    kept = kept or {}
     towns = yaml.safe_load(Path("config/towns.yaml").read_text())
     path = folder / "meetings.json"
     rows = json.loads(path.read_text())
@@ -55,7 +57,18 @@ def enrich(folder, client):
     report = []
     seen = {}
     for meeting in rows:
-        text, platform, url, errors = resolve(meeting, towns[meeting["town"]], get)
+        if meeting["source"] in kept:
+            report.append(kept[meeting["source"]])
+            if meeting["agenda_text"] and "duplicate_of" not in report[-1]:
+                seen[
+                    tuple(meeting[k] for k in ("town", "body", "date", "time"))
+                    + (meeting["agenda_text"],)
+                ] = meeting["source"]
+            continue
+        if meeting.get("cancelled"):
+            text, platform, url, errors = None, None, None, []
+        else:
+            text, platform, url, errors = resolve(meeting, towns[meeting["town"]], get)
         meeting["agenda_text"] = text
         result = {
             key: meeting[key] for key in ("town", "body", "date", "time", "source")

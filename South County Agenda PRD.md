@@ -133,7 +133,7 @@ The site is a static site rebuilt by a scheduled pipeline. There is no server an
 | Component | Choice | Reason |
 | --- | --- | --- |
 | Language | Python | Scraping and PDF tooling. |
-| Scheduler | GitHub Actions for collection (morning and midday) and the Saturday weekly build. Scheduled agents on the owner's Mac for drafting and review. | Free within the private-repo minutes quota at this volume. No paid model key. |
+| Scheduler | GitHub Actions for collection (morning and midday), the Saturday weekly build and a morning refresh of the current week from Sunday to Friday. Scheduled agents on the owner's Mac for drafting and review. | Free within the private-repo minutes quota at this volume. No paid model key. |
 | State | JSON files and document hashes in the repo | No database to run; full history in git. |
 | Summaries | Subscription models, structured JSON output, reviewed by a different model | Prompts versioned in the repo. |
 | Event classification | Small, cheap model | High volume, low stakes. |

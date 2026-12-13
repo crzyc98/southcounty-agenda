@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -52,14 +53,24 @@ def warnings(folder):
     return problems
 
 
-def refresh(folder, client):
+def refresh(folder, client, now=None):
+    """Collect a week. With `now`, update a saved week that is under way."""
     monday = date.fromisoformat(folder.name)
-    count, _ = collect(monday, folder, client)
+    kept = {}
+    if now:
+        # Fetch everything again, but leave meetings that have started alone.
+        shutil.rmtree(folder / "raw", ignore_errors=True)
+        kept = {
+            entry["source"]: entry
+            for entry in read(folder, "agendas.json")
+            if f"{entry['date']}T{entry['time']}" < now
+        }
+    count, _ = collect(monday, folder, client, now)
     if not count:
         raise RuntimeError(
             "No meetings collected. Check the state portal before publishing."
         )
-    enrich(folder, client)
+    enrich(folder, client, kept)
     build(folder)
     return warnings(folder)
 
@@ -72,8 +83,13 @@ def main():
         folder = data / monday.isoformat()
         with httpx.Client(follow_redirects=True, timeout=25) as client:
             problems = refresh(folder, client)
-    elif mode in {"test", "publish_saved"}:
+    elif mode in {"test", "publish_saved", "refresh"}:
         folder = max(data.glob("????-??-??/summaries.json")).parent
+        now = datetime.now(ZoneInfo("America/New_York"))
+        last = date.fromisoformat(folder.name) + timedelta(days=6)
+        if mode == "refresh" and now.date() <= last:
+            with httpx.Client(follow_redirects=True, timeout=25) as client:
+                refresh(folder, client, now.strftime("%Y-%m-%dT%H:%M"))
         problems = warnings(folder)
     else:
         raise ValueError("Unknown workflow mode")
@@ -93,7 +109,9 @@ def main():
         summary.write(report)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
         print(f"week={folder.name}", file=output)
-        print(f"warnings={len(problems)}", file=output)
+        # A mid-week refresh has no drafter, so pending previews are expected.
+        count = 0 if mode == "refresh" else len(problems)
+        print(f"warnings={count}", file=output)
 
 
 if __name__ == "__main__":

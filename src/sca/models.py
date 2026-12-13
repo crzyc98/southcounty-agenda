@@ -12,3 +12,4 @@ class Meeting:
     agenda_text: str | None
     source: str  # State dashboard URL, including the meeting ID
     fetched_at: str
+    cancelled: bool = False  # Only from the state's own cancellation flag

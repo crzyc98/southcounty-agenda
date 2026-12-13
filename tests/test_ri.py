@@ -73,3 +73,40 @@ def test_partial_week_retries_and_cache(tmp_path, monkeypatch):
     assert "Ashaway" in rows[1]["location"]
     assert rows[2]["agenda_url"] is None
     assert len(json.loads((tmp_path / "failures.json").read_text())) == 5
+
+
+def test_refresh_keeps_started_meetings_and_marks_cancellations(tmp_path, monkeypatch):
+    monkeypatch.setattr("sca.download.time.sleep", lambda _: None)
+    cancel = b'<input id="HdnCancelMeetingFlag" value="1">'
+
+    def respond(request):
+        mid = request.url.params.get("MeetingID")
+        file = FIXTURES / (f"detail-{mid}.html" if mid else "upcoming.html")
+        if not file.exists():
+            return httpx.Response(404)
+        extra = cancel if mid == "1096441" and cancelled else b""
+        return httpx.Response(200, content=file.read_bytes() + extra)
+
+    path = tmp_path / "meetings.json"
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        cancelled = False
+        collect(MONDAY, tmp_path, client)
+        saved = json.loads(path.read_text())
+        assert not any(row["cancelled"] for row in saved)
+        saved[0]["agenda_text"] = "read on Saturday"
+        gone = {**saved[1], "source": saved[1]["source"] + "9", "date": "2026-12-18"}
+        path.write_text(json.dumps([*saved, gone]))
+        for file in (tmp_path / "raw").iterdir():
+            file.unlink()  # a refresh starts from an empty cache
+        cancelled = True
+        # Monday at noon: the 10:00 meeting has started, the rest have not.
+        collect(MONDAY, tmp_path, client, "2026-12-14T12:00")
+    rows = json.loads(path.read_text())
+    assert len(rows) == 7
+    assert rows[0] == saved[0]
+    (off,) = [row for row in rows if row["cancelled"]]
+    assert "MeetingID=1096441" in off["source"]
+    errors = json.loads((tmp_path / "failures.json").read_text())
+    assert [e["source"] for e in errors if "No longer listed" in e["error"]] == [
+        gone["source"]
+    ]
