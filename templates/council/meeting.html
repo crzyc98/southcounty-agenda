@@ -13,7 +13,7 @@
 {% if m.revised %}<p class="note">The town has changed this agenda since it was first posted.{% if m.preview %} This preview was written from the current version.{% endif %}</p>{% endif %}
 {% if m.preview %}
 <div class="ai">
-<p class="label">{{ m.label }}</p>
+<p class="label">{{ m.preview.label }}</p>
 <ul>{% for line in m.preview.overview %}<li>{{ line }}</li>{% endfor %}</ul>
 </div>
 {% else %}
@@ -23,8 +23,8 @@
 {% if m.preview %}
 <section>
 <h2>Item by item</h2>
-{% if m.summaries %}<ul class="items" role="list">{% for line in m.summaries %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
-{% if m.unsummarized %}<p class="note prose">{{ m.unsummarized }} other agenda item{{ ' is' if m.unsummarized == 1 else 's are' }} not summarized here. Some are procedural and others are left out on purpose. See the agenda.</p>{% endif %}
+{% if m.preview.summaries %}<ul class="items" role="list">{% for line in m.preview.summaries %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+{% if m.preview.unsummarized %}<p class="note prose">{{ m.preview.unsummarized }} other agenda item{{ ' is' if m.preview.unsummarized == 1 else 's are' }} not summarized here. See the agenda for omitted items. We leave out titles that could identify residents.</p>{% endif %}
 </section>
 {% if m.preview.terms %}
 <section>

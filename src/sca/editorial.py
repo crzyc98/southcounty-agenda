@@ -19,8 +19,14 @@ OUTCOME = re.compile(
     re.IGNORECASE,
 )
 SENSITIVE = re.compile(
-    r"\b(personnel(?!\s+administration\b)|litigation|lawsuits?|executive session|closed session|minors?"
-    r"|juveniles?|disciplin\w+|job performance|candidates?|campaigns?)\b",
+    r"\b(personnel(?!\s+administration\b)|litigation|lawsuits?"
+    r"|(?:executive|closed)[\s‑–-]+sessions?|closed[\s‑–-]+meetings?"
+    r"|minors|minor(?!\s+(?:subdivisions?|amendments?|modifications?|repairs?)\b)"
+    r"|juveniles?|under[\s‑–-]+18|(?:child|student|pupil)(?:[’']s)? "
+    r"(?:appeal|hearing|record|expulsion|suspension)s?"
+    r"|disciplin\w+|(?:job|employee) performance"
+    r"|(?:employee|staff) (?:suspension|dismissal|termination|evaluation)s?"
+    r"|candidates?|campaigns?)\b",
     re.IGNORECASE,
 )
 TONE = re.compile(
@@ -163,7 +169,7 @@ def _excerpt(quote, scope):
 
 
 def validate_preview(draft, record, settings):
-    """Return a sanitized preview for manual review, or raise ValueError."""
+    """Return a sanitized preview for independent review, or raise ValueError."""
     town = settings.get("towns", {}).get(record["town"])
     if not settings.get("content", {}).get("preview") or not (town or {}).get(
         "enabled"
