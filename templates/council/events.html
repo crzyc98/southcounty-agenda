@@ -1,0 +1,79 @@
+{% extends 'council/base.html' %}
+{% block title %}Community events{% endblock %}
+{% block description %}Upcoming library, recreation and land trust events across South County, Rhode Island, linked directly to organizers.{% endblock %}
+{% block header %}
+<p class="kicker">Community events</p>
+<h1>Upcoming events</h1>
+<p class="lede">Verified library, recreation and land trust listings across South County, linked directly to each organizer. Canceled, expired and stale listings are removed automatically.</p>
+{% endblock %}
+{% block main %}
+<section class="plain">
+<form id="event-filters" class="event-filters" aria-label="Filter community events">
+<label>Town
+<select id="filter-town">
+<option value="">All towns</option>
+{% for town in event_towns %}<option value="{{ town }}">{{ town }}</option>{% endfor %}
+</select>
+</label>
+<label>Category
+<select id="filter-category">
+<option value="">All categories</option>
+{% for key, label in event_categories %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+</select>
+</label>
+<label>Date
+<input id="filter-date" type="date">
+</label>
+</form>
+<p id="event-status" role="status" class="note">{% if events %}{{ events|length }} upcoming {{ 'event' if events|length == 1 else 'events' }}.{% else %}No upcoming events from active feeds right now. Check the organizer links below.{% endif %}</p>
+{% if events %}
+<ul id="event-list" class="event-list" role="list">
+{% for item in events %}
+<li class="event-card" data-town="{{ item.town }}" data-category="{{ item.category }}" data-date="{{ item.date }}" data-expires="{{ item.expires }}">
+<div class="meta">{{ item.when }} · {{ item.town }} · <span class="tag">{{ item.category_label }}</span></div>
+<h3><a href="{{ item.url }}">{{ item.title }} <span aria-hidden="true">↗</span></a></h3>
+<p class="note">{{ item.organizer }}{% if item.location %} · {{ item.location }}{% endif %}</p>
+</li>
+{% endfor %}
+</ul>
+<script>
+(() => {
+  const town = document.getElementById("filter-town");
+  const category = document.getElementById("filter-category");
+  const day = document.getElementById("filter-date");
+  const status = document.getElementById("event-status");
+  const cards = [...document.querySelectorAll("#event-list .event-card")];
+  const apply = () => {
+    const now = Date.now();
+    let shown = 0;
+    for (const card of cards) {
+      const expires = Date.parse(card.dataset.expires || "");
+      const expired = !Number.isFinite(expires) || expires <= now;
+      const ok = !expired
+        && (!town.value || card.dataset.town === town.value)
+        && (!category.value || card.dataset.category === category.value)
+        && (!day.value || card.dataset.date === day.value);
+      card.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    status.textContent = shown
+      ? `${shown} upcoming ${shown === 1 ? "event" : "events"}.`
+      : "No matching events.";
+  };
+  for (const el of [town, category, day]) el.addEventListener("change", apply);
+  apply();
+})();
+</script>
+{% endif %}
+</section>
+{% if event_sources %}
+<section>
+<h2>Organizer feeds</h2>
+<ul class="archive" role="list">
+{% for src in event_sources %}
+<li><a href="{{ src.url }}">{{ src.organizer }} <span aria-hidden="true">↗</span></a> · {{ src.town }} · {{ src.category_label }}{% if src.checked %} · Last checked {{ src.checked }}{% endif %}{% if src.failed %} · Feed unavailable or stale{% endif %}</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% endblock %}

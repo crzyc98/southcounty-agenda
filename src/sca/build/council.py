@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca import notices, recaps
+from sca import events, notices, recaps
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
@@ -203,6 +203,14 @@ def build(
     path = root / "recap-gate.json"
     gate_state = json.loads(path.read_text()) if recap_enabled and path.exists() else {}
     docs_by_url = {web_url(doc["url"]): doc for doc in documents.values()}
+    events_enabled = bool(previews and settings.get("content", {}).get("events"))
+    path = root / "events.json"
+    event_state = (
+        json.loads(path.read_text()) if events_enabled and path.exists() else {}
+    )
+    event_items, event_sources = (
+        events.active_events(event_state, now) if events_enabled else ([], [])
+    )
     meetings = sorted(
         (
             meeting(
@@ -264,6 +272,7 @@ def build(
         town_links=[(town, slug(town)) for town in settings["towns"]],
         digest=digest,  # link back to the weekly digest when published beside it
         expanded=any(t.get("coverage") for t in settings["towns"].values()),
+        events_enabled=events_enabled,
     )
 
     def write(target, template, root_path, **context):
@@ -281,6 +290,19 @@ def build(
 
     write("", "home", "", **split(meetings))
     write("about", "about", "../")
+    if events_enabled:
+        write(
+            "events",
+            "events",
+            "../",
+            events=event_items,
+            event_sources=event_sources,
+            event_towns=sorted({e["town"] for e in event_items}),
+            event_categories=[
+                (slug_name, events.CATEGORY_LABELS[slug_name])
+                for slug_name in events.CATEGORIES
+            ],
+        )
     for town in settings["towns"]:
         local = [m for m in meetings if m["town"] == town]
         boards = settings["towns"][town].get("coverage", [])
