@@ -1,8 +1,8 @@
 {% extends 'council/base.html' %}
-{% block title %}Upcoming town council meetings{% endblock %}
+{% block title %}Upcoming council and board meetings{% endblock %}
 {% block header %}
-<p class="kicker">Town councils</p>
-<h1>What your town council takes up next</h1>
+<p class="kicker">Councils and boards</p>
+<h1>Upcoming council and board meetings</h1>
 <p class="lede">Council{% if expanded %} and board{% endif %} agendas for {{ town_links|map('first')|list|listing }}, item by item in plain English.</p>
 {% endblock %}
 {% block main %}
@@ -10,7 +10,7 @@
 <h2>Upcoming meetings</h2>
 {% if meetings %}
 {% include 'council/list.html' %}
-{% else %}<p class="note">No council agendas are posted yet.</p>{% endif %}
+{% else %}<p class="note">No agendas are posted yet.</p>{% endif %}
 </section>
 {% if past %}
 <section>

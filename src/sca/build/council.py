@@ -17,7 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
-from sca.editorial import SENSITIVE
+from sca.editorial import BOARD_IDENTIFIER, sensitive_item
 
 
 def slug(text):
@@ -65,13 +65,19 @@ def public_preview(doc, root):
     if len(evidence) != len(preview["overview"]):
         return None
     for title in titles:
-        if SENSITIVE.search(title) and any(
+        if sensitive_item(doc["body"], title) and any(
             quote in title or title in quote for quote in evidence
         ):
             return None
+
+    def unsafe(line):
+        return sensitive_item(doc["body"], line) or (
+            not doc["body"].endswith(" Town Council") and BOARD_IDENTIFIER.search(line)
+        )
+
     terms = preview.get("terms", {})
     if any(
-        SENSITIVE.search(line)
+        unsafe(line)
         for line in [
             *preview["overview"],
             *evidence,
@@ -85,9 +91,9 @@ def public_preview(doc, root):
     for title, item in zip(titles, items, strict=True):
         if (
             item.get("kind") == "summary"
-            and not SENSITIVE.search(title)
+            and not sensitive_item(doc["body"], title)
             and item.get("line")
-            and not SENSITIVE.search(item["line"])
+            and not unsafe(item["line"])
             and item["line"] != title
         ):
             summaries.append(item["line"])

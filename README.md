@@ -159,7 +159,7 @@ Only clean first reviews of live filings with distinct recorded drafting
 and reviewing model IDs earn credit. These IDs are supplied by the agents.
 A repeated state meeting ID, source URL or document hash earns no credit,
 even after a reset. Historical reviews lacking provenance and first-run
-backfills earn no credit. All recorded violations reset the streak.
+backfills earn no credit. Council violations reset the streak. Other boards require independent review and do not affect the council streak.
 
 
 The public weekly build and its schedule continue separately. The council
@@ -173,6 +173,10 @@ requires exactly one matching state filing. A new hash is extracted once to
 `pilot/text/<sha256>.json`, with OCR for scans, and split into agenda items.
 An unchanged hash is skipped. A changed hash marks the document revised and
 drops its preview.
+
+School, planning and zoning previews in North Kingstown, Narragansett
+and South Kingstown use the same pipeline. See [board sources](docs/sources.md)
+and the per-town `coverage` switches in `config/pilot.yaml`.
 
 Drafts are never written by a paid API. Documents that need one are listed
 in `pilot/queue.json`. A scheduled agent on an existing subscription follows
