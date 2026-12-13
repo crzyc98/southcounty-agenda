@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
-const script = readFileSync(new URL("../templates/council/participation.js", import.meta.url), "utf8");
+const script = readFileSync(new URL("../templates/council/expiry.js", import.meta.url), "utf8");
 const start = Date.parse("2026-12-14T12:00:00Z");
 
 function load(...deadlines) {
@@ -15,7 +15,7 @@ function load(...deadlines) {
     document: {
       addEventListener,
       querySelectorAll(selector) {
-        assert.equal(selector, ".participation[data-expires]");
+        assert.equal(selector, "[data-expires]");
         return items;
       },
     },
@@ -57,4 +57,13 @@ test("restoring a suspended page rechecks deadlines even if its timer never fire
     assert.equal(page.items[0].hidden, true);
     assert.equal(page.timer, undefined);
   }
+});
+
+test("a cached town page skips an expired notice and expires the others together", () => {
+  const page = load("2026-12-13T12:00:00-05:00", "2026-12-18T15:00:00-05:00", "2026-12-18T15:00:00-05:00");
+  assert.deepEqual(page.items.map(item => item.hidden), [true, false, false]);
+  page.now = Date.parse("2026-12-18T20:00:00Z");
+  page.timer.fn();
+  assert.ok(page.items.every(item => item.hidden));
+  assert.equal(page.timer, undefined);
 });

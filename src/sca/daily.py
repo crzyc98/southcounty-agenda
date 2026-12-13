@@ -20,6 +20,7 @@ import httpx
 import yaml
 from bs4 import BeautifulSoup
 
+from sca import notices
 from sca.discovery import BOARD, discover
 from sca.editorial import validate_preview
 from sca.extraction import extract
@@ -602,6 +603,14 @@ def main():
         with httpx.Client(timeout=25, headers={"User-Agent": AGENT}) as client:
             get = Fetcher(client, ROOT / "raw", ttl=3 * 3600)
             status = run(settings, towns, get, now)
+            path = ROOT / "notices.json"
+            # Revalidate even when a run is retried inside the agenda cache TTL.
+            get.ttl = 0
+            checks = notices.refresh(settings["towns"], load(path, {}), get)
+            save(path, checks)
+            for url, check in checks.items():
+                if check["failed"]:
+                    status["warnings"].append(f"Notice check failed for {url}")
     alerts = status.get("alerts", [])
     report = [f"Council pipeline {status.get('run_at', now.isoformat())}"]
     report += [f"  {name}: {count}" for name, count in status["counts"].items()]
