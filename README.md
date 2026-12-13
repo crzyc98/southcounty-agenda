@@ -132,6 +132,8 @@ From Actions → Weekly digest → Run workflow on main, choose one mode.
   saved summaries. New meetings appear with agenda links pending editorial
   review. The workflow commits only four weekly JSON files and publishes a
   fresh site from the runner's temporary directory.
+- `refresh` runs Sunday through Friday at 6:41 a.m. Eastern. It queues
+  [midweek previews](docs/midweek.md) for new and revised upcoming filings.
 - `publish_saved` rebuilds the latest saved issue and archives without
   fetching or committing data. Use this after pushing reviewed edits.
 

@@ -142,7 +142,7 @@ def summarize(meeting, previous, generate):
     }
 
 
-def build(folder, generate=None):
+def build(folder, generate=None, *, now=None, versions=None, drafts=None):
     path = folder / "summaries.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     saved = old.get("meetings", {})
@@ -150,6 +150,7 @@ def build(folder, generate=None):
     towns = yaml.safe_load(Path("config/towns.yaml").read_text())
     entries = {}
     seen = {}
+    queue = {}
     for row in rows:
         key = meeting_id(row["source"])
         if key in entries:
@@ -158,7 +159,23 @@ def build(folder, generate=None):
         if row["agenda_text"] and digest in seen:
             result = {"status": "duplicate", "duplicate_of": seen[digest]}
         else:
-            result = summarize(row, saved.get(key), generate)
+            previous = saved.get(key)
+            pending = old.get("midweek", {}).get(key) == digest
+            changed = versions is not None and versions.get(key) != digest
+            upcoming = now and f"{row['date']}T{row['time']}" > now
+            eligible = upcoming and row["agenda_text"] and not row.get("cancelled")
+            if eligible and (changed or pending):
+                # Never reuse old evidence, even if it still appears in the revision.
+                draft = (drafts or {}).get(key)
+                if isinstance(draft, dict) and draft.get("fingerprint") == digest:
+                    result = summarize(row, None, lambda _, value=draft: value)
+                else:
+                    result = summarize(row, None, None)
+                    queue[key] = digest
+            else:
+                result = summarize(row, previous, generate)
+                if now is None and pending and result["status"] == "review":
+                    queue[key] = digest
             seen[digest] = key
         entries[key] = {
             **result,
@@ -210,6 +227,7 @@ def build(folder, generate=None):
         watch = previous_watch
     data = {
         "week": folder.name,
+        **({"midweek": queue} if queue else {}),
         "towns": intros,
         "worth_watching": watch,
         "meetings": entries,

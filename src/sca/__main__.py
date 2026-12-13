@@ -79,7 +79,7 @@ def collect(monday, folder, client, now=None):
             if now:
                 # Meetings that have started are history. Keep them as saved.
                 started = [
-                    row for row in previous if f"{row['date']}T{row['time']}" < now
+                    row for row in previous if f"{row['date']}T{row['time']}" <= now
                 ]
                 done = {row["source"] for row in started}
                 listed = {row["source"] for row in meetings}
