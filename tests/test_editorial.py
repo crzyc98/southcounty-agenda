@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from sca.editorial import WITHHELD, validate_preview
+from sca.editorial import SENSITIVE, WITHHELD, validate_preview
 
 SETTINGS = yaml.safe_load(Path("config/pilot.yaml").read_text())
 ROWS = json.loads(Path("data/2026-12-14/meetings.json").read_text())
@@ -132,6 +132,14 @@ def test_sensitive_title_with_a_name_must_be_withheld():
     with pytest.raises(ValueError, match="Withhold"):
         validate_preview(item(2, title, "Litigation"), record, SETTINGS)
     validate_preview(item(2, WITHHELD, ""), record, SETTINGS)
+
+
+def test_personnel_administration_is_a_department_not_a_personnel_matter():
+    assert not SENSITIVE.search(
+        "funding through the Personnel\nAdministration's account"
+    )
+    assert SENSITIVE.search("Personnel matter")
+    assert SENSITIVE.search("Personnel: administration of discipline")
 
 
 def test_kill_switches():
