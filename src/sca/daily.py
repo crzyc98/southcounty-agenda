@@ -196,12 +196,12 @@ def metrics(documents, reviews):
 
 def review_sheet(documents):
     lines = [
-        "# Council previews awaiting manual review",
+        "# Council previews awaiting independent review",
         "",
         (
-            "Check each preview against the linked town document and the twelve content"
-            " rules in the PRD. Record the result with the command under each one."
-            " A violation resets the 20-agenda streak."
+            "An automated reviewer that did not write the draft checks each preview against"
+            " the town document, following docs/reviewing.md. A violation resets the"
+            " 20-agenda streak and sends the preview back for a redraft."
         ),
     ]
     pending = [d for d in documents.values() if d["status"] == "awaiting_manual_review"]
@@ -234,10 +234,7 @@ def review_sheet(documents):
             "",
             f"Tags: {', '.join(preview['tags']) or 'none'}",
             "",
-            "```",
-            f"uv run python -m sca.daily review {short} --minutes 5",
-            f'uv run python -m sca.daily review {short} --minutes 5 --violation "rule 2: ..."',
-            "```",
+            f"Text and items: `pilot/text/{doc['sha256']}.json`",
         ]
     if not pending:
         lines += ["", "Nothing is waiting."]
@@ -359,8 +356,8 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
     return status
 
 
-def review(root, prefix, minutes, violations, now):
-    """Record one manual review. Evidence is kept for passes and failures alike."""
+def review(root, prefix, minutes, violations, now, reviewer="owner"):
+    """Record one review. Evidence is kept for passes and failures alike."""
     state = load(root / "state.json", {"documents": {}})
     matches = [
         d
@@ -378,6 +375,7 @@ def review(root, prefix, minutes, violations, now):
             "prompt": PROMPT,
             "preview": doc["preview"],
             "reviewed_at": now.isoformat(),
+            "reviewer": reviewer,
             "minutes": minutes,
             "violations": violations,
         }
@@ -388,12 +386,12 @@ def review(root, prefix, minutes, violations, now):
             {
                 "sha256": doc["sha256"],
                 "draft": doc.pop("draft"),
-                "reason": "Manual review: " + "; ".join(violations),
+                "reason": "Review: " + "; ".join(violations),
                 "at": now.isoformat(),
             }
         )
         del doc["preview"]
-        doc.update(status="awaiting_draft", reason="Failed manual review")
+        doc.update(status="awaiting_draft", reason="Failed review")
     else:
         doc.update(status="reviewed", review="reviewed")
     save(root / "reviews.json", reviews)
@@ -406,9 +404,10 @@ def main():
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("run", help="Discover, extract and screen (default)")
     commands.add_parser("screen", help="Screen saved drafts without any requests")
-    recorder = commands.add_parser("review", help="Record a manual review")
+    recorder = commands.add_parser("review", help="Record an independent review")
     recorder.add_argument("version", help="Start of the document sha256")
-    recorder.add_argument("--minutes", type=float, required=True)
+    recorder.add_argument("--minutes", type=float)
+    recorder.add_argument("--reviewer", default="owner")
     recorder.add_argument("--violation", action="append", default=[])
     check = commands.add_parser("check", help="Dry-run one draft. Records nothing")
     check.add_argument("version", help="Start of the document sha256")
@@ -427,7 +426,9 @@ def main():
         print("Passes screening")
         return
     if args.command == "review":
-        result = review(ROOT, args.version, args.minutes, args.violation, now)
+        result = review(
+            ROOT, args.version, args.minutes, args.violation, now, args.reviewer
+        )
         run(settings, towns, None, now, offline=True)
         print(f"Recorded. Gate streak {result['streak']} of {result['needed']}.")
         return

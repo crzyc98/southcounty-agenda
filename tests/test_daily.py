@@ -171,6 +171,6 @@ def test_failed_review_withholds_the_preview_and_requeues(world):
     doc = world["doc"]()
     assert "preview" not in doc and doc["status"] == "awaiting_draft"
     (entry,) = json.loads((world["root"] / "queue.json").read_text())
-    assert entry["rejections"] == ["Manual review: rule 5: names a resident"]
+    assert entry["rejections"] == ["Review: rule 5: names a resident"]
     saved = json.loads((world["root"] / "reviews.json").read_text())[0]
     assert saved["preview"]["source_version"] == version  # evidence is kept

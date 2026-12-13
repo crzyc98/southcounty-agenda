@@ -1,6 +1,6 @@
-# Council previews awaiting manual review
+# Council previews awaiting independent review
 
-Check each preview against the linked town document and the twelve content rules in the PRD. Record the result with the command under each one. A violation resets the 20-agenda streak.
+An automated reviewer that did not write the draft checks each preview against the town document, following docs/reviewing.md. A violation resets the 20-agenda streak and sends the preview back for a redraft.
 
 ## Charlestown Town Council · 2026-12-14 19:00
 
@@ -74,10 +74,7 @@ Check each preview against the linked town document and the twelve content rules
 
 Tags: zoning, hearing, licenses, appointments, taxes
 
-```
-uv run python -m sca.daily review e31dfec2efd4 --minutes 5
-uv run python -m sca.daily review e31dfec2efd4 --minutes 5 --violation "rule 2: ..."
-```
+Text and items: `pilot/text/e31dfec2efd43e2d2fc1076a16c4ebd0568167bb66d49233d9f3e86933251484.json`
 
 ## North Kingstown Town Council · 2026-12-14 18:00
 
@@ -185,10 +182,7 @@ uv run python -m sca.daily review e31dfec2efd4 --minutes 5 --violation "rule 2: 
 
 Tags: zoning, hearing, licenses, public-safety, budget
 
-```
-uv run python -m sca.daily review 66e10345c7a7 --minutes 5
-uv run python -m sca.daily review 66e10345c7a7 --minutes 5 --violation "rule 2: ..."
-```
+Text and items: `pilot/text/66e10345c7a7fb2bae6e54fd1cacd9487b5e369522d5dc7bb5dda1e6b77c5f70.json`
 
 ## Westerly Town Council · 2026-12-14 18:00
 
@@ -247,7 +241,4 @@ uv run python -m sca.daily review 66e10345c7a7 --minutes 5 --violation "rule 2: 
 
 Tags: taxes, hearing, appointments
 
-```
-uv run python -m sca.daily review 1a27ddec93a7 --minutes 5
-uv run python -m sca.daily review 1a27ddec93a7 --minutes 5 --violation "rule 2: ..."
-```
+Text and items: `pilot/text/1a27ddec93a7924b4302d6dc43eb53df5c48e9eca6ec915bcaa717920676a16b.json`
