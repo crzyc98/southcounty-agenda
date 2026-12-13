@@ -11,7 +11,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from sca.summaries import fingerprint, meeting_id
 
-DEFAULT_BASE = "https://southcounty-agenda.pages.dev/"
+DEFAULT_BASE = "https://southcountyagenda.org/"
 LATER = re.compile(r"schedul|advertis|later hearing", re.IGNORECASE)
 EASTERN = ZoneInfo("America/New_York")
 PORTAL = "https://opengov.sos.ri.gov/openmeetings"

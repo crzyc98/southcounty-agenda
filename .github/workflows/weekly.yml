@@ -32,7 +32,7 @@ jobs:
     env:
       MODE: ${{ inputs.mode || (github.event_name == 'push' && 'publish_saved') || (github.event.schedule == '17 8 * * 6' && 'weekly' || 'refresh') }}
       PROJECT: ${{ vars.CLOUDFLARE_PROJECT || 'southcounty-agenda' }}
-      SITE_URL: ${{ vars.SITE_URL || 'https://southcounty-agenda.pages.dev/' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://southcountyagenda.org/' }}
     outputs:
       warnings: ${{ steps.build.outputs.warnings }}
     steps:

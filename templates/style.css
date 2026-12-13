@@ -28,7 +28,8 @@ p{margin:0 0 12px}
 .brand{font:700 clamp(24px,4vw,34px)/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .bar nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
 .bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline}
-.masthead{font-size:13.5px;line-height:1.4;color:var(--soft);margin:4px 0 12px;max-width:74ch}
+.tagline{font-size:14.5px;font-weight:600;line-height:1.35;color:var(--ink);margin:4px 0 2px}
+.masthead{font-size:13.5px;line-height:1.4;color:var(--soft);margin:0 0 12px;max-width:74ch}
 .hero{padding:26px 0 4px}
 .kicker{font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
 .lede{font-size:19px;color:var(--soft);max-width:60ch;margin:10px 0 0}

@@ -47,8 +47,8 @@ notice or unpermitted work at a home, including an appeal of one, leave out the
 street too.
 
 Explain meeting terms in a few words the first time they appear, such as a first
-reading (an early step in passing an ordinance) or a consent agenda (items usually voted
-on together). Never call an item routine or important in your own voice. When a meeting includes a public hearing, give the
+reading (an early step in passing an ordinance) or a consent agenda (items handled
+in one motion unless an item is pulled). Never call an item routine or important in your own voice. When a meeting includes a public hearing, give the
 hearing its own bullet and say what it is about.
 
 Never spend a bullet on livestream or video details, comment rules, procedure, or

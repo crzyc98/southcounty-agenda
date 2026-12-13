@@ -2,10 +2,11 @@
 {% import 'rows.html' as rows %}
 {% set hearings = meetings|selectattr('hearing')|list|length %}
 {% set active = town_names|length - quiet|length %}
-{% block title %}South County Agenda · {{ label }}{% endblock %}
+{% block title %}South County Agenda · Rhode Island · {{ label }}{% endblock %}
 {% block description %}Public meetings in nine South County, Rhode Island towns for {{ label }}. Find meeting times, plain-English previews and links to the agendas.{% endblock %}
 {% block head %}
-<meta property="og:title" content="South County Agenda · {{ label }}">
+<meta property="og:title" content="South County Agenda · Rhode Island · {{ label }}">
+<meta property="og:description" content="Public meetings in nine South County, Rhode Island towns for {{ label }}. Find meeting times, plain-English previews and links to the agendas.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="{{ base }}archive/{{ week }}/">
 {% endblock %}
@@ -14,6 +15,7 @@
 <p class="kicker">{{ 'Archive' if archive else 'This week' }} · South County town meetings{% if archive %} · <a href="{{ root }}index.html">Latest week</a>{% endif %}</p>
 <h1>{{ label }}</h1>
 <p class="stats"><span id="stats" role="status">{% if meetings %}{{ rows.count(meetings|length, 'meeting') }} in {{ rows.count(active, 'town') }}{% if hearings %} · {{ hearings }} with a public hearing{% endif %}{% else %}No meetings were listed {{ 'that' if archive else 'this' }} week.{% endif %}</span> <a id="townlink" hidden></a></p>
+<p class="follow">Follow: <a href="{{ webcal }}calendar.ics">Subscribe to the calendar</a> · <a href="{{ root }}feed.xml">RSS feed</a></p>
 <div class="chips" id="towns" role="group" aria-label="Show meetings for one town" hidden>
 <button type="button" aria-pressed="true" data-town="">All towns <span class="n">{{ meetings|length }}</span></button>
 {% for town in town_names %}<button type="button" aria-pressed="false" data-town="{{ town }}">{{ town }} <span class="n">{{ counts[town] }}</span></button>{% endfor %}
