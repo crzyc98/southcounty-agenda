@@ -28,8 +28,8 @@
   "warnings": [],
   "counts": {
     "awaiting_draft": 0,
-    "awaiting_manual_review": 4,
-    "reviewed": 0,
+    "awaiting_manual_review": 3,
+    "reviewed": 1,
     "source_only": 0
   },
   "metrics": {
@@ -38,11 +38,11 @@
     "drafts_rejected": 0,
     "median_hours_posted_to_seen": null,
     "median_hours_seen_to_preview": 0.1,
-    "mean_review_minutes": null,
+    "mean_review_minutes": 2.0,
     "paid_api_cost_usd": 0
   },
   "gate": {
-    "streak": 0,
+    "streak": 1,
     "needed": 20,
     "passed": false
   }
