@@ -90,3 +90,19 @@ Both versions yielded 41 items using PDF text. The revision kept MeetingID
 synthetic draft and review records in a temporary directory. It earns no
 gate credit. Issue #20 still needs an upcoming agenda with a real draft and
 independent review.
+
+## Dated public notices (#29)
+
+The twice-daily council run checks each town’s CivicPlus News Flash RSS feed and open bid listings separately. The links below are the reader-facing pages.
+
+| Town | Hearings and closures | Bids |
+| --- | --- | --- |
+| North Kingstown | [Town notices](https://www.northkingstownri.gov/CivicAlerts.aspx) | [Town bids](https://www.northkingstownri.gov/Bids.aspx) |
+| Narragansett | [Town notices](https://www.narragansettri.gov/CivicAlerts.aspx) | [Town bids](https://www.narragansettri.gov/Bids.aspx) |
+| South Kingstown | [Town notices](https://www.southkingstownri.gov/CivicAlerts.aspx) | [Town bids](https://www.southkingstownri.gov/Bids.aspx) |
+
+Coverage is selective. The feed must explicitly name the hearing body, affected road or townwide scope and hearing time. A venue alone does not identify the affected area. A road closure needs the road and both times on the same day. Bids need a recognized public site or townwide scope in the title, an open detail page and matching closing times. The town is the issuer for its bid listings and closure announcements. Times use Rhode Island local time. Readers follow the town link for full terms and changes.
+
+The run replaces each source’s records in `pilot/notices.json`. A failed check drops that source’s details and keeps its previous successful check time, if any. The build and browser hide hearings at their start, bids at their deadline and closures at their end. Details also disappear after 24 hours without a successful check, covering a missed pipeline run. The source links remain available without JavaScript. Publication follows the council gate and a reset hides the entire notices section.
+
+The December 13, 2026 samples in `tests/fixtures/bids/` and `tests/fixtures/notices/` include one qualifying North Kingstown clubhouse bid. No saved hearing or closure met all requirements. Synthetic feed entries exercise those positive cases.

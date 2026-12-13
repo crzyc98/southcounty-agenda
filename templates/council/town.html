@@ -13,6 +13,30 @@
 {% include 'council/list.html' %}
 {% else %}<p class="note">No {% if not boards %}council {% endif %}agenda is posted yet.</p>{% endif %}
 </section>
+{% if notices %}
+<section class="town-notices">
+<h2>Public notices</h2>
+{% for source in notices %}
+{% if not source.failed %}
+{% for item in source['items'] %}
+<article class="dated-notice" data-expires="{{ item.expires }}" hidden>
+<h3><a href="{{ item.url }}">{{ item.kind|capitalize }} · {{ item.area }}</a></h3>
+<p>Issued by {{ item.issuer }}</p>
+{% if item.kind == 'hearing' and item.starts == item.ends %}
+<p class="when">{{ item.starts }}</p>
+{% else %}
+<p class="when">{{ 'Posted' if item.kind == 'bid' else 'Start' }} {{ item.starts }} · {{ 'Due' if item.kind == 'bid' else 'End' }} {{ item.ends }}</p>
+{% endif %}
+</article>
+{% endfor %}
+{% endif %}
+<p class="notice-source note"><a href="{{ source.url }}">{{ source.label|default('Town notices') }}</a>{% if source.checked %} · Last successful check {{ source.checked }}{% endif %}</p>
+{% endfor %}
+{% if notices|rejectattr('failed')|selectattr('items')|first is defined %}
+<script>{% include 'council/expiry.js' %}</script>
+{% endif %}
+</section>
+{% endif %}
 {% if past %}
 <section>
 <h2>Past meetings</h2>

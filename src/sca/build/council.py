@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from sca import notices
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
@@ -191,6 +192,8 @@ def build(
     documents = json.loads((root / "state.json").read_text())["documents"]
     path = root / "corrections.json"
     corrections = json.loads(path.read_text()) if path.exists() else []
+    path = root / "notices.json"
+    checks = json.loads(path.read_text()) if previews and path.exists() else {}
     meetings = sorted(
         (
             meeting(
@@ -258,7 +261,17 @@ def build(
     for town in settings["towns"]:
         local = [m for m in meetings if m["town"] == town]
         boards = settings["towns"][town].get("coverage", [])
-        write(slug(town), "town", "../", town=town, boards=boards, **split(local))
+        write(
+            slug(town),
+            "town",
+            "../",
+            town=town,
+            boards=boards,
+            notices=notices.for_town(checks, town, now)
+            if boards and settings["towns"][town].get("enabled")
+            else [],
+            **split(local),
+        )
     if published is not None:
         published.clear()
     for m in meetings:
