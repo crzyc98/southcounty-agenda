@@ -28,6 +28,7 @@ TONE = re.compile(
     r"|probably|presumably|apparently|reportedly|rumou?rs?|allegedly)\b",
     re.IGNORECASE,
 )
+ROUTINE = re.compile(r"\broutine(ly)?\b", re.IGNORECASE)
 MARKUP = re.compile(r"[<>\"“”`*_\[\]{}@\\]|https?:|www\.", re.IGNORECASE)
 # A sensitive title carrying any of these is withheld, never shown as a title.
 PERSON = re.compile(
@@ -122,6 +123,10 @@ def _prose(line, scope, names):
         (MARKUP, "Quotation or markup"),
         (OUTCOME, "Outcome language on a preview"),
         (TONE, "Characterizing or speculative language"),
+        (
+            ROUTINE,
+            "Do not call items routine. Say where they sit, such as on the consent agenda",
+        ),
         (SENSITIVE, "Requires title-only handling"),
     ):
         if pattern.search(line):
