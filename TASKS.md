@@ -20,7 +20,9 @@ Owner decision, December 12, 2026: the pilot is public. Keep the repository priv
 - [ ] Gate: 20 consecutive council agendas with zero violations on independent automated review. Evidence for each document, including failures, is kept in `pilot/reviews.json`. No credit for duplicates or repeated builds. Progress is in `pilot/status.json`. The earlier one-week replay drafts do not count.
 
 ## 2. Public site pilot
-- [ ] Build home, town and meeting pages. Show dated AI labels, source version and original wording, source links, corrections inbox and history, methodology and limitations. Remove project traces.
+- [x] Build home, town, meeting and methodology pages from reviewed pipeline state with `uv run python -m sca.build.council`. Dated AI labels, source version, agenda wording, source links, corrections history and limitations. No project traces. Output goes to `site-council/`, which is not deployed.
+- [ ] Set `corrections_email` in `config/pilot.yaml` once the owner creates the dedicated address. The Spot a mistake link stays hidden until then.
+- [ ] Publish these pages only after the Phase 1 gate passes.
 - [ ] Gate: five outside readers each locate a meeting and source in under a minute.
 
 ## 3. Expanded pilot
