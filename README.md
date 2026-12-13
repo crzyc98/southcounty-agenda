@@ -173,8 +173,10 @@ local names, allowed tags and the per-town and per-content switches.
 `pilot/status.json` records each run: town health, alerts, warnings, counts,
 latency, review time and the gate streak. A failed source, a failed state
 listing or a town with no new council document for 14 days opens a private
-issue. `pilot/REVIEW.md` lists previews awaiting manual review with the
-command to record each result. `pilot/reviews.json` keeps the evidence for
+issue. `pilot/REVIEW.md` lists previews awaiting review. The owner reviews
+nothing. An independent automated reviewer, a different model from the
+drafter, follows [docs/reviewing.md](docs/reviewing.md) and records each
+result. `pilot/reviews.json` keeps the evidence for
 every review, pass or fail. A violation resets the streak and requeues the
 document. Repeats of one agenda earn no credit.
 
@@ -183,5 +185,6 @@ as regression fixtures. They do not count toward the gate.
 
 The screening rules are conservative heuristics. They cannot establish
 whether a named person is a private resident, or whether an excerpt supports
-the whole sentence. Review every draft manually against the PRD. Keep the
-pilot separate until the twenty-agenda review gate is met. See TASKS.md.
+the whole sentence. The independent reviewer covers that, and it can also be
+wrong. Keep the pilot separate until the twenty-agenda review gate is met.
+See TASKS.md.
