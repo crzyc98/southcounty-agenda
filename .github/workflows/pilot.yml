@@ -40,6 +40,8 @@ jobs:
       - name: Discover, extract and screen
         id: run
         run: uv run python -m sca.daily run
+      - name: Reconcile the publication gate with recorded reviews
+        run: uv run python -m sca.daily audit
       - name: Commit pipeline state
         run: |
           git config user.name 'github-actions[bot]'

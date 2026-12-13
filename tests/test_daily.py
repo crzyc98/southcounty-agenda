@@ -7,6 +7,7 @@ import pytest
 from test_editorial import DRAFT, ITEMS, SETTINGS, TEXT
 
 from sca import daily
+from sca.weekly import council_gate_passed
 
 URL = "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm"
 NOW = datetime(2026, 12, 12, 7, 13, tzinfo=ZoneInfo("America/New_York"))
@@ -37,7 +38,9 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(
         daily,
         "state_filings",
-        lambda *_: {("Westerly", "2026-12-14"): [("18:00", "https://state/1097106")]},
+        lambda *_: {
+            ("Westerly", "2026-12-14"): [("18:00", "https://state/?MeetingID=1097106")]
+        },
     )
     world["run"] = lambda now=NOW, settings=SETTINGS, offline=False: daily.run(
         settings, TOWNS, lambda url: world["bytes"], now, tmp_path, offline
@@ -53,7 +56,9 @@ def write_draft(world, **changes):
     version = sha256(world["bytes"]).hexdigest()
     path = world["root"] / "drafts" / f"{version}.json"
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({**DRAFT, "sha256": version, **changes}))
+    path.write_text(
+        json.dumps({**DRAFT, "drafter": "model-a", "sha256": version, **changes})
+    )
     return version
 
 
@@ -76,7 +81,10 @@ def test_new_document_is_queued_then_screened_and_reused(world):
     doc = world["doc"]()
     assert doc["status"] == "awaiting_manual_review"
     assert doc["preview"]["source_version"] == version
-    assert doc["state"] == {"source": "https://state/1097106", "time": "18:00"}
+    assert doc["state"] == {
+        "source": "https://state/?MeetingID=1097106",
+        "time": "18:00",
+    }
     assert json.loads((world["root"] / "queue.json").read_text()) == []
     assert version[:12] in (world["root"] / "REVIEW.md").read_text()
 
@@ -156,13 +164,33 @@ def test_revised_agenda_at_a_new_address_stays_one_document(world):
     assert "key" not in doc
 
 
-def test_manual_review_and_gate(world):
+def test_backfill_never_earns_credit(world):
+    world["run"]()
+    version = write_draft(world)
+    world["run"](offline=True)
+    result = daily.review(
+        world["root"], version[:12], None, [], NOW, "model-b (automated)"
+    )
+    assert result["streak"] == 0
+    assert "drafter" not in world["doc"]()["preview"]
+
+
+def test_independent_review_and_gate(world):
+    daily.save(world["root"] / "state.json", {"documents": {}, "towns": {}})
     world["run"]()
     version = write_draft(world)
     world["run"](offline=True)
     with pytest.raises(ValueError):
         daily.review(world["root"], "nomatch", 4, [], NOW)
-    assert daily.review(world["root"], version[:12], 4, [], NOW)["streak"] == 1
+    for reviewer in ("owner", "MODEL-A (automated)"):
+        with pytest.raises(ValueError, match="different automated model"):
+            daily.review(world["root"], version[:12], 4, [], NOW, reviewer)
+    assert (
+        daily.review(world["root"], version[:12], 4, [], NOW, "model-b (automated)")[
+            "streak"
+        ]
+        == 1
+    )
     status = world["run"](offline=True)
     assert world["doc"]()["status"] == "reviewed"
     assert status["metrics"]["mean_review_minutes"] == 4
@@ -170,12 +198,32 @@ def test_manual_review_and_gate(world):
 
     entry = json.loads((world["root"] / "reviews.json").read_text())[0]
     clean = {**entry, "violations": []}
-    other = [{**clean, "url": f"u{n}", "sha256": f"s{n}"} for n in range(19)]
+    other = [
+        {**clean, "url": f"u{n}", "sha256": f"s{n}", "meeting_id": str(n)}
+        for n in range(19)
+    ]
     # Repeats of one agenda earn nothing. A violation resets the streak.
     assert daily.gate([clean, clean, {**clean, "url": "moved"}])["streak"] == 1
+    moved = {**clean, "url": "moved", "sha256": "changed"}
+    assert daily.gate([clean, moved])["streak"] == 1
+    for change in (
+        {"backfill": True},
+        {"drafter": None},
+        {"reviewer": "model-a (automated)"},
+        {"meeting_id": None},
+    ):
+        assert daily.gate([{**clean, **change}])["streak"] == 0
+    assert not daily.gate(other)["passed"]
     assert daily.gate([clean, *other])["passed"]
+    root = world["root"]
+    daily.save(root / "status.json", {"gate": daily.gate([clean, *other])})
+    assert not council_gate_passed(root)
+    daily.save(root / "reviews.json", [clean, *other])
+    assert council_gate_passed(root)
     failed = {**clean, "url": "bad", "sha256": "bad", "violations": ["rule 2"]}
-    assert daily.gate([clean, *other, failed])["streak"] == 0
+    assert daily.gate([clean, *other, failed, clean])["streak"] == 0
+    daily.save(root / "reviews.json", [clean, *other, failed])
+    assert not council_gate_passed(root)
 
 
 def test_failed_review_withholds_the_preview_and_requeues(world):
@@ -196,7 +244,7 @@ def test_reader_report_withdraws_a_published_preview(world):
     world["run"]()
     version = write_draft(world)
     world["run"](offline=True)
-    daily.review(world["root"], version[:12], None, [], NOW, "reviewer")
+    daily.review(world["root"], version[:12], None, [], NOW, "model-b (automated)")
     with pytest.raises(ValueError):  # a correction must name what was wrong
         daily.review(world["root"], version[:12], None, [], NOW, "r", "Fixed.")
     result = daily.review(
@@ -209,3 +257,16 @@ def test_reader_report_withdraws_a_published_preview(world):
     assert json.loads((world["root"] / "corrections.json").read_text()) == [
         {"url": URL, "date": "2026-12-12", "note": "Fixed."}
     ]
+
+
+def test_audit_detects_disagreement_without_rewriting_status(tmp_path, monkeypatch):
+    monkeypatch.setattr(daily, "ROOT", tmp_path)
+    monkeypatch.setattr("sys.argv", ["sca.daily", "audit"])
+    status = tmp_path / "status.json"
+    daily.save(status, {"gate": daily.gate([])})
+    daily.main()
+    daily.save(status, {"gate": {"streak": 20, "needed": 20, "passed": True}})
+    before = status.read_bytes()
+    with pytest.raises(SystemExit, match="disagrees"):
+        daily.main()
+    assert status.read_bytes() == before

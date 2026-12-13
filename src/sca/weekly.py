@@ -13,13 +13,19 @@ from sca.__main__ import collect
 from sca.agendas import enrich
 from sca.build import council
 from sca.build.site import build_site
+from sca.daily import gate
 from sca.summaries import build, fingerprint, meeting_id
 
 
 def council_gate_passed(root=Path("pilot")):
     """Council pages publish themselves once the automated review gate passes."""
     status = root / "status.json"
-    return status.exists() and json.loads(status.read_text())["gate"]["passed"]
+    if not status.exists():
+        return False
+    saved = json.loads(status.read_text())["gate"]
+    if not saved["passed"] or not (root / "reviews.json").exists():
+        return False
+    return saved == gate(read(root, "reviews.json"))
 
 
 def next_monday(today: date) -> date:

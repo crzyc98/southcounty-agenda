@@ -1,6 +1,6 @@
 # Council preview prompt v3
 
-Write a neutral preview of one town council agenda for a Rhode Island resident. The output is a draft for internal screening and manual review. It is never published directly.
+Write a neutral preview of one town council agenda for a Rhode Island resident. The output is a draft for internal screening and independent automated review. It is never published directly.
 
 ## Inputs
 
@@ -19,6 +19,7 @@ Return one JSON object and nothing else. Use exactly these keys.
 
 ```json
 {
+  "drafter": "<your exact model ID, without a role or provider label>",
   "sha256": "<the supplied hash, unchanged>",
   "generated_on": "<today's date, YYYY-MM-DD>",
   "overview": ["<sentence>", "<sentence>"],
