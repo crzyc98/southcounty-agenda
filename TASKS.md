@@ -16,7 +16,8 @@ Owner decision, December 12, 2026: the pilot is public. Keep the repository priv
 - [x] Maintain local names, version prompts, generate structured previews with evidence, date, version, tags, items and terms. Reuse unchanged work.
 - [x] Enforce the PRD's content rules that apply to previews. Withhold unsafe copy, retry rejected drafts, add town and content switches.
 - [x] Run morning and midday discovery, record health and alert on failures or 14 silent days. Track latency, review time and cost.
-- [ ] Gate: manually review 20 consecutive council agendas with zero violations, using [the review sheet](pilot/REVIEW.md). Evidence for each document, including failures, is kept in `pilot/reviews.json`. No credit for duplicates or repeated builds. Progress is in `pilot/status.json`. The earlier one-week replay drafts do not count.
+- [x] Owner decision, December 12, 2026: the owner reviews nothing. An independent automated reviewer, a different model from the drafter, checks each preview following [docs/reviewing.md](docs/reviewing.md). This replaces the PRD's manual review.
+- [ ] Gate: 20 consecutive council agendas with zero violations on independent automated review. Evidence for each document, including failures, is kept in `pilot/reviews.json`. No credit for duplicates or repeated builds. Progress is in `pilot/status.json`. The earlier one-week replay drafts do not count.
 
 ## 2. Public site pilot
 - [ ] Build home, town and meeting pages. Show dated AI labels, source version and original wording, source links, corrections inbox and history, methodology and limitations. Remove project traces.
