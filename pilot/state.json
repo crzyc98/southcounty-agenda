@@ -495,7 +495,7 @@
         "time": "17:30"
       },
       "method": "clerk_html",
-      "status": "awaiting_manual_review",
+      "status": "reviewed",
       "reason": null,
       "preview": {
         "overview": [
@@ -537,7 +537,8 @@
         "prompt": "prompt-v2"
       },
       "draft": "ee9a4602b34dcecbe1cd43f262975ef01f352a478efdd47745757ca895dee11f",
-      "validated_at": "2026-12-12T19:13:23-05:00"
+      "validated_at": "2026-12-12T19:13:23-05:00",
+      "review": "reviewed"
     },
     "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm": {
       "town": "Westerly",

@@ -190,35 +190,6 @@ uv run python -m sca.daily review 66e10345c7a7 --minutes 5
 uv run python -m sca.daily review 66e10345c7a7 --minutes 5 --violation "rule 2: ..."
 ```
 
-## Westerly Town Council · 2026-12-14 17:30
-
-[Town document](https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk2.htm) · version `929f5d9cd8e0` · AI-generated preview. May contain errors. Generated 2026-12-12 with prompt-v2.
-
-**Overview**
-
-- The Westerly Town Council holds a special joint meeting with the School Committee for a pre-budget meeting under a state law cited on the agenda.
-  - Source: a. Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)
-- The meeting starts at 5:30 p.m. in the Council Chambers.
-  - Source: 5:30 P.M.
-
-**Items**
-
-1. [title_only] 1. CALL TO ORDER
-2. [summary] Members of the council meet jointly with the School Committee for a pre-budget meeting under a state law cited on the agenda.
-   - Source: Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)
-3. [title_only] 3. ADJOURNMENT
-
-**Terms**
-
-- pre-budget meeting: A pre-budget meeting is an early session where officials discuss spending needs before a budget is prepared.
-
-Tags: budget, schools
-
-```
-uv run python -m sca.daily review 929f5d9cd8e0 --minutes 5
-uv run python -m sca.daily review 929f5d9cd8e0 --minutes 5 --violation "rule 2: ..."
-```
-
 ## Westerly Town Council · 2026-12-14 18:00
 
 [Town document](https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm) · version `1a27ddec93a7` · AI-generated preview. May contain errors. Generated 2026-12-12 with prompt-v2.
