@@ -195,7 +195,7 @@ def independent(drafter, reviewer, *, role="automated"):
     )
 
 
-def gate(reviews, *, historical=False):
+def gate(reviews, *, historical=False, audit=None):
     """A retry cannot earn credit, even after a reset or a change of URL.
 
     The gate is council evidence. Other boards are released after it and each
@@ -210,14 +210,23 @@ def gate(reviews, *, historical=False):
         if filing:
             identities.add(("filing", filing))
         if entry["violations"]:
+            reason = "violation_reset"
             streak = 0
+        elif not identities.isdisjoint(seen):
+            reason = "repeat"
+        elif entry.get("backfill") is True:
+            reason = "backfill"
         elif (
-            filing
-            and entry.get("backfill") is False
-            and identities.isdisjoint(seen)
-            and independent(entry.get("drafter"), entry.get("reviewer"))
+            not filing or entry.get("backfill") is not False or not entry.get("drafter")
         ):
+            reason = "missing_provenance"
+        elif not independent(entry["drafter"], entry.get("reviewer")):
+            reason = "no_independent_reviewer"
+        else:
+            reason = "credited"
             streak += 1
+        if audit is not None:
+            audit[reason] = audit.get(reason, 0) + 1
         seen.update(identities)
         peak = max(peak, streak)
     if historical:
@@ -565,8 +574,9 @@ def main():
     args = parser.parse_args()
     if args.command == "audit":
         reviews = load(ROOT / "reviews.json", [])
-        result = gate(reviews)
-        print(json.dumps({"reviews": len(reviews), "gate": result}))
+        counts = {}
+        result = gate(reviews, audit=counts)
+        print(json.dumps({"reviews": len(reviews), "gate": result, "council": counts}))
         if result != load(ROOT / "status.json", {}).get("gate"):
             raise SystemExit("Saved gate disagrees with review history")
         return
