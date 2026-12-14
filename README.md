@@ -124,7 +124,7 @@ address. This only writes files. Publishing and email signup are separate steps.
 
 ## Saturday publishing
 
-The private repository runs **Weekly digest** at 8:17 a.m. Rhode Island
+The repository runs **Weekly digest** at 8:17 a.m. Rhode Island
 time each Saturday. GitHub Actions may start a scheduled job late.
 From Actions → Weekly digest → Run workflow on main, choose one mode.
 
@@ -132,14 +132,14 @@ From Actions → Weekly digest → Run workflow on main, choose one mode.
   collection, commits, deployment and issue creation.
 - `weekly` fetches the next Monday through Sunday, extracts agendas and checks
   saved summaries. New meetings appear with agenda links pending editorial
-  review. The workflow commits only four weekly JSON files and publishes a
+  review. The workflow commits only the weekly JSON files and publishes a
   fresh site from the runner's temporary directory.
 - `refresh` runs Sunday through Friday at 6:41 a.m. Eastern. It queues
   [midweek previews](docs/midweek.md) for new and revised upcoming filings.
 - `publish_saved` rebuilds the latest saved issue and archives without
   fetching or committing data. Use this after pushing reviewed edits.
 
-The workflow opens a private issue for a failed publishing run, incomplete
+The workflow opens an issue for a failed publishing run, incomplete
 coverage or pending reviews. Check the run summary and the week's
 `failures.json`, `agendas.json` and `summaries.json`. An empty collection
 stops the run before deployment. The tracked site is a sample snapshot.
@@ -150,7 +150,21 @@ Use a Cloudflare Pages Direct Upload project with production branch
 and `CLOUDFLARE_API_TOKEN` (Cloudflare Pages Edit for this account only).
 The default project is `southcounty-agenda`. For another project or a custom
 domain set the Actions variables `CLOUDFLARE_PROJECT` and `SITE_URL` to the
-project name and the full public base URL respectively. Keep the repo private.
+project name and the full public base URL respectively.
+
+### Protected main
+
+Weekly data, council state and the Sunday send ledger use short-lived
+`automation/<run>-<attempt>` branches. Each job stages its own files and
+squash-merges a PR pinned to the generated commit before continuing.
+Unchanged runs skip the PR. Keep the repository Actions setting **Allow
+GitHub Actions to create and approve pull requests** enabled. The workflows
+never approve reviews. They use the built-in token with contents and pull
+request write access. No branch protection bypass is needed.
+
+If merging fails, inspect the PR linked in the run summary before retrying.
+For delivery failures, verify Buttondown and reconcile the ledger first.
+Do not resend an uncertain edition.
 
 ## Council pipeline
 

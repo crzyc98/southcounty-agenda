@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      pull-requests: write
     outputs:
       status: ${{ steps.send.outputs.status }}
     steps:
@@ -58,15 +59,11 @@ jobs:
           echo "status=$status" >> "$GITHUB_OUTPUT"
       - name: Commit send ledger
         if: steps.send.outputs.status == 'sent' || steps.send.outputs.status == 'uncertain' || steps.send.outputs.status == 'rejected'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- pilot/digest/sends.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Record Sunday digest delivery state"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          bash scripts/publish-state.sh "Record Sunday digest delivery state"
 
   alert:
     needs: deliver
