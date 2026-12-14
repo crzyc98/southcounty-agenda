@@ -489,6 +489,174 @@
       },
       "draft": "3b6795296004938df3554e09e02a9de76c4eef984a4ef2fcda73b040a6adc62a",
       "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097010": {
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "31745d3c09830d21d5e246b571105f09e549bcfe0de93183743b355b5181307f",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-14",
+      "time": "18:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573579.pdf",
+      "posted_at": "2026-12-09T12:03",
+      "sha256": "31745d3c09830d21d5e246b571105f09e549bcfe0de93183743b355b5181307f",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097010",
+        "time": "18:30"
+      },
+      "method": "pdf_text",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097180": {
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-15",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf",
+      "posted_at": "2026-12-11T12:19",
+      "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097180",
+        "time": "19:00"
+      },
+      "method": "pdf_text",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12152026-3005": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Planning Commission",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "a5fdc22ba3857d4677503eebc0148243606e6e1611651380bc5d28bfacee81d7",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-15",
+      "time": null,
+      "url": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12152026-3005",
+      "posted_at": "2026-12-09T14:27",
+      "sha256": "a5fdc22ba3857d4677503eebc0148243606e6e1611651380bc5d28bfacee81d7",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1097013",
+        "time": "18:30"
+      },
+      "method": "pdf_text",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2101&MeetingID=1096612": {
+      "town": "Narragansett",
+      "body": "Narragansett School Committee",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "27978d5a5ba94cbc1df6726dcb1bb4041f797605cb1e20c255226bb6749ee9ed",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-16",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4677%5C2026%5C573679.pdf",
+      "posted_at": "2026-12-10T10:03",
+      "sha256": "27978d5a5ba94cbc1df6726dcb1bb4041f797605cb1e20c255226bb6749ee9ed",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2101&MeetingID=1096612",
+        "time": "19:00"
+      },
+      "method": "pdf_text",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2097&MeetingID=1096956": {
+      "town": "Narragansett",
+      "body": "Narragansett Planning Board",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "0d44d335fa3df0136d4467d558ddd88e64dddfef692e60aac9422febc48a4b61",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-15",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4250%5C2026%5C573466.pdf",
+      "posted_at": "2026-12-08T16:22",
+      "sha256": "0d44d335fa3df0136d4467d558ddd88e64dddfef692e60aac9422febc48a4b61",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2097&MeetingID=1096956",
+        "time": "18:00"
+      },
+      "method": "pdf_text",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2107&MeetingID=1096940": {
+      "town": "Narragansett",
+      "body": "Narragansett Zoning Board",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "1346c55bc2401a829830f8176f68bce33281b303c8d2f549f252e21a6a884a70",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-17",
+      "time": "18:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4251%5C2026%5C573441.pdf",
+      "posted_at": "2026-12-08T14:43",
+      "sha256": "1346c55bc2401a829830f8176f68bce33281b303c8d2f549f252e21a6a884a70",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2107&MeetingID=1096940",
+        "time": "18:30"
+      },
+      "method": "pdf_text",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3356&MeetingID=1096915": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Zoning Board of Review",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "57bd50eb914a61415f4169bb6142c76009220c850e36b7a2195dbbd601c7c2aa",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-16",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3952%5C2026%5C573389.pdf",
+      "posted_at": "2026-12-08T10:13",
+      "sha256": "57bd50eb914a61415f4169bb6142c76009220c850e36b7a2195dbbd601c7c2aa",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3356&MeetingID=1096915",
+        "time": "19:00"
+      },
+      "method": "pdf_ocr",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
     }
   },
   "towns": {
@@ -496,16 +664,16 @@
       "last_new": "2026-12-12"
     },
     "North Kingstown": {
-      "last_new": "2026-12-12"
+      "last_new": "2026-12-14"
     },
     "Westerly": {
       "last_new": "2026-12-12"
     },
     "Narragansett": {
-      "last_new": "2026-12-13"
+      "last_new": "2026-12-14"
     },
     "South Kingstown": {
-      "last_new": "2026-12-13"
+      "last_new": "2026-12-14"
     }
   }
 }
