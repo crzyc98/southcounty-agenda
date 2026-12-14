@@ -1,6 +1,8 @@
 {
   "week": "2026-12-14",
   "midweek": {
+    "1097247": "fab016ab7e3053022121711340f52444729a792071883009b35419386c931de2",
+    "1097229": "09bdbe59e5a2dab9ec5236950c1acb3f896a388b5389f8e61b9236585a61bab2",
     "1097244": "49facbf199715054e0e44e18132c3843c1ad7a50317865c3a62c8a3ece24688b"
   },
   "towns": {
@@ -728,6 +730,16 @@
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097180",
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf"
     },
+    "1097247": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Richmond",
+      "body": "Richmond - Carolina Fire District",
+      "date": "2026-12-15",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3110&MeetingID=1097247",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5230%5C2026%5C574007.pdf"
+    },
     "1097139": {
       "bullets": [
         "The committee overseeing the Public Safety Complex project will interview companies that bid on the work."
@@ -865,28 +877,14 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573706.pdf"
     },
     "1097229": {
-      "bullets": [
-        "The Bonnet Shores Fire District council will vote on whether to approve a playground project.",
-        "Council members will also vote on whether to allow fire district assets to be used for events.",
-        "Members will get an update on the district's request for proposals for Wesquage Pond."
-      ],
-      "evidence": [
-        "Motion, discuss, vote to approve the Playground project",
-        "Motion, discuss, vote to approve the use of Fire District assets for any event",
-        "Update on Wesquage Pond RFP"
-      ],
-      "flags": [
-        "vote"
-      ],
-      "fingerprint": "28e042ae798cb324db7cb49f0954e4fabd5efa91adba20a94925914c30ca6a55",
-      "status": "ready",
-      "score": 1,
+      "status": "review",
+      "error": "Summary pending editorial review.",
       "town": "Narragansett",
       "body": "Bonnet Shores Fire District Council",
       "date": "2026-12-16",
       "time": "18:30",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=284&MeetingID=1097229",
-      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C573974.pdf"
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C574020.pdf"
     },
     "1096612": {
       "bullets": [
