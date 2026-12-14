@@ -339,7 +339,11 @@ def build_site(
         ]
         m["ics"] = m["start"].time().isoformat() != "00:00:00"
 
+    paths = {"council/" + path.removesuffix("index.html") for path in pages.values()}
+
     def write(target, text):
+        if target.endswith("/index.html"):
+            paths.add(target.removesuffix("index.html"))
         file = output / target
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, newline="" if target.endswith(".ics") else None)
@@ -408,5 +412,25 @@ def build_site(
             ],
             ensure_ascii=False,
         ),
+    )
+    # The home page declares the latest archive as its canonical URL.
+    write("404.html", env.get_template("404.html").render(root=base))
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
+    write("sitemap.xml", env.get_template("sitemap.xml").render(paths=paths))
+    write(
+        "llms.txt",
+        f"""# South County Agenda
+
+> Unofficial weekly listings for nine towns in Washington County, Rhode Island.
+> Times are Eastern. Check the linked state notice for changes and cancellations.
+> AI previews may contain errors. A missing listing does not rule out a meeting.
+
+## Meetings
+- [Latest week]({base})
+- [Browse by town]({base}towns/)
+- [Weekly RSS]({base}feed.xml)
+- [Calendar]({base}calendar.ics)
+- [Archive and town URLs]({base}sitemap.xml)
+""",
     )
     return len(weeks)
