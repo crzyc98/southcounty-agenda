@@ -15,7 +15,12 @@ def public_record(m, base):
         "url": f"{base}archive/{m['week']}/#meeting-{m['id']}",
         "verified_at": m.get("verified_at"),
         "joint_filings": [
-            {"id": other["id"], "body": other["body"], "source": other["source"]}
+            {
+                "id": other["id"],
+                "body": other["body"],
+                "source": other["source"],
+                "verified_at": other["verified_at"],
+            }
             for other in m["also"]
         ],
     }

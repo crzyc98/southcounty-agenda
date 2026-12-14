@@ -64,6 +64,8 @@ def test_partial_week_retries_and_cache(tmp_path, monkeypatch):
     rows = json.loads((tmp_path / "meetings.json").read_text())
     assert rows[0]["agenda_text"] == "saved"
     assert rows[1]["agenda_text"] is None
+    assert rows[0]["verified_at"] == previous[0]["verified_at"] == rows[0]["fetched_at"]
+    assert rows[2]["verified_at"] is None
     assert rows[0]["time"] == "10:00"
     assert rows[0]["date"] == "2026-12-14"
     assert "MeetingID=1096973" in rows[0]["source"]
@@ -110,3 +112,29 @@ def test_refresh_keeps_started_meetings_and_marks_cancellations(tmp_path, monkey
     assert [e["source"] for e in errors if "No longer listed" in e["error"]] == [
         gone["source"]
     ]
+
+
+def test_failed_detail_keeps_last_success(tmp_path, monkeypatch):
+    monkeypatch.setattr("sca.download.time.sleep", lambda _: None)
+
+    def respond(request):
+        mid = request.url.params.get("MeetingID")
+        if mid and (fail or mid != "1096973"):
+            return httpx.Response(404)
+        return httpx.Response(
+            200,
+            content=(
+                FIXTURES / (f"detail-{mid}.html" if mid else "upcoming.html")
+            ).read_bytes(),
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        fail = False
+        collect(MONDAY, tmp_path, client)
+        path = tmp_path / "meetings.json"
+        stamp = json.loads(path.read_text())[0]["verified_at"]
+        assert stamp
+        (tmp_path / "raw/detail-1096973.html").unlink()
+        fail = True
+        collect(MONDAY, tmp_path, client)
+        assert json.loads(path.read_text())[0]["verified_at"] == stamp

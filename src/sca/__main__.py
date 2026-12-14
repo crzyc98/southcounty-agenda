@@ -34,6 +34,7 @@ def collect(monday, folder, client, now=None):
         for town, body, start, source, mid in entries:
             location = agenda = None
             cancelled = False
+            verified = False
             stamp = path.stat().st_mtime
             try:
                 detail = details(client, raw, mid)
@@ -49,6 +50,7 @@ def collect(monday, folder, client, now=None):
                         if not v
                     ]
                     raise ValueError("Missing or unrecognized " + ", ".join(missing))
+                verified = True
             except (httpx.HTTPError, ValueError) as exc:
                 errors.append({"source": source, "body": body, "error": str(exc)})
             meetings.append(
@@ -67,6 +69,9 @@ def collect(monday, folder, client, now=None):
                     )
                 )
             )
+            meetings[-1]["verified_at"] = (
+                meetings[-1]["fetched_at"] if verified else None
+            )
         output = folder / "meetings.json"
         if output.exists():
             # Replaying the list should not erase text for unchanged filings.
@@ -74,6 +79,12 @@ def collect(monday, folder, client, now=None):
             existing = {row["source"]: row for row in previous}
             for row in meetings:
                 old = existing.get(row["source"])
+                if (
+                    old
+                    and not row["verified_at"]
+                    and all(old[k] == row[k] for k in ("date", "time", "body"))
+                ):
+                    row["verified_at"] = old.get("verified_at")
                 if old and {**old, "agenda_text": None} == row:
                     row["agenda_text"] = old["agenda_text"]
             if now:

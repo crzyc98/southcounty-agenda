@@ -50,3 +50,26 @@ def test_week_rollover_and_cancellation(tmp_path):
         )
         == 48
     )
+
+
+def test_notice_time_survives_rebuild(tmp_path):
+    import shutil
+
+    folder = tmp_path / "data/2026-12-14"
+    shutil.copytree("data/2026-12-14", folder)
+    path = folder / "meetings.json"
+    rows = json.loads(path.read_text())
+    stamp = "2026-12-13T13:17:49+00:00"
+    rows[0]["verified_at"] = stamp
+    path.write_text(json.dumps(rows))
+    for _ in range(2):
+        build_site(data=folder.parent, output=tmp_path)
+        page = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser")
+        assert "8:17 AM EST" in page.select_one(f'time[datetime="{stamp}"]').text
+        assert "Check time unavailable" in page.text
+        assert (
+            json.loads((tmp_path / "meetings.json").read_text())["meetings"][0][
+                "verified_at"
+            ]
+            == stamp
+        )
