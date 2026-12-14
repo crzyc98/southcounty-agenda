@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca.build.public import public_record
+from sca.build.public import event_graph, public_record
 from sca.summaries import fingerprint, meeting_id
 
 DEFAULT_BASE = "https://southcountyagenda.org/"
@@ -318,6 +318,7 @@ def build_site(
     env.filters["listing"] = listing
     env.filters["slug"] = slug
     env.globals.update(
+        event_graph=event_graph,
         base=base,
         webcal=re.sub(r"^https?:", "webcal:", base),
         portal=PORTAL,

@@ -19,3 +19,31 @@ def public_record(m, base):
             for other in m["also"]
         ],
     }
+
+
+def event(record):
+    name = record["body"]
+    if record["town"] not in name:
+        name = f"{record['town']} {name}"
+    status = "EventCancelled" if record["status"] == "cancelled" else "EventScheduled"
+    item = {
+        "@type": "Event",
+        "@id": record["source"],
+        "name": name,
+        "url": record["url"],
+        "startDate": record["start"],
+        "eventStatus": "https://schema.org/" + status,
+        "sameAs": [record["source"], *(f["source"] for f in record["joint_filings"])],
+    }
+    if record["location"]:
+        item["location"] = {"@type": "Place", "name": record["location"]}
+    if record["lead"]:
+        item["description"] = record["lead"]
+    return item
+
+
+def event_graph(meetings):
+    return {
+        "@context": "https://schema.org",
+        "@graph": [event(m["public"]) for m in meetings],
+    }
