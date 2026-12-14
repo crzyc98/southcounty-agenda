@@ -219,3 +219,30 @@ def test_weekly_rows_link_only_to_published_council_filing_ids(tmp_path):
         later = page.select_one("#meeting-1097106")
         assert later.select_one("a.council")["href"] == root + "council/" + evening
         assert later.select_one("a.src")["href"].startswith("https://")
+
+
+def test_day_text(tmp_path):
+    from datetime import date
+
+    from sca.build.site import load_week
+
+    build_site(output=tmp_path)
+    for path in (
+        "index.html",
+        "archive/2026-12-14/index.html",
+        "towns/north-kingstown/index.html",
+    ):
+        page = BeautifulSoup((tmp_path / path).read_text(), "html.parser")
+        assert page.select("h3.day")
+        for heading in page.select("h3.day"):
+            day = date.fromisoformat(heading.time["datetime"])
+            assert heading.text.startswith(f"{day:%A, %B %-d, %Y} ")
+
+    folder = tmp_path / "2026-12-28"
+    folder.mkdir()
+    (folder / "meetings.json").write_text("[]")
+    digest = folder / "summaries.json"
+    digest.write_text(
+        json.dumps({"week": folder.name, "meetings": {}, "worth_watching": []})
+    )
+    assert load_week(digest)["days"][4]["label"] == "Friday, January 1, 2027"

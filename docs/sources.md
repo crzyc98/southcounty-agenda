@@ -121,6 +121,17 @@ Qualification hashes the parser source and its three controls into `pilot/recap-
 
 When `content.recap` is enabled in `config/pilot.yaml`, `sca.build.council` reads `pilot/recaps.json` and renders a separate **What happened** section below the original preview without rewriting preview copy (#31). “Minutes not yet posted” appears only when `check` confirms the exact board, date and session (state filing ID or local clock); uncertain or failed checks link to the minutes index alone. Verified actions cite the posted minutes link, keep proposed costs separate from approved spending (rejecting approved-spending claims on non-approval actions), extract vote tallies and individual dissents/recusals directly from minutes parsers rather than AI prose, and limit verified captions to discussion notes only.
 
+### Staging verified recaps (#31)
+
+The private minutes workflow uses the state filing ID. It runs separately from preview review and never changes an agenda preview or earns credit toward the council gate.
+
+1. On initial qualification or after a format reset, run `uv run python -m sca.recaps qualify "North Kingstown Town Council"` with the exact registered body. Requalification invalidates all previous reviews for that body.
+2. For posted minutes, run `uv run python -m sca.recaps check source.json draft.json`. The source contains `body`, ISO `date`, `meeting_id`, official minutes `url` and ordered full decision `passages`. The draft contains `drafter` and `items`. Each item names a zero-based `passage` and an `action` (discussion, deferral or approval). Use explicit `proposed_amount` and `approved_amount` fields. A generic amount has no public spending label. Keep votes and money out of summary prose.
+3. A different automated model checks the packet against the minutes, including each summary and the parser’s complete vote record. It returns the packet `id`, its exact model ID followed by ` (automated)` as `reviewer`, and ordered copies of all claims in `checks`, each with a boolean `confirmed`. Run the same check with `--review review.json`. Never copy confirmations from a different packet.
+4. Run `uv run python -m sca.recaps stage FILING_ID record.json` for each check, including failures. The record contains `check` with `ok`, `body`, `date` and `meeting_id`, plus `status` of `pending` or `posted`. Posted records include the same `source` and `draft` objects used for review. A failed check can use `{"check":{"ok":false}}`. Staging replaces the saved entry and removes old details on failure. The builder rechecks the saved approval, session and qualification before displaying any claims.
+
+Optional verified YouTube captions may supply a discussion topic while minutes are pending. Each note pairs its evidence with a line such as “Members discussed drainage repairs.” The topic must match the evidence. Omit decisions, votes, dollar amounts and sensitive matters. If the session is uncertain or the format loses qualification, only the configured index link survives.
+
 ## Community event feeds (#33)
 
 `src/sca/events.py` ingests verified ICS and CivicPlus calendar RSS feeds audited against `robots.txt`. Every listing links directly to its organizer’s HTTPS domain.

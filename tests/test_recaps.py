@@ -113,7 +113,10 @@ def test_independent_model_verifies_every_action_amount_and_vote(body, items):
 
     packet, verified = recaps.evaluate(state, source, draft)
     assert packet is not None and verified == []
-    assert len(packet["claims"]) == sum(len(item) - 1 for item in items)
+    assert len([c for c in packet["claims"] if c["field"] != "parsed_vote"]) == sum(
+        len(item) - 1 for item in items
+    )
+    assert any(c["field"] == "parsed_vote" for c in packet["claims"])
 
     # Same-model reviewer or missing automated role cannot release facts.
     same = approve_packet(packet, reviewer="claude-sonnet-4-5 (automated)")
@@ -400,6 +403,7 @@ def test_proposed_and_approved_amounts_are_distinguished_and_enforced():
     source = {
         "body": body,
         "date": "2026-11-23",
+        "meeting_id": "1096248",
         "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=nk.pdf",
         "passages": [nk_cases["discussion"], deferred_cost, nk_cases["approval"]],
     }
@@ -754,3 +758,48 @@ def test_council_page_renders_pending_mismatched_and_approved_without_rewriting_
     )
     assert _preview_snapshot(disabled_page) == baseline_preview
     assert disabled_page.select_one("#recap") is None
+
+
+def test_rendered_vote_and_summary_must_both_be_reviewed():
+    body = "Narragansett Town Council"
+    state = {}
+    recaps.qualify(state, body)
+    source = sample_source(body)
+    item = {
+        "passage": 2,
+        "action": "approval",
+        "summary": "The council extended the contract.",
+    }
+    draft = {"drafter": "writer", "items": [item]}
+    packet, _ = recaps.evaluate(state, source, draft)
+    fields = {claim["field"]: claim["value"] for claim in packet["claims"]}
+    assert fields["summary"] == item["summary"]
+    assert fields["parsed_vote"] == "5-0 · Motion: J. Durkin / Second: R. Torrealday"
+    for field in ("summary", "parsed_vote"):
+        review = approve_packet(packet)
+        review["checks"] = [c for c in review["checks"] if c["field"] != field]
+        assert recaps.evaluate(state, source, draft, review)[1] == []
+    for prose in ("The council voted 7–0.", "It cost $123.", "The vote was unanimous."):
+        item["summary"] = prose
+        assert recaps.evaluate(state, source, draft) == (None, [])
+
+
+def test_south_kingstown_contract_number_is_not_a_vote():
+    text = "VOTED: to approve contract 2026-42."
+    assert south_kingstown.extract_vote(text) is None
+    assert south_kingstown.extract_vote(text + " Vote: 4-1")["tally"] == "4-1"
+
+
+@pytest.mark.parametrize(
+    "subject",
+    [None, "a project and deferred the decision", "a 4 to 1 vote", "spending $45,000"],
+)
+def test_caption_cannot_supply_decisions_or_money(subject):
+    record = {
+        "captions": {
+            "verified": True,
+            "url": "https://www.youtube.com/watch?v=JgXwQExgY5E",
+            "notes": [{"line": f"Members discussed {subject}.", "evidence": subject}],
+        }
+    }
+    assert recaps.verified_captions(record, "North Kingstown Town Council") is None

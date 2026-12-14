@@ -44,7 +44,7 @@ Write for a neighbor who has never read an agenda. They want to know what could 
 - Translate agenda language. Add no facts. For example:
   - Agenda: Introduction and First Reading of an Ordinance Amending Chapter 218, Zoning (Battery Energy Storage Systems). Write: Proposed zoning rules for battery storage systems get a first reading.
   - Agenda: Ordering Advertised for Public Hearing on January 11, 2027, an Application for an Entertainment License. Write: Councilors may schedule a Jan. 11, 2027 public hearing on an entertainment license application.
-  - Agenda: Second Reading, Amendment to Section 11-66, Stop Signs (Esker Lane), (Kettle Court). Write: A public hearing covers adding stop signs on Esker Lane and Kettle Court.
+  - Agenda: Second Reading, Amendment to Section 11-66, Stop Signs (Esker Lane), (Kettle Court). Write: Proposed stop signs on Esker Lane and Kettle Court get a second reading.
   - Agenda: Tax Abatement List #894, $495.70. Write: Tax abatements totaling $495.70 are on the consent agenda, a group of items handled in one motion unless an item is pulled for separate discussion.
 - Never use the council's full name as the subject. The page already says whose meeting it is. Write the council or councilors.
 - Never talk about the agenda itself. No cited on the agenda, listed on the agenda or the agenda says.
@@ -68,7 +68,7 @@ Write for a neighbor who has never read an agenda. They want to know what could 
 - Name officials and staff from `names` only when the agenda shows them acting in their role. Never name anyone else, including applicants, appointees, honorees, people resigning, commenters, attorneys and residents.
 - Flat tone. No adjectives about people, no motives, no predictions, no background from outside the agenda.
 - No candidate or campaign coverage.
-- Use the `hearing` tag only when a public hearing is held at this meeting.
+- Use the `hearing` tag only when a public hearing is held at this meeting. Cite “public hearing” in the summarized item’s evidence. Omit the tag for scheduling, advertising or publication requests. A second reading alone does not establish a hearing.
 - Write definitions in general terms. Say a board, not the council, and do not restate this town's procedure.
 
 ## Sensitive items
