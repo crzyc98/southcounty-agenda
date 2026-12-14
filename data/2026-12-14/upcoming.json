@@ -1,14 +1,6 @@
 {
-  "checked": "2026-12-13T21:01:45.325243-05:00",
+  "checked": "2026-12-13T21:15:07.851820-05:00",
   "state": [
-    {
-      "town": "Exeter",
-      "body": "Fire District",
-      "start": "2026-12-17T19:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1167&MeetingID=1097244",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4981%5C2026%5C574004.pdf",
-      "cancelled": false
-    },
     {
       "town": "Exeter",
       "body": "Exeter-West Greenwich Technology Sub-Committee",

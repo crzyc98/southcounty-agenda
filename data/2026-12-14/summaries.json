@@ -1,8 +1,12 @@
 {
   "week": "2026-12-14",
+  "midweek": {
+    "1096915": "ed1f55e95e35b7be6b6e64457355e45dd475d9b6d31ee446d20f19851dc175f2",
+    "1097244": "49facbf199715054e0e44e18132c3843c1ad7a50317865c3a62c8a3ece24688b"
+  },
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
-    "Exeter": "No meetings appeared in this week’s state listings.",
+    "Exeter": "Meeting notices are available, but the agendas need review.",
     "Hopkinton": "A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide.",
     "Narragansett": "Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.",
     "New Shoreham": "The committee overseeing the Public Safety Complex project will interview companies that bid on the work.",
@@ -936,22 +940,8 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3976%5C2026%5C573755.pdf"
     },
     "1096915": {
-      "bullets": [
-        "The zoning board will continue an appeal of a zoning enforcement decision.",
-        "An applicant wants to build a house closer to the front and side property lines than zoning rules allow.",
-        "Another applicant wants to build a deck 10 feet from the rear property line instead of the required 30 feet."
-      ],
-      "evidence": [
-        "the determination of the Zoning Enforcement Officer",
-        "The applicant seeks to construct a single-family dwelling 20’ from the front property line and 5’ from the side property line. The required front and side yard setbacks are 25’ and 10’",
-        "The deck will be 10' from the rear property line. The required rear yard setback is 30’"
-      ],
-      "flags": [
-        "zoning"
-      ],
-      "fingerprint": "adf622387b9a781876d2b984bf0e5d7f4d80af0f283461b913ad1040f594a221",
-      "status": "ready",
-      "score": 3,
+      "status": "review",
+      "error": "Summary pending editorial review.",
       "town": "South Kingstown",
       "body": "South Kingstown Zoning Board of Review",
       "date": "2026-12-16",
@@ -1133,6 +1123,16 @@
       "time": "19:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1480&MeetingID=1097237",
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4513%5C2026%5C573983.pdf"
+    },
+    "1097244": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Exeter",
+      "body": "Exeter Fire District",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1167&MeetingID=1097244",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4981%5C2026%5C574004.pdf"
     },
     "1097052": {
       "bullets": [
