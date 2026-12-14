@@ -21,16 +21,23 @@ def test_saved_week(tmp_path):
     path = tmp_path / f"archive/{week}/index.html"
     page = BeautifulSoup(path.read_text(), "html.parser")
     assert len(page.select(".chips button")) == 10
-    assert len(page.select(".row")) == 48  # one joint session is a single row
+    # One joint session is displayed once, and duplicate filings are omitted.
+    entries = source["meetings"].values()
+    assert (
+        len(page.select(".row")) == sum(e["status"] != "duplicate" for e in entries) - 1
+    )
     assert len(page.select(".row.hot")) == len(page.select(".picks li")) == 4
-    assert len(page.select("details.row")) == 45
+    assert (
+        len(page.select("details.row"))
+        == sum(e["status"] == "ready" for e in entries) - 1
+    )
     assert (
         "zoning enforcement decision" in page.select_one("#meeting-1096915 .gist").text
     )
     assert {r["id"] for r in page.select(".row.bare")} == {
-        "meeting-1096441",
-        "meeting-1096587",
-        "meeting-1097144",
+        "meeting-" + key
+        for key, entry in source["meetings"].items()
+        if entry["status"] in {"unavailable", "review"}
     }
     assert (
         page.title.text == "South County Agenda · Rhode Island · December 14–20, 2026"
@@ -44,7 +51,6 @@ def test_saved_week(tmp_path):
     assert follow and "calendar.ics" in str(follow) and "feed.xml" in str(follow)
     assert "Unofficial" in page.footer.text
     assert "unofficial" in page.select_one("#about").text
-    assert "No meetings were listed for Exeter that week." in page.text
     assert not re.search(r"\bofficial\b", page.text, re.IGNORECASE)
     assert not re.search(r"\b0\d{4}\b|, RI\b", page.select_one("#week").text)
     assert page.select_one('link[rel="canonical"]')["href"] == f"{BASE}archive/{week}/"
@@ -109,11 +115,6 @@ def test_town_pages_feeds_calendars_and_search(tmp_path):
         url = urlsplit(link["href"])
         if not url.scheme:
             assert (tmp_path / "towns/north-kingstown" / url.path).resolve().exists()
-    quiet = (tmp_path / "towns/exeter/index.html").read_text()
-    assert (
-        "No meetings were listed for Exeter" in quiet and "opengov.sos.ri.gov" in quiet
-    )
-
     feed = ElementTree.parse(tmp_path / "towns/north-kingstown/feed.xml")
     guids = [node.text for node in feed.findall("./channel/item/guid")]
     assert len(guids) == len(set(guids)) == len(rows)
@@ -129,12 +130,13 @@ def test_town_pages_feeds_calendars_and_search(tmp_path):
     assert all(len(line.encode()) <= 75 for line in one.split("\r\n"))
     county = (tmp_path / "calendar.ics").read_text()
     town = (tmp_path / "towns/north-kingstown/calendar.ics").read_text()
-    assert county.count("BEGIN:VEVENT") == 48
+    count = len(json.loads((tmp_path / "meetings.json").read_text())["meetings"])
+    assert county.count("BEGIN:VEVENT") == count
     assert town.count("BEGIN:VEVENT") == len(rows)
     assert "CANCELLED" not in county
 
     index = json.loads((tmp_path / "search.json").read_text())
-    assert len(index) == 48
+    assert len(index) == count
     hit = next(e for e in index if "snow shoveling" in e["find"])
     assert hit["title"] == "South Kingstown Town Council"
     assert (tmp_path / hit["url"].split("#")[0]).exists()
@@ -162,6 +164,14 @@ def test_weekend_archive_and_escaping(tmp_path):
         build(folder)
     assert build_site(data, site, BASE) == 2
     html = (site / "index.html").read_text()
+    archive = (site / "archive/2026-12-28/index.html").read_text()
+    note = BeautifulSoup(archive, "html.parser").select_one(".quiet").text
+    assert "Exeter" in note and note.endswith("that week.")
+    quiet = (site / "towns/exeter/index.html").read_text()
+    assert (
+        "No meetings were listed for Exeter" in quiet and "opengov.sos.ri.gov" in quiet
+    )
+
     assert "December 28, 2026 – January 3, 2027" in html
     assert 'id="day-6"' in html and 'id="day-5"' not in html
     assert "&lt;script&gt; &amp; Board" in html

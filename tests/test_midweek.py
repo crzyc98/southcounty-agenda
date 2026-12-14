@@ -54,7 +54,7 @@ def test_refresh_and_subscription_drafts(tmp_path, monkeypatch):
         meetings.write_text(json.dumps(rows))
         return len(rows), 0
 
-    def enrich(folder, client, kept):
+    def enrich(folder, client, kept, previous):
         assert list(kept) == [started["source"]]
 
     monkeypatch.setattr(weekly, "collect", collect)
@@ -89,3 +89,58 @@ def test_refresh_and_subscription_drafts(tmp_path, monkeypatch):
     weekly.refresh(folder, None, now)
     assert not list(pending(folder, now))
     check_pages(True)
+
+
+def test_refresh_reuses_only_verified_identical_scans(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    from sca import agendas
+
+    folder = tmp_path / "2026-12-14"
+    folder.mkdir()
+    now = "2026-12-14T12:00"
+    pdf = Path("tests/fixtures/sk_boards/zoning.pdf").read_bytes()
+    source = Path("data/2026-12-14")
+    original = next(
+        row
+        for row in weekly.read(source, "meetings.json")
+        if row["source"].endswith("=1096915")
+    )
+    summary = weekly.read(source, "summaries.json")["meetings"]["1096915"]
+    (folder / "meetings.json").write_text(json.dumps([original]))
+    (folder / "agendas.json").write_text("[]")
+    (folder / "failures.json").write_text("[]")
+    build(folder, lambda _: summary)
+
+    def collect(*_):
+        row = {**original, "agenda_text": None, "verified_at": "2026-12-14T14:00:00Z"}
+        del row["ocr_key"]
+        (folder / "meetings.json").write_text(json.dumps([row]))
+        (folder / "agendas.json").unlink()
+        return 1, 0
+
+    calls = []
+
+    def recognize(content, meeting, *, require_all_pages):
+        assert require_all_pages
+        calls.append(content)
+        return original["agenda_text"]
+
+    monkeypatch.setattr(weekly, "collect", collect)
+    monkeypatch.setattr(weekly, "save_upcoming", lambda *_: [])
+    monkeypatch.setattr(agendas.civic, "candidates", lambda *_: [])
+    monkeypatch.setattr(agendas, "download", lambda *_: pdf)
+    monkeypatch.setattr(agendas, "ocr_pdf", recognize)
+    weekly.refresh(folder, None, now)
+    assert not calls
+    assert not list(pending(folder, now))
+    assert (
+        weekly.read(folder, "summaries.json")["meetings"]["1096915"]["status"]
+        == "ready"
+    )
+
+    # Same URL and OCR output, but different document bytes.
+    pdf += b"\n"
+    weekly.refresh(folder, None, now)
+    assert calls == [pdf]
+    assert [item["id"] for item in pending(folder, now)] == ["1096915"]

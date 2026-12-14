@@ -106,6 +106,9 @@ def meeting_id(source):
 
 def fingerprint(meeting):
     fields = [meeting[k] for k in ("body", "town", "date", "time", "agenda_text")]
+    if meeting.get("ocr_key"):
+        # A replacement scan needs review even if OCR misses the change.
+        fields.append(meeting["ocr_key"])
     return sha256(json.dumps(fields).encode()).hexdigest()
 
 

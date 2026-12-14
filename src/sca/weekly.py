@@ -75,10 +75,16 @@ def refresh(folder, client, now=None):
     monday = date.fromisoformat(folder.name)
     kept = {}
     versions = None
+    # Collection replaces rows (and removes the old agenda report). Keep the
+    # previous verified scans until we can compare the downloaded bytes.
+    previous = (
+        {row["source"]: row for row in read(folder, "meetings.json")}
+        if (folder / "meetings.json").exists()
+        else {}
+    )
     if now:
         versions = {
-            meeting_id(row["source"]): fingerprint(row)
-            for row in read(folder, "meetings.json")
+            meeting_id(row["source"]): fingerprint(row) for row in previous.values()
         }
         # Fetch everything again, but leave meetings that have started alone.
         shutil.rmtree(folder / "raw", ignore_errors=True)
@@ -92,7 +98,7 @@ def refresh(folder, client, now=None):
         raise RuntimeError(
             "No meetings collected. Check the state portal before publishing."
         )
-    enrich(folder, client, kept)
+    enrich(folder, client, kept, previous)
     build(folder, now=now, versions=versions)
     return warnings(folder) + save_upcoming(
         folder, client, datetime.now(ZoneInfo("America/New_York"))
