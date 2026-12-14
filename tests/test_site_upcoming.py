@@ -109,3 +109,14 @@ def test_state_collection_beyond_week(tmp_path, monkeypatch):
     [row], _ = upcoming.coming_up(tmp_path, [], NOW)
     assert row["agenda"].startswith("https://opengov.sos.ri.gov/")
     assert row["start"] == "2026-12-22T10:00:00-05:00"
+
+    detail = raw / "detail-1096973.html"
+    detail.write_text(
+        detail.read_text()
+        + '<div id="trMeetingAnnualCalendar">Annual Calendar: Yes</div>'
+    )
+    assert not upcoming.save_upcoming(tmp_path, None, NOW)
+    assert upcoming.coming_up(tmp_path, [], NOW)[0] == []
+    assert upcoming.annual_calendar(
+        BeautifulSoup("Annual Calendar: No", "html.parser"), 1097058
+    )

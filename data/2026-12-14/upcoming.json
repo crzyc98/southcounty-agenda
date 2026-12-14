@@ -1,0 +1,79 @@
+{
+  "checked": "2026-12-13T21:01:45.325243-05:00",
+  "state": [
+    {
+      "town": "Exeter",
+      "body": "Fire District",
+      "start": "2026-12-17T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1167&MeetingID=1097244",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4981%5C2026%5C574004.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "Exeter",
+      "body": "Exeter-West Greenwich Technology Sub-Committee",
+      "start": "2026-12-21T14:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7006&MeetingID=1097087",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7006%5C2026%5C573728.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Town Council",
+      "start": "2026-12-21T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097197",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C573924.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "Charlestown",
+      "body": "Senior Citizens Commission",
+      "start": "2026-12-22T10:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=492&MeetingID=1096275",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3978%5C2026%5C572115.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "Westerly",
+      "body": "Fire District Board of Engineers",
+      "start": "2026-12-22T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3938&MeetingID=1092020",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4555%5C2026%5C565447.pdf",
+      "cancelled": false
+    }
+  ],
+  "towns": [
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2027-01-04T19:00:00-05:00",
+      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=11201",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2026-12-21T19:00:00-05:00",
+      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=10781",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Town Council",
+      "start": "2027-01-11T19:00:00-05:00",
+      "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2241",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Town Council",
+      "start": "2026-12-14T18:00:00-05:00",
+      "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2109",
+      "agenda": null,
+      "cancelled": false
+    }
+  ]
+}

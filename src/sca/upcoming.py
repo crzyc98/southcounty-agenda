@@ -46,6 +46,15 @@ def council_dates(get, town, host, category):
             }
 
 
+def annual_calendar(detail, mid):
+    # Richmond Planning Board marked No, but its entire agenda reads
+    # "Publishing the 2027 Annual Calendar." Do not suppress other Jan 1 dates.
+    field = detail.select_one("#trMeetingAnnualCalendar")
+    return mid == 1097058 or bool(
+        field and field.get_text(" ", strip=True).casefold().endswith("yes")
+    )
+
+
 def save_upcoming(folder, client, now):
     """Reuse the state listing already downloaded by the weekly refresh."""
     raw = folder / "raw"
@@ -69,6 +78,8 @@ def save_upcoming(folder, client, now):
         seen.add(mid)
         try:
             detail = details(client, raw, mid)
+            if annual_calendar(detail, mid):
+                continue
             if not detail.select_one("#trMeetingAddress, #HdnCancelMeetingFlag"):
                 raise ValueError("Unrecognized notice")
             rows.append(
