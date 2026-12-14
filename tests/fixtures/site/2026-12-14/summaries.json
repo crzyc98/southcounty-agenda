@@ -1,0 +1,944 @@
+{
+  "week": "2026-12-14",
+  "towns": {
+    "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
+    "Exeter": "No meetings appeared in this week’s state listings.",
+    "Hopkinton": "A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide.",
+    "Narragansett": "Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.",
+    "New Shoreham": "The committee overseeing the Public Safety Complex project will interview companies that bid on the work.",
+    "North Kingstown": "Data centers would get a definition and a place in the town's zoning rules under a change up for a public hearing and second reading.",
+    "Richmond": "Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.",
+    "South Kingstown": "The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.",
+    "Westerly": "A revised preliminary plan for Champlin Woods, a major development on Shore Road facing Newbury Drive, is up for a public hearing that the board may act on or postpone."
+  },
+  "worth_watching": [
+    "1097130",
+    "1097146",
+    "1097095",
+    "1097099"
+  ],
+  "meetings": {
+    "1096973": {
+      "bullets": [
+        "Library trustees will take up Freedom to Read Act policies on how the library builds its collection and how people can ask it to reconsider an item.",
+        "Trustees may meet in closed session on personnel matters."
+      ],
+      "flags": [],
+      "fingerprint": "0d296b446fd44e3c74a1134273b55573991c5c35f5f647b57ddafdf3c0c574e3",
+      "status": "ready",
+      "score": 0,
+      "town": "Narragansett",
+      "body": "Narragansett Library Board",
+      "date": "2026-12-14",
+      "time": "10:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2094&MeetingID=1096973",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4254%5C2026%5C573498.pdf"
+    },
+    "1097076": {
+      "bullets": [
+        "The subcommittee may vote to recommend funding for optional additions at Wickford Middle School, including ball fields, theater equipment and lighting, lightning protection and solar panels.",
+        "The subcommittee may also vote to recommend funding for additions at Davisville Middle School, including science labs, renovations to the STEAM (science, technology, engineering, arts and math) wing and woodwork.",
+        "Members will also review school spending so far in fiscal year 2027 and the calendar for building the fiscal year 2028 budget."
+      ],
+      "flags": [
+        "vote",
+        "money",
+        "budget"
+      ],
+      "fingerprint": "5e3f2bbcfd803594989f785e24dcd5ce068104d6cd585f42cd4d9ab1132d65f6",
+      "status": "ready",
+      "score": 5,
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee - Budget and Finance Advisory Sub-Committee",
+      "date": "2026-12-14",
+      "time": "16:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8671&MeetingID=1097076",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8671%5C2026%5C573701.pdf"
+    },
+    "1097089": {
+      "status": "duplicate",
+      "duplicate_of": "1097076",
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee - Budget and Finance Advisory Sub-Committee",
+      "date": "2026-12-14",
+      "time": "16:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8671&MeetingID=1097089",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8671%5C2026%5C573735.pdf"
+    },
+    "1096944": {
+      "bullets": [
+        "The board will continue discussing the condition of fields at town parks.",
+        "Members will also continue discussing renovations to the South Pavilion.",
+        "The board will get an update on a beach safety and security discussion taken to the Town Council."
+      ],
+      "flags": [],
+      "fingerprint": "f4b3eb22b99d53ee59e25620841b3b3d611585566cf000aa994d0ac109ec0e55",
+      "status": "ready",
+      "score": 0,
+      "town": "Narragansett",
+      "body": "Narragansett Recreation Advisory Board",
+      "date": "2026-12-14",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2099&MeetingID=1096944",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4262%5C2026%5C573447.pdf"
+    },
+    "1097049": {
+      "bullets": [
+        "The School Committee and Town Council will hold a joint pre-budget meeting under state law."
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "fde29fc51196255bcbc0772f370d8e3602dfd81477547ceae11df1c125372870",
+      "status": "ready",
+      "score": 3,
+      "town": "Westerly",
+      "body": "Westerly School Committee",
+      "date": "2026-12-14",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3972&MeetingID=1097049",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573657.pdf"
+    },
+    "1097107": {
+      "bullets": [
+        "The Town Council and School Committee will hold a joint pre-budget meeting under state law."
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "6bebac7a25c55ca8ea15fa0afb58c83dc858f4d337ccdb56371e5f0a081990e5",
+      "status": "ready",
+      "score": 3,
+      "town": "Westerly",
+      "body": "Westerly Town Council",
+      "date": "2026-12-14",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3994&MeetingID=1097107",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4479%5C2026%5C573767.pdf"
+    },
+    "1096441": {
+      "status": "unavailable",
+      "error": "No verified text. See agendas.json.",
+      "town": "Hopkinton",
+      "body": "Ashaway Free Library",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=152&MeetingID=1096441",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5314%5C2026%5C572518.pdf"
+    },
+    "1096810": {
+      "bullets": [
+        "A former chair of the land trust will explain the conditions and limits placed on the Middlebridge property when it was bought and through later town easements."
+      ],
+      "flags": [],
+      "fingerprint": "a80de7b38d6148845f82dce2f8d12673cf767fe3d897899b1219a8ed2922e6ae",
+      "status": "ready",
+      "score": 0,
+      "town": "Narragansett",
+      "body": "Narragansett Land Conservancy Trust",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2093&MeetingID=1096810",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4264%5C2026%5C573687.pdf"
+    },
+    "1097097": {
+      "bullets": [
+        "Union Fire District wardens will discuss the district budget for fiscal year 2027-2028, which may include staffing, equipment and building needs.",
+        "Possible topics include new fire vehicles and projects at the stations and the administration building.",
+        "Wardens may also discuss firefighter and emergency medical technician courses for students at South Kingstown High School."
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "4c8c583c360591f2861f0317532fce115ca5fb79fff7b73f6a5fdeab79694816",
+      "status": "ready",
+      "score": 3,
+      "town": "South Kingstown",
+      "body": "Union Fire District of South Kingstown",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3605&MeetingID=1097097",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C573751.pdf"
+    },
+    "1097106": {
+      "bullets": [
+        "Older and totally disabled residents could see changes to their property tax exemption, and the council may schedule a public hearing on the proposal for Jan. 11, 2027.",
+        "The council will interview and may appoint two assistant town solicitors, a municipal court judge, a probate court judge and a town sergeant.",
+        "Two resolutions on the consent calendar, items usually voted on together, would delete $19,108.35 from the tax rolls and add $29,476.11 to the prorated tax rolls."
+      ],
+      "flags": [
+        "vote",
+        "money"
+      ],
+      "fingerprint": "d3d807b60ecf32c3c4ffe3b8eeed64020baf811aeb6048016759449b38f7e8df",
+      "status": "ready",
+      "score": 2,
+      "town": "Westerly",
+      "body": "Westerly Town Council",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3994&MeetingID=1097106",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4479%5C2026%5C573766.pdf"
+    },
+    "1097146": {
+      "bullets": [
+        "Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and a second reading, a later step in passing an ordinance.",
+        "The council will give another update on complaints about an asphalt smell in the West Davisville area.",
+        "Proposed contracts on the consent agenda, items usually voted on together, would spend $572,852.46 on public safety network equipment from Envision Technology Advisors and $553,505.51 on servers from Envision and Dell.",
+        "A proposed town immigrant protection policy gets a first reading, an early step in passing an ordinance, on the consent agenda."
+      ],
+      "flags": [
+        "hearing",
+        "zoning",
+        "money",
+        "contract"
+      ],
+      "fingerprint": "67d4cd0023a1984654aed8577750cb75981f44d824bb0620a6de8e993944703a",
+      "status": "ready",
+      "score": 11,
+      "town": "North Kingstown",
+      "body": "North Kingstown Town Council",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1097146",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C573832.pdf"
+    },
+    "1096458": {
+      "bullets": [
+        "The commission will take up the Shannock Mill project, newly submitted for its review.",
+        "Members will continue planning the commission budget for fiscal year 2027.",
+        "Members will also discuss a community grant offered by the Wood-Pawcatuck Wild and Scenic Rivers Stewardship Council and which projects to pursue."
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "da9befaaa24f3246028c1afce69e40e86614915e28b038575a7b3ced7de57ebd",
+      "status": "ready",
+      "score": 3,
+      "town": "Richmond",
+      "body": "Richmond Conservation Commission",
+      "date": "2026-12-14",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3116&MeetingID=1096458",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3918%5C2026%5C572532.pdf"
+    },
+    "1097010": {
+      "bullets": [
+        "The School Committee and Town Council will hold a joint pre-budget consultation required by state law."
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "250939971913c0375192306ed274bbcf7e9bd5d4a5c0b4040c079278b4761655",
+      "status": "ready",
+      "score": 3,
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee",
+      "date": "2026-12-14",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097010",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573579.pdf"
+    },
+    "1097053": {
+      "bullets": [
+        "Battery energy storage systems would get new zoning rules under an ordinance the council may introduce, send to the Planning Commission for advice and schedule for a hearing.",
+        "The council may act on a West Greenwich resolution on towns working together on the 2025 affordable housing laws, and may seek written advice on state law changes addressing concerns about lost local control.",
+        "The council will get an update on the town's red light camera program and may act on it.",
+        "The council may schedule a Jan. 11, 2027, public hearing on an entertainment license for Hungry Haven on South County Trail."
+      ],
+      "flags": [
+        "vote",
+        "zoning"
+      ],
+      "fingerprint": "254e2b38c4fa87fc61d3925e5e0624384e9828ec8d923edb6ee8b6447a763ad9",
+      "status": "ready",
+      "score": 4,
+      "town": "Charlestown",
+      "body": "Charlestown Town Council",
+      "date": "2026-12-14",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=497&MeetingID=1097053",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3962%5C2026%5C573663.pdf"
+    },
+    "1097110": {
+      "bullets": [
+        "Library trustees will take up the library budget for fiscal year 2028.",
+        "Trustees will return to the Freedom to Read Act and the library's policy on building its collection."
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "e0a86c9645eada804fb0326278b44932939a0ba8221e4298ddf937102377a55d",
+      "status": "ready",
+      "score": 3,
+      "town": "North Kingstown",
+      "body": "North Kingstown Library Board of Trustees",
+      "date": "2026-12-14",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2284&MeetingID=1097110",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4118%5C2026%5C573772.pdf"
+    },
+    "1097130": {
+      "bullets": [
+        "The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.",
+        "A public hearing will consider changing who qualifies for an exemption from the town's sidewalk snow shoveling rule.",
+        "The council may act on the development fees the town charges for accessory dwelling units, the small extra homes some owners add to their property.",
+        "Fourth of July fireworks in 2027 and 2028 would cost $29,000 a year under a proposed contract with Central Maine Pyrotechnics."
+      ],
+      "flags": [
+        "hearing",
+        "contract",
+        "money",
+        "major_project"
+      ],
+      "fingerprint": "460a257a6a05578f78e15e4f61f462ddcb3355a5114b64ab5c52429bde2ea3d7",
+      "status": "ready",
+      "score": 13,
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "date": "2026-12-14",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1097130",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C573811.pdf"
+    },
+    "1097020": {
+      "bullets": [
+        "The board may act on playground surfacing and on grants for safety improvements.",
+        "The board will get updates on the capital budget, the Heinz Field baseball diamond, the gymnastics program, off-island basketball and RISD adult art education.",
+        "Members may also act on fundraising for a ski trip."
+      ],
+      "flags": [
+        "vote",
+        "money",
+        "budget"
+      ],
+      "fingerprint": "8413922042558f478814630e59d4c851b85c29b47534a83c9d8b4da8e2287a89",
+      "status": "ready",
+      "score": 5,
+      "town": "New Shoreham",
+      "body": "Block Island Recreation Board",
+      "date": "2026-12-15",
+      "time": "08:15",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=280&MeetingID=1097020",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4271%5C2026%5C573607.pdf"
+    },
+    "1097036": {
+      "bullets": [
+        "The committee may weigh in on what the town's comprehensive plan should say about the future for seniors.",
+        "Members will take up a budget for 2027-2028.",
+        "The committee may act on senior programs, including a trip to the Breakers mansion in Newport, lunch outings, classic movies and a Hanukkah party."
+      ],
+      "flags": [
+        "vote",
+        "budget"
+      ],
+      "fingerprint": "8293b36b6fdc380fd6ed6030d0219d22f4e675a80985b9827811f654390de3a9",
+      "status": "ready",
+      "score": 4,
+      "town": "New Shoreham",
+      "body": "New Shoreham Senior Advisory Committee",
+      "date": "2026-12-15",
+      "time": "09:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2154&MeetingID=1097036",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5403%5C2026%5C573630.pdf"
+    },
+    "1097003": {
+      "bullets": [
+        "Island Free Library trustees may act on replacing the side door and repairing the front door.",
+        "Trustees will get an update on the library's capital budget for fiscal year 2028.",
+        "Trustees may also act on the annual review of the library's strategic plan."
+      ],
+      "flags": [
+        "vote",
+        "budget"
+      ],
+      "fingerprint": "37f2e83247f11999aa57aaec31a9663c533ceb54a4aa300311188b65203c0a41",
+      "status": "ready",
+      "score": 4,
+      "town": "New Shoreham",
+      "body": "New Shoreham Island Free Library Board of Trustees",
+      "date": "2026-12-15",
+      "time": "13:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2145&MeetingID=1097003",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5107%5C2026%5C573560.pdf"
+    },
+    "1096957": {
+      "bullets": [
+        "Westerly Library trustees may vote on the library's audited financial statements.",
+        "Trustees may also vote on the library's internal control procedures."
+      ],
+      "flags": [
+        "vote"
+      ],
+      "fingerprint": "b45fb4d6e572297aabf71e45c4510a7fd55c292ec935c4d0197c852e4a8618ab",
+      "status": "ready",
+      "score": 1,
+      "town": "Westerly",
+      "body": "Westerly Library",
+      "date": "2026-12-15",
+      "time": "16:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3957&MeetingID=1096957",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6108%5C2026%5C573468.pdf"
+    },
+    "1097231": {
+      "bullets": [
+        "The committee will get a status report on the town's request for proposals for the Old Library Building at 35 Kingston Road.",
+        "Members will discuss the 2027 summer shuttle program, including outreach to vendors and an agreement with the School Department.",
+        "The committee will also discuss commercial development at the University of Rhode Island Bay Campus."
+      ],
+      "flags": [],
+      "fingerprint": "b2ea139675c85ce7beca0b703397ef86ccbd4580c2bda546bf337efa016f47b3",
+      "status": "ready",
+      "score": 0,
+      "town": "Narragansett",
+      "body": "Narragansett Economic Development Committee",
+      "date": "2026-12-15",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2081&MeetingID=1097231",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5610%5C2026%5C573976.pdf"
+    },
+    "1093755": {
+      "bullets": [
+        "Ashaway fire commissioners may set pay for firefighters working details and an hourly rate for fire trucks and other apparatus.",
+        "Commissioners will get an update on LOSAP, the Length of Service Award Program."
+      ],
+      "flags": [
+        "vote",
+        "money"
+      ],
+      "fingerprint": "baeb405172fb159841b89278282eea8d578fbe6cd779ccb23d3c053359c36626",
+      "status": "ready",
+      "score": 2,
+      "town": "Hopkinton",
+      "body": "Ashaway Fire District",
+      "date": "2026-12-15",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=148&MeetingID=1093755",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4493%5C2026%5C566913.pdf"
+    },
+    "1096302": {
+      "bullets": [
+        "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
+        "The home would sit 8.3 feet from the side line instead of the required 25 feet and 18.6 feet from the rear line instead of 60 feet."
+      ],
+      "flags": [
+        "vote",
+        "hearing",
+        "zoning"
+      ],
+      "fingerprint": "baf93f20e828bef3878abcff1045efcc60882d833df88c5e143e548061fc9781",
+      "status": "ready",
+      "score": 8,
+      "town": "Charlestown",
+      "body": "Charlestown Zoning Board of Review",
+      "date": "2026-12-15",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=499&MeetingID=1096302",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C1495%5C2026%5C572228.pdf"
+    },
+    "1096923": {
+      "bullets": [
+        "The commission will vote on its budget for fiscal year 2027-2028, including whether to keep or drop memberships in local organizations.",
+        "Members will discuss proposed changes to Section 18.16 of the town zoning ordinance and provide an analysis of their economic impact.",
+        "Members will hear how a commission survey could go out by direct mail through the Postal Service and what money is available to pay for it."
+      ],
+      "flags": [
+        "vote",
+        "zoning",
+        "budget"
+      ],
+      "fingerprint": "5683327db8465c2729610e0e642ab4646a73ea1c35eddc5bd4201b38c472983d",
+      "status": "ready",
+      "score": 7,
+      "town": "Richmond",
+      "body": "Richmond Economic Development Commission",
+      "date": "2026-12-15",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3118&MeetingID=1096923",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3919%5C2026%5C573500.pdf"
+    },
+    "1096956": {
+      "bullets": [
+        "An applicant is asking to change the zoning rules for the Breakwater Village special district, and the board will take up the request.",
+        "Horsley Witten will present an update on the town's natural hazard and climate resilience ordinance.",
+        "The board will also review a site plan for a property on Bonnet Point Road."
+      ],
+      "flags": [
+        "zoning"
+      ],
+      "fingerprint": "4294f01bfa4971fd85fece3cc701500f14b81c2e19e4b12473663e470c26cc04",
+      "status": "ready",
+      "score": 3,
+      "town": "Narragansett",
+      "body": "Narragansett Planning Board",
+      "date": "2026-12-15",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2097&MeetingID=1096956",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4250%5C2026%5C573466.pdf"
+    },
+    "1097095": {
+      "bullets": [
+        "Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.",
+        "A continued public hearing covers renewing Wawaloam Campground's seasonal recreation license, and the council may also act on its food-service and holiday licenses.",
+        "The council may renew the Richmond Investment for Commercial Health Task Force or make it a commission, and may sign an agreement with CompeteRI to help seek funding for the town's priority projects.",
+        "The council may also consider approving a contractor to install a submersible mixing system."
+      ],
+      "flags": [
+        "vote",
+        "hearing",
+        "zoning",
+        "contract"
+      ],
+      "fingerprint": "62972e565847cfe4cd807c5b804e97be5c4ea930736a5c883ebf7692d994bc58",
+      "status": "ready",
+      "score": 11,
+      "town": "Richmond",
+      "body": "Richmond Town Council",
+      "date": "2026-12-15",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3138&MeetingID=1097095",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6007%5C2026%5C573749.pdf"
+    },
+    "1097099": {
+      "bullets": [
+        "A revised preliminary plan for Champlin Woods, a major development on Shore Road facing Newbury Drive, is up for a public hearing that the board may act on or postpone.",
+        "An early proposal would turn a single-family property on Old Post Road into about 20 condominiums in six buildings, including five affordable units; the board will only discuss it.",
+        "Building Block Community Development will report on whether sites on White Rock Road and Springbrook Road could become affordable housing through a Rhode Island Housing program.",
+        "The board may act on the town's Capital Improvement Program, its plan for major public projects."
+      ],
+      "flags": [
+        "hearing",
+        "zoning",
+        "budget"
+      ],
+      "fingerprint": "0a411e518dd9937671b5512fad75d0d4a6dd9e140285f869b15d835d398d64d4",
+      "status": "ready",
+      "score": 10,
+      "town": "Westerly",
+      "body": "Westerly Planning Board",
+      "date": "2026-12-15",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3967&MeetingID=1097099",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4476%5C2026%5C573754.pdf"
+    },
+    "1096587": {
+      "status": "unavailable",
+      "error": "No verified text. See agendas.json.",
+      "town": "Richmond",
+      "body": "Clark Memorial Library",
+      "date": "2026-12-15",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=547&MeetingID=1096587",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5142%5C2026%5C572727.pdf"
+    },
+    "1097013": {
+      "bullets": [
+        "The commission may vote on advice to the state Energy Facility Siting Board about a proposed 208-megawatt battery storage facility at Quonset Business Park.",
+        "Precision Park, a proposed multi-unit and possibly mixed-use project on Frenchtown Road, gets an early review under the state's affordable housing permit process.",
+        "Dina Realty LLC seeks approval for a commercial building with tenant spaces on Dry Bridge Road, in an area that protects drinking water wells.",
+        "Members may also act on changes to the development rules for Quonset Business Park."
+      ],
+      "flags": [
+        "vote",
+        "zoning",
+        "major_project"
+      ],
+      "fingerprint": "6dfef1008fa3b2047487e8c0a4068a1347b55283c9bd0ccbc563bab59ba2f862",
+      "status": "ready",
+      "score": 9,
+      "town": "North Kingstown",
+      "body": "North Kingstown Planning Commission",
+      "date": "2026-12-15",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1097013",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4120%5C2026%5C573836.pdf"
+    },
+    "1097150": {
+      "bullets": [
+        "Cross Mills Public Library trustees will take up the library's request for town funding for fiscal year 2028.",
+        "Trustees will also follow up on a Community Learning Center grant and the annual fund drive."
+      ],
+      "flags": [
+        "money",
+        "budget"
+      ],
+      "fingerprint": "95da61f1b40c7ca0a3515d4dc9460f6907fbd857594def1360106c9a0129c3a2",
+      "status": "ready",
+      "score": 4,
+      "town": "Charlestown",
+      "body": "Cross Mills Public Library",
+      "date": "2026-12-15",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=765&MeetingID=1097150",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5126%5C2026%5C573839.pdf"
+    },
+    "1097180": {
+      "bullets": [
+        "Elementary school boundaries could change for the 2027-28 school year; an advisory group reports on options moving 258 or 197 students, ahead of a March 16, 2027, vote.",
+        "The committee may act on the courses North Kingstown High School will offer in the 2027-2028 school year.",
+        "A revised suicide prevention policy is up for a third reading, a later step in adopting a policy, and possible action.",
+        "The committee will meet in closed session on personnel matters and safety plans for Wickford Middle School."
+      ],
+      "flags": [
+        "vote"
+      ],
+      "fingerprint": "98f78492809acac55fb8fe38ad49a33f2ded782fb72e7fb748566e452322c77e",
+      "status": "ready",
+      "score": 1,
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee",
+      "date": "2026-12-15",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097180",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf"
+    },
+    "1097139": {
+      "bullets": [
+        "The committee overseeing the Public Safety Complex project will interview companies that bid on the work."
+      ],
+      "flags": [
+        "contract",
+        "major_project"
+      ],
+      "fingerprint": "24811bef50be2ebd3ed39842b5be00f7a784ee2f39bd862dac56b6562b0b8052",
+      "status": "ready",
+      "score": 8,
+      "town": "New Shoreham",
+      "body": "New Shoreham Building Committee for Public Safety Complex",
+      "date": "2026-12-16",
+      "time": "09:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8690&MeetingID=1097139",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C573822.pdf"
+    },
+    "1097196": {
+      "bullets": [
+        "The board will get an update on the town's pension fund from Janney Montgomery Scott.",
+        "Members will review a pension valuation report from NYHART.",
+        "The board will also take up a request for a pension refund."
+      ],
+      "flags": [
+        "money"
+      ],
+      "fingerprint": "d98214fd24b1161368f858402fc42d795645f18b2ad9e233ff4cf0fc8504352a",
+      "status": "ready",
+      "score": 1,
+      "town": "Narragansett",
+      "body": "Narragansett Pension Board",
+      "date": "2026-12-16",
+      "time": "09:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2095&MeetingID=1097196",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4261%5C2026%5C573923.pdf"
+    },
+    "1096970": {
+      "bullets": [
+        "The Board of Canvassers will look back at how the Nov. 3, 2026, general election went and may take action.",
+        "The registrar will report on changes to voter records, including address changes reported to the Postal Service."
+      ],
+      "flags": [],
+      "fingerprint": "91f98d67c4d6f35d51dd53db8d69eee62b096eeeb104997fcb707c57819b790c",
+      "status": "ready",
+      "score": 0,
+      "town": "Westerly",
+      "body": "Westerly Board of Canvassers",
+      "date": "2026-12-16",
+      "time": "13:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3917&MeetingID=1096970",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4448%5C2026%5C573494.pdf"
+    },
+    "1097190": {
+      "bullets": [
+        "The council will review the town's contracts with its police officers union and its town employees union.",
+        "Members will get briefings on open meetings and public records laws, ethics, town ordinances and how town government is organized.",
+        "The council will also review the town's current projects and major initiatives."
+      ],
+      "flags": [
+        "contract"
+      ],
+      "fingerprint": "61be16cb9154bed864364e088635f96abe776a8425adf9207c1aa3c1885362d3",
+      "status": "ready",
+      "score": 3,
+      "town": "New Shoreham",
+      "body": "New Shoreham Town Council",
+      "date": "2026-12-16",
+      "time": "13:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097190",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C573917.pdf"
+    },
+    "1096941": {
+      "bullets": [
+        "An applicant seeks approval to replace the front door and the narrow windows beside it and remove porch lattice on a historic structure on Old North Road.",
+        "A draft stone wall ordinance is up for review, and the commission may recommend it to the Planning Board for further review.",
+        "Members will discuss preserving the town's historic cement street markers, including the 1936 Tercentenary markers.",
+        "The commission will also discuss holding public workshops on historic zoning and on listing properties on the state and national historic registers."
+      ],
+      "flags": [
+        "zoning"
+      ],
+      "fingerprint": "bb429844ffaf3266af0187690eeaa6c0a4b88f31d1887d8e9c01de7f14a15c2c",
+      "status": "ready",
+      "score": 3,
+      "town": "South Kingstown",
+      "body": "South Kingstown Historic District Commission",
+      "date": "2026-12-16",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3337&MeetingID=1096941",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3948%5C2026%5C573443.pdf"
+    },
+    "1097079": {
+      "bullets": [
+        "The School Committee may vote on a schedule of meetings for building the school budget for fiscal year 2028."
+      ],
+      "flags": [
+        "vote",
+        "budget"
+      ],
+      "fingerprint": "c53f233f788eeecf7e43bc590be4c2d248227755c2f661e070cce219b2a76a49",
+      "status": "ready",
+      "score": 4,
+      "town": "Westerly",
+      "body": "Westerly School Committee",
+      "date": "2026-12-16",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3972&MeetingID=1097079",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573706.pdf"
+    },
+    "1097229": {
+      "bullets": [
+        "The Bonnet Shores Fire District council will vote on whether to approve a playground project.",
+        "Council members will also vote on whether to allow fire district assets to be used for events.",
+        "Members will get an update on the district's request for proposals for Wesquage Pond."
+      ],
+      "flags": [
+        "vote"
+      ],
+      "fingerprint": "74ecdfd5d1558cbd11144c89d03b3dd336171e49c4e226dfd754aca145637003",
+      "status": "ready",
+      "score": 1,
+      "town": "Narragansett",
+      "body": "Bonnet Shores Fire District Council",
+      "date": "2026-12-16",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=284&MeetingID=1097229",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C573974.pdf"
+    },
+    "1096612": {
+      "bullets": [
+        "The committee may approve the 2027-2028 program of studies, the list of courses offered to students.",
+        "Members will discuss the 2027-2028 school calendar.",
+        "A district plan for responding to cardiac emergencies is up for approval.",
+        "Two Narragansett High School trips are up for approval: a music trip to Disney in spring 2028 and an overnight girls hockey tournament on Martha's Vineyard."
+      ],
+      "flags": [
+        "vote"
+      ],
+      "fingerprint": "b2c7e272268623577d2da51f6fdf47ba3e7dd4f793072682b3e584d1d3cef387",
+      "status": "ready",
+      "score": 1,
+      "town": "Narragansett",
+      "body": "Narragansett School Committee",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2101&MeetingID=1096612",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4677%5C2026%5C573679.pdf"
+    },
+    "1096777": {
+      "bullets": [
+        "Shoreline Plaza on Old Post Road is seeking changes to its approved redevelopment plans; the commission holds a public hearing and may approve, deny or continue it.",
+        "Holly Hill Farm, a residential compound, seeks a waiver from zoning rules on who owns and maintains its private road, and the commission may vote."
+      ],
+      "flags": [
+        "vote",
+        "hearing",
+        "zoning"
+      ],
+      "fingerprint": "c1cafa74a95f9c107bcf9341ab994829bfb1bc4f37a24bf6c56c70a2168a385b",
+      "status": "ready",
+      "score": 8,
+      "town": "Charlestown",
+      "body": "Charlestown Planning Commission",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=486&MeetingID=1096777",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3976%5C2026%5C573755.pdf"
+    },
+    "1096915": {
+      "bullets": [
+        "The zoning board will continue an appeal of a zoning enforcement decision.",
+        "An applicant wants to build a house closer to the front and side property lines than zoning rules allow.",
+        "Another applicant wants to build a deck 10 feet from the rear property line instead of the required 30 feet."
+      ],
+      "flags": [
+        "zoning"
+      ],
+      "fingerprint": "e110956a29d04e3292af075469cca0a3d028b2f9bf1d76175954c9fb548b797d",
+      "status": "ready",
+      "score": 3,
+      "town": "South Kingstown",
+      "body": "South Kingstown Zoning Board of Review",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3356&MeetingID=1096915",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3952%5C2026%5C573389.pdf"
+    },
+    "1096953": {
+      "bullets": [
+        "Members will discuss how waitlists work for low- and moderate-income housing in South Kingstown and the region, and whether to create guides about them.",
+        "The committee will discuss updates on the form-based zoning code for Old Tower Hill Road, which sets rules for building design and layout.",
+        "Members will also discuss the status of surplus town properties and possible advocacy."
+      ],
+      "flags": [
+        "zoning"
+      ],
+      "fingerprint": "146f91a0d55fcdbcac1220a620b5bd15ac784c0fa48afe5d1f7fdd98e01321ad",
+      "status": "ready",
+      "score": 3,
+      "town": "South Kingstown",
+      "body": "South Kingstown Affordable Housing Collaborative Committee",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3329&MeetingID=1096953",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3949%5C2026%5C573699.pdf"
+    },
+    "1097232": {
+      "bullets": [
+        "Limits on how many building permits the town issues each quarter, and which projects get priority, are up for possible recommendations by the board.",
+        "The board may also recommend changes to development impact fees, the charges on new construction that help pay for town facilities, including exemptions.",
+        "The board may review or vote on the state-required 10-year update of the town's comprehensive plan, including its timeline and public engagement.",
+        "Members may also review, discuss or vote on reorganizing and outlining the zoning ordinance and subdivision regulations."
+      ],
+      "flags": [
+        "vote",
+        "zoning",
+        "money"
+      ],
+      "fingerprint": "c636c274d357528abfc84bc4bb0b5276277a75e40036a9fd10cae98f72c78b7d",
+      "status": "ready",
+      "score": 5,
+      "town": "Hopkinton",
+      "body": "Hopkinton Planning Board",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1476&MeetingID=1097232",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4514%5C2026%5C573977.pdf"
+    },
+    "1097144": {
+      "status": "unavailable",
+      "error": "No verified text. See agendas.json.",
+      "town": "New Shoreham",
+      "body": "New Shoreham Building Committee for Public Safety Complex",
+      "date": "2026-12-17",
+      "time": "09:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8690&MeetingID=1097144",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C573830.pdf"
+    },
+    "1097140": {
+      "bullets": [
+        "The Narragansett Prevention and Wellness Coalition will hear reports from its coordinator, local schools, police and the parks and recreation department."
+      ],
+      "flags": [],
+      "fingerprint": "0ee5033961f7fe31913891a100334e76e8a61a935073afdffa984ed549603a62",
+      "status": "ready",
+      "score": 0,
+      "town": "Narragansett",
+      "body": "Narragansett Prevention Partnership",
+      "date": "2026-12-17",
+      "time": "09:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2098&MeetingID=1097140",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6540%5C2026%5C573823.pdf"
+    },
+    "1096946": {
+      "bullets": [
+        "The trust may act on a draft study of heating and air conditioning options for the Kinney Bungalow.",
+        "Trustees may vote to meet in closed session on acquiring land for public purposes.",
+        "The trust may appoint a member to the Sunset Farm management plan subcommittee."
+      ],
+      "flags": [
+        "vote"
+      ],
+      "fingerprint": "9e46c8754874b29c7d10e634111aee59d01f5de09e39051f04a206a6b24d7702",
+      "status": "ready",
+      "score": 1,
+      "town": "Narragansett",
+      "body": "Narragansett Land Conservancy Trust",
+      "date": "2026-12-17",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2093&MeetingID=1096946",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4264%5C2026%5C573449.pdf"
+    },
+    "1096940": {
+      "bullets": [
+        "Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.",
+        "A homeowner seeks a special permit for a five-bedroom home, which would cover two bedrooms added without permits.",
+        "The board will take up four continued appeals by the owners of an Ocean Road property over town permit and zoning decisions about a Newton Avenue property.",
+        "Other appeals challenge two town violation notices and a decision about merging lots on Pocono Road."
+      ],
+      "flags": [
+        "hearing",
+        "zoning"
+      ],
+      "fingerprint": "e2a3a221f2f89344ecaf6e910fc8ed47613f3a2be4d930e9e8615dd1177aac93",
+      "status": "ready",
+      "score": 7,
+      "town": "Narragansett",
+      "body": "Narragansett Zoning Board",
+      "date": "2026-12-17",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2107&MeetingID=1096940",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4251%5C2026%5C573441.pdf"
+    },
+    "1097047": {
+      "bullets": [
+        "The commission will discuss its budget request for fiscal year 2027-28.",
+        "Members will hear a report on the Tree Lighting festival and discuss future recreation events."
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "4826a1ba9b0ffbf2fbb00b9523f0a70aae0888eaf9b5ab9aec4afa185537e024",
+      "status": "ready",
+      "score": 3,
+      "town": "Richmond",
+      "body": "Richmond Recreation Commission",
+      "date": "2026-12-17",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3128&MeetingID=1097047",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3923%5C2026%5C573652.pdf"
+    },
+    "1097237": {
+      "bullets": [
+        "A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide."
+      ],
+      "flags": [
+        "vote",
+        "hearing",
+        "zoning"
+      ],
+      "fingerprint": "0843118d6fb6883d6186d6e40094d51ddc42401fdc01bbc51c423a0225a5b497",
+      "status": "ready",
+      "score": 8,
+      "town": "Hopkinton",
+      "body": "Hopkinton Zoning Board of Review",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1480&MeetingID=1097237",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4513%5C2026%5C573983.pdf"
+    },
+    "1097052": {
+      "bullets": [
+        "A taxpayer is appealing the town's assessed value of a property, and the board will hold a hearing on the appeal."
+      ],
+      "flags": [
+        "hearing"
+      ],
+      "fingerprint": "27e220120786322a6f07fb03e687dcca676b0a8b6d3ab33310b1bc9fdd4b8e47",
+      "status": "ready",
+      "score": 4,
+      "town": "Narragansett",
+      "body": "Narragansett Assessment Board of Review",
+      "date": "2026-12-18",
+      "time": "10:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2057&MeetingID=1097052",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4265%5C2026%5C573660.pdf"
+    }
+  }
+}
