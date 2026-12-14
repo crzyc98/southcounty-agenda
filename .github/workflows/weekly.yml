@@ -97,6 +97,14 @@ jobs:
             sleep 10
           done
           [ -n "${live:-}" ] || { echo "Live home page does not show: $title"; exit 1; }
+          for file in robots.txt llms.txt sitemap.xml; do
+            type="$(curl -fsS -o /dev/null -w '%{content_type}' "$base/$file")"
+            case "$file:$type" in
+              *.txt:text/plain*|*.xml:application/xml*|*.xml:text/xml*) ;;
+              *) echo "Unexpected type for $file ($type)"; exit 1 ;;
+            esac
+          done
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/missing-$GITHUB_RUN_ID")" = 404
           curl -fsS -o /dev/null "$base/feed.xml"
           curl -fsS -o /dev/null "$base/archive/$WEEK/index.html"
 
