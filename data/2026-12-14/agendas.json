@@ -511,6 +511,16 @@
     "errors": []
   },
   {
+    "town": "Exeter",
+    "body": "Exeter Fire District",
+    "date": "2026-12-17",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1167&MeetingID=1097244",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4981%5C2026%5C574004.pdf",
+    "errors": []
+  },
+  {
     "town": "Narragansett",
     "body": "Narragansett Assessment Board of Review",
     "date": "2026-12-18",
