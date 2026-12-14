@@ -13,31 +13,26 @@ from sca.summaries import build
 
 BASE = "https://example.org/digest/"
 
+SITE_DATA = Path(__file__).parent / "fixtures/site"
+
 
 def test_saved_week(tmp_path):
-    build_site(output=tmp_path, base=BASE)
+    build_site(data=SITE_DATA, output=tmp_path, base=BASE)
     week = "2026-12-14"
-    source = json.loads(Path(f"data/{week}/summaries.json").read_text())
+    source = json.loads((SITE_DATA / week / "summaries.json").read_text())
     path = tmp_path / f"archive/{week}/index.html"
     page = BeautifulSoup(path.read_text(), "html.parser")
     assert len(page.select(".chips button")) == 10
-    # One joint session is displayed once, and duplicate filings are omitted.
-    entries = source["meetings"].values()
-    assert (
-        len(page.select(".row")) == sum(e["status"] != "duplicate" for e in entries) - 1
-    )
+    assert len(page.select(".row")) == 48  # one joint session is a single row
     assert len(page.select(".row.hot")) == len(page.select(".picks li")) == 4
-    assert (
-        len(page.select("details.row"))
-        == sum(e["status"] == "ready" for e in entries) - 1
-    )
+    assert len(page.select("details.row")) == 45
     assert (
         "zoning enforcement decision" in page.select_one("#meeting-1096915 .gist").text
     )
     assert {r["id"] for r in page.select(".row.bare")} == {
-        "meeting-" + key
-        for key, entry in source["meetings"].items()
-        if entry["status"] in {"unavailable", "review"}
+        "meeting-1096441",
+        "meeting-1096587",
+        "meeting-1097144",
     }
     assert (
         page.title.text == "South County Agenda · Rhode Island · December 14–20, 2026"
@@ -51,6 +46,7 @@ def test_saved_week(tmp_path):
     assert follow and "calendar.ics" in str(follow) and "feed.xml" in str(follow)
     assert "Unofficial" in page.footer.text
     assert "unofficial" in page.select_one("#about").text
+    assert "No meetings were listed for Exeter that week." in page.text
     assert not re.search(r"\bofficial\b", page.text, re.IGNORECASE)
     assert not re.search(r"\b0\d{4}\b|, RI\b", page.select_one("#week").text)
     assert page.select_one('link[rel="canonical"]')["href"] == f"{BASE}archive/{week}/"
@@ -73,7 +69,7 @@ def test_saved_week(tmp_path):
 
 
 def test_joint_session_labels_and_shorter_names(tmp_path):
-    build_site(output=tmp_path, base=BASE)
+    build_site(data=SITE_DATA, output=tmp_path, base=BASE)
     page = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser")
     joint = page.select_one("#meeting-1097107").find_parent(class_="row")
     assert joint.select_one(".who").text == "School Committee and Town Council"
@@ -88,7 +84,9 @@ def test_joint_session_labels_and_shorter_names(tmp_path):
     assert short["title"].endswith("Budget and Finance Advisory Sub-Committee")
     tags = {t.text for t in page.select(".tag")}
     assert tags == {"Budget", "Proposed spending", "Possible vote"}
-    source = json.loads(Path("data/2026-12-14/summaries.json").read_text())["meetings"]
+    source = json.loads((SITE_DATA / "2026-12-14/summaries.json").read_text())[
+        "meetings"
+    ]
     for row in page.select(".row"):
         flags = source[row["id"].removeprefix("meeting-")].get("flags", [])
         for tag in row.select(".tag"):
@@ -99,7 +97,7 @@ def test_joint_session_labels_and_shorter_names(tmp_path):
 
 
 def test_town_pages_feeds_calendars_and_search(tmp_path):
-    build_site(output=tmp_path, base=BASE)
+    build_site(data=SITE_DATA, output=tmp_path, base=BASE)
     towns = BeautifulSoup((tmp_path / "towns/index.html").read_text(), "html.parser")
     assert len(towns.select(".townlist a")) == 9
     page = BeautifulSoup(
@@ -115,6 +113,11 @@ def test_town_pages_feeds_calendars_and_search(tmp_path):
         url = urlsplit(link["href"])
         if not url.scheme:
             assert (tmp_path / "towns/north-kingstown" / url.path).resolve().exists()
+    quiet = (tmp_path / "towns/exeter/index.html").read_text()
+    assert (
+        "No meetings were listed for Exeter" in quiet and "opengov.sos.ri.gov" in quiet
+    )
+
     feed = ElementTree.parse(tmp_path / "towns/north-kingstown/feed.xml")
     guids = [node.text for node in feed.findall("./channel/item/guid")]
     assert len(guids) == len(set(guids)) == len(rows)
@@ -130,13 +133,12 @@ def test_town_pages_feeds_calendars_and_search(tmp_path):
     assert all(len(line.encode()) <= 75 for line in one.split("\r\n"))
     county = (tmp_path / "calendar.ics").read_text()
     town = (tmp_path / "towns/north-kingstown/calendar.ics").read_text()
-    count = len(json.loads((tmp_path / "meetings.json").read_text())["meetings"])
-    assert county.count("BEGIN:VEVENT") == count
+    assert county.count("BEGIN:VEVENT") == 48
     assert town.count("BEGIN:VEVENT") == len(rows)
     assert "CANCELLED" not in county
 
     index = json.loads((tmp_path / "search.json").read_text())
-    assert len(index) == count
+    assert len(index) == 48
     hit = next(e for e in index if "snow shoveling" in e["find"])
     assert hit["title"] == "South Kingstown Town Council"
     assert (tmp_path / hit["url"].split("#")[0]).exists()
@@ -164,14 +166,6 @@ def test_weekend_archive_and_escaping(tmp_path):
         build(folder)
     assert build_site(data, site, BASE) == 2
     html = (site / "index.html").read_text()
-    archive = (site / "archive/2026-12-28/index.html").read_text()
-    note = BeautifulSoup(archive, "html.parser").select_one(".quiet").text
-    assert "Exeter" in note and note.endswith("that week.")
-    quiet = (site / "towns/exeter/index.html").read_text()
-    assert (
-        "No meetings were listed for Exeter" in quiet and "opengov.sos.ri.gov" in quiet
-    )
-
     assert "December 28, 2026 – January 3, 2027" in html
     assert 'id="day-6"' in html and 'id="day-5"' not in html
     assert "&lt;script&gt; &amp; Board" in html
@@ -190,7 +184,9 @@ def test_weekend_archive_and_escaping(tmp_path):
 
 def test_cancelled_meeting_is_marked_not_dropped(tmp_path):
     data = tmp_path / "data"
-    shutil.copytree("data/2026-12-14", data / "2026-12-14", ignore=lambda *_: ["raw"])
+    shutil.copytree(
+        SITE_DATA / "2026-12-14", data / "2026-12-14", ignore=lambda *_: ["raw"]
+    )
     path = data / "2026-12-14/meetings.json"
     rows = json.loads(path.read_text())
     row = next(r for r in rows if r["source"].endswith("=1097146"))
@@ -216,11 +212,21 @@ def test_weekly_rows_link_only_to_published_council_filing_ids(tmp_path):
     evening = "westerly/2026-12-14-1800/index.html"
     published = {"1097107": joint, "1097106": evening}
     for councils, pages in [(False, published), (True, {}), (True, {"9999999": joint})]:
-        build_site(output=tmp_path, councils=councils, published=pages)
+        build_site(
+            data=SITE_DATA,
+            output=tmp_path,
+            councils=councils,
+            published=pages,
+        )
         page = BeautifulSoup((tmp_path / "index.html").read_text(), "html.parser")
         assert not page.select(".row a.council")
 
-    build_site(output=tmp_path, councils=True, published=published)
+    build_site(
+        data=SITE_DATA,
+        output=tmp_path,
+        councils=True,
+        published=published,
+    )
     for file, root in [
         ("index.html", ""),
         ("archive/2026-12-14/index.html", "../../"),
@@ -243,7 +249,7 @@ def test_day_text(tmp_path):
 
     from sca.build.site import load_week
 
-    build_site(output=tmp_path)
+    build_site(data=SITE_DATA, output=tmp_path)
     for path in (
         "index.html",
         "archive/2026-12-14/index.html",

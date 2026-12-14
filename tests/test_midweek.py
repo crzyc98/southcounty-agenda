@@ -100,13 +100,21 @@ def test_refresh_reuses_only_verified_identical_scans(tmp_path, monkeypatch):
     folder.mkdir()
     now = "2026-12-14T12:00"
     pdf = Path("tests/fixtures/sk_boards/zoning.pdf").read_bytes()
-    source = Path("data/2026-12-14")
+    source = Path(__file__).parent / "fixtures/site/2026-12-14"
     original = next(
         row
         for row in weekly.read(source, "meetings.json")
         if row["source"].endswith("=1096915")
     )
-    summary = weekly.read(source, "summaries.json")["meetings"]["1096915"]
+    original["agenda_text"] = Path(
+        "tests/fixtures/sk_boards/zoning-ocr.txt"
+    ).read_text()
+    original["ocr_key"] = agendas.scan_key(original, pdf, original["agenda_text"])
+    summary = {
+        "bullets": ["The board will continue a zoning appeal."],
+        "evidence": ["Continuation of Appeal"],
+        "flags": ["zoning"],
+    }
     (folder / "meetings.json").write_text(json.dumps([original]))
     (folder / "agendas.json").write_text("[]")
     (folder / "failures.json").write_text("[]")
@@ -138,6 +146,10 @@ def test_refresh_reuses_only_verified_identical_scans(tmp_path, monkeypatch):
         weekly.read(folder, "summaries.json")["meetings"]["1096915"]["status"]
         == "ready"
     )
+
+    site = tmp_path / "public"
+    build_site(folder.parent, site, "https://example.org/")
+    assert "ocr_key" not in (site / "meetings.json").read_text()
 
     # Same URL and OCR output, but different document bytes.
     pdf += b"\n"
