@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Coming up · South County Agenda{% endblock %}
+{% block description %}Upcoming public meetings in South County, Rhode Island, over the next 30 days.{% endblock %}
+{% block head %}<link rel="canonical" href="{{ base }}coming-up/">{% endblock %}
+{% block main %}
+<div class="hero">
+<p class="kicker">Next 30 days · Eastern time</p>
+<h1>Coming up</h1>
+<p class="stats">{{ now.strftime('%B %-d, %Y') }} through {{ end.strftime('%B %-d, %Y') }}</p>
+<p>State filings for nine towns, supplemented by Narragansett and North Kingstown council calendars. More dates may be posted. Check the source before attending.</p>
+{% if checked %}<p class="fine">Schedule checked {{ checked.strftime('%B %-d at %-I:%M %p %Z') }}.</p>{% else %}<p class="note">Extended dates unavailable. Only saved weekly listings are shown.</p>{% endif %}
+</div>
+{% for town, meetings in items|groupby('town') %}
+<section>
+<h2>{{ town }}</h2>
+<ul class="pastlist" role="list">
+{% for m in meetings %}
+<li><time class="meta" datetime="{{ m.start }}">{{ m.when }}</time> <strong>{{ m.body }}</strong>
+<a href="{{ m.source }}">Source</a> · {% if m.agenda %}<a href="{{ m.agenda }}">Agenda</a>{% else %}Agenda pending confirmation{% endif %}</li>
+{% endfor %}
+</ul>
+</section>
+{% else %}
+<p>No upcoming meetings found in the available listings. <a href="{{ portal }}">Check the state portal</a>.</p>
+{% endfor %}
+{% endblock %}

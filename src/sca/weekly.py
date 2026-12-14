@@ -15,6 +15,7 @@ from sca.build import council
 from sca.build.site import build_site
 from sca.daily import gate
 from sca.summaries import build, fingerprint, meeting_id
+from sca.upcoming import save_upcoming
 
 
 def council_gate_passed(root=Path("pilot"), *, historical=False):
@@ -86,7 +87,9 @@ def refresh(folder, client, now=None):
         )
     enrich(folder, client, kept)
     build(folder, now=now, versions=versions)
-    return warnings(folder)
+    return warnings(folder) + save_upcoming(
+        folder, client, datetime.now(ZoneInfo("America/New_York"))
+    )
 
 
 def main():
@@ -101,10 +104,12 @@ def main():
         folder = max(data.glob("????-??-??/summaries.json")).parent
         now = datetime.now(ZoneInfo("America/New_York"))
         last = date.fromisoformat(folder.name) + timedelta(days=6)
+        problems = None
         if mode == "refresh" and now.date() <= last:
             with httpx.Client(follow_redirects=True, timeout=25) as client:
-                refresh(folder, client, now.strftime("%Y-%m-%dT%H:%M"))
-        problems = warnings(folder)
+                problems = refresh(folder, client, now.strftime("%Y-%m-%dT%H:%M"))
+        if problems is None:
+            problems = warnings(folder)
     else:
         raise ValueError("Unknown workflow mode")
     if folder != max(data.glob("????-??-??/summaries.json")).parent:
