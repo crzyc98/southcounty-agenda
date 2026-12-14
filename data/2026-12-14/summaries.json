@@ -1,7 +1,6 @@
 {
   "week": "2026-12-14",
   "midweek": {
-    "1096915": "ed1f55e95e35b7be6b6e64457355e45dd475d9b6d31ee446d20f19851dc175f2",
     "1097244": "49facbf199715054e0e44e18132c3843c1ad7a50317865c3a62c8a3ece24688b"
   },
   "towns": {
@@ -940,8 +939,22 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3976%5C2026%5C573755.pdf"
     },
     "1096915": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The zoning board will continue an appeal of a zoning enforcement decision.",
+        "An applicant wants to build a house closer to the front and side property lines than zoning rules allow.",
+        "Another applicant wants to build a deck 10 feet from the rear property line instead of the required 30 feet."
+      ],
+      "evidence": [
+        "the determination of the Zoning Enforcement Officer",
+        "The applicant seeks to construct a single-family dwelling 20’ from the front property line and 5’ from the side property line. The required front and side yard setbacks are 25’ and 10’",
+        "The deck will be 10' from the rear property line. The required rear yard setback is 30’"
+      ],
+      "flags": [
+        "zoning"
+      ],
+      "fingerprint": "ee71314491002fad9272de0cf195e24204c23efef74d5f8427c5b5fa82c1dcaa",
+      "status": "ready",
+      "score": 3,
       "town": "South Kingstown",
       "body": "South Kingstown Zoning Board of Review",
       "date": "2026-12-16",

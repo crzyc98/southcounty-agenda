@@ -68,6 +68,12 @@ in content order. Image-only pages in state filings trigger local Tesseract
 OCR. Each page must yield readable text and the header date and time must
 match the listing. Missing OCR, low confidence and date conflicts leave the
 official link in place and produce a warning.
+
+On refresh, the weekly pipeline reuses a verified transcription only if
+the downloaded PDF bytes, filing and agenda URLs, town, body, date, time and
+saved text still match its private OCR key. A changed scan requires another
+review even if the extracted words match. Bump the key version in `scan_key`
+when changing OCR acceptance rules.
 Extraction alone does not generate summaries.
 
 ## Build and review summaries
