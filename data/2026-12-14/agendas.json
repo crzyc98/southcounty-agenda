@@ -326,6 +326,16 @@
     "errors": []
   },
   {
+    "town": "Richmond",
+    "body": "Richmond - Carolina Fire District",
+    "date": "2026-12-15",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3110&MeetingID=1097247",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5230%5C2026%5C574007.pdf",
+    "errors": []
+  },
+  {
     "town": "New Shoreham",
     "body": "New Shoreham Building Committee for Public Safety Complex",
     "date": "2026-12-16",
@@ -392,7 +402,7 @@
     "time": "18:30",
     "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=284&MeetingID=1097229",
     "platform": "state",
-    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C573974.pdf",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C574020.pdf",
     "errors": []
   },
   {
