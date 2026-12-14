@@ -16,7 +16,7 @@ APPROVAL = re.compile(
 )
 DISCUSSION = re.compile(r"\bDiscussion ensues\.")
 UNANIMOUS = re.compile(r"\bUNANIMOUSLY\s+VOTED:")
-TALLY = re.compile(r"\b(\d+-\d+)\b")
+TALLY = re.compile(r"\bVote:\s*(\d+-\d+)\b", re.IGNORECASE)
 INDIVIDUAL = re.compile(
     r"((?:Council\s+(?:President|Vice\s+President|Member))\s+[A-Za-z.'’-]+)\s+"
     r"(votes?\s+(?:no|nay|yes|aye)|abstains?|recuses?)\b",

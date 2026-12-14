@@ -202,7 +202,7 @@ def build(
     )
     path = root / "recap-gate.json"
     gate_state = json.loads(path.read_text()) if recap_enabled and path.exists() else {}
-    docs_by_url = {web_url(doc["url"]): doc for doc in documents.values()}
+    urls = Counter(doc["url"] for doc in documents.values())
     events_enabled = bool(previews and settings.get("content", {}).get("events"))
     path = root / "events.json"
     event_state = (
@@ -250,16 +250,22 @@ def build(
         for m in meetings:
             if not settings["towns"].get(m["town"], {}).get("enabled"):
                 continue
-            record = (
-                recap_records.get(m["id"]) if m["id"] else None
-            ) or recap_records.get(m["url"])
-            if record is not None:
-                m["recap"] = recaps.public_recap(
-                    docs_by_url[m["url"]],
-                    record,
-                    gate_state,
-                    meeting_id=m["id"],
-                )
+            filing = filing_id(m["state_url"])
+            record = recap_records.get(filing) if filing else None
+            if record is None:
+                record = recap_records.get(m["url"])
+            if record is None:
+                continue
+            if paths[m["path"]] > 1 or urls[m["url"]] > 1 or (filing and not m["id"]):
+                record = {}  # Ambiguous filing, page or agenda. Never retry by clock.
+            doc = {**m, "time": m["clock"], "state": {"source": m["state_url"]}}
+            m["recap"] = recaps.public_recap(
+                doc, record, gate_state, meeting_id=m["id"]
+            )
+        # A later disagreement or changed layout invalidates earlier results too.
+        for m in meetings:
+            if m["recap"] and m["body"] not in gate_state:
+                m["recap"] = recaps.index_only(m["town"])
     env = Environment(
         loader=FileSystemLoader("templates"),
         autoescape=True,
