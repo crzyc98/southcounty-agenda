@@ -13,7 +13,7 @@
 <guid>{{ base }}archive/{{ issue.week }}/</guid>
 <description>{{ issue.meetings|length }} meetings listed.
 {% for m in issue.watch %}
-{{ m.town }} · {{ m.when }} — {{ m.bullets[0] }}
+{{ m.town }} · {{ m.when }} — {{ m.lead }}
 {% endfor %}
 </description>
 </item>
