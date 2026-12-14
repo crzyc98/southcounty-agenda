@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from sca.build.public import public_record
 from sca.summaries import fingerprint, meeting_id
 
 DEFAULT_BASE = "https://southcountyagenda.org/"
@@ -337,6 +338,7 @@ def build_site(
             and filing["id"] in pages
             and filing_id(filing["source"]) == filing["id"]
         ]
+        m["public"] = public_record(m, base)
         m["ics"] = m["start"].time().isoformat() != "00:00:00"
 
     paths = {"council/" + path.removesuffix("index.html") for path in pages.values()}
@@ -350,6 +352,20 @@ def build_site(
 
     page = env.get_template("index.html")
     for issue in weeks:
+        export = (
+            json.dumps(
+                {
+                    "week": issue["week"],
+                    "meetings": [m["public"] for m in issue["meetings"]],
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n"
+        )
+        write(f"archive/{issue['week']}/meetings.json", export)
+        if issue is weeks[0]:
+            write("meetings.json", export)
         write(
             f"archive/{issue['week']}/index.html",
             page.render(**issue, root="../../", archive=True),
@@ -428,6 +444,7 @@ def build_site(
 ## Meetings
 - [Latest week]({base})
 - [Browse by town]({base}towns/)
+- [Current weekly JSON]({base}meetings.json)
 - [Weekly RSS]({base}feed.xml)
 - [Calendar]({base}calendar.ics)
 - [Archive and town URLs]({base}sitemap.xml)
