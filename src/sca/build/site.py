@@ -272,7 +272,7 @@ def load_week(path):
             "num": day.day,
             "name": f"{day:%A}",
             "short": f"{day:%a}",
-            "month": f"{day:%b}",
+            "label": f"{day:%A, %B %-d, %Y}",
         }
         for i in range(7)
         if i < 5 or any(m["day"] == i for m in meetings.values())
