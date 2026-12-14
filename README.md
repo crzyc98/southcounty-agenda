@@ -208,3 +208,14 @@ whether a named person is a private resident, or whether an excerpt supports
 the whole sentence. The independent reviewer covers that, and it can also be
 wrong. Keep the pilot separate until the twenty-agenda review gate is met.
 See TASKS.md.
+
+### Public weekly meeting data
+
+`/meetings.json` mirrors the latest edition. Each Monday's edition also has
+`/archive/YYYY-MM-DD/meetings.json`. The object contains `week` (Monday)
+and `meetings` in listing order. Each row includes the state filing `id`,
+`town`, `body`, Eastern ISO 8601 `start` with offset, `location`, `status`
+(scheduled or cancelled), published `lead`, state `source`, `agenda`, public
+`url`, and `verified_at` (last successful notice check). Unknown values are
+null. Joint sessions list additional IDs, bodies and sources in `joint_filings`.
+Consult the state notice before attending.
