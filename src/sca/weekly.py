@@ -13,12 +13,12 @@ from sca.__main__ import collect
 from sca.agendas import enrich
 from sca.build import council
 from sca.build.site import build_site
-from sca.daily import gate
+from sca.panel import gate
 from sca.summaries import build, fingerprint, meeting_id
 from sca.upcoming import save_upcoming
 
 
-def council_gate_passed(root=Path("pilot"), *, historical=False):
+def council_gate_passed(root=Path("pilot")):
     """Council pages publish themselves once the automated review gate passes."""
     status = root / "status.json"
     if not status.exists():
@@ -27,9 +27,7 @@ def council_gate_passed(root=Path("pilot"), *, historical=False):
     if not (root / "reviews.json").exists():
         return False
     reviews = read(root, "reviews.json")
-    return saved == gate(reviews) and (
-        saved["passed"] or (historical and gate(reviews, historical=True)["passed"])
-    )
+    return saved == gate(reviews) and saved["passed"]
 
 
 def next_monday(today: date) -> date:
@@ -130,9 +128,7 @@ def main():
             "A newer digest exists. Refusing to publish a different week."
         )
     public = Path(os.environ["PUBLISH_DIR"])
-    previews = council_gate_passed()
-    # Preserve source links and correction notices after a post-launch reset.
-    councils = previews or council_gate_passed(historical=True)
+    councils = council_gate_passed()
     published = {}
     if councils:
         council.build(
@@ -140,7 +136,6 @@ def main():
             digest=True,
             venues=council.notice_venues(data),
             published=published,
-            previews=previews,
         )
     build_site(data, public, os.environ["SITE_URL"], councils, published=published)
     report = f"## Week of {folder.name}\n\n{len(problems)} source or review warnings\n"

@@ -180,19 +180,13 @@ Do not resend an uncertain edition.
 
 ## Council pipeline
 
-Run `uv run python -m sca.daily audit` to recompute the streak from saved
-reviews without changing state. The `council` counts give one reason per
-review. Violations take precedence over repeats, then backfills, missing
-provenance and failed independence checks. Credited reviews count across
-the full history, while the streak counts only those since the last violation.
-The command exits unsuccessfully on disagreement
-with the saved gate. Including council pages in the weekly build requires both records to agree.
-Only clean first reviews of live filings with distinct recorded drafting
-and reviewing model IDs earn credit. These IDs are supplied by the agents.
-A repeated state meeting ID, source URL or document hash earns no credit,
-even after a reset. Historical reviews lacking provenance and first-run
-backfills earn no credit. Council violations reset the streak. Other boards require independent review and do not affect the council streak.
+Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation from any reviewer. A failure affects only that preview. Backfills and replays cannot trigger launch.
 
+Run `uv run python -m sca.daily audit` to recompute launch eligibility from
+saved ballots and compare it with the saved status. The qualified count
+tracks distinct live council filings that have ever passed. At build time,
+each preview also needs matching approval for its current filing, time,
+source version, drafter and exact text. A correction leaves other pages up.
 
 The public weekly build and its schedule continue separately. The council
 pipeline writes JSON under `pilot/` only and never touches the live site.
@@ -219,22 +213,19 @@ times, then the document stays source only. `config/pilot.yaml` holds the
 local names, allowed tags and the per-town and per-content switches.
 
 `pilot/status.json` records each run: town health, alerts, warnings, counts,
-latency, review time and the gate streak. A failed source, a failed state
+latency, review time and launch eligibility. A failed source, a failed state
 listing or a town with no new council document for 14 days opens a private
 issue. `pilot/REVIEW.md` lists previews awaiting review. The owner reviews
-nothing. An independent automated reviewer, a different model from the
-drafter, follows [docs/reviewing.md](docs/reviewing.md) and records each
-result. `pilot/reviews.json` keeps the evidence for
-every review, pass or fail. A violation resets the streak and requeues the
-document. Repeats of one agenda earn no credit.
+nothing. The [review panel](docs/reviewing.md) returns independent ballots.
+`pilot/reviews.json` keeps the scores and findings for each completed round.
+Incomplete rounds stay pending. Rejected versions return to the drafter.
 
 `sca.pilot` and `pilot/2026-12-14/` are the earlier one-week replay, kept
 as regression fixtures. They do not count toward the gate.
 
 The screening rules are conservative heuristics. They cannot establish
 whether a named person is a private resident, or whether an excerpt supports
-the whole sentence. The independent reviewer covers that, and it can also be
-wrong. Keep the pilot separate until the twenty-agenda review gate is met.
+the whole sentence. The panel checks both. Readers can report errors on meeting pages.
 See TASKS.md.
 
 ### Public weekly meeting data

@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 from bs4 import BeautifulSoup
+from panel_helpers import evidence
 
 from sca import recaps
 from sca.build.council import build as build_council
@@ -576,6 +577,7 @@ def _council_fixture(tmp_path, recap_record=None, *, qualify_body=True, enabled=
     }
     root = tmp_path / "pilot"
     (root / "text").mkdir(parents=True)
+    evidence(root, doc)
     (root / "state.json").write_text(json.dumps({"documents": {agenda_url: doc}}))
     (root / "text/abcdef0123456789.json").write_text(json.dumps({"items": items}))
     gate_state = {}

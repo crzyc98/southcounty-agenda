@@ -2,6 +2,7 @@
 
 import test_daily
 from bs4 import BeautifulSoup
+from panel_helpers import approve
 from test_daily import NOW, URL, write_draft
 from test_editorial import DRAFT
 
@@ -29,7 +30,7 @@ def test_reviewed_revision_stays_source_only_after_three_failures(world):
     world["run"]()
     original = write_draft(world)
     world["run"](offline=True)
-    daily.review(root, original, None, [], NOW, "model-b (automated)")
+    approve(root, original, None, NOW)
     render(URL, visible=True)
 
     # A new file URL for the same filing replaces the preview immediately.
@@ -73,5 +74,5 @@ def test_reviewed_revision_stays_source_only_after_three_failures(world):
     assert entry["rejections"] == []
     latest = write_draft(world)
     world["run"](offline=True)
-    daily.review(root, latest, None, [], NOW, "model-b (automated)")
+    approve(root, latest, None, NOW)
     render(revised, visible=True)

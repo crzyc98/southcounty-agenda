@@ -17,4 +17,4 @@ Rules for the drafter:
 - Passing the check is screening, not approval. Reread every sentence against the agenda for the twelve content rules in the PRD before finishing: no outcomes, no private names, no quotes, flat tone, sensitive items by title only.
 - A capitalized word passes only when it is in `names` and in the agenda, or is a street named in the agenda. Do not ask for names to be added. Describe the thing instead.
 
-When every draft passes, run `uv run python -m sca.daily screen`. Previews then appear in `pilot/REVIEW.md` for the independent reviewer described in [reviewing.md](reviewing.md). Drafters never record reviews.
+When every draft passes, run `uv run python -m sca.daily screen`. Previews then appear in `pilot/REVIEW.md` for the independent panel described in [reviewing.md](reviewing.md). Drafters never record reviews.

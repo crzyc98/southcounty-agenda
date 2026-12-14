@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from panel_helpers import approve
 
 from sca import daily
 from sca.discovery import discover
@@ -157,10 +158,8 @@ def test_narragansett_revision_through_review(tmp_path):
         daily.save(tmp_path / "drafts" / f"{digest}.json", draft)
         screened = daily.run(settings, TOWNS, None, now, tmp_path, offline=True)
         assert screened["counts"]["awaiting_manual_review"] == 1
-        result = daily.review(
-            tmp_path, digest[:12], None, [], now, "fixture-judge (automated)"
-        )
-        assert result["streak"] == 0
+        result = approve(tmp_path, digest[:12], None, now)
+        assert result["qualified"] == 0
     reviews = daily.load(tmp_path / "reviews.json", [])
     assert [r["meeting_id"] for r in reviews] == ["1096781", "1096781"]
     assert [r["sha256"] for r in reviews] == [v["sha256"] for v in doc["versions"]]

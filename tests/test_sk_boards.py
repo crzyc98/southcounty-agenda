@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 from bs4 import BeautifulSoup
+from panel_helpers import approve
 
 from sca import daily, extraction
 from sca.build import council
@@ -145,10 +146,8 @@ def test_board_replay_and_review(replay, tmp_path):
             daily.review(
                 tmp_path, doc["sha256"], None, [], NOW, "fixture-writer (automated)"
             )
-        daily.review(
-            tmp_path, doc["sha256"], None, [], NOW, "fixture-reviewer (automated)"
-        )
-    assert run(True)["gate"]["streak"] == 0
+        approve(tmp_path, doc["sha256"], None, NOW)
+    assert run(True)["gate"]["qualified"] == 0
     assert {entry["prompt"] for entry in daily.load(tmp_path / "reviews.json", [])} == {
         "board-v1"
     }
@@ -176,7 +175,7 @@ def test_board_revision_and_unavailable_source(replay, tmp_path):
     sample = draft("planning", doc, daily.record(doc, tmp_path)["items"])
     daily.save(tmp_path / "drafts" / f"{doc['sha256']}.json", sample)
     run(True)
-    daily.review(tmp_path, doc["sha256"], None, [], NOW, "fixture-reviewer (automated)")
+    approve(tmp_path, doc["sha256"], None, NOW)
     detail = f"{ri.BASE}/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096646"
     saved = pages.pop(detail)
     assert run()["alerts"]

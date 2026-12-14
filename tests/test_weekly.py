@@ -65,15 +65,13 @@ def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "report"))
     monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "outputs"))
     assert not weekly.council_gate_passed(tmp_path)
-    for passed, launched in [(False, False), (False, True), (True, True)]:
-        public = tmp_path / f"{passed}-{launched}"
+    for launched in (False, True):
+        public = tmp_path / str(launched)
         monkeypatch.setenv("PUBLISH_DIR", str(public))
         monkeypatch.setattr(
             weekly,
             "council_gate_passed",
-            lambda historical=False, passed=passed, launched=launched: (
-                launched if historical else passed
-            ),
+            lambda launched=launched: launched,
         )
         weekly.main()
         assert (public / "council/index.html").exists() == launched
@@ -86,8 +84,7 @@ def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
             if launched:
                 page = (public / target).read_text()
                 assert "PM · 45 Broad Street" in page
-                if not passed:
-                    assert "AI preview" not in page
+                assert "AI preview" not in page
     assert "../index.html" in (public / "council/index.html").read_text()
 
 

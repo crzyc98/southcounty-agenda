@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca import events, notices, recaps
+from sca import events, notices, panel, recaps
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
@@ -191,6 +191,8 @@ def build(
     today = (today or now.astimezone(EASTERN).date()).isoformat()
     settings = settings or yaml.safe_load(Path("config/pilot.yaml").read_text())
     documents = json.loads((root / "state.json").read_text())["documents"]
+    path = root / "reviews.json"
+    reviews = json.loads(path.read_text()) if path.exists() else []
     path = root / "corrections.json"
     corrections = json.loads(path.read_text()) if path.exists() else []
     path = root / "notices.json"
@@ -216,7 +218,7 @@ def build(
             meeting(
                 doc,
                 root,
-                previews,
+                previews and panel.matches(doc, reviews),
                 now,
                 settings["towns"].get(doc["town"], {}).get("coverage"),
             )

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 from bs4 import BeautifulSoup
+from panel_helpers import evidence
 
 from sca.build.council import build
 
@@ -46,6 +47,7 @@ def site(tmp_path, status, digest=False):
     }
     root = tmp_path / "pilot"
     (root / "text").mkdir(parents=True)
+    evidence(root, doc)
     (root / "state.json").write_text(json.dumps({"documents": {URL: doc}}))
     (root / "text/abcdef0123456789.json").write_text(json.dumps({"items": ITEMS}))
     (root / "corrections.json").write_text(
@@ -214,6 +216,7 @@ def test_old_review_cannot_expose_sensitive_item_as_summary(tmp_path):
         "line": "Private Resident faces a hearing.",
         "evidence": "Employee suspension",
     }
+    evidence(root, data["documents"][URL])
     state.write_text(json.dumps(data))
     build(root, out)
     page = read(out / "westerly/2026-12-14-1800/index.html")

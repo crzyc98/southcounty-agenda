@@ -125,7 +125,7 @@ The site is a static site rebuilt by a scheduled pipeline. There is no server an
 2. **Fetch and hash.** New documents are downloaded and content-hashed. An unchanged hash is skipped. A changed hash marks the item as revised.
 3. **Extract.** Text is pulled from PDFs, with OCR as a fallback for scanned documents. Agenda items are split deterministically where the format allows.
 4. **Summarize.** A scheduled agent on the owner's Mac drafts structured JSON for each new or revised document: overview, per-item lines, terms explained, and tags. It uses existing subscriptions, not a paid model key. Rejected drafts are retried, and after three failures only the source is shown.
-5. **Validate.** An independent reviewer, a different model from the drafter, checks every preview. Automated checks also reject a summary that names a person not in the source, states an outcome on a preview, or exceeds length limits. Rejected items publish with the official agenda text only.
+5. **Validate.** Three models independent of the drafter score each preview against the full agenda. Automated checks also reject a summary that names a person not in the source, states an outcome on a preview, or exceeds length limits. Rejected items publish with the official agenda text only.
 6. **Build.** A static site generator renders town pages, meeting pages, the events list, feeds, and the weekly digest from the JSON.
 7. **Deploy.** GitHub Actions builds the site and publishes it to Cloudflare Pages.
 8. **Notify.** The weekly digest is sent through an email service from the same generated content.
@@ -175,12 +175,12 @@ Hosting and the scheduler are free at this scale. The recurring costs are the do
 
 Development, testing and merges to `main` may proceed for phases 2–4 while the council pipeline collects evidence. Use private builds, historical filings and simulated email delivery. These tests never count toward live gates.
 
-Release council pages only after 20 consecutive clean independent first reviews. Expanded board coverage follows council publication. Recaps also require verification for each minutes format. Release events and the Sunday digest after four live weeks of expanded coverage without uncorrected errors. Keep county rollout for later, after four consecutive automated weekly sends.
+Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation from any reviewer. A failure affects only that preview. Backfills and replays cannot trigger launch. Expanded board coverage follows council publication. Recaps also require verification for each minutes format. Release events and the Sunday digest after four live weeks of expanded coverage without uncorrected errors. Keep county rollout for later, after four consecutive automated weekly sends.
 
 | Phase | Work | Release criterion for the next phase |
 | --- | --- | --- |
 | 0. Source audit | Inventory agenda portals, minutes, video hosts, and calendar feeds for all nine towns. Pick the three pilot towns. | Source list complete; pilot towns chosen. |
-| 1. Pipeline | Discover, fetch, hash, extract, summarize, and validate for town council agendas in the pilot towns. Output JSON only. | 20 consecutive agendas with zero rule violations on independent automated review. Open, 0 of 20 on December 13, 2026. |
+| 1. Pipeline | Discover, fetch, hash, extract, summarize, and validate for town council agendas in the pilot towns. Output JSON only. | First qualifying live council preview under the [8/10 panel rubric](docs/reviewing.md). |
 | 2. Site | Static site with home, town, and meeting pages, AI labels, correction link, about page. Built. Publishes automatically when the phase 1 gate passes. | Dropped by owner decision. Reader reports replace it. |
 | 3. Expanded pilot | Add school committee, planning, and zoning in the three priority towns. Add how to weigh in, dated notices, then recaps from minutes behind their own gate. | Four weeks live with no uncorrected errors. |
 | 4. Digest and events | Weekly email and events list. RSS, calendars and search are already live. | Digest sent four weeks running without manual edits. |
@@ -203,7 +203,7 @@ Release council pages only after 20 consecutive clean independent first reviews.
 
 - [x] Which three towns pilot first? Charlestown, North Kingstown and Westerly. Priority is now North Kingstown, Narragansett, South Kingstown.
 - [x] Does the About page name the person who runs the site, and how are corrections and press inquiries addressed? No name. The page says a South County resident runs it. The private report form is the only contact channel. There is no inbox, and reports and press inquiries get no individual reply. Decided 2026-12-13.
-- [x] Does every summary get a human read before publishing during the pilot, or only flagged ones? Neither. An independent automated reviewer reads every one.
+- [x] Does every summary get a human read before publishing during the pilot, or only flagged ones? Neither. Three independent automated reviewers read every preview.
 - [x] Which email service? Buttondown (`digest@southcountyagenda.org`, hosted signup/unsubscribe at `https://buttondown.com/southcountyagenda`, API key in GitHub Actions secret `BUTTONDOWN_API_KEY`). The site generator stays Python and Jinja. Decided 2026-12-13.
 - [ ] Is the news-links section in the MVP, or does it wait for the digest?
 - [x] What disclaimer and terms language is needed? A short plain-language terms section on the About page: provided as is, not legal notice, not legal advice, the town or state posting is the record that counts. The pages never use the word "official" for themselves or their wording. No legal review, and launch does not wait on one. Decided 2026-12-13.

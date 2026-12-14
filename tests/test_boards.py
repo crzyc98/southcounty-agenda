@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 import pytest
 import yaml
 from bs4 import BeautifulSoup
+from panel_helpers import approve
 from test_editorial import DRAFT, ITEMS, SETTINGS, TEXT
 
 from sca import daily
@@ -113,10 +114,10 @@ def test_board_reviews_neither_earn_nor_reset_council_credit(world):
     world["run"]()
     council_draft, board_draft = draft(world, daily.BOARD), draft(world, BOARD)
     world["run"](offline=True)
-    root, reviewer = world["root"], "model-b (automated)"
-    assert daily.review(root, board_draft, 3, [], NOW, reviewer)["streak"] == 0
+    root = world["root"]
+    assert approve(root, board_draft, 3, NOW)["qualified"] == 0
     assert world["docs"]()[BOARD]["status"] == "reviewed"
-    assert daily.review(root, council_draft, 3, [], NOW, reviewer)["streak"] == 1
+    assert approve(root, council_draft, 3, NOW)["qualified"] == 1
 
     world["bytes"][URLS[BOARD]] = b"v2"
     world["run"](NOW + timedelta(hours=5))
@@ -126,7 +127,7 @@ def test_board_reviews_neither_earn_nor_reset_council_credit(world):
     redraft = draft(world, BOARD)
     world["run"](offline=True)
     failed = daily.review(root, redraft, 3, ["rule 1: wrong"], NOW)
-    assert failed["streak"] == 1
+    assert failed["qualified"] == 1
     assert world["docs"]()[BOARD]["status"] == "awaiting_draft"
 
 
