@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% import 'rows.html' as rows %}
+{% block title %}{{ m.town }} · {{ m.body }} · {{ m.date }}{% endblock %}
+{% block description %}Meeting time, location and source for {{ m.body }} in {{ m.town }}, Rhode Island.{% endblock %}
+{% block head %}
+<link rel="canonical" href="{{ m.public.url }}">
+<script type="application/ld+json">{{ event_graph([m])|tojson }}</script>
+{% endblock %}
+{% block main %}
+<article class="hero">
+<p class="kicker">{{ m.town }} · Rhode Island</p>
+<h1>{{ m.full }}</h1>
+<p class="stats">{% if m.cancelled %}<strong class="badge">Canceled</strong> {% endif %}<time datetime="{{ m.public.start }}">{{ m.date }} · {{ m.time }} Eastern</time></p>
+{% if m.location %}<p>{{ m.location }}</p>{% endif %}
+{% if m.council_pages %}
+<p>{{ rows.council_links(m, root) }}</p>
+{% elif m.lead %}
+<p>{{ m.lead }}</p>
+{% endif %}
+{% if m.public.agenda %}<p><a href="{{ m.url }}">View agenda</a></p>{% endif %}
+<p>{{ rows.verification(m) }}</p>
+{% for other in m.also %}<p>{{ other.body }} · {{ rows.verification(other) }}</p>{% endfor %}
+<p><a href="{{ root }}archive/{{ m.week }}/#meeting-{{ m.id }}">View the weekly listing</a></p>
+</article>
+{% endblock %}

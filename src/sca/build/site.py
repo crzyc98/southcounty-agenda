@@ -368,6 +368,22 @@ def build_site(
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, newline="" if target.endswith(".ics") else None)
 
+    # Weeks are newest first. A rescheduled filing keeps its ID and URL.
+    rendered = set()
+    detail = env.get_template("meeting.html")
+    for m in everything:
+        for filing in (m, *m["also"]):
+            key = filing["id"]
+            if key in rendered:
+                continue
+            rendered.add(key)
+            target = f"meetings/{key}/"
+            write(target + "index.html", detail.render(m=m, root="../../"))
+            if key != m["id"]:
+                paths.discard(
+                    target
+                )  # Joint aliases point to the primary canonical page.
+
     page = env.get_template("index.html")
     for issue in weeks:
         export = (
