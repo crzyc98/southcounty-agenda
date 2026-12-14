@@ -98,7 +98,25 @@ def test_refresh_updates_the_current_week_only(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "outputs"))
     monkeypatch.setenv("MODE", "refresh")
     calls = []
-    monkeypatch.setattr(weekly, "refresh", lambda folder, _, now: calls.append(now))
+
+    def refresh(folder, client, now):
+        calls.append(now)
+        return ["queued", "source conflict", "validation error"]
+
+    monkeypatch.setattr(weekly, "refresh", refresh)
+    monkeypatch.setattr(weekly, "council_gate_passed", lambda **_: False)
+    monkeypatch.setattr(weekly, "warnings", lambda _: [])
+    monkeypatch.setattr(
+        weekly,
+        "read",
+        lambda *_: {
+            "midweek": {"1": "version"},
+            "meetings": {
+                "1": {"status": "review", "error": "Summary pending editorial review."},
+                "2": {"status": "review", "error": "Excerpt missing from agenda"},
+            },
+        },
+    )
 
     class Clock(weekly.datetime):
         @classmethod
@@ -109,8 +127,9 @@ def test_refresh_updates_the_current_week_only(tmp_path, monkeypatch):
     moment = "2026-12-16T06:41"
     weekly.main()
     assert calls == ["2026-12-16T06:41"]
-    # Pending previews are expected mid-week and raise no alert.
-    assert "warnings=0" in (tmp_path / "outputs").read_text()
+    # Source problems still alert while queued drafts await the subscription task.
+    assert "warnings=2\n" in (tmp_path / "outputs").read_text()
+    assert "3 source or review warnings" in (tmp_path / "report").read_text()
     moment = "2026-12-21T06:41"  # the saved week is over
     weekly.main()
     assert len(calls) == 1

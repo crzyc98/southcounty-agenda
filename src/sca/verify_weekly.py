@@ -8,6 +8,8 @@ import httpx
 from bs4 import BeautifulSoup
 from defusedxml.ElementTree import fromstring
 
+from sca.build.site import slug
+
 
 def verify(client, public):
     export = json.loads((public / "meetings.json").read_bytes())
@@ -25,9 +27,29 @@ def verify(client, public):
         if json.loads(fetch(path, "application/json")) != export:
             raise ValueError(f"Stale weekly export at {path}")
 
-    for path in ("sitemap.xml", "feed.xml"):
+    # Check a hearing and cancellation whenever either occurs. Checking
+    # only the first meeting can miss stale details on a later filing.
+    page = BeautifulSoup((public / "index.html").read_text(), "html.parser")
+    hearing = page.select_one(".row[data-hearing]")
+    records = export["meetings"]
+    samples = records[:1]
+    if hearing:
+        samples.append(
+            next(r for r in records if "meeting-" + r["id"] == hearing["id"])
+        )
+    cancellations = [r for r in records if r["status"] == "cancelled"]
+    samples.extend(cancellations)
+    feeds = {f"towns/{slug(r['town'])}/feed.xml" for r in samples}
+    for path in ("sitemap.xml", "feed.xml", *sorted(feeds)):
         content = fetch(path, "application/xml", "text/xml", "application/rss+xml")
-        fromstring(content)
+        xml = fromstring(content)
+        for row in cancellations:
+            if path == f"towns/{slug(row['town'])}/feed.xml":
+                item = xml.find(f"./channel/item[guid='meeting-{row['id']}']")
+                if item is None or not item.findtext("title", "").startswith(
+                    "Canceled: "
+                ):
+                    raise ValueError(f"Missing cancellation in {path} for {row['id']}")
         if content != (public / path).read_bytes():
             raise ValueError(f"Stale {path}")
 
@@ -43,11 +65,7 @@ def verify(client, public):
     paths = ["", f"archive/{week}/"]
     if (public / "coming-up/index.html").exists():
         paths.append("coming-up/")
-    for record in export["meetings"]:
-        path = f"meetings/{record['id']}/"
-        if (public / path / "index.html").exists():
-            paths.append(path)
-            break
+    paths.extend(dict.fromkeys(f"meetings/{r['id']}/" for r in samples))
     for path in paths:
         live = BeautifulSoup(
             fetch(path, "text/html"), "html.parser", from_encoding="utf-8"
@@ -57,12 +75,34 @@ def verify(client, public):
             "title",
             ".row",
             "main time",
+            "main article",
             "main .pastlist",
             'script[type="application/ld+json"]',
             'link[rel="canonical"]',
         ):
             if live.select(selector) != saved.select(selector):
                 raise ValueError(f"Stale {selector} at /{path}")
+        if cancellations and path != "coming-up/":
+            graph = json.loads(
+                live.select_one('script[type="application/ld+json"]').string
+            )["@graph"]
+            statuses = {event["url"]: event["eventStatus"] for event in graph}
+            for row in cancellations:
+                detail = f"meetings/{row['id']}/"
+                if path.startswith("meetings/") and path != detail:
+                    continue
+                selector = "main article" if path == detail else f"#meeting-{row['id']}"
+                badge = live.select_one(selector + " .badge")
+                if (
+                    not badge
+                    or badge.get_text(strip=True) != "Canceled"
+                    or statuses.get(row["url"]) != "https://schema.org/EventCancelled"
+                ):
+                    raise ValueError(f"Missing cancellation for {row['id']} at /{path}")
+    for row in cancellations:
+        print(
+            f"Verified cancellation on listing, archive, detail page, RSS and structured data: {row['url']}"
+        )
 
 
 if __name__ == "__main__":
