@@ -292,6 +292,26 @@ def validate_preview(draft, record, settings):
         or any(tag not in allowed for tag in tags)
     ):
         raise ValueError("Invalid tags")
+    if (
+        "hearing" in tags
+        and record["body"].endswith(" Town Council")
+        # Check the full item as well as the excerpt. A cropped excerpt can
+        # hide the fact that this meeting only schedules a future hearing.
+        and not any(
+            item["kind"] == "summary"
+            and re.search(r"\bpublic hearings?\b", item["evidence"], re.IGNORECASE)
+            and not re.search(
+                r"advertis|schedul|order(?:ing)? publication|public hearings?\W+none\b",
+                title,
+                re.IGNORECASE,
+            )
+            for item, title in zip(items, titles, strict=True)
+        )
+    ):
+        raise ValueError(
+            "Omit hearing tag unless a summarized item cites a public hearing "
+            "at this meeting, without scheduling or advertising language"
+        )
 
     return {
         "overview": overview,

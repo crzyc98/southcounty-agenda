@@ -333,3 +333,27 @@ def test_audit_detects_disagreement_without_rewriting_status(tmp_path, monkeypat
     with pytest.raises(SystemExit, match="disagrees"):
         daily.main()
     assert status.read_bytes() == before
+
+
+def test_gate_audit_explains_zero_without_crediting_retries():
+    entry = {
+        "body": "Example Town Council",
+        "url": "a",
+        "sha256": "a",
+        "violations": [],
+    }
+    live = dict(
+        entry,
+        url="b",
+        sha256="b",
+        meeting_id="2",
+        backfill=False,
+        drafter="one",
+        reviewer="two (automated)",
+    )
+    counts = {}
+    history = [entry, dict(live, violations=["rule 1"]), live]
+    assert daily.gate(history, audit=counts)["streak"] == 0
+    assert counts == {"missing_provenance": 1, "violation_reset": 1, "repeat": 1}
+    fresh = dict(live, url="c", sha256="c", meeting_id="3")
+    assert daily.gate([*history, fresh])["streak"] == 1
