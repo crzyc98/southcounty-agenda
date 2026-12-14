@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write
+      pull-requests: write
     env:
       MODE: ${{ inputs.mode || (github.event_name == 'push' && 'publish_saved') || (github.event.schedule == '17 8 * * 6' && 'weekly' || 'refresh') }}
       PROJECT: ${{ vars.CLOUDFLARE_PROJECT || 'southcounty-agenda' }}
@@ -52,18 +53,13 @@ jobs:
         if: env.MODE == 'weekly' || env.MODE == 'refresh'
         env:
           WEEK: ${{ steps.build.outputs.week }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "data/$WEEK"/{meetings,failures,agendas,summaries}.json
           if [ -f "data/$WEEK/upcoming.json" ]; then
             git add -- "data/$WEEK/upcoming.json"
           fi
-          if ! git diff --cached --quiet; then
-            git commit -m "Update weekly digest for $WEEK"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          bash scripts/publish-state.sh "Update weekly digest for $WEEK"
       - uses: actions/upload-artifact@v4
         with:
           name: public-site

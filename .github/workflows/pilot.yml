@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      pull-requests: write
       actions: write
     outputs:
       alerts: ${{ steps.run.outputs.alerts }}
@@ -27,8 +28,6 @@ jobs:
       - name: Install OCR for scanned agendas
         run: sudo apt-get install -y --no-install-recommends tesseract-ocr
       - run: uv sync --locked --python 3.12
-      # Main has no branch protection, so the pipeline checks the code itself
-      # before it runs anything or commits state.
       - run: uv run pytest -q
       # Raw downloads stay out of git. The cache lets later runs revalidate
       # with conditional requests instead of downloading again.
@@ -43,15 +42,11 @@ jobs:
       - name: Reconcile the publication gate with recorded reviews
         run: uv run python -m sca.daily audit
       - name: Commit pipeline state
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- pilot/notices.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text
-          if ! git diff --cached --quiet; then
-            git commit -m "Update council pipeline state"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          bash scripts/publish-state.sh "Update council pipeline state"
       # After launch, publish withdrawals even if a violation reset the streak.
       - name: Republish council updates and withdrawals
         if: steps.run.outputs.republish == 'true'
