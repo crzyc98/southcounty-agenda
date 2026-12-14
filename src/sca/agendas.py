@@ -9,6 +9,7 @@ import httpx
 import yaml
 
 from sca.download import download
+from sca.extraction import ocr_pdf
 from sca.sources import civic, clerk, iqm, pdf
 
 
@@ -33,7 +34,19 @@ def resolve(meeting, config, get):
             if source == "ClerkBase" and not content.startswith(b"%PDF"):
                 text = clerk.extract(content, meeting)
             else:
-                text = pdf.extract(content, meeting)
+                try:
+                    text = pdf.extract(content, meeting)
+                except pdf.ImageOnlyPage as exc:
+                    # Only the state's own filing is eligible. A date mismatch
+                    # never triggers OCR. ocr_pdf checks confidence and time.
+                    if source != "state":
+                        raise
+                    text = ocr_pdf(content, meeting, require_all_pages=True)
+                    pdf.check_header(text, meeting["date"], required=True)
+                    if not meeting.get("time") or not clerk.TIME.search(text[:650]):
+                        raise ValueError(
+                            "Missing meeting time in scanned notice"
+                        ) from exc
             if not text.strip():
                 raise ValueError("No agenda text")
             return text, source, url, errors

@@ -243,6 +243,7 @@ def ocr_pdf(
     content: bytes,
     row: dict,
     *,
+    require_all_pages: bool = False,
     resolution: int = OCR_RESOLUTION,
     min_confidence: float = MIN_OCR_CONFIDENCE,
     min_page_confidence: float = MIN_OCR_PAGE_CONFIDENCE,
@@ -281,6 +282,8 @@ def ocr_pdf(
 
             tsv = _run_tesseract(png_bytes, timeout=timeout)
             page_text, page_confs = _parse_tesseract_tsv(tsv)
+            if require_all_pages and (not page_confs or not page_text):
+                raise ValueError(f"No readable OCR text on page {page.page_number}")
             if page_confs:
                 page_mean = sum(page_confs) / len(page_confs)
                 if page_mean < min_page_confidence:

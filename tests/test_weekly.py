@@ -114,3 +114,24 @@ def test_refresh_updates_the_current_week_only(tmp_path, monkeypatch):
     moment = "2026-12-21T06:41"  # the saved week is over
     weekly.main()
     assert len(calls) == 1
+
+
+def test_conflicting_dates_keep_notice_links_in_warning(monkeypatch):
+    reports = {
+        "failures.json": [],
+        "summaries.json": {
+            "meetings": {"1": {"source": "official", "status": "unavailable"}}
+        },
+        "agendas.json": [
+            {
+                "body": "Library",
+                "source": "official",
+                "platform": None,
+                "errors": [{"error": "First date in document differs"}],
+            }
+        ],
+    }
+    monkeypatch.setattr(weekly, "read", lambda folder, name: reports[name])
+    assert weekly.warnings(None) == [
+        "Library: First date in document differs — summary withheld. Check official filing official"
+    ]

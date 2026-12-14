@@ -40,6 +40,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked --python 3.12
       - run: uv run pytest -q
+      - name: Install OCR for scanned state notices
+        if: env.MODE == 'weekly' || env.MODE == 'refresh'
+        run: sudo apt-get install -y --no-install-recommends tesseract-ocr
       - name: Build weekly digest
         id: build
         env:
@@ -89,27 +92,13 @@ jobs:
       - name: Check the live site serves this build
         if: env.MODE != 'test'
         env:
-          WEEK: ${{ steps.build.outputs.week }}
-        working-directory: ${{ runner.temp }}
+          PUBLISH_DIR: ${{ runner.temp }}/public
         run: |
-          base="${SITE_URL%/}"
-          title="$(grep -o -m1 '<title>[^<]*</title>' public/index.html)"
           for attempt in 1 2 3 4 5 6; do
-            page="$(curl -fsS "$base/" || true)"
-            if grep -qF -- "$title" <<<"$page"; then live=1; break; fi
+            if uv run python -m sca.verify_weekly; then exit 0; fi
+            (( attempt < 6 )) || exit 1
             sleep 10
           done
-          [ -n "${live:-}" ] || { echo "Live home page does not show: $title"; exit 1; }
-          for file in robots.txt llms.txt sitemap.xml; do
-            type="$(curl -fsS -o /dev/null -w '%{content_type}' "$base/$file")"
-            case "$file:$type" in
-              *.txt:text/plain*|*.xml:application/xml*|*.xml:text/xml*) ;;
-              *) echo "Unexpected type for $file ($type)"; exit 1 ;;
-            esac
-          done
-          test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/missing-$GITHUB_RUN_ID")" = 404
-          curl -fsS -o /dev/null "$base/feed.xml"
-          curl -fsS -o /dev/null "$base/archive/$WEEK/index.html"
 
       - name: Verify published correction pages match the withdrawal build
         if: github.event_name == 'push'
