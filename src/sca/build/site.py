@@ -84,7 +84,18 @@ def join_sessions(meetings, texts):
             ):
                 continue
             first["also"].append(
-                {k: second[k] for k in ("id", "body", "url", "link", "source")}
+                {
+                    k: second[k]
+                    for k in (
+                        "id",
+                        "body",
+                        "url",
+                        "link",
+                        "source",
+                        "verified_at",
+                        "checked",
+                    )
+                }
             )
             first["body"] = f"{first['body']} and {second['body']}"
             first["full"] = f"{first['full']} and {second['full']}"
@@ -230,6 +241,12 @@ def load_week(path):
             "start": when.replace(tzinfo=EASTERN),
             "stamp": stamp,
             "source": web_url(row["source"]),
+            "verified_at": row.get("verified_at"),
+            "checked": datetime.fromisoformat(row["verified_at"])
+            .astimezone(EASTERN)
+            .strftime("%b %-d, %Y at %-I:%M %p %Z")
+            if row.get("verified_at")
+            else None,
             "also": [],
             "labels": [
                 name
