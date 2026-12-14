@@ -11,6 +11,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from sca.build.public import event_graph, public_record
 from sca.summaries import fingerprint, meeting_id
+from sca.upcoming import coming_up
 
 DEFAULT_BASE = "https://southcountyagenda.org/"
 LATER = re.compile(r"schedul|advertis|later hearing", re.IGNORECASE)
@@ -317,6 +318,7 @@ def build_site(
     *,
     published=None,
     email_signup=None,
+    now=None,
 ):
     base = web_url(base).rstrip("/") + "/"
     weeks = [
@@ -413,6 +415,18 @@ def build_site(
             write(f"cal/{m['id']}.ics", calendar([m], base, "Meeting", single=True))
     write("calendar.ics", calendar(everything, base, "South County public meetings"))
     latest = weeks[0]
+    now = now or datetime.now(EASTERN)
+    upcoming, checked = coming_up(data / latest["week"], latest["meetings"], now)
+    write(
+        "coming-up/index.html",
+        env.get_template("upcoming.html").render(
+            root="../",
+            items=upcoming,
+            checked=checked,
+            now=now,
+            end=now + timedelta(days=29),
+        ),
+    )
     write(
         "towns/index.html", env.get_template("towns.html").render(**latest, root="../")
     )
@@ -477,6 +491,7 @@ def build_site(
 
 ## Meetings
 - [Latest week]({base})
+- [Coming up over 30 days]({base}coming-up/)
 - [Browse by town]({base}towns/)
 - [Current weekly JSON]({base}meetings.json)
 - [Weekly RSS]({base}feed.xml)

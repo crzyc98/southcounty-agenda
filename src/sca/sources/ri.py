@@ -15,7 +15,7 @@ def fetch(client, path, url):
     )
 
 
-def listings(page, monday, towns, errors):
+def listings(page, monday, towns, errors, *, days=7):
     rows = page.select("#lstUpcomingMeetings tbody tr")
     if not rows:
         raise ValueError("Missing or empty upcoming meetings table")
@@ -26,7 +26,7 @@ def listings(page, monday, towns, errors):
             if not stamp or not link:
                 raise ValueError("Missing date or dashboard")
             start = datetime.strptime(stamp.get_text(strip=True), "%Y%m%d%H%M%S")
-            if not monday <= start.date() < monday + timedelta(days=7):
+            if not monday <= start.date() < monday + timedelta(days=days):
                 continue
             source = urljoin(BASE, link["href"])
             params = parse_qs(urlsplit(source).query)
