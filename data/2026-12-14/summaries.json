@@ -1,10 +1,5 @@
 {
   "week": "2026-12-14",
-  "midweek": {
-    "1097247": "fab016ab7e3053022121711340f52444729a792071883009b35419386c931de2",
-    "1097229": "09bdbe59e5a2dab9ec5236950c1acb3f896a388b5389f8e61b9236585a61bab2",
-    "1097244": "49facbf199715054e0e44e18132c3843c1ad7a50317865c3a62c8a3ece24688b"
-  },
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
     "Exeter": "Meeting notices are available, but the agendas need review.",
@@ -731,8 +726,20 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf"
     },
     "1097247": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The board may vote to approve the district’s annual audit after the auditors present their findings.",
+        "The board will discuss the radio system at Station 61."
+      ],
+      "evidence": [
+        "Presentation of the annual audit and audited financial statements by the district auditors;\ndiscussion and possible vote to approve the audit.",
+        "Discussion of the Station 61 radio system."
+      ],
+      "flags": [
+        "vote"
+      ],
+      "fingerprint": "fab016ab7e3053022121711340f52444729a792071883009b35419386c931de2",
+      "status": "ready",
+      "score": 1,
       "town": "Richmond",
       "body": "Richmond - Carolina Fire District",
       "date": "2026-12-15",
@@ -877,8 +884,21 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573706.pdf"
     },
     "1097229": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The Land Trust’s budget could increase by $750 if the council approves the proposal.",
+        "The council will vote on whether to approve the playground project."
+      ],
+      "evidence": [
+        "Motion, discuss, approve to increase the budget for the Land Trust by $750",
+        "Motion, discuss, vote to approve the Playground project"
+      ],
+      "flags": [
+        "budget",
+        "vote"
+      ],
+      "fingerprint": "09bdbe59e5a2dab9ec5236950c1acb3f896a388b5389f8e61b9236585a61bab2",
+      "status": "ready",
+      "score": 4,
       "town": "Narragansett",
       "body": "Bonnet Shores Fire District Council",
       "date": "2026-12-16",
@@ -1137,7 +1157,7 @@
     },
     "1097244": {
       "status": "review",
-      "error": "Summary pending editorial review.",
+      "error": "Expected 1–4 distinct bullets with matching excerpts",
       "town": "Exeter",
       "body": "Exeter Fire District",
       "date": "2026-12-17",
