@@ -41,6 +41,10 @@ def test_week_rollover_and_cancellation(tmp_path):
     shutil.copytree("data/2026-12-14", folder.parent / "2026-12-14")
     build_site(data=folder.parent, output=tmp_path)
     [r] = json.loads((tmp_path / "meetings.json").read_text())["meetings"]
+    detail = (tmp_path / "meetings" / r["id"] / "index.html").read_text()
+    assert "Canceled" in detail and "obsolete" not in detail
+    assert "Dec 21, 2026" in detail
+    assert r["url"].endswith(f"/meetings/{r['id']}/")
     assert r["status"] == "cancelled" and r["lead"] is None and r["agenda"] is None
     assert (
         len(

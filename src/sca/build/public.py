@@ -12,7 +12,7 @@ def public_record(m, base):
         "lead": m["lead"],
         "source": m["source"],
         "agenda": m["url"] if m["link"] == "View agenda" else None,
-        "url": f"{base}archive/{m['week']}/#meeting-{m['id']}",
+        "url": f"{base}meetings/{m['id']}/",
         "verified_at": m.get("verified_at"),
         "joint_filings": [
             {
