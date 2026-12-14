@@ -54,7 +54,14 @@ def warnings(folder):
             ):
                 continue
             reported.add(entry["source"])
-            problems.append(f"{entry['body']}: {failure['error']}")
+            problem = f"{entry['body']}: {failure['error']}"
+            if not entry["platform"] and failure["error"].startswith(
+                "First date in document"
+            ):
+                problem += (
+                    f" — summary withheld. Check official filing {entry['source']}"
+                )
+            problems.append(problem)
     for item in read(folder, "summaries.json")["meetings"].values():
         if item["status"] == "review" or (
             item["status"] == "unavailable" and item["source"] not in reported

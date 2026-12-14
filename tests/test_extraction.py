@@ -503,7 +503,8 @@ def test_ocr_fallback_renders_pdf_and_splits_items(monkeypatch):
     ]
 
 
-def test_ocr_handles_blank_second_page(monkeypatch):
+@pytest.mark.parametrize("strict", [True, False])
+def test_ocr_handles_blank_second_page(monkeypatch, strict):
     scanned = (FIXTURES / "extraction_scanned.pdf").read_bytes()
     row = pilot_row("1097107")
     payloads = iter(
@@ -530,6 +531,10 @@ def test_ocr_handles_blank_second_page(monkeypatch):
             cmd, 0, stdout=next(payloads), stderr=b""
         ),
     )
+    if strict:
+        with pytest.raises(ValueError, match="No readable OCR text on page 2"):
+            ocr_pdf(scanned, row, require_all_pages=True)
+        return
     result = extract(scanned, row)
     assert result["method"] == "pdf_ocr"
     assert len(result["items"]) == 3

@@ -8,7 +8,11 @@ from io import BytesIO
 import pdfplumber
 
 
-def check_header(text, meeting_date):
+class ImageOnlyPage(ValueError):
+    """A scanned page needs OCR before the document can be used."""
+
+
+def check_header(text, meeting_date, *, required=False):
     # A filing date in the portal can disagree with the actual document.
     # Only inspect the header, since minutes frequently mention older dates.
     day = date.fromisoformat(meeting_date)
@@ -21,6 +25,8 @@ def check_header(text, meeting_date):
         re.IGNORECASE,
     )
     if not found:
+        if required:
+            raise ValueError("Missing meeting date in scanned notice")
         return
     month, number, year, mm, dd, yyyy = found.groups()
     if month:
@@ -54,7 +60,7 @@ def extract(content, meeting):
                 if garbled(text) or not text:
                     raise ValueError(f"Garbled PDF text on page {page.page_number}")
             if not text and page.images:
-                raise ValueError(
+                raise ImageOnlyPage(
                     f"Page {page.page_number} has images without readable text"
                 )
             if text:

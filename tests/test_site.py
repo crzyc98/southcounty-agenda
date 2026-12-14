@@ -23,8 +23,15 @@ def test_saved_week(tmp_path):
     assert len(page.select(".chips button")) == 10
     assert len(page.select(".row")) == 48  # one joint session is a single row
     assert len(page.select(".row.hot")) == len(page.select(".picks li")) == 4
-    assert len(page.select("details.row")) == 44
-    assert len(page.select(".row.bare")) == 4
+    assert len(page.select("details.row")) == 45
+    assert (
+        "zoning enforcement decision" in page.select_one("#meeting-1096915 .gist").text
+    )
+    assert {r["id"] for r in page.select(".row.bare")} == {
+        "meeting-1096441",
+        "meeting-1096587",
+        "meeting-1097144",
+    }
     assert (
         page.title.text == "South County Agenda · Rhode Island · December 14–20, 2026"
     )

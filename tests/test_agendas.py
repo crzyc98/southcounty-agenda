@@ -48,3 +48,41 @@ def test_failed_index_falls_back_and_bad_pdf_does_not_stop_week(tmp_path, monkey
     assert len(report[0]["errors"]) == 2
     assert report[1]["platform"] == "state"
     assert report[2]["duplicate_of"] == rows[1]["source"]
+
+
+def test_state_scan_requires_matching_header_and_readable_pages(monkeypatch):
+    from sca import agendas
+
+    row = {"date": "2026-12-16", "time": "19:00", "agenda_url": "state"}
+    monkeypatch.setattr(agendas.civic, "candidates", lambda *_: [])
+
+    def resolve():
+        return agendas.resolve(row, {"platform": "PDF"}, lambda _: b"%PDF-scan")
+
+    def unreadable(*_):
+        raise agendas.pdf.ImageOnlyPage("Page 1 has images without readable text")
+
+    monkeypatch.setattr(agendas.pdf, "extract", unreadable)
+    for header in (
+        "December 16, 2026 at 7:00 PM",
+        "December 7, 2026 at 7:00 PM",
+        "7:00 PM",
+        "December 16, 2026",
+    ):
+
+        def scan(*_, require_all_pages, value=header):
+            assert require_all_pages
+            return value
+
+        monkeypatch.setattr(agendas, "ocr_pdf", scan)
+        text, _, _, errors = resolve()
+        if header == "December 16, 2026 at 7:00 PM":
+            assert text == header and not errors
+        else:
+            assert text is None and errors
+
+    def mismatch(*_):
+        raise ValueError("First date in document differs")
+
+    monkeypatch.setattr(agendas.pdf, "extract", mismatch)
+    assert resolve()[-1][0]["error"] == "First date in document differs"

@@ -421,14 +421,9 @@
     "date": "2026-12-16",
     "time": "19:00",
     "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3356&MeetingID=1096915",
-    "platform": null,
-    "text_url": null,
-    "errors": [
-      {
-        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3952%5C2026%5C573389.pdf",
-        "error": "Page 1 has images without readable text"
-      }
-    ]
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3952%5C2026%5C573389.pdf",
+    "errors": []
   },
   {
     "town": "South Kingstown",

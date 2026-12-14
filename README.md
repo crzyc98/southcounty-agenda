@@ -64,8 +64,10 @@ Agenda downloads are cached under `raw/` by SHA-256 of the URL. Moving the
 cache aside will force fresh requests, including for previously failed parses.
 
 PDF extraction uses the embedded text layer. It retries overprinted text
-in content order and flags unreadable scans and conflicting header dates
-for review. These are heuristics. Check the source links before publishing.
+in content order. Image-only pages in state filings trigger local Tesseract
+OCR. Each page must yield readable text and the header date and time must
+match the listing. Missing OCR, low confidence and date conflicts leave the
+official link in place and produce a warning.
 Extraction alone does not generate summaries.
 
 ## Build and review summaries
