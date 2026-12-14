@@ -117,20 +117,21 @@ jobs:
 
   alert:
     needs: digest
-    if: >-
-      always() && github.ref == 'refs/heads/main' && inputs.mode != 'test' &&
-      (needs.digest.result != 'success' || needs.digest.outputs.warnings != '0')
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && inputs.mode != 'test'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
-      - name: Open a private issue for failures or incomplete coverage
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconcile workflow and source alerts
+        uses: actions/github-script@v7
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          PIPELINE: Weekly digest
           RESULT: ${{ needs.digest.result }}
-          WARNINGS: ${{ needs.digest.outputs.warnings }}
-        run: |
-          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          gh issue create --title "Weekly digest needs review ($(date -u +%F))" \
-            --body "Build result $RESULT. Warnings: ${WARNINGS:-unknown}. Check the [run summary and logs]($url) for affected sources and publication status."
+          COUNT: ${{ needs.digest.outputs.warnings }}
+        with:
+          script: |
+            await require('./scripts/pipeline-alert.cjs')({github, context})

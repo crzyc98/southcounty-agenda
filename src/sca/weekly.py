@@ -150,8 +150,17 @@ def main():
         summary.write(report)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
         print(f"week={folder.name}", file=output)
-        # The subscription drafter runs after the refresh.
-        count = 0 if mode == "refresh" else len(problems)
+        # Only queued drafts are expected. A refresh must still report
+        # conflicting dates, missing sources and failed validation.
+        count = len(problems)
+        if mode == "refresh":
+            saved = read(folder, "summaries.json")
+            count -= sum(
+                item["status"] == "review"
+                and item.get("error") == "Summary pending editorial review."
+                and key in saved.get("midweek", {})
+                for key, item in saved["meetings"].items()
+            )
         print(f"warnings={count}", file=output)
 
 

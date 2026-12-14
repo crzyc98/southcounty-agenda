@@ -145,8 +145,14 @@ From Actions → Weekly digest → Run workflow on main, choose one mode.
 - `publish_saved` rebuilds the latest saved issue and archives without
   fetching or committing data. Use this after pushing reviewed edits.
 
-The workflow opens an issue for a failed publishing run, incomplete
-coverage or pending reviews. Check the run summary and the week's
+The council and weekly workflows each maintain separate bot issues for
+workflow failures and source or coverage problems. A repeat updates the open
+issue. A successful run clears the failure ticket, and a clean source report
+clears the coverage ticket. A failed build cannot clear a source warning.
+During refresh, queued midweek drafts appear in the run summary without
+triggering an alert. Source and validation errors still count.
+
+Check the run summary and the week's
 `failures.json`, `agendas.json` and `summaries.json`. An empty collection
 stops the run before deployment. The tracked site is a sample snapshot.
 Only newly rendered public files are uploaded to Cloudflare.

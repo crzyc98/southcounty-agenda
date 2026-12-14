@@ -2,7 +2,7 @@
   "week": "2026-12-14",
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
-    "Exeter": "Meeting notices are available, but the agendas need review.",
+    "Exeter": "The commissioners are scheduled to hear reports from emergency medical services, the collector’s office and the district treasurer.",
     "Hopkinton": "A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide.",
     "Narragansett": "Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.",
     "New Shoreham": "The committee overseeing the Public Safety Complex project will interview companies that bid on the work.",
@@ -1156,8 +1156,16 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4513%5C2026%5C573983.pdf"
     },
     "1097244": {
-      "status": "review",
-      "error": "Expected 1–4 distinct bullets with matching excerpts",
+      "bullets": [
+        "The commissioners are scheduled to hear reports from emergency medical services, the collector’s office and the district treasurer."
+      ],
+      "evidence": [
+        "(c ) EMS Division\n(d) Collector’s Office\n(e) Dist. Treasurer"
+      ],
+      "flags": [],
+      "fingerprint": "49facbf199715054e0e44e18132c3843c1ad7a50317865c3a62c8a3ece24688b",
+      "status": "ready",
+      "score": 0,
       "town": "Exeter",
       "body": "Exeter Fire District",
       "date": "2026-12-17",
