@@ -59,6 +59,7 @@ def test_refresh_and_subscription_drafts(tmp_path, monkeypatch):
 
     monkeypatch.setattr(weekly, "collect", collect)
     monkeypatch.setattr(weekly, "enrich", enrich)
+    monkeypatch.setattr(weekly, "save_upcoming", lambda *_: [])
     weekly.refresh(folder, None, now)
     assert [x["id"] for x in pending(folder, now)] == ["2", "3"]
     assert not list(pending(folder, "2026-12-14T18:00"))
