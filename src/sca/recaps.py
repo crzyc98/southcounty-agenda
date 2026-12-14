@@ -5,9 +5,10 @@ import json
 import re
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import uuid4
 
-from sca.build.site import web_url
+from sca.build.site import filing_id
 from sca.daily import independent, load, save
 from sca.editorial import BOARD_IDENTIFIER, LIMIT, MARKUP, OUTCOME, sensitive_item
 from sca.minutes import narragansett, north_kingstown, south_kingstown
@@ -16,7 +17,8 @@ CASES = {"discussion", "deferral", "approval"}
 FIXTURES = Path("tests/fixtures/minutes")
 STATE = Path("pilot/recap-gate.json")
 CAPTION_VOTE = re.compile(
-    r"\b\d+-\d+\b|\b(?:unanimous(?:ly)?|motion\s+carried|motion\s+failed)\b",
+    r"[$]|\b\d+\s*(?:[-–—]|to)\s*\d+\b|\b(?:unanimous(?:ly)?|votes?|voted|"
+    r"ayes?|nays?|abstained|recused|motion|dollars?|USD)\b",
     re.IGNORECASE,
 )
 MINUTES_INDEX = {
@@ -106,6 +108,8 @@ def claims(body, passages, draft):
                 or not summary.strip()
                 or len(" ".join(summary.split())) > LIMIT
                 or MARKUP.search(summary)
+                or CAPTION_VOTE.search(summary)
+                or (item["action"] != "approval" and OUTCOME.search(summary))
                 or sensitive_item(body, summary)
                 or (
                     not body.endswith(" Town Council")
@@ -113,6 +117,13 @@ def claims(body, passages, draft):
                 )
             ):
                 raise ValueError("Invalid recap summary")
+            result.append(
+                {
+                    "passage": index,
+                    "field": "summary",
+                    "value": " ".join(summary.split()),
+                }
+            )
         for field in ("action", "amount", "proposed_amount", "approved_amount", "vote"):
             if field not in item:
                 continue
@@ -137,6 +148,12 @@ def claims(body, passages, draft):
                 ):
                     raise ValueError("Invalid amount")
             result.append({"passage": index, "field": field, "value": value})
+        # Verify exactly the tally, officers and individual votes that readers see,
+        # including when the drafter supplied no vote field.
+        if item["action"] != "discussion":
+            vote = format_vote(FORMATS[body][1].extract_vote(text))
+            if vote:
+                result.append({"passage": index, "field": "parsed_vote", "value": vote})
     return result
 
 
@@ -192,17 +209,32 @@ def evaluate(state, source, draft, review=None):
     return packet, facts
 
 
-def verify_session(doc, record, *, meeting_id=None):
-    """Confirm the minutes check matched this exact board, date and session."""
-    check = record.get("check")
-    if not isinstance(check, dict) or check.get("ok") is not True:
+def matches_session(doc, candidate, meeting_id):
+    if candidate.get("body") != doc["body"] or candidate.get("date") != doc["date"]:
         return False
-    if check.get("body") != doc.get("body") or check.get("date") != doc.get("date"):
+    state = doc.get("state") or {}
+    clock = state.get("time") or doc.get("time")
+    if candidate.get("time") and candidate["time"] != clock:
         return False
-    if meeting_id:
-        return str(check.get("meeting_id") or "") == str(meeting_id)
-    clock = (doc.get("state") or {}).get("time") or doc.get("time") or ""
-    return bool(clock and check.get("time") == clock)
+    filing = filing_id(state.get("source"))
+    if filing and meeting_id and str(meeting_id) != filing:
+        return False
+    expected = filing or meeting_id
+    if expected:
+        return str(candidate.get("meeting_id") or "") == str(expected)
+    return bool(
+        not candidate.get("meeting_id") and clock and candidate.get("time") == clock
+    )
+
+
+def trusted_url(value, hosts):
+    if not isinstance(value, str) or re.search(r"[\s\\]", value):
+        return False
+    try:
+        url = urlsplit(value)
+    except ValueError:
+        return False
+    return url.scheme == "https" and url.netloc in hosts and bool(url.path.strip("/"))
 
 
 def verified_captions(record, body):
@@ -210,9 +242,8 @@ def verified_captions(record, body):
     captions = record.get("captions")
     if not isinstance(captions, dict) or captions.get("verified") is not True:
         return None
-    try:
-        url = web_url(captions.get("url"))
-    except ValueError:
+    url = captions.get("url")
+    if not trusted_url(url, {"www.youtube.com", "youtube.com", "youtu.be"}):
         return None
     raw_notes = captions.get("notes")
     if not isinstance(raw_notes, list) or not raw_notes:
@@ -221,12 +252,25 @@ def verified_captions(record, body):
     for entry in raw_notes:
         if not isinstance(entry, dict) or set(entry) != {"line", "evidence"}:
             return None
-        line = " ".join(str(entry["line"]).split())
-        evidence = " ".join(str(entry["evidence"]).split())
+        if not all(isinstance(value, str) for value in entry.values()):
+            return None
+        line = " ".join(entry["line"].split())
+        evidence = " ".join(entry["evidence"].split())
         if (
             not line
             or not evidence
             or len(line) > LIMIT
+            or not re.fullmatch(
+                r"(?:Members|Councilors|The council) discussed "
+                + re.escape(evidence)
+                + r"\.?",
+                line,
+            )
+            or re.search(
+                r"\b(?:deferred|continued|postponed|tabled|authorized|spent|funded|agreed|accepted|referred|granted|extended|delayed|approved|selected)\b",
+                line,
+                re.IGNORECASE,
+            )
             or MARKUP.search(line)
             or OUTCOME.search(line)
             or CAPTION_VOTE.search(line)
@@ -256,72 +300,71 @@ def format_vote(parsed):
     return " · ".join(parts) or None
 
 
+def index_only(town):
+    if url := MINUTES_INDEX.get(town):
+        return {"status": "index_only", "index_url": url, "captions": None}
+    return None
+
+
 def public_recap(doc, record, gate_state, *, meeting_id=None):
     """Build a public recap block without ever rewriting the original preview."""
     if not isinstance(record, dict):
         return None
-    index_url = None
-    for candidate in (
-        record.get("minutes_index"),
-        MINUTES_INDEX.get(doc.get("town")),
-        (doc.get("state") or {}).get("source"),
-    ):
-        if not candidate:
-            continue
-        try:
-            index_url = web_url(candidate)
-            break
-        except ValueError:
-            continue
-    if not index_url:
+    town = doc["town"]
+    fallback = index_only(town)
+    if not fallback:
         return None
+    index_url = fallback["index_url"]
+    body = doc["body"]
+    check = record.get("check")
+    if (
+        body != f"{town} Town Council"
+        or body not in FORMATS
+        or body not in gate_state
+        or not isinstance(check, dict)
+        or check.get("ok") is not True
+        or not matches_session(doc, check, meeting_id)
+    ):
+        return fallback
+    try:
+        if gate_state[body]["signature"] != signature(body):
+            raise ValueError("Changed minutes format")
+    except (KeyError, TypeError, ValueError, OSError):
+        gate_state.pop(body)
+        return fallback
 
-    # Never report "Minutes not yet posted" or attach captions on an unverified session.
-    if not verify_session(doc, record, meeting_id=meeting_id):
-        return {"status": "index_only", "index_url": index_url, "captions": None}
-
-    captions = verified_captions(record, doc["body"])
+    captions = verified_captions(record, body)
+    source = record.get("source")
     if record.get("status") == "pending":
+        if source is not None:
+            return fallback
         return {"status": "pending", "index_url": index_url, "captions": captions}
 
-    source = record.get("source")
     draft = record.get("draft")
-    review = record.get("review")
-    if not isinstance(source, dict) or not isinstance(draft, dict):
-        return {"status": "index_only", "index_url": index_url, "captions": captions}
+    hosts = {"opengov.sos.ri.gov", urlsplit(index_url).hostname}
+    if town == "South Kingstown":
+        hosts.add("southkingstownri.api.civicclerk.com")
     if (
-        source.get("body") != doc.get("body")
-        or source.get("date") != doc.get("date")
-        or (
-            meeting_id
-            and source.get("meeting_id")
-            and str(source["meeting_id"]) != str(meeting_id)
-        )
+        record.get("status", "posted") != "posted"
+        or not isinstance(source, dict)
+        or not isinstance(draft, dict)
+        or not matches_session(doc, source, meeting_id)
+        or not trusted_url(source.get("url"), hosts)
     ):
-        return {"status": "index_only", "index_url": index_url, "captions": captions}
-    try:
-        minutes_url = web_url(source.get("url"))
-    except ValueError:
-        return {"status": "index_only", "index_url": index_url, "captions": captions}
-
-    _, verified = evaluate(gate_state, source, draft, review)
+        return fallback
+    minutes_url = source["url"]
+    _, verified = evaluate(gate_state, source, draft, record.get("review"))
     if not verified:
-        return {"status": "index_only", "index_url": index_url, "captions": captions}
+        return fallback
 
-    parser_module = FORMATS[doc["body"]][1]
-    passages = source["passages"]
+    votes = {
+        fact["passage"]: fact["value"]
+        for fact in verified
+        if fact["field"] == "parsed_vote"
+    }
     items = []
     for item in draft["items"]:
-        passage = passages[item["passage"]]
         action = item["action"]
-        approved_amount = item.get("approved_amount") or (
-            item.get("amount") if action == "approval" else None
-        )
-        proposed_amount = item.get("proposed_amount") or (
-            item.get("amount") if action != "approval" else None
-        )
-        # Extract tallies and individual votes directly from minutes, never AI prose.
-        parsed_vote = parser_module.extract_vote(passage)
         items.append(
             {
                 "action": action,
@@ -329,9 +372,9 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
                 "summary": " ".join(item["summary"].split())
                 if item.get("summary")
                 else None,
-                "proposed_amount": proposed_amount,
-                "approved_amount": approved_amount,
-                "vote": format_vote(parsed_vote),
+                "proposed_amount": item.get("proposed_amount"),
+                "approved_amount": item.get("approved_amount"),
+                "vote": votes.get(item["passage"]),
                 "minutes_url": minutes_url,
             }
         )
@@ -345,6 +388,40 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
     }
 
 
+def stage(state, filing, record):
+    """Replace one saved result, withdrawing stale copy on a failed check."""
+    root = STATE.parent
+    documents = load(root / "state.json", {"documents": {}})["documents"]
+    matches = [
+        doc
+        for doc in documents.values()
+        if filing_id((doc.get("state") or {}).get("source")) == filing
+    ]
+    if not matches:
+        raise ValueError("Unknown filing")
+    path = root / "recaps.json"
+    records = load(path, {})
+    result = None
+    if len(matches) == 1:
+        result = public_recap(matches[0], record, state, meeting_id=filing)
+    status = result["status"] if result else "index_only"
+    # Never save rejected minutes, private evidence or third-party redirects.
+    if status == "index_only":
+        records[filing] = {"check": {"ok": False}}
+    else:
+        saved = {"status": status, "check": record["check"]}
+        if result["captions"]:
+            saved["captions"] = record["captions"]
+        if status == "verified":
+            saved.update(
+                status="posted", source=record["source"], draft=record["draft"]
+            )
+        records[filing] = saved
+    save(STATE, state)
+    save(path, records)
+    return status
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -353,9 +430,14 @@ def main():
     check.add_argument("source", type=Path)
     check.add_argument("draft", type=Path)
     check.add_argument("--review", type=Path)
+    staging = commands.add_parser("stage")
+    staging.add_argument("filing")
+    staging.add_argument("record", type=Path)
     args = parser.parse_args()
     state = load(STATE, {})
-    if args.command == "qualify":
+    if args.command == "stage":
+        print(stage(state, args.filing, json.loads(args.record.read_text())))
+    elif args.command == "qualify":
         try:
             qualify(state, args.body)
         finally:

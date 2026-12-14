@@ -225,3 +225,22 @@ def test_sensitive_items_stay_out_of_summaries_and_overviews(title):
 )
 def test_ordinary_business_does_not_trigger_sensitive_handling(title):
     assert not SENSITIVE.search(title)
+
+
+@pytest.mark.parametrize("prefix", ["Ordering Advertised for ", "Schedule a ", ""])
+def test_hearing_tag_checks_full_item_even_with_cropped_evidence(prefix):
+    title = prefix + "Public Hearing on the tax rolls"
+    record = {**RECORD, "items": [*ITEMS, title], "text": TEXT + "\n" + title}
+    draft = copy.deepcopy(DRAFT)
+    draft["tags"] = ["hearing"]
+    draft["items"].append(
+        {
+            "line": "A public hearing concerns the tax rolls.",
+            "evidence": "Public Hearing",
+        }
+    )
+    if prefix:
+        with pytest.raises(ValueError, match="Omit hearing tag"):
+            validate_preview(draft, record, SETTINGS)
+    else:
+        assert validate_preview(draft, record, SETTINGS)["tags"] == ["hearing"]

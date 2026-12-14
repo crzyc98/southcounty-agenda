@@ -153,7 +153,11 @@ project name and the full public base URL respectively. Keep the repo private.
 ## Council pipeline
 
 Run `uv run python -m sca.daily audit` to recompute the streak from saved
-reviews without changing state. It exits unsuccessfully on disagreement
+reviews without changing state. The `council` counts give one reason per
+review. Violations take precedence over repeats, then backfills, missing
+provenance and failed independence checks. Credited reviews count across
+the full history, while the streak counts only those since the last violation.
+The command exits unsuccessfully on disagreement
 with the saved gate. Including council pages in the weekly build requires both records to agree.
 Only clean first reviews of live filings with distinct recorded drafting
 and reviewing model IDs earn credit. These IDs are supplied by the agents.
