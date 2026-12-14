@@ -1,0 +1,41 @@
+{
+  "https://www.northkingstownri.gov/Bids.aspx": {
+    "checked": "2026-12-14T11:40:58-05:00",
+    "failed": false,
+    "items": [
+      {
+        "kind": "bid",
+        "issuer": "Town of North Kingstown",
+        "area": "NKGC Clubhouse",
+        "starts": "2026-12-02T14:30:00-05:00",
+        "ends": "2027-01-08T10:00:00-05:00",
+        "url": "https://www.northkingstownri.gov/bids.aspx?bidID=404"
+      }
+    ]
+  },
+  "https://www.northkingstownri.gov/RSSFeed.aspx?ModID=1&CID=All-0": {
+    "checked": "2026-12-14T11:41:08-05:00",
+    "failed": false,
+    "items": []
+  },
+  "https://www.narragansettri.gov/Bids.aspx": {
+    "checked": "2026-12-14T11:41:20-05:00",
+    "failed": false,
+    "items": []
+  },
+  "https://www.narragansettri.gov/RSSFeed.aspx?ModID=1&CID=All-0": {
+    "checked": "2026-12-14T11:41:29-05:00",
+    "failed": false,
+    "items": []
+  },
+  "https://www.southkingstownri.gov/Bids.aspx": {
+    "checked": "2026-12-14T11:41:40-05:00",
+    "failed": false,
+    "items": []
+  },
+  "https://www.southkingstownri.gov/RSSFeed.aspx?ModID=1&CID=All-0": {
+    "checked": "2026-12-14T11:41:50-05:00",
+    "failed": false,
+    "items": []
+  }
+}
