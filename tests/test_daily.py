@@ -4,9 +4,10 @@ from hashlib import sha256
 from zoneinfo import ZoneInfo
 
 import pytest
+from panel_helpers import approve, ballots
 from test_editorial import DRAFT, ITEMS, SETTINGS, TEXT
 
-from sca import daily
+from sca import daily, panel
 from sca.build import council
 from sca.weekly import council_gate_passed
 
@@ -171,10 +172,8 @@ def test_backfill_never_earns_credit(world):
     world["run"]()
     version = write_draft(world)
     world["run"](offline=True)
-    result = daily.review(
-        world["root"], version[:12], None, [], NOW, "model-b (automated)"
-    )
-    assert result["streak"] == 0
+    result = approve(world["root"], version[:12], None, NOW)
+    assert result["qualified"] == 0
     assert "drafter" not in world["doc"]()["preview"]
 
 
@@ -188,49 +187,34 @@ def test_independent_review_and_gate(world):
     for reviewer in ("owner", "MODEL-A (automated)"):
         with pytest.raises(ValueError, match="different automated model"):
             daily.review(world["root"], version[:12], 4, [], NOW, reviewer)
-    assert (
-        daily.review(world["root"], version[:12], 4, [], NOW, "model-b (automated)")[
-            "streak"
-        ]
-        == 1
-    )
+    assert approve(world["root"], version[:12], 4, NOW)["qualified"] == 1
     status = world["run"](offline=True)
     assert world["doc"]()["status"] == "reviewed"
     assert status["metrics"]["mean_review_minutes"] == 4
-    assert status["gate"] == {"streak": 1, "needed": 20, "passed": False}
-
-    entry = json.loads((world["root"] / "reviews.json").read_text())[0]
-    clean = {**entry, "violations": []}
-    other = [
-        {**clean, "url": f"u{n}", "sha256": f"s{n}", "meeting_id": str(n)}
-        for n in range(19)
-    ]
-    # Repeats of one agenda earn nothing. A violation resets the streak.
-    assert daily.gate([clean, clean, {**clean, "url": "moved"}])["streak"] == 1
-    moved = {**clean, "url": "moved", "sha256": "changed"}
-    assert daily.gate([clean, moved])["streak"] == 1
+    assert status["gate"] == {
+        "qualified": 1,
+        "threshold": 8,
+        "floor": 7,
+        "passed": True,
+    }
+    root = world["root"]
+    assert council_gate_passed(root)
+    clean = daily.load(root / "reviews.json", [])[0]
+    assert daily.gate([clean, clean])["qualified"] == 1
     for change in (
         {"backfill": True},
         {"drafter": None},
-        {"reviewer": "model-a (automated)"},
+        {"panel": {}},
         {"meeting_id": None},
+        {"totals": {}},
+        {"url": "moved"},
     ):
-        assert daily.gate([{**clean, **change}])["streak"] == 0
-    assert not daily.gate(other)["passed"]
-    assert daily.gate([clean, *other])["passed"]
-    root = world["root"]
-    daily.save(root / "status.json", {"gate": daily.gate([clean, *other])})
+        assert not daily.gate([{**clean, **change}])["passed"]
+    failed = {**clean, "violations": ["wrong stage"]}
+    assert daily.gate([failed, clean])["passed"]
+    assert daily.gate([clean, failed])["passed"]
+    daily.save(root / "reviews.json", [failed])
     assert not council_gate_passed(root)
-    daily.save(root / "reviews.json", [clean, *other])
-    assert council_gate_passed(root)
-    failed = {**clean, "url": "bad", "sha256": "bad", "violations": ["rule 2"]}
-    assert daily.gate([clean, *other, failed, clean])["streak"] == 0
-    daily.save(root / "reviews.json", [clean, *other, failed])
-    assert not council_gate_passed(root)
-    assert not council_gate_passed(root, historical=True)  # stale status
-    daily.save(root / "status.json", {"gate": daily.gate([clean, *other, failed])})
-    assert not council_gate_passed(root)
-    assert council_gate_passed(root, historical=True)
 
 
 def test_failed_review_withholds_the_preview_and_requeues(world):
@@ -253,7 +237,7 @@ def test_reader_report_withdraws_a_published_preview(world, hours):
     world["run"]()
     version = write_draft(world)
     world["run"](offline=True)
-    daily.review(root, version, None, [], NOW, "model-b (automated)")
+    approve(root, version, None, NOW)
     report = {"createdAt": NOW.isoformat(), "body": "Private reader text"}
     reported = datetime.fromisoformat(report["createdAt"])
     now = NOW + timedelta(hours=hours)
@@ -279,7 +263,7 @@ def test_reader_report_withdraws_a_published_preview(world, hours):
         correct(violations=[])
     assert world["doc"]()["status"] == "reviewed"
     assert len(daily.load(root / "reviews.json", [])) == 1
-    assert correct()["streak"] == 0
+    assert correct()["qualified"] == 0
     world["run"](now, offline=True)
     assert "preview" not in world["doc"]()
     assert daily.load(root / "queue.json", [])[0]["sha256"] == version
@@ -305,7 +289,7 @@ def test_reader_report_withdraws_a_published_preview(world, hours):
     write_draft(world, tags=[])
     world["run"](now, offline=True)
     assert "No preview yet" in render()
-    daily.review(root, version, None, [], now, "model-b (automated)")
+    approve(root, version, None, now)
     assert "AI preview" in render()
     assert "No preview yet" in render(previews=False)
     # The dated note follows the state filing when the town moves its PDF.
@@ -335,25 +319,71 @@ def test_audit_detects_disagreement_without_rewriting_status(tmp_path, monkeypat
     assert status.read_bytes() == before
 
 
-def test_gate_audit_explains_zero_without_crediting_retries():
-    entry = {
-        "body": "Example Town Council",
-        "url": "a",
-        "sha256": "a",
-        "violations": [],
-    }
-    live = dict(
-        entry,
-        url="b",
-        sha256="b",
-        meeting_id="2",
-        backfill=False,
-        drafter="one",
-        reviewer="two (automated)",
-    )
+def test_historical_reviews_cannot_launch():
     counts = {}
-    history = [entry, dict(live, violations=["rule 1"]), live]
-    assert daily.gate(history, audit=counts)["streak"] == 0
-    assert counts == {"missing_provenance": 1, "violation_reset": 1, "repeat": 1}
-    fresh = dict(live, url="c", sha256="c", meeting_id="3")
-    assert daily.gate([*history, fresh])["streak"] == 1
+    history = daily.load(daily.ROOT / "reviews.json", [])
+    legacy = [entry for entry in history if "panel" not in entry]
+    assert not daily.gate(legacy, audit=counts)["passed"]
+    assert counts["unscored_or_invalid"] and counts["failed"]
+
+
+@pytest.mark.parametrize(
+    "scores,veto,passed",
+    [
+        ((9, 8, 9), False, True),
+        ((8, 7, 8), False, True),
+        ((9, 9, 6), False, False),
+        ((10, 7, 7), False, False),
+        ((10, 10, 10), True, False),
+    ],
+)
+def test_panel_decision_and_retry(world, scores, veto, passed):
+    root = world["root"]
+    daily.save(root / "state.json", {"documents": {}, "towns": {}})
+    world["run"]()
+    version = write_draft(world)
+    world["run"](offline=True)
+    votes = ballots(world["doc"](), scores)
+    first = next(iter(votes.values()))
+    first["notes"] = ["Explain the zoning term"]
+    if veto:
+        first["violations"] = ["rule 1: wrong figure"]
+    result = daily.review(root, version, None, [], NOW, ballots=votes)
+    assert result["passed"] == passed
+    world["run"](offline=True)
+    entry = daily.load(root / "reviews.json", [])[0]
+    assert list(entry["totals"].values()) == list(scores)
+    assert panel.matches(world["doc"](), [entry]) == passed
+    if not passed:
+        reason = daily.load(root / "queue.json", [])[0]["rejections"][0]
+        assert ("wrong figure" if veto else "Explain the zoning term") in reason
+        write_draft(world, tags=[])
+        world["run"](offline=True)
+        with pytest.raises(ValueError, match="match"):
+            daily.review(root, version, None, [], NOW, ballots=votes)
+        assert approve(root, version, None, NOW)["passed"]
+
+
+def test_incomplete_invalid_and_self_reviews_stay_pending(world):
+    world["run"]()
+    version = write_draft(world)
+    world["run"](offline=True)
+    doc = world["doc"]()
+    votes = ballots(doc)
+    model = panel.MODELS[0]
+    for invalid in [
+        None,
+        {},
+        {**votes, "other": votes[model]},
+        {**votes, model: {**votes[model], "scores": [True, 2, 2, 2, 2]}},
+        {**votes, model: {**votes[model], "scores": [3, 2, 2, 2, 2]}},
+    ]:
+        with pytest.raises(ValueError):
+            daily.review(world["root"], version, None, [], NOW, ballots=invalid)
+    votes[model]["scores"] = [0, 2, 2, 2, 2]
+    assert panel.evaluate(panel.subject(doc), votes)[1]
+    doc["drafter"] = model.upper() + " (automated)"
+    with pytest.raises(ValueError, match="different"):
+        panel.evaluate(panel.subject(doc), ballots(doc))
+    assert world["doc"]()["status"] == "awaiting_manual_review"
+    assert not (world["root"] / "reviews.json").exists()

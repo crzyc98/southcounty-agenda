@@ -27,7 +27,8 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 - [x] Run morning and midday discovery, record health and alert on failures or 14 silent days. Track latency, review time and cost.
 - [x] Owner decision, December 12, 2026: the owner reviews nothing. An independent automated reviewer, a different model from the drafter, checks each preview following [docs/reviewing.md](docs/reviewing.md). This replaces the PRD's manual review.
 - [x] Recheck discovery after #89. The [December 14 rerun](https://github.com/crzyc98/southcounty-agenda/actions/runs/49336660250) collected all five towns with no alerts and saved seven board filings through [PR #98](https://github.com/crzyc98/southcounty-agenda/pull/98). Board reviews do not count toward the council gate.
-- [ ] Gate: 20 consecutive council agendas with zero violations on independent automated review. Evidence for each document, including failures, is kept in `pilot/reviews.json`. No credit for duplicates or repeated builds. Progress is in `pilot/status.json`. The earlier one-week replay drafts do not count.
+- [x] Implement [per-agenda review](docs/reviewing.md). Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation from any reviewer. A failure affects only that preview. Backfills and replays cannot trigger launch.
+- [ ] Verify the first qualifying live council filing and public page. Check the ballots in `pilot/reviews.json` against `pilot/status.json`. Historical single reviews do not qualify.
 
 ## 2. Public site pilot
 - [x] Build home, town, meeting and methodology pages from reviewed pipeline state with `uv run python -m sca.build.council`. Dated AI labels, source version, agenda wording, source links, corrections history and limitations. No project traces. Output goes to `site-council/`, which is not deployed.

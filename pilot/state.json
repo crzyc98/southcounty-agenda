@@ -113,48 +113,10 @@
         "time": "17:30"
       },
       "method": "clerk_html",
-      "status": "reviewed",
-      "reason": null,
-      "draft": "570b60ca92afe332d4340b08fb5eb3ef1fc38144b27f4fa7c348016e76910bbc",
+      "status": "awaiting_draft",
+      "reason": "Missing original drafting model",
       "validated_at": "2026-12-12T21:47:24-05:00",
-      "preview": {
-        "overview": [
-          "The School Committee joins councilors for a pre-budget meeting held under state law."
-        ],
-        "evidence": [
-          "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)"
-        ],
-        "items": [
-          {
-            "line": "1. CALL TO ORDER",
-            "evidence": "1. CALL TO ORDER",
-            "kind": "title_only"
-          },
-          {
-            "line": "Councilors and the School Committee meet together for a pre-budget meeting under state law.",
-            "evidence": "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)",
-            "kind": "summary"
-          },
-          {
-            "line": "3. ADJOURNMENT",
-            "evidence": "3. ADJOURNMENT",
-            "kind": "title_only"
-          }
-        ],
-        "terms": {
-          "pre-budget meeting": "A pre-budget meeting is an early session where officials discuss spending needs before a budget is prepared."
-        },
-        "tags": [
-          "budget",
-          "schools"
-        ],
-        "generated_on": "2026-12-12",
-        "source_version": "929f5d9cd8e0bb132ceca5b9f4eb204dfa30a52e4f89ac5799ff0c6164529409",
-        "document": "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk2.htm",
-        "label": "AI-generated preview. May contain errors.",
-        "prompt": "prompt-v3"
-      },
-      "review": "reviewed"
+      "legacy_draft": "570b60ca92afe332d4340b08fb5eb3ef1fc38144b27f4fa7c348016e76910bbc"
     },
     "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm": {
       "town": "Westerly",
@@ -177,8 +139,8 @@
         "time": "18:00"
       },
       "method": "clerk_html",
-      "status": "reviewed",
-      "reason": null,
+      "status": "awaiting_draft",
+      "reason": "Missing original drafting model",
       "validated_at": "2026-12-12T21:47:36-05:00",
       "rejected": [
         {
@@ -194,159 +156,7 @@
           "at": "2026-12-12T21:47:24-05:00"
         }
       ],
-      "preview": {
-        "overview": [
-          "Proposed changes to the residence tax exemption for elderly and totally disabled people are up for discussion, and councilors may schedule a public hearing for Jan. 11, 2027.",
-          "Two resolutions on the consent calendar would take $19,108.35 off the tax rolls and add $29,476.11 to the pro-rated tax rolls.",
-          "Councilors may also vote on their rules of procedure for 2026-2028 and the 2027 meeting schedule.",
-          "Councilors may interview and appoint two assistant solicitors, the Municipal Court and Probate Court judges and the town sergeant under the consent calendar."
-        ],
-        "evidence": [
-          "(Order Publication for Public Hearing on 1/11/27)",
-          "1. Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35)",
-          "b. Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action",
-          "3. Appointments: a. Assistant Solicitor for Prosecutions b. Assistant Solicitor for Planning & Zoning c. Municipal Court Judge d. Probate Court Judge e. Town Sergeant"
-        ],
-        "items": [
-          {
-            "line": "1. CALL TO ORDER INVOCATION – Councilor Pearce SALUTE TO THE FLAG – Council President Niemeyer",
-            "evidence": "1. CALL TO ORDER",
-            "kind": "title_only"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "3. PRESENTATIONS None",
-            "evidence": "3. PRESENTATIONS None",
-            "kind": "title_only"
-          },
-          {
-            "line": "4. CITIZENS COMMENTS Sign-Up Sheets will be available at the Council Meeting for any citizens wishing to be heard. Citizens who do not sign up to speak will have an opportunity to be heard following the individuals listed on the sign-up sheet. When addressing the Council, please state your name and address; please conduct yourself in an orderly and respectful fashion. Citizens will have up to five (5) minutes and one opportunity to speak. The comments of citizens accessing this portion of our meeting are neither adopted nor endorsed by this body but heard as requested. Comments shall be limited to agenda items only. If the matter is scheduled for a public hearing, the comments shall be deferred to that agenda item. COUNCILORS’ RESPONSE (Councilors may have up to five (5) minutes to respond to Citizens’ Comments, should not engage in discussions between Councilors, shall maintain decorum, and shall refrain from personal attacks and disparaging remarks. A level of decorum is the expected standard.)",
-            "evidence": "4. CITIZENS COMMENTS",
-            "kind": "title_only"
-          },
-          {
-            "line": "5. CONSENT CALENDAR — a. Approval of Minutes None",
-            "evidence": "a. Approval of Minutes None",
-            "kind": "title_only"
-          },
-          {
-            "line": "Two resolutions would delete $19,108.35 from the tax rolls and add $29,476.11 to the pro-rated tax rolls.",
-            "evidence": "1. Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35) 2. Resolution Authorizing the Addition to the Pro-Rated Tax Rolls ($29,476.11)",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may interview and appoint two assistant solicitors, the Municipal Court and Probate Court judges and the town sergeant, and receive two board resignations and name council liaisons.",
-            "evidence": "c. Resignations and Appointments",
-            "kind": "summary"
-          },
-          {
-            "line": "6. PUBLIC HEARINGS None",
-            "evidence": "6. PUBLIC HEARINGS None",
-            "kind": "title_only"
-          },
-          {
-            "line": "7. UNFINISHED BUSINESS None",
-            "evidence": "7. UNFINISHED BUSINESS None",
-            "kind": "title_only"
-          },
-          {
-            "line": "Changes to the residence tax exemption for elderly and totally disabled people, including how to apply and the filing deadline, are up for discussion, and councilors may schedule a Jan. 11, 2027 public hearing.",
-            "evidence": "(Order Publication for Public Hearing on 1/11/27)",
-            "kind": "summary"
-          },
-          {
-            "line": "The rules of procedure for the 2026-2028 council are up for discussion and a possible vote.",
-            "evidence": "Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may vote on the 2027 schedule of council meetings after discussion.",
-            "evidence": "2027 Town Council Meetings Schedule – Discussion and Possible Action",
-            "kind": "summary"
-          },
-          {
-            "line": "9. COMMUNICATIONS & REPORTS — a. Liaison Reports",
-            "evidence": "a. Liaison Reports",
-            "kind": "title_only"
-          },
-          {
-            "line": "9. COMMUNICATIONS & REPORTS — b. Town Council – 12/14/26",
-            "evidence": "b. Town Council – 12/14/26",
-            "kind": "title_only"
-          },
-          {
-            "line": "9. COMMUNICATIONS & REPORTS — c. Town Manager – 12/14/26",
-            "evidence": "c. Town Manager – 12/14/26",
-            "kind": "title_only"
-          },
-          {
-            "line": "9. COMMUNICATIONS & REPORTS — d. Town Solicitor",
-            "evidence": "d. Town Solicitor",
-            "kind": "title_only"
-          },
-          {
-            "line": "9. COMMUNICATIONS & REPORTS — e. Town Clerk",
-            "evidence": "e. Town Clerk",
-            "kind": "title_only"
-          },
-          {
-            "line": "9. COMMUNICATIONS & REPORTS — f. Agenda Referrals and Backlog Agenda (Items to be assigned to future agendas)",
-            "evidence": "f. Agenda Referrals and Backlog Agenda",
-            "kind": "title_only"
-          },
-          {
-            "line": "9. COMMUNICATIONS & REPORTS — g. Requests of Town Manager by Councilors",
-            "evidence": "g. Requests of Town Manager by Councilors",
-            "kind": "title_only"
-          },
-          {
-            "line": "9. COMMUNICATIONS & REPORTS — h. Requests of Town Solicitor by Councilors",
-            "evidence": "h. Requests of Town Solicitor by Councilors",
-            "kind": "title_only"
-          },
-          {
-            "line": "10. CITIZENS COMMENTS When addressing the Council, please state your name and address; please conduct yourself in an orderly and respectful fashion. Citizens will have up to five (5) minutes and one opportunity to speak. The comments of citizens accessing this portion of our meeting are neither adopted nor endorsed by this body but heard as requested. Comments shall be open to agenda items and any Town Government matter over which the Council has supervision, control, jurisdiction, or advisory power. Other matters may be heard by a majority vote of the Council. COUNCILORS’ RESPONSE (Councilors may have up to five (5) minutes to respond to Citizens’ Comments, should not engage in discussions between Councilors, shall maintain decorum, and shall refrain from personal attacks and disparaging remarks. A level of decorum is the expected standard.)",
-            "evidence": "10. CITIZENS COMMENTS",
-            "kind": "title_only"
-          },
-          {
-            "line": "11. POSSIBLE EXECUTIVE SESSION — a) 42-25-5(a)(2) Pending Litigation - Updates",
-            "evidence": "a) 42-25-5(a)(2) Pending Litigation - Updates",
-            "kind": "title_only"
-          },
-          {
-            "line": "12. ADJOURNMENT",
-            "evidence": "12. ADJOURNMENT",
-            "kind": "title_only"
-          }
-        ],
-        "terms": {
-          "tax rolls": "The tax rolls are the official lists of taxable property and the taxes billed on it.",
-          "pro-rated": "A pro-rated tax is charged for only part of a year.",
-          "rules of procedure": "The rules of procedure are the written rules a board follows to run its meetings.",
-          "consent calendar": "A consent calendar groups items that a board usually votes on together in one motion."
-        },
-        "tags": [
-          "taxes",
-          "appointments"
-        ],
-        "generated_on": "2026-12-12",
-        "source_version": "1a27ddec93a7924b4302d6dc43eb53df5c48e9eca6ec915bcaa717920676a16b",
-        "document": "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm",
-        "label": "AI-generated preview. May contain errors.",
-        "prompt": "prompt-v3"
-      },
-      "draft": "f15d59394d2b6ca8932de1ec42a2f4c869c12f1b8717ef96706cbeb6fcb91906",
-      "review": "reviewed"
+      "legacy_draft": "f15d59394d2b6ca8932de1ec42a2f4c869c12f1b8717ef96706cbeb6fcb91906"
     },
     "https://southkingstownri.api.civicclerk.com/v1/Events(2395)": {
       "town": "South Kingstown",
@@ -369,8 +179,8 @@
         "time": "19:00"
       },
       "method": "pdf_text",
-      "status": "reviewed",
-      "reason": null,
+      "status": "awaiting_draft",
+      "reason": "Missing original drafting model",
       "validated_at": "2026-12-13T07:54:39-05:00",
       "rejected": [
         {
@@ -380,115 +190,7 @@
           "at": "2026-12-13T07:54:06-05:00"
         }
       ],
-      "preview": {
-        "overview": [
-          "Public hearings are set on eligibility for a snow shoveling exemption and on a liquor license transfer and renewal for a business on Old Tower Hill Road.",
-          "Councilors may give direction on emails asking for relief from development fees for owner-occupied accessory dwelling units.",
-          "The town manager gives updates on South Kingstown High School construction and on Veolia Water.",
-          "Councilors interview people for seats on town boards and may make appointments."
-        ],
-        "evidence": [
-          "refine the eligibility criteria for a snow shoveling exemption, as attached.",
-          "requesting relief from Fair-Share Development Fees for owner-occupied",
-          "A. South Kingstown High School and Athletic Facility Construction Update",
-          "interview for appointment to the Historic District Commission"
-        ],
-        "items": [
-          {
-            "line": "1. Closed Executive Session - 7:00 PM A. A Closed Executive Session pursuant to RIGL §42-46-5(a)(1) to discuss matters pertaining to personnel.",
-            "evidence": "Closed Executive Session - 7:00 PM",
-            "kind": "title_only"
-          },
-          {
-            "line": "2. Regular Session - 7:30 PM Please be advised that the Council intends to discuss and/or act upon each and every item appearing on this agenda. A. Pledge of Allegiance B. Land Acknowledgement Statement",
-            "evidence": "Regular Session - 7:30 PM",
-            "kind": "title_only"
-          },
-          {
-            "line": "3. Roll Call",
-            "evidence": "3. Roll Call",
-            "kind": "title_only"
-          },
-          {
-            "line": "Councilors may vote on the minutes of the regular sessions of Nov. 23 and Nov. 30, 2026.",
-            "evidence": "A. Regular Session - November 23 and November 30, 2026",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors interview six people for seats on the Historic District Commission, the Conservation Commission, the Affordable Housing Collaborative Committee, the recreation commission or the economic development committee.",
-            "evidence": "interview for appointment to the Historic District Commission",
-            "kind": "summary"
-          },
-          {
-            "line": "6. Appointments A. A resolution appointing to the Board/Committee/Commission for a term to expire . B. A resolution appointing to the Zoning Board of Review as Alternate # for a term to expire .",
-            "evidence": "A resolution appointing to the Zoning Board of Review as Alternate",
-            "kind": "title_only"
-          },
-          {
-            "line": "A petition to install poles, a resolution to refer a claim, tax abatements of $2,799.51 and several kinds of licenses are on the consent agenda, which is handled in one motion unless someone asks to remove an item.",
-            "evidence": "A resolution authorizing the Town Assessor to abate taxes in the amount of",
-            "kind": "summary"
-          },
-          {
-            "line": "Councilors may act on a permit for an annual race on Oct. 24, 2027, with a rain date of Oct. 31, 2027, and on a new victualling license for a business on Fortin Road.",
-            "evidence": "Rhode Race on Sunday, October 24, 2027 from 7:30 am to 1:00 pm with a rain",
-            "kind": "summary"
-          },
-          {
-            "line": "A 30-minute public comment period lets members of the public speak once for five minutes, or longer at the discretion of the council president.",
-            "evidence": "for public comment, once, for a period of five minutes, or longer at the",
-            "kind": "summary"
-          },
-          {
-            "line": "Three public hearings cover proposed changes to eligibility for a snow shoveling exemption, a liquor license transfer for a business on Old Tower Hill Road and a liquor license renewal at the same address.",
-            "evidence": "refine the eligibility criteria for a snow shoveling exemption, as attached.",
-            "kind": "summary"
-          },
-          {
-            "line": "11. New Business A. A resolution, continued from September 28, 2026, authorizing the Town Manager to execute a Memorandum of Agreement with the Potter’s Farm Homeowners Association for the maintenance of two public bike path connector segments, subject to review and approval by the Town Solicitor as to form and substance, as further described in a memorandum from the Deputy Town Manager/DOAS to the Town Manager dated September 18, 2026, entitled “Potter’s Farm Bike Path Connector Maintenance Agreement.” B. A resolution authorizing an amendment to an award of contract for Judicial Case Management Systems, originally granted on March 27, 2023, from Curia Systems, Inc., 70 River Farm Drive, East Greenwich, Rhode Island from an amount not exceed $30,000.00 for a 3-year term with one-year extension to an amount not to exceed $65,000 with funding from the Municipal Court Computer/Software Maintenance Account (10113006-534016), as further described in a memorandum from the Town Clerk to the Town Manager dated December 8, 2026, titled “Contract Amendment - Judicial Court Management Systems.\" C. A resolution authorizing an award renewal to Pictometry International Corp. d/b/a Eagleview, 25 Methodist Hill Drive, Rochester, NY 14623 for Fall 2026-2027- 2028 aerial and oblique photography flight, at an amount not to exceed $80,079.12, from Computer Software Maintenance Account (10115001-534016), as further described in a purchasing recommendation from the Town Assessor to the Town Manager dated November 4, 2026, regarding \"Award of Contract-Fall 2026-2027-2028 Aerial & Oblique Photography Flight.\" D. A resolution authorizing an award of purchase to Dell Technologies, One Dell Way, Round Rock, TX 78682 for Microsoft Office and related licenses in the amount of $95,049.00 with a $3,000 contingency with a 3-year renewal option not to exceed a ten percent (10%) increase over the prior year as described in a memorandum from the Director of Technology to the Town Manager dated November 23, 2026 and titled \"Award of Purchase – Dell Technologies\". Funding is available within the Non-Major Technology Reserve Fund (0804). E. A resolution approving the annual 2027 Town Council meetings schedule. F. Discussion of the possible establishment of a Water Task Force for the Town of South Kingstown, as requested by Council Member Wegimont. G. A resolution authorizing an award of contract to Martin and Ware Inc., dba Central Maine Pyrotechnics, PO Box 322, Hallowell, Maine 04347 for Fourth of July fireworks displays in 2027 and 2028, in accordance with all bidding specifications, in an amount of $29,000 per year, funded from Parks and Recreation annual operating account, and as further described in a memorandum from the Director of Leisure Services to the Town Manager dated December 3, 2026, titled \"Fourth of July Fireworks Display.\" H. A resolution authorizing the Town Manager to submit a letter to CRMC on behalf of the Town Council RESCINDING their previous objection to CRMC Public Notice 2026-08-078 - Replace and improve existing timber pier so that the RIDEM Commercial Fisheries Laboratory is better equipped to access and berth vessels at their facility, based on the advisory of the Waterfront Advisory Commission that they have no objections to the plan as presented in revision 2 dated 11/5/26, and as further described in memorandum dated December 7, 2026, from the Harbormaster/NRO to the Town Manager, titled \"Rescinding of Objection - CRMC Public Notice for Application Pending 2026-089-078.” I. A resolution authorizing an award of contract to GovernmentJobs.com, Inc., d/b/a NEOGOV, 2120 Park Place, Suite 100, El Segundo, CA 90245, for the purchase, implementation, and subscription of the NEOGOV Case Management Enterprise software module for a term commencing January 1, 2027, and continuing through June 30, 2029, in an amount not to exceed thirty-three thousand four hundred sixty-two dollars and eighty cents ($33,462.80), through Sourcewell Contract No. 030425-PDMS, with funding through the Personnel Administration's Computer/Software Maintenance account (10112003-534016), as further described in a memorandum from the Deputy Town Manager/Director of Administrative Services to the Town Manager dated December 7, 2026, entitled “Recommendation for Purchase Award – NEOGOV Case Management Enterprise Software.” J. A resolution authorizing the Town Manager to execute change orders to the AIA A133-2019 Contract with Gilbane Building Company, 7 Jackson Walkway, Suite 2, Providence, Rhode Island 02903, in connection with Guaranteed Maximum Price (GMP) Agreement #2 for the South Kingstown High School Replacement Project, specifically ATP #18 – Choral Room Audio/Visual Changes, ATP #19 – Stairwell Roof Access Barrier, and Bulletin #21 – Public Address System Design and Product Upgrades, in the aggregate amount of $85,072.64, thereby increasing the total authorized contract amount from $114,862,765.00 to $114,947,837.64; and further authorizing the Town Manager to execute an amendment to the existing Owner's Project Management agreement with LeftField, LLC, 25240 Hancock Avenue, Suite 200, Murrieta, California 92562, for relocation management professional services in the amount of $29,760.00, thereby increasing the total authorized contract amount with LeftField, LLC, from $2,784,027.00 to $2,813,787.00; for a combined additional expenditure of $114,832.64, funded through current Bond Anticipation Notes and future school bond funding, as recommended by the School Building Change Order Task Force and School Building Committee and as further described in a memorandum from the Deputy Town Manager/Director of Administrative Services to the Town Manager dated December 10, 2026, entitled “A Resolution Authorizing the Town Manager to Execute Change Orders and Additional Professional Services Associated with the South Kingstown High School Replacement Project.” K. Discussion and potential action relative to Fair Share Development Fees for Accessory Dwelling Units (ADU), as requested by Council Members Bergner and Alley. L. A resolution authorizing an amendment to the existing contract with K Electric, Inc., 2646 Warwick Avenue, Warwick, RI 02889, for additional electrical infrastructure improvements associated with the Saugatucket Park Lighting Installation Project, Bid Reference SK0021TM, in an amount not to exceed $25,650, increasing the contract amount from $139,750 to $165,400, with the previously authorized $10,000 Town-controlled project contingency remaining in effect, for a total revised authorization not to exceed $175,400; further authorizing the reallocation of $25,030 in American Rescue Plan Act (ARPA) funds previously authorized for the purchase of decorative lighting equipment from Graybar Electric Company, Inc., 390 University Avenue, Westwood, MA 02090, to the K Electric contract; further authorizing the utilization of an additional $25,650 from Fund 402 – Fair Share Development Fees, of which $620 shall be allocated toward the K Electric contract amendment and $25,030 shall be allocated toward the purchase of decorative lighting equipment; and further authorizing the Town Manager to extend the contractual completion deadline to accommodate the anticipated delivery and installation of the decorative lighting equipment in early 2027, as further described in a memorandum from the Deputy Town Manager/Director of Administrative Services to the Town Manager dated December 7, 2026, entitled “Contract Amendment and Funding Reallocation – Saugatucket Park Infrastructure Improvements.”",
-            "evidence": "E. A resolution approving the annual 2027 Town Council meetings schedule.",
-            "kind": "title_only"
-          },
-          {
-            "line": "The town manager reports on construction of South Kingstown High School and an athletic facility and gives an update on Veolia Water.",
-            "evidence": "A. South Kingstown High School and Athletic Facility Construction Update",
-            "kind": "summary"
-          },
-          {
-            "line": "13. Public Comments - Continued",
-            "evidence": "13. Public Comments - Continued",
-            "kind": "title_only"
-          },
-          {
-            "line": "Councilors receive an email about open space and emails asking for relief from development fees for owner-occupied accessory dwelling units, and may give further direction.",
-            "evidence": "are received, placed on file, and the Town",
-            "kind": "summary"
-          },
-          {
-            "line": "15. Town Council Discussion Items - None",
-            "evidence": "15. Town Council Discussion Items - None",
-            "kind": "title_only"
-          }
-        ],
-        "terms": {
-          "consent agenda": "A group of items that a board can vote on together in one motion unless an item is pulled out for separate discussion.",
-          "accessory dwelling unit": "A smaller, separate home on the same lot as a main house.",
-          "victualling license": "A local license to prepare and sell food to the public."
-        },
-        "tags": [
-          "housing",
-          "hearing",
-          "licenses",
-          "appointments"
-        ],
-        "generated_on": "2026-12-13",
-        "source_version": "6a969a3d691f170e44bccf0c4bcc59cab6475741038adcf75f30e57cae090f18",
-        "document": "https://southkingstownri.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8504,plainText=false)",
-        "label": "AI-generated preview. May contain errors.",
-        "prompt": "prompt-v3"
-      },
-      "draft": "3b6795296004938df3554e09e02a9de76c4eef984a4ef2fcda73b040a6adc62a",
-      "review": "reviewed"
+      "legacy_draft": "3b6795296004938df3554e09e02a9de76c4eef984a4ef2fcda73b040a6adc62a"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097010": {
       "town": "North Kingstown",
@@ -511,8 +213,9 @@
         "time": "18:30"
       },
       "method": "pdf_text",
-      "status": "reviewed",
+      "status": "awaiting_manual_review",
       "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
       "preview": {
         "overview": [
           "The school committee meets jointly with the Town Council for a pre-budget consultation.",
@@ -535,9 +238,7 @@
         "prompt": "board-v1"
       },
       "drafter": "claude-mythos-5-2",
-      "draft": "b9bcd0257916e497f4129ed12369e882b9de3f957ba45828262f420d83672e8d",
-      "validated_at": "2026-12-14T13:19:47-05:00",
-      "review": "reviewed"
+      "draft": "b9bcd0257916e497f4129ed12369e882b9de3f957ba45828262f420d83672e8d"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097180": {
       "town": "North Kingstown",
@@ -560,9 +261,9 @@
         "time": "19:00"
       },
       "method": "pdf_text",
-      "status": "reviewed",
+      "status": "awaiting_manual_review",
       "reason": null,
-      "validated_at": "2026-12-14T13:29:28-05:00",
+      "validated_at": "2026-12-14T17:35:42-05:00",
       "rejected": [
         {
           "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
@@ -728,8 +429,7 @@
         "prompt": "board-v1"
       },
       "drafter": "claude-mythos-5-2",
-      "draft": "47cd02879ec14e2539c8b8710ba7fde471489223f971ba12e6cdb278f7de83f1",
-      "review": "reviewed"
+      "draft": "47cd02879ec14e2539c8b8710ba7fde471489223f971ba12e6cdb278f7de83f1"
     },
     "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12152026-3005": {
       "town": "North Kingstown",
@@ -752,8 +452,9 @@
         "time": "18:30"
       },
       "method": "pdf_text",
-      "status": "reviewed",
+      "status": "awaiting_manual_review",
       "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
       "preview": {
         "overview": [
           "An application for a license to construct a 208-megawatt battery energy storage facility in the Quonset business park is the subject of an advisory opinion the commission may discuss and act on.",
@@ -831,9 +532,7 @@
         "prompt": "board-v1"
       },
       "drafter": "claude-mythos-5-2",
-      "draft": "b4c78815d972bb317f36e8ef0518de823bf53ac19a1971934ec83e88cbae12a3",
-      "validated_at": "2026-12-14T13:19:47-05:00",
-      "review": "reviewed"
+      "draft": "b4c78815d972bb317f36e8ef0518de823bf53ac19a1971934ec83e88cbae12a3"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2101&MeetingID=1096612": {
       "town": "Narragansett",
@@ -856,8 +555,9 @@
         "time": "19:00"
       },
       "method": "pdf_text",
-      "status": "reviewed",
+      "status": "awaiting_manual_review",
       "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
       "preview": {
         "overview": [
           "The program of studies for 2027-2028 and a district cardiac emergency response plan are each up for approval.",
@@ -999,9 +699,7 @@
         "prompt": "board-v1"
       },
       "drafter": "claude-mythos-5-2",
-      "draft": "6aa0263d59bbdf743b7089beea9418d8ebb6792894d87ded919aa6ab30b582e6",
-      "validated_at": "2026-12-14T13:19:47-05:00",
-      "review": "reviewed"
+      "draft": "6aa0263d59bbdf743b7089beea9418d8ebb6792894d87ded919aa6ab30b582e6"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2097&MeetingID=1096956": {
       "town": "Narragansett",
@@ -1024,8 +722,9 @@
         "time": "18:00"
       },
       "method": "pdf_text",
-      "status": "reviewed",
+      "status": "awaiting_manual_review",
       "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
       "preview": {
         "overview": [
           "A request to amend a special district section of the zoning ordinance is new business for the board.",
@@ -1154,9 +853,7 @@
         "prompt": "board-v1"
       },
       "drafter": "claude-mythos-5-2",
-      "draft": "17b1eb59d6e8ec24f0698417f00f1e081344f120c14da3201067cc1870139fa9",
-      "validated_at": "2026-12-14T13:19:47-05:00",
-      "review": "reviewed"
+      "draft": "17b1eb59d6e8ec24f0698417f00f1e081344f120c14da3201067cc1870139fa9"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2107&MeetingID=1096940": {
       "town": "Narragansett",
@@ -1179,9 +876,9 @@
         "time": "18:30"
       },
       "method": "pdf_text",
-      "status": "reviewed",
+      "status": "awaiting_manual_review",
       "reason": null,
-      "validated_at": "2026-12-14T13:29:28-05:00",
+      "validated_at": "2026-12-14T17:35:42-05:00",
       "rejected": [
         {
           "sha256": "1346c55bc2401a829830f8176f68bce33281b303c8d2f549f252e21a6a884a70",
@@ -1310,8 +1007,7 @@
         "prompt": "board-v1"
       },
       "drafter": "claude-mythos-5-2",
-      "draft": "96f486b1e0d136f352756f4aeb783a376814c30239e55665ec7b9a4cd0700110",
-      "review": "reviewed"
+      "draft": "96f486b1e0d136f352756f4aeb783a376814c30239e55665ec7b9a4cd0700110"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3356&MeetingID=1096915": {
       "town": "South Kingstown",
@@ -1334,8 +1030,9 @@
         "time": "19:00"
       },
       "method": "pdf_ocr",
-      "status": "reviewed",
+      "status": "awaiting_manual_review",
       "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
       "preview": {
         "overview": [
           "A continued petition seeks a dimensional variance to build a single-family dwelling closer to the front and side property lines than the required setbacks.",
@@ -1401,9 +1098,7 @@
         "prompt": "board-v1"
       },
       "drafter": "claude-mythos-5-2",
-      "draft": "bf096396cbe50b7272ef69101130715412948bf1ffd96e0eb10cbf0cb8279e74",
-      "validated_at": "2026-12-14T13:19:47-05:00",
-      "review": "reviewed"
+      "draft": "bf096396cbe50b7272ef69101130715412948bf1ffd96e0eb10cbf0cb8279e74"
     }
   },
   "towns": {

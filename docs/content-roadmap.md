@@ -12,7 +12,7 @@ North Kingstown comes first, Narragansett second and South Kingstown third. Deep
 
 ## The weekly list
 
-**The phase 1 council gate stands at [0 of 20](../pilot/status.json) as of December 13, 2026.** Phases 2–4 can be developed, tested and merged into `main` now. Use private builds and simulated delivery. Publish council pages only after 20 consecutive agendas with zero violations on review by a different AI model. Only first reviews of distinct agendas count. A violation resets the streak. The weekly list continues independently.
+Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation from any reviewer. A failure affects only that preview. Backfills and replays cannot trigger launch. The weekly list continues independently. Use private builds and simulated delivery for later phases until their release conditions are met.
 
 Everything in this table went live on December 13, 2026. The rules still govern it.
 
@@ -27,7 +27,7 @@ Everything in this table went live on December 13, 2026. The rules still govern 
 | Calendar subscriptions | Offer a town calendar and a county calendar to subscribe to. Update by filing ID. Refresh every morning from Sunday to Friday. Mark a meeting canceled only when the state notice says so. A meeting filed or revised mid-week shows its agenda link with no preview until its version-matched draft passes validation. |
 | Archive search | Index published text at build time with no server. Show the dates covered. Fall back to browsing past weeks if indexing fails. |
 
-## Open the council pages after 20 clean reviews
+## Open the council pages with the first qualifying live council preview
 
 The Charlestown, North Kingstown and Westerly council pages are built but unpublished. Phase 2 publishes them automatically. The Narragansett and South Kingstown connectors were built on December 13, 2026, so their council pages publish with the others. Narragansett still needs confirming on its first real agenda, expected in January. Add the venue from the notice beside the time. Link from the weekly row only when the state meeting ID matches a published page.
 

@@ -7,9 +7,10 @@ from pathlib import Path
 
 import yaml
 from bs4 import BeautifulSoup
+from panel_helpers import evidence
 
 from sca.build.council import build
-from sca.daily import save
+from sca.daily import load, save
 from sca.editorial import WITHHELD, validate_preview
 
 TOWNS = (
@@ -61,7 +62,7 @@ def reviewed_document(root, settings, town, mid, titles=TITLES, order=(0, 1, 2, 
         "tags": ["taxes"],
     }
     draft["items"] = [draft["items"][i] for i in order]
-    return {
+    doc = {
         "town": town,
         "body": body,
         "date": "2026-12-14",
@@ -76,6 +77,8 @@ def reviewed_document(root, settings, town, mid, titles=TITLES, order=(0, 1, 2, 
         "preview": validate_preview(draft, record, settings),
         "drafter": "private-model-id",
     }
+    evidence(root, doc)
+    return doc
 
 
 def test_all_councils_render_reviewed_public_fields_only(tmp_path):
@@ -120,7 +123,7 @@ def test_all_councils_render_reviewed_public_fields_only(tmp_path):
 
     about = BeautifulSoup((out / "about/index.html").read_text(), "html.parser")
     assert all(town in about.main.text for town in TOWNS)
-    assert "different AI model" in about.main.text
+    assert "Three other AI models" in about.main.text
     assert "without printing their titles" in about.main.text
     # Owner decisions for #24: unnamed, form-only contact, plain terms.
     for phrase in (
@@ -210,3 +213,25 @@ def test_item_notice_matches_reviewed_source_and_expires(tmp_path):
     assert "registration" not in details.text.lower()
     doc = reviewed_document(root, settings, "Westerly", 1, written)
     assert not render(before).select(".notice-link, [data-expires]")
+
+
+def test_publication_is_bound_to_each_scored_preview(tmp_path):
+    root, out = tmp_path / "pilot", tmp_path / "site"
+    settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
+    docs = {
+        str(i): reviewed_document(root, settings, town, i)
+        for i, town in enumerate(TOWNS, 1)
+    }
+    reviews = load(root / "reviews.json", [])
+    reviews[0].pop("panel")
+    reviews[1]["panel"]["gemini-4-neon"]["violations"] = ["wrong stage"]
+    docs["3"]["preview"]["overview"][0] = "Replaced after review."
+    reviews.append(dict(reviews[3], violations=["withdrawn"]))
+    save(root / "reviews.json", reviews)
+    save(root / "state.json", {"documents": docs})
+    published = {}
+    build(root, out, date(2026, 12, 13), settings, digest=True, published=published)
+    for key in docs:
+        page = BeautifulSoup((out / published[key]).read_text(), "html.parser")
+        assert bool(page.select(".ai")) == (key == "5")
+        assert page.select_one(".btn.main")
