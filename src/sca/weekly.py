@@ -191,6 +191,8 @@ def main():
         published=published,
         email_signup=settings["email"]["subscribe_url"] if enabled else None,
     )
+    if enabled and not settings["content"]["events"]:
+        collected["events"] = []
     store = Path("pilot/digest")
     sunday = None
     today = datetime.now(ZoneInfo("America/New_York"))

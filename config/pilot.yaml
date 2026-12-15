@@ -3,6 +3,7 @@ content:
   preview: true
   recap: true
   digest: false
+  events: false
 # Subscription delivery uses Buttondown. Reader addresses live with the provider
 # and BUTTONDOWN_API_KEY lives only in encrypted GitHub Actions secrets.
 email:
@@ -11,9 +12,6 @@ email:
   subscribe_url: https://buttondown.com/southcountyagenda
   unsubscribe_url: https://buttondown.com/southcountyagenda/unsubscribe
   max_monthly_usd: 30
-  digest: false
-  news_links: false
-  events: false
 # Topic tags a preview may carry. Anything else is rejected.
 tags:
   - appointments

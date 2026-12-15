@@ -10,6 +10,7 @@ from defusedxml import ElementTree
 
 EASTERN = ZoneInfo("America/New_York")
 MAX_AGE = timedelta(days=2)
+HORIZON = timedelta(days=30)  # some feeds list events seven months ahead
 CATEGORIES = ("library", "recreation", "land-trust")
 CATEGORY_LABELS = {
     "library": "Library",
@@ -17,6 +18,10 @@ CATEGORY_LABELS = {
     "land-trust": "Land trust",
 }
 CANCELED = re.compile(r"\bcancell?ed\b", re.IGNORECASE)
+# Public meetings have their own listings, checked against the state notice.
+MEETING = re.compile(
+    r"\b(?:trustees|board|council|commission|committee)\b.*\bmeeting\b", re.IGNORECASE
+)
 HTML_TAGS = re.compile(r"<[^>]+>")
 CAL_NS = {
     "nk": "https://www.northkingstownri.gov/Calendar.aspx",
@@ -207,6 +212,17 @@ def _child_local(node, local_name):
     return ""
 
 
+def _civicplus_location(node):
+    """The location field runs address lines together. The description keeps them."""
+    _, found, rest = (node.findtext("description") or "").partition("Location:")
+    if found:
+        block = rest.removeprefix("</strong>").split("<strong>", 1)[0]
+        lines = [_clean_text(line) for line in re.split(r"<br\s*/?>", block)]
+        if text := ", ".join(line for line in lines if line):
+            return text
+    return _clean_text(_child_local(node, "Location"))
+
+
 def parse_civicplus_rss(text, feed):
     """Parse CivicPlus ModID=58 calendarEvent RSS items."""
     root = ElementTree.fromstring(text)
@@ -243,7 +259,7 @@ def parse_civicplus_rss(text, feed):
             end = start
         if end < start:
             continue
-        location = _clean_text(_child_local(node, "Location"))
+        location = _civicplus_location(node)
         link = _clean_text(node.findtext("link")) or feed["organizer_url"]
         guid = _clean_text(node.findtext("guid")) or link
         items.append(
@@ -310,7 +326,7 @@ def parse_feed(text, feed):
         rows = parse_civicplus_rss(text, feed)
     else:
         raise ValueError(f"Unknown feed format: {feed['format']}")
-    return [validate(row, feed) for row in rows]
+    return [validate(row, feed) for row in rows if not MEETING.search(row["title"])]
 
 
 def refresh(feeds, previous, get, now=None):
@@ -322,7 +338,12 @@ def refresh(feeds, previous, get, now=None):
             text = get(feed["url"])
             rows = parse_feed(text, feed)
             checked = now or datetime.now(EASTERN).replace(microsecond=0)
-            active = [row for row in rows if instant(row["ends"]) > checked]
+            active = [
+                row
+                for row in rows
+                if instant(row["ends"]) > checked
+                and instant(row["starts"]) < checked + HORIZON
+            ]
             state[fid] = {
                 "checked": checked.isoformat(),
                 "failed": False,
@@ -335,7 +356,8 @@ def refresh(feeds, previous, get, now=None):
             TypeError,
             KeyError,
             ElementTree.ParseError,
-        ):
+        ) as exc:
+            print(f"Event check failed for {fid}: {type(exc).__name__}")
             state[fid] = {
                 "checked": (previous or {}).get(fid, {}).get("checked"),
                 "failed": True,

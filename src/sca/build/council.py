@@ -208,12 +208,8 @@ def build(
     urls = Counter(doc["url"] for doc in documents.values())
     events_enabled = bool(previews and settings.get("content", {}).get("events"))
     path = root / "events.json"
-    event_state = (
-        json.loads(path.read_text()) if events_enabled and path.exists() else {}
-    )
-    event_items, event_sources = (
-        events.active_events(event_state, now) if events_enabled else ([], [])
-    )
+    event_state = json.loads(path.read_text()) if previews and path.exists() else {}
+    event_items, event_sources = events.active_events(event_state, now)
     meetings = sorted(
         (
             meeting(
@@ -331,7 +327,8 @@ def build(
             **split(local),
         )
     if collected is not None:
-        # The Sunday edition reuses exactly what these pages show.
+        # The Sunday edition reuses what these pages show. Events are included
+        # even while their page is off, so private rehearsals can cover them.
         collected.update(meetings=meetings, notices=town_notices, events=event_items)
     if published is not None:
         published.clear()

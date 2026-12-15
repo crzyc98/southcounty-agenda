@@ -146,4 +146,8 @@ Optional verified YouTube captions may supply a discussion topic while minutes a
 
 Excluded during the December 13, 2026 audit: `northkingstown-ri.whofi.com` disallows all crawlers in `robots.txt` (`Disallow: /`), `westerlylandtrust.org` returned an anti-bot interstitial, and `narlib.org` and `sklt.org` did not expose a structured ICS or calendar RSS feed. No requests were made past disallowed paths.
 
+The council pipeline collects these feeds into `pilot/events.json` on every run, keeping the next 30 days. It skips public body meetings, which have their own listings. A failed feed adds a warning. Private Sunday rehearsals count the events before publication is on.
+
+On December 15, 2026 all six feeds responded. The library, North Kingstown and land trust feeds had events. Both other recreation feeds and the North Kingstown recreation feed were empty. Their towns’ combined calendars held only government meetings, courts and closures apart from the same North Kingstown event.
+
 Canceled items (`STATUS:CANCELLED` or canceled wording in titles), expired listings (`ends <= now`) and stale or failed feeds (not refreshed within 48 hours) are dropped automatically at collection, build and browser render time. Saved real feed fixtures live in `tests/fixtures/events/`. Publication is gated behind `content.events` in `config/pilot.yaml` until the Phase 3 live gate (#32) passes.
