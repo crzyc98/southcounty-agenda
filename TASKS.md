@@ -30,7 +30,7 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 - [x] Implement [per-agenda review](docs/reviewing.md). There is no launch gate. Each council or board preview publishes once it passes independent scoring by Astra, Neon and Fable. It needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview.
 - [x] Publish the first approved previews. Eight went live under `/council/` on December 14, 2026: six board previews and two Westerly council sessions.
 - [ ] Get a newly posted council agenda through the panel. Charlestown, North Kingstown and South Kingstown each failed three times on December 14. Screening, the prompt checklist and revise-in-place redrafts (#108) are meant to fix this.
-- [ ] Fix item extraction for the December 14 North Kingstown School Committee agenda. It produced an empty item list, so the approved preview cannot render.
+- [x] Split short agendas with bare lettered items, and report an agenda with no readable items instead of drafting it (#111).
 
 ## 2. Public site pilot
 - [x] Build home, town, meeting and methodology pages from reviewed pipeline state with `uv run python -m sca.build.council`. Dated AI labels, source version, agenda wording, source links, corrections history and limitations. No project traces. Output goes to `site-council/`, which is not deployed.

@@ -701,3 +701,13 @@ def test_cached_raw_scanned_state_pdf_triggers_ocr_if_present(monkeypatch):
     assert rendered_pages == 6
     assert result["method"] == "pdf_ocr"
     assert len(result["items"]) == 3
+
+
+def test_short_roman_agenda_with_bare_letters():
+    """A joint meeting agenda with one lettered item per section (#111)."""
+    path = next(Path("pilot/text").glob("31745d3c0983*.json"))
+    items = split_items(json.loads(path.read_text())["text"])
+    assert len(items) == 6
+    assert items[3].startswith("IV. Special Business — A. Joint meeting")
+    assert items[-1] == "VI. Adjournment"
+    assert split_items("I. One\nA. Two\nsome prose\nII. Three") == []
