@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 import httpx
 import yaml
 
+from sca import accuracy
+
 EASTERN = ZoneInfo("America/New_York")
 API_BASE = "https://api.buttondown.com/v1"
 PROVIDER = "buttondown"
@@ -387,7 +389,7 @@ def main():
         ledger_path=args.ledger,
         api_key=os.environ.get("BUTTONDOWN_API_KEY"),
         max_monthly_usd=float(email_cfg.get("max_monthly_usd", MONTHLY_BUDGET_USD)),
-        enabled=bool(settings.get("content", {}).get("digest")),
+        enabled=accuracy.enabled(settings, "digest"),
         simulate=args.simulate,
         claim=claim_send,
     )

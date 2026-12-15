@@ -45,6 +45,14 @@ After council publication, extend reviewed coverage to school committees, planni
 
 **Public events and Sunday delivery wait for four live weeks with no uncorrected errors.** Log corrections within 48 hours.
 
+`src/sca/accuracy.py` decides this from saved evidence on each council pipeline run. A week runs Monday to Sunday and counts when all of these hold:
+- At least one council or board preview was approved by its meeting date.
+- A site check passed on the live site after the first approval.
+- No reader report from that week is still open.
+- Every correction reported that week was on the live site within 48 hours of the report.
+
+A week that falls short does not count, and the weeks need not be consecutive. The gate also waits while any earlier report or correction is unresolved. Once passed, it stays passed. It covers council and board pages, which have the report form.
+
 ## Send the Sunday digest
 
 - Filter events by date, town and category. Start with verified library, recreation and land trust feeds. Link to the organizer. Drop canceled, expired or stale listings.

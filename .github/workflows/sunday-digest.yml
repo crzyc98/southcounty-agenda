@@ -71,8 +71,8 @@ jobs:
           dir="pilot/digest/$day"
           if [ ! -f "$dir/edition.json" ] || [ ! -f "$dir/email.html" ]; then
             echo "status=skipped_missing_edition" >> "$GITHUB_OUTPUT"
-            enabled="$(uv run python -c 'import yaml; print(yaml.safe_load(open("config/pilot.yaml"))["content"]["digest"])')"
-            if [[ "$GITHUB_EVENT_NAME" == workflow_run && "$enabled" == True ]]; then
+            enabled="$(uv run python -m sca.accuracy enabled digest)"
+            if [[ "$GITHUB_EVENT_NAME" == workflow_run && "$enabled" == true ]]; then
               # Another weekly run finished before today's refresh. Wait for it.
               echo "waiting=true" >> "$GITHUB_OUTPUT"
             fi
@@ -107,16 +107,11 @@ jobs:
         env:
           STATUS: ${{ steps.send.outputs.status }}
         run: |
-          uv run python - <<'PYTHON'
-          import os
-          from pathlib import Path
-          import yaml
-
-          enabled = yaml.safe_load(Path("config/pilot.yaml").read_text())["content"]["digest"]
-          status = os.environ["STATUS"]
-          if enabled and status not in {"sent", "skipped_already_sent"}:
-              raise SystemExit(f"Scheduled delivery incomplete ({status}). Check the ledger before any retry.")
-          PYTHON
+          enabled="$(uv run python -m sca.accuracy enabled digest)"
+          if [[ "$enabled" == true && "$STATUS" != sent && "$STATUS" != skipped_already_sent ]]; then
+            echo "Scheduled delivery incomplete ($STATUS). Check the ledger before any retry."
+            exit 1
+          fi
 
   alert:
     needs: [window, deliver]

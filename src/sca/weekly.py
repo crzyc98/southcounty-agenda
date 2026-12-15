@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 import httpx
 import yaml
 
-from sca import digest
+from sca import accuracy, digest
 from sca.__main__ import collect
 from sca.agendas import enrich
 from sca.build import council
@@ -181,7 +181,7 @@ def main():
             collected=collected,
         )
     settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
-    enabled = settings["content"]["digest"]
+    enabled = accuracy.enabled(settings, "digest")
     base = os.environ["SITE_URL"]
     build_site(
         data,
@@ -191,7 +191,7 @@ def main():
         published=published,
         email_signup=settings["email"]["subscribe_url"] if enabled else None,
     )
-    if enabled and not settings["content"]["events"]:
+    if enabled and not accuracy.enabled(settings, "events"):
         collected["events"] = []
     store = Path("pilot/digest")
     sunday = None

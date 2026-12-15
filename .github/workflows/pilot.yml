@@ -19,6 +19,7 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
+      issues: write
     outputs:
       alerts: ${{ steps.run.outputs.alerts }}
       alert_text: ${{ steps.run.outputs.alert_text }}
@@ -43,12 +44,33 @@ jobs:
         run: uv run python -m sca.minutes.collect
       - name: Reconcile the publication gate with recorded reviews
         run: uv run python -m sca.daily audit
+      # A failed lookup keeps the last saved evidence and never opens the gate.
+      - name: Record the accuracy gate
+        id: accuracy
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run python -m sca.accuracy record --report "$RUNNER_TEMP/accuracy.md"
+          if [ -f "$RUNNER_TEMP/accuracy.md" ]; then
+            cat "$RUNNER_TEMP/accuracy.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Commit pipeline state
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -- pilot/notices.json pilot/events.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text pilot/minutes pilot/recaps.json pilot/recap-queue.json
+          if [ -f pilot/accuracy.json ]; then git add -- pilot/accuracy.json; fi
           bash scripts/publish-state.sh "Update council pipeline state"
+      - name: Show the accuracy gate on its issue
+        if: steps.accuracy.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f "$RUNNER_TEMP/accuracy.md" ]; then
+            gh issue comment 32 --edit-last --create-if-none --body-file "$RUNNER_TEMP/accuracy.md"
+          fi
       # Republish changes and withdrawals independently.
       - name: Republish council updates and withdrawals
         if: steps.run.outputs.republish == 'true'

@@ -81,7 +81,8 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] After the recap gate, show recaps below original previews. Cite minutes for actions, distinguish proposed from approved spending and extract votes directly from minutes. Use verified captions for discussion only. Revert to links on format changes until checks pass again.
 - [x] Find posted minutes and publish [recaps](docs/recaps.md) automatically (#110). On December 15 four November recaps were live: two for North Kingstown and one each for Narragansett and South Kingstown.
 - [x] Verify board and session before saying minutes are pending. Link to the minutes index when verification fails.
-- [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours.
+- [x] Count clean live weeks automatically (#32). The council pipeline saves `pilot/accuracy.json` and updates the table on the issue. `content.events` and `content.digest` have no effect until it passes.
+- [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours. The first week is December 14–20, 2026, so the earliest pass is January 11, 2027.
 
 ## 4. Digest and events
 - [x] Filter verified [library, recreation and land trust events](docs/sources.md#community-event-feeds-33) by date, town and category. Link to organizers and drop canceled, expired or stale entries.
