@@ -29,7 +29,7 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 - [x] Recheck discovery after #89. The [December 14 rerun](https://github.com/crzyc98/southcounty-agenda/actions/runs/49336660250) collected all five towns with no alerts and saved seven board filings through [PR #98](https://github.com/crzyc98/southcounty-agenda/pull/98).
 - [x] Implement [per-agenda review](docs/reviewing.md). There is no launch gate. Each council or board preview publishes once it passes independent scoring by Astra, Neon and Fable. It needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview.
 - [x] Publish the first approved previews. Eight went live under `/council/` on December 14, 2026: six board previews and two Westerly council sessions.
-- [ ] Get a newly posted council agenda through the panel. Charlestown, North Kingstown and South Kingstown each failed three times on December 14. Screening, the prompt checklist and revise-in-place redrafts (#108) are meant to fix this.
+- [ ] Get a newly posted council agenda through the panel. For the December 14 meetings, Charlestown and North Kingstown used all three attempts on December 12 under the old single reviewer and never reached the panel. South Kingstown failed once on December 13 and twice with the panel on December 14. The saved rejected drafts now fail the free local check before they can use an attempt, and the last attempt falls back to agenda titles.
 - [x] Split short agendas with bare lettered items, and report an agenda with no readable items instead of drafting it (#111).
 
 ## 2. Public site pilot

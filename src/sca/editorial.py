@@ -203,6 +203,20 @@ def _prose(line, scope, names):
             raise ValueError(f"Name missing from local list: {token}")
 
 
+# An appointment item alone does not say whether a seat is empty.
+VACANCY = re.compile(
+    r"\b(?:seats?|positions?|posts?|spots?)\b.{0,90}\b(?:is|are) (?:now |currently )?open\b"
+    r"|\bopen (?:[a-z-]+ ){0,3}(?:seats?|positions?)\b|\b(?:vacan(?:t|cy|cies)|unfilled)\b"
+    r"|\b(?:board|commission|committee|council|authority) needs\b.{0,30}\bmembers?\b",
+    re.IGNORECASE,
+)
+VACANCY_SOURCE = re.compile(
+    r"\b(?:vacan(?:t|cy|cies)|unfilled|open (?:seats?|positions?))\b", re.IGNORECASE
+)
+ONE_MOTION = re.compile(r"\b(?:one|a single) (?:motion|vote)\b", re.IGNORECASE)
+SEPARATED = re.compile(r"\b(?:unless|pulled|removed?|separate(?:ly)?)\b", re.IGNORECASE)
+
+
 def _stage_claims(line, scope):
     """Check procedural claims against the cited excerpt or individual item."""
     source = scope.casefold()
@@ -222,6 +236,14 @@ def _stage_claims(line, scope):
         and not re.search(revised, source)
     ):
         raise ValueError("A revised notice does not establish a revised application")
+    if VACANCY.search(line) and not VACANCY_SOURCE.search(scope):
+        raise ValueError(
+            "The item does not say a seat is open. Say councilors may make an appointment"
+        )
+    if ONE_MOTION.search(line) and not SEPARATED.search(line):
+        raise ValueError(
+            "Say an item can be pulled for separate discussion, or drop the one motion"
+        )
 
 
 def _caps(line, scope):
