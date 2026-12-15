@@ -115,7 +115,7 @@ The December 13, 2026 samples in `tests/fixtures/bids/` and `tests/fixtures/noti
 | --- | --- | --- |
 | North Kingstown Town Council | State filing [1096248](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096248) (Nov. 23, 2026 regular meeting) | `tests/fixtures/minutes/north_kingstown_council.json` |
 | Narragansett Town Council | State filings [1094808](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1094808) (Oct. 19, 2026) and [1095326](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1095326) (Nov. 2, 2026); no Granicus requests were made | `tests/fixtures/minutes/narragansett_council.json` |
-| South Kingstown Town Council | CivicClerk approved minutes files 7042 (July 13, 2026), 8386 (Oct. 26, 2026) and 8438 (Nov. 9, 2026) | `tests/fixtures/minutes/south_kingstown_council.json` |
+| South Kingstown Town Council | CivicClerk approved minutes files 7042 (July 13, 2026), 8386 (Oct. 26, 2026) and 8438 (Nov. 9, 2026). Headings changed from capitals to title case on Nov. 23, 2026. Both are read | `tests/fixtures/minutes/south_kingstown_council.json` |
 
 Qualification hashes the parser source and its three controls into `pilot/recap-gate.json`. During evaluation, every passage in the source document must classify cleanly under that format, sensitive passages are rejected, every claimed amount and vote must match its cited passage with strict boundaries, and a different automated model must confirm every claim. A reviewer disagreement withholds that meeting's recap. A signature change or unrecognized passage layout revokes qualification for the whole format until it is requalified and re-reviewed.
 

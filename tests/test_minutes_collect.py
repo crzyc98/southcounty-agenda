@@ -254,6 +254,31 @@ def test_south_kingstown_layout():
     assert south_kingstown.classify("B. VOTED: to adopt it.\nThe motion fails.") is None
 
 
+def test_south_kingstown_title_case_headings():
+    # The layout used since November 23, 2026 reads the same as the old one.
+    text = SOUTH_KINGSTOWN
+    for old, new in (
+        ("3. ROLL CALL", "3. Roll Call"),
+        ("8. CONSENT AGENDA", "8. Consent Agenda"),
+        ("10. PUBLIC COMMENTS – 30 Minutes", "10. Public Comments"),
+        ("11. PUBLIC HEARINGS", "11. Public Hearings"),
+        ("12. NEW BUSINESS", "12. New Business"),
+        ("13. TOWN MANAGER’S REPORT", "13. Town Manager’s Report"),
+        ("15. COMMUNICATIONS", "15. Communications"),
+    ):
+        assert old in text
+        text = text.replace(old, new)
+    items = south_kingstown.split(text)
+    assert items == south_kingstown.split(SOUTH_KINGSTOWN)
+
+    # A numbered list inside an item is not a new section.
+    listed = text.replace(
+        "VOTED: to adopt the ordinance.",
+        "VOTED: to adopt the ordinance.\n1. Fences\n2. Signs and Lighting",
+    )
+    assert len(south_kingstown.split(listed)) == len(items)
+
+
 def test_minutes_may_hold_tables_of_codes_but_not_scrambled_text():
     table = "80 Data Center " + "N " * 13
     assert pdf.garbled(table) and not pdf.garbled(table, tables=True)

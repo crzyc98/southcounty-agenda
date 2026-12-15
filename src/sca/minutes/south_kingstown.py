@@ -17,12 +17,18 @@ FAILED = re.compile(
 )
 PAGE = re.compile(r"^(?:[A-Z]+ SESSION|[A-Z]+ \d{1,2}, \d{4}|\d{1,3})$")
 SECTION = re.compile(r"^(\d{1,2})\. (?:[A-Z]\. )?([A-Z][A-Z &/,'’-]{3,}.*)$")
+# Since November 23, 2026 headings are in title case, such as "6. Consent Agenda".
+TITLE_SECTION = re.compile(
+    r"^(\d{1,2})\. ((?:[A-Z][A-Za-z/'’-]*|of|and|the|to|for)"
+    r"(?: (?:[A-Z][A-Za-z/'’-]*|of|and|the|to|for|&))*)$"
+)
 ITEM = re.compile(r"^(?:\(CA\) )?(\d{1,2})?([A-Z])\. \S")
 MOVED = re.compile(r"\bis brought forward\.$")
 # Procedure, and letters or remarks from residents speaking as private people.
 SKIP = re.compile(
     r"SESSION|ROLL CALL|MINUTES OF|SWEARING|INTERVIEW|PUBLIC COMMENT|COMMUNICATIONS"
-    r"|ADJOURN"
+    r"|ADJOURN",
+    re.IGNORECASE,
 )
 DEFERRAL = re.compile(
     r"\b(?:UNANIMOUSLY\s+)?VOTED:\s+to\s+(?:continue|table|defer|postpone|refer)\b"
@@ -73,6 +79,9 @@ def split(text):
         if not line or PAGE.match(line) or MOVED.search(line):
             continue
         heading = SECTION.match(line)
+        if not heading and (title := TITLE_SECTION.match(line)):
+            # Sections count up, so a numbered list inside an item is not one.
+            heading = title if int(title[1]) > section else None
         if heading:
             section, current = int(heading[1]), None
             skipping = bool(SKIP.search(heading[2]))
