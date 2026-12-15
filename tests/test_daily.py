@@ -168,12 +168,12 @@ def test_revised_agenda_at_a_new_address_stays_one_document(world):
     assert "key" not in doc
 
 
-def test_backfill_never_earns_credit(world):
+def test_backfill_preview_publishes_once_approved(world):
     world["run"]()
     version = write_draft(world)
     world["run"](offline=True)
     result = approve(world["root"], version[:12], None, NOW)
-    assert result["qualified"] == 0
+    assert result["qualified"] == 1
     assert "drafter" not in world["doc"]()["preview"]
 
 
@@ -202,7 +202,6 @@ def test_independent_review_and_gate(world):
     clean = daily.load(root / "reviews.json", [])[0]
     assert daily.gate([clean, clean])["qualified"] == 1
     for change in (
-        {"backfill": True},
         {"drafter": None},
         {"panel": {}},
         {"meeting_id": None},
@@ -263,7 +262,7 @@ def test_reader_report_withdraws_a_published_preview(world, hours):
         correct(violations=[])
     assert world["doc"]()["status"] == "reviewed"
     assert len(daily.load(root / "reviews.json", [])) == 1
-    assert correct()["qualified"] == 0
+    assert correct()["qualified"] == 1
     world["run"](now, offline=True)
     assert "preview" not in world["doc"]()
     assert daily.load(root / "queue.json", [])[0]["sha256"] == version

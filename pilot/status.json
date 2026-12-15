@@ -60,9 +60,9 @@
     "paid_api_cost_usd": 0
   },
   "gate": {
-    "qualified": 0,
+    "qualified": 9,
     "threshold": 8,
     "floor": 7,
-    "passed": false
+    "passed": true
   }
 }

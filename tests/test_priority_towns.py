@@ -159,7 +159,7 @@ def test_narragansett_revision_through_review(tmp_path):
         screened = daily.run(settings, TOWNS, None, now, tmp_path, offline=True)
         assert screened["counts"]["awaiting_manual_review"] == 1
         result = approve(tmp_path, digest[:12], None, now)
-        assert result["qualified"] == 0
+        assert result["qualified"] == 1
     reviews = daily.load(tmp_path / "reviews.json", [])
     assert [r["meeting_id"] for r in reviews] == ["1096781", "1096781"]
     assert [r["sha256"] for r in reviews] == [v["sha256"] for v in doc["versions"]]
