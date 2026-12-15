@@ -1392,6 +1392,182 @@
       },
       "status": "source_only",
       "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096781": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-12-07",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C573220.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096781",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096730": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-12-07",
+      "time": "17:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C573001.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096730",
+        "time": "17:30"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096239": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-30",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C572023.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096239",
+        "time": "18:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095894": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-16",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C571302.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095894",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095829": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-16",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C571196.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095829",
+        "time": "18:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095326": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-02",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C570246.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095326",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095312": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-02",
+      "time": "17:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C570225.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095312",
+        "time": "17:30"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096764": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-12-07",
+      "time": "18:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C573075.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096764",
+        "time": "18:30"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096367": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-30",
+      "time": "20:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C572379.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096367",
+        "time": "20:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096217": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-23",
+      "time": "19:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C571984.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096217",
+        "time": "19:30"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1095609": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-09",
+      "time": "19:15",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C570770.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1095609",
+        "time": "19:15"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
     }
   },
   "towns": {
