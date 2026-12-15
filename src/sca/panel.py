@@ -5,7 +5,6 @@ from hashlib import sha256
 from statistics import median
 from urllib.parse import parse_qs, urlsplit
 
-
 MODELS = ("gpt-6.3-astra", "gemini-4-neon", "claude-fable-5-2")
 THRESHOLD = 8
 FLOOR = 7
