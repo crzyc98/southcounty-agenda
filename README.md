@@ -156,8 +156,8 @@ scripts/schedule-monitor.cjs when changing cron times or required step names.
 The **Sunday email digest** workflow runs at 8:15 a.m. Eastern and after each
 successful Weekly digest run on main. It sends automatically only on Sunday
 from 6 a.m. to 8 p.m., so a late schedule cannot send at the wrong time.
-Delivery stays off until `content.digest` is true in `config/pilot.yaml` and the
-[accuracy gate](docs/content-roadmap.md) has passed. Run
+`content.digest` is on in `config/pilot.yaml`, so delivery starts by itself once
+the [accuracy gate](docs/content-roadmap.md) passes. Until then it stays off. Run
 `uv run python -m sca.accuracy enabled digest` to check.
 
 Each Sunday refresh builds the edition from the pages in that site build:

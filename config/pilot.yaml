@@ -2,8 +2,10 @@
 content:
   preview: true
   recap: true
-  digest: false
-  events: false
+  # These two take effect only once pilot/accuracy.json records that the
+  # four-week accuracy gate has passed.
+  digest: true
+  events: true
 # Subscription delivery uses Buttondown. Reader addresses live with the provider
 # and BUTTONDOWN_API_KEY lives only in encrypted GitHub Actions secrets.
 email:
