@@ -222,6 +222,11 @@ def test_council_build_renders_filterable_events_page_behind_switch(tmp_path):
 
     # Enabled: filterable page renders with verified organizer links and no forbidden text.
     settings["content"]["events"] = True
+    # The switch alone does nothing until the accuracy gate has passed.
+    out_gated = tmp_path / "gated"
+    build_council(root, out_gated, date(2026, 12, 13), settings, now=NOW)
+    assert not (out_gated / "events/index.html").exists()
+    (root / "accuracy.json").write_text(json.dumps({"passed_on": "2027-01-11"}))
     out_on = tmp_path / "on"
     build_council(root, out_on, date(2026, 12, 13), settings, now=NOW)
     page_path = out_on / "events/index.html"

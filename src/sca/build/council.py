@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca import events, notices, panel, recaps
+from sca import accuracy, events, notices, panel, recaps
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
@@ -206,7 +206,7 @@ def build(
     path = root / "recap-gate.json"
     gate_state = json.loads(path.read_text()) if recap_enabled and path.exists() else {}
     urls = Counter(doc["url"] for doc in documents.values())
-    events_enabled = bool(previews and settings.get("content", {}).get("events"))
+    events_enabled = previews and accuracy.enabled(settings, "events", root)
     path = root / "events.json"
     event_state = json.loads(path.read_text()) if previews and path.exists() else {}
     event_items, event_sources = events.active_events(event_state, now)

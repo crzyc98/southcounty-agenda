@@ -18,4 +18,6 @@ For each report:
 5. Close unconfirmed reports with a brief explanation. For confirmed reports, commit and push the withdrawal and correction before attempting a replacement. A change to `pilot/corrections.json` on main triggers the weekly publication workflow. Keep the agenda link, correction notice and other qualifying previews visible. A replacement needs fresh panel scoring.
 6. Confirm the workflow verified the public page before closing a confirmed report. Compare the verification timestamp in the run summary with the issue creation time and record any delay over 48 hours. If publication is still pending or failed, leave the issue open for the next run. Check the log and deployment before dismissing a report for an already withdrawn preview.
 
+An open report stops that week from counting toward the [accuracy gate](content-roadmap.md), so close each one once it is settled.
+
 Then continue with drafting and review as usual, for upcoming meetings. Three failures for one agenda version leave only its source until the document changes.
