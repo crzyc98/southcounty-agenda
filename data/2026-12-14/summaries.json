@@ -1,8 +1,5 @@
 {
   "week": "2026-12-14",
-  "midweek": {
-    "1096946": "69a459246b63e6074cb88175133093c021a33302d4f91f98b08ac04704f15d2d"
-  },
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
     "Exeter": "Exeter fire commissioners will revisit the firefighter incentive program.",
@@ -1132,8 +1129,18 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6540%5C2026%5C573823.pdf"
     },
     "1096946": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The trust may decide whether to join a project to restore salt marsh on the Narrow River at the Middlebridge Property.",
+        "The trust will discuss a draft study of heating, ventilation and air conditioning options for Kinney Bungalow and may take action."
+      ],
+      "evidence": [
+        "Middlebridge Property: Discussion and possible action regarding participation in the Fish\nand Wildlife salt marsh restoration project on the Narrow River at the Middlebridge Property.",
+        "Kinney Bungalow HVAC: Discussion and possible action regarding the DRAFT HVAC\nfeasibility study."
+      ],
+      "flags": [],
+      "fingerprint": "69a459246b63e6074cb88175133093c021a33302d4f91f98b08ac04704f15d2d",
+      "status": "ready",
+      "score": 0,
       "town": "Narragansett",
       "body": "Narragansett Land Conservancy Trust",
       "date": "2026-12-17",
