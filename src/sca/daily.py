@@ -90,6 +90,31 @@ def fetch_document(doc, get, filings, root, now):
     doc["method"] = load(path, {})["method"]
 
 
+def note_posting(doc, get):
+    """Keep the first posting time. Revisions replace the town's own stamp."""
+    if doc.get("first_posted"):
+        return
+    stamp = doc.get("posted_at")
+    meeting = panel.subject(doc)["meeting_id"]
+    if not stamp and meeting:
+        url = f"{ri.BASE}/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID={meeting}"
+        stamp = ri.first_filed(
+            BeautifulSoup(get(url), "html.parser", from_encoding="utf-8")
+        )
+    if stamp:
+        doc["first_posted"] = stamp
+
+
+def covered(doc, settings):
+    """Whether this body gets previews. Boards are switched on one by one."""
+    town = settings.get("towns", {}).get(doc["town"], {})
+    return bool(
+        settings.get("content", {}).get("preview")
+        and town.get("enabled")
+        and board_of(doc) in (BOARD, *town.get("coverage", []))
+    )
+
+
 def record(doc, root):
     """What a draft is checked against: one extracted document version."""
     text = load(root / "text" / f"{doc['sha256']}.json", {})
@@ -119,16 +144,10 @@ def screen(doc, settings, root, now):
         doc.pop("drafter", None)
     path = root / "drafts" / f"{version}.json"
     rejected = [r for r in doc.get("rejected", []) if r["sha256"] == version]
-    town = settings.get("towns", {}).get(doc["town"], {})
     doc["status"] = "source_only"
     if doc.get("problem"):
         doc["reason"] = doc["problem"]
-    elif (
-        not settings.get("content", {}).get("preview")
-        or not town.get("enabled")
-        # Boards other than the council are switched on one by one.
-        or board_of(doc) not in (BOARD, *town.get("coverage", []))
-    ):
+    elif not covered(doc, settings):
         doc.pop("preview", None)
         doc["reason"] = "Summaries disabled"
     elif len(rejected) >= ATTEMPTS:
@@ -356,6 +375,10 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
                     doc.pop("problem", None)
                 except Exception as exc:  # noqa: BLE001 - isolate malformed third-party documents
                     doc["problem"] = str(exc) or type(exc).__name__
+                try:
+                    note_posting(doc, get)
+                except Exception:  # noqa: BLE001, S110 - the report counts missing times
+                    pass
                 entry["documents"] += 1
                 if len(doc["versions"]) > before:
                     entry["revised" if before else "new"] += 1

@@ -95,6 +95,8 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [ ] Gate: four consecutive weekly sends without manual edits.
 
 ## 5. County rollout
+- [x] Measure preview timeliness and errors for the covered towns on each pipeline run (#38). Westerly posting times come from the state filing. Agendas posted before December 14, 2026 are left out.
+- [ ] Check the #38 numbers once new agendas arrive. Running cost and owner time are not recorded yet.
 - [ ] Decide the lighter level of coverage for the six other towns, then roll it out once the three priority towns are stable. Keep weekly listings wherever deeper coverage fails. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and no owner time beyond one-time setup.
 
 ## 6. Later features
