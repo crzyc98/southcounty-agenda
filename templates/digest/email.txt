@@ -25,7 +25,7 @@ OPEN DEADLINES
 VERIFIED OUTCOMES
 -----------------
 {% for item in edition.outcomes %}
-- [{{ item.action }}] {{ item.body }} ({{ item.town }} · {{ item.date }})
+- [{{ item.action }}] {{ item.body }} ({{ item.town }} · {{ item.date|long_date }})
   {{ item.summary }}
 {% if item.proposed_amount %}  Proposed cost: {{ item.proposed_amount }}
 {% endif %}{% if item.approved_amount %}  Approved spending: {{ item.approved_amount }}

@@ -45,7 +45,7 @@
 <ul class="pastlist" role="list">
 {% for item in edition.outcomes %}
 <li class="digest-entry">
-<span class="meta">{{ item.date }} · {{ item.town }} · <span class="tag">{{ item.action }}</span></span>
+<span class="meta">{{ item.date|long_date }} · {{ item.town }} · <span class="tag">{{ item.action }}</span></span>
 <h3><a href="{{ item.url }}">{{ item.body }}</a></h3>
 <p>{{ item.summary }}</p>
 {% if item.proposed_amount %}<p class="note">Proposed cost: {{ item.proposed_amount }}</p>{% endif %}

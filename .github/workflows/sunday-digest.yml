@@ -71,7 +71,20 @@ jobs:
           dir="pilot/digest/$day"
           if [ ! -f "$dir/edition.json" ] || [ ! -f "$dir/email.html" ]; then
             echo "status=skipped_missing_edition" >> "$GITHUB_OUTPUT"
+            enabled="$(uv run python -c 'import yaml; print(yaml.safe_load(open("config/pilot.yaml"))["content"]["digest"])')"
+            if [[ "$GITHUB_EVENT_NAME" == workflow_run && "$enabled" == True ]]; then
+              # Another weekly run finished before today's refresh. Wait for it.
+              echo "waiting=true" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
+          fi
+          if [ "$MODE" = "send" ]; then
+            # The email links to this page. Never send before it is live.
+            url="$(uv run python -c 'import json, sys; print(json.load(open(sys.argv[1]))["url"])' "$dir/edition.json")"
+            if ! curl -fsSL --retry 3 --max-time 20 "$url" -o /dev/null; then
+              echo "status=skipped_unpublished" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
           flag=""
           if [ "$MODE" = "simulate" ]; then
@@ -90,7 +103,7 @@ jobs:
           bash scripts/publish-state.sh "Record Sunday digest delivery state"
 
       - name: Verify scheduled delivery result
-        if: github.event_name != 'workflow_dispatch'
+        if: github.event_name != 'workflow_dispatch' && steps.send.outputs.waiting != 'true'
         env:
           STATUS: ${{ steps.send.outputs.status }}
         run: |

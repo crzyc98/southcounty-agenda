@@ -184,6 +184,7 @@ def build(
     *,
     venues=None,
     published=None,
+    collected=None,
     previews=True,
     now=None,
 ):
@@ -311,20 +312,27 @@ def build(
                 for slug_name in events.CATEGORIES
             ],
         )
+    town_notices = {}
     for town in settings["towns"]:
         local = [m for m in meetings if m["town"] == town]
         boards = settings["towns"][town].get("coverage", [])
+        town_notices[town] = (
+            notices.for_town(checks, town, now)
+            if boards and settings["towns"][town].get("enabled")
+            else []
+        )
         write(
             slug(town),
             "town",
             "../",
             town=town,
             boards=boards,
-            notices=notices.for_town(checks, town, now)
-            if boards and settings["towns"][town].get("enabled")
-            else [],
+            notices=town_notices[town],
             **split(local),
         )
+    if collected is not None:
+        # The Sunday edition reuses exactly what these pages show.
+        collected.update(meetings=meetings, notices=town_notices, events=event_items)
     if published is not None:
         published.clear()
     for m in meetings:

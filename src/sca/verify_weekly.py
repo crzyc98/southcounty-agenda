@@ -148,6 +148,15 @@ def verify(client, public):
                 ):
                     raise ValueError(f"Missing cancellation for {row['id']} at /{path}")
     verify_councils(fetch, public)
+    # The email links here, so it must be live before delivery starts.
+    digests = public / "digest"
+    for page in [
+        *digests.glob("index.html"),
+        *sorted(digests.glob("*/index.html"))[-1:],
+    ]:
+        route = page.parent.relative_to(public).as_posix() + "/"
+        if fetch(route, "text/html") != page.read_bytes():
+            raise ValueError(f"Stale Sunday edition at /{route}")
     for row in cancellations:
         print(
             f"Verified cancellation on listing, archive, detail page, RSS and structured data: {row['url']}"

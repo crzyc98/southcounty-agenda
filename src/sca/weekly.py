@@ -5,14 +5,18 @@ import os
 import shutil
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
 import httpx
+import yaml
 
+from sca import digest
 from sca.__main__ import collect
 from sca.agendas import enrich
 from sca.build import council
-from sca.build.site import build_site
+from sca.build.site import build_site, load_week
+from sca.delivery import deliver
 from sca.panel import gate
 from sca.summaries import build, fingerprint, meeting_id
 from sca.upcoming import save_upcoming
@@ -103,6 +107,43 @@ def refresh(folder, client, now=None):
     )
 
 
+def sunday_edition(folder, collected, public, base, now, store=None):
+    """Save today's edition in `store`, or rehearse it privately without one.
+
+    Returns a report line and any problem. The weekly site must publish either way.
+    """
+    with TemporaryDirectory() as scratch:
+        target = store or Path(scratch)
+        try:
+            edition = digest.prepare_edition(
+                load_week(folder / "summaries.json"),
+                collected,
+                store=target,
+                site_root=public,
+                base_url=base,
+                now=now,
+            )
+            if edition is None:
+                return "Delivery has started. The saved edition is unchanged.", []
+            email = (target / edition["date"] / "email.html").read_text()
+            result = deliver(
+                edition,
+                email,
+                ledger_path=target / "sends.json",
+                now=now,
+                simulate=True,
+            )
+            if result["status"] != "simulated":
+                raise ValueError(f"Delivery check returned {result['status']}")
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            return "Not built.", [f"Sunday edition: {type(exc).__name__}: {exc}"]
+    counts = ", ".join(
+        f"{len(edition[name])} {name}"
+        for name in ("decisions", "deadlines", "outcomes", "events")
+    )
+    return f"{'Saved' if store else 'Rehearsed privately'}: {counts}.", []
+
+
 def main():
     mode = os.environ["MODE"]
     data = Path("data")
@@ -130,17 +171,41 @@ def main():
     public = Path(os.environ["PUBLISH_DIR"])
     councils = council_gate_passed()
     published = {}
+    collected = {}
     if councils:
         council.build(
             output=public / "council",
             digest=True,
             venues=council.notice_venues(data),
             published=published,
+            collected=collected,
         )
-    build_site(data, public, os.environ["SITE_URL"], councils, published=published)
+    settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
+    enabled = settings["content"]["digest"]
+    base = os.environ["SITE_URL"]
+    build_site(
+        data,
+        public,
+        base,
+        councils,
+        published=published,
+        email_signup=settings["email"]["subscribe_url"] if enabled else None,
+    )
+    store = Path("pilot/digest")
+    sunday = None
+    today = datetime.now(ZoneInfo("America/New_York"))
+    if mode == "refresh" and today.weekday() == 6:
+        sunday, failed = sunday_edition(
+            folder, collected, public, base, today, store if enabled else None
+        )
+        problems = problems + failed
+    if enabled:
+        digest.publish_archive(store, public, base)
     report = f"## Week of {folder.name}\n\n{len(problems)} source or review warnings\n"
     for problem in problems:
         report += "    " + " ".join(problem.split())[:400] + "\n"
+    if sunday:
+        report += f"\nSunday edition: {sunday}\n"
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as summary:
         summary.write(report)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
