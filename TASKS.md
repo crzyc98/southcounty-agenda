@@ -26,11 +26,15 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 - [x] Enforce the PRD's content rules that apply to previews. Withhold unsafe copy, retry rejected drafts, add town and content switches.
 - [x] Run morning and midday discovery, record health and alert on failures or 14 silent days. Track latency, review time and cost.
 - [x] Owner decision, December 12, 2026: the owner reviews nothing. An independent automated reviewer, a different model from the drafter, checks each preview following [docs/reviewing.md](docs/reviewing.md). This replaces the PRD's manual review.
-- [ ] Gate: 20 consecutive council agendas with zero violations on independent automated review. Evidence for each document, including failures, is kept in `pilot/reviews.json`. No credit for duplicates or repeated builds. Progress is in `pilot/status.json`. The earlier one-week replay drafts do not count.
+- [x] Recheck discovery after #89. The [December 14 rerun](https://github.com/crzyc98/southcounty-agenda/actions/runs/49336660250) collected all five towns with no alerts and saved seven board filings through [PR #98](https://github.com/crzyc98/southcounty-agenda/pull/98).
+- [x] Implement [per-agenda review](docs/reviewing.md). There is no launch gate. Each council or board preview publishes once it passes independent scoring by Astra, Neon and Fable. It needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview.
+- [x] Publish the first approved previews. Eight went live under `/council/` on December 14, 2026: six board previews and two Westerly council sessions.
+- [ ] Get a newly posted council agenda through the panel. Charlestown, North Kingstown and South Kingstown each failed three times on December 14. Screening, the prompt checklist and revise-in-place redrafts (#108) are meant to fix this.
+- [x] Split short agendas with bare lettered items, and report an agenda with no readable items instead of drafting it (#111).
 
 ## 2. Public site pilot
 - [x] Build home, town, meeting and methodology pages from reviewed pipeline state with `uv run python -m sca.build.council`. Dated AI labels, source version, agenda wording, source links, corrections history and limitations. No project traces. Output goes to `site-council/`, which is not deployed.
-- [x] Publish automatically. Once the Phase 1 gate passes, each pipeline run republishes the site with council pages under `/council/`. No approval step.
+- [x] Publish automatically. Each pipeline run republishes the site with council pages under `/council/`. No approval step.
 - [x] Reader feedback: a Spot a mistake form on every published meeting page files a private issue through `functions/api/feedback.js`. The scheduled agent follows [docs/feedback.md](docs/feedback.md): an independent re-review, and a confirmed error is withdrawn, logged on the page and redrafted.
 - [x] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, this repository).
 - [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
@@ -38,9 +42,9 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 Develop and test privately now. Verify the live release after publication.
 - [x] Show the notice venue beside the time. Link weekly rows to published council pages only on matching state meeting IDs.
 - [x] Check in a private build that previews show an overview, one line per covered item, short definitions and a dated AI warning with the source version. Count sensitive items without displaying titles or summaries that could identify residents.
-- [ ] After launch, verify automatic deployment under `/council/` for all five councils as reviewed records become available (#22).
+- [ ] Verify automatic deployment under `/council/` for all five councils as reviewed records become available (#22).
 - [x] Test revisions and corrections with synthetic private reports. Withdraw stale previews immediately, show the revised agenda during review and keep only the source after three failures. Check dated corrections against the 48-hour deadline without exposing reader messages.
-- [ ] After launch, verify correction delivery times from the weekly deployment summaries.
+- [ ] Verify correction delivery times from the weekly deployment summaries.
 
 ## 1a. Priority town connectors
 - [x] Narragansett Town Council: the town's Granicus index bars all robots, so agendas come from the copy the town files with the state. The yearly meeting schedule, which is filed as a meeting, is skipped.
@@ -59,15 +63,21 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Publish town RSS feeds and town and county calendar subscriptions, keyed by filing ID.
 - [x] Refresh the weekly list, feeds and calendars every morning from Sunday to Friday, so a time change, new filing or cancellation reaches subscribers mid-week. Meetings that have started are left as saved. A meeting is marked canceled only when the state notice says so; one that just leaves the listing is dropped.
 - [x] Queue and validate [midweek previews](docs/midweek.md) for new and revised upcoming filings. Keep links available while pending or on failure.
-- [ ] Verify the first scheduled midweek draft and publication on live data.
+- [x] Verify live midweek drafting through the protected branch and deployment. The December 14 manual trigger used the subscription task, [PR #96](https://github.com/crzyc98/southcounty-agenda/pull/96) and [verified publication](https://github.com/crzyc98/southcounty-agenda/actions/runs/49337281453). Richmond and Narragansett published. Exeter stayed link-only in that run.
+- [ ] Verify a scheduled midweek draft and publication without a manual trigger.
 - [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
+### Discovery and citations ([#64](https://github.com/crzyc98/southcounty-agenda/issues/64))
+- [x] Verify dates, hearing leads, discovery files, real 404s, public JSON, structured events, notice timestamps, permanent links and the 30-day calendar (#65–72). On December 14 the public export and JSON-LD agreed on all 50 URLs. The [North Kingstown hearing](https://southcountyagenda.org/meetings/1097146/) matched the listing and town RSS. The [Coming Up calendar](https://southcountyagenda.org/coming-up/) showed Narragansett’s December 21 council meeting with its official source and pending agenda.
+- [ ] Verify the first live cancellation across the weekly listing, permanent page, town feed, JSON and structured event. The December 14 edition had no cancellations. A fixture exercises the cancellation path.
+
 ## 3. Expanded pilot
-- [ ] Add school, planning and zoning coverage, starting with North Kingstown, then Narragansett, then South Kingstown. North Kingstown (#25), Narragansett (#26) and South Kingstown (#27) are built and tested on saved filings. Verify live board drafting and review separately. Their board previews release with council publication and need their own independent review. They earn no credit toward the council gate.
+- [ ] Add school, planning and zoning coverage, starting with North Kingstown, then Narragansett, then South Kingstown. North Kingstown (#25), Narragansett (#26) and South Kingstown (#27) are built and tested on saved filings. On December 14 the scheduled run failed on a DNS error. A manual retry drafted seven live filings. A different model passed five on the first review and the remaining two after revision ([PR #99](https://github.com/crzyc98/southcounty-agenda/pull/99)). Confirm the scheduled run completes without intervention. Board previews release with council publication and need their own independent review. They earn no credit toward the council gate.
 - [x] Add “How to weigh in” beside items with explicit notice instructions. Show the channel, registration steps and deadline. Remove expired instructions. Link only when unclear. General comment and livestream links do not establish item-specific participation. #28 covers explicit in-person registration and written delivery to the town clerk with a dated Eastern deadline in the same item. Other formats keep the notice link.
 - [x] Add [hearings, bids and road closures](docs/sources.md#dated-public-notices-29) with issuer, area, dates and town link. Expire notices automatically. On failed checks show only the last successful check time and link.
 - [x] [Recap gate](docs/sources.md#minutes-recap-gate-30), owner decision, December 13, 2026: each minutes format passes automated tests for discussion, deferral and approval, and an independent model checks every action, amount and vote against the cited passage. Links only on disagreement.
 - [x] After the recap gate, show recaps below original previews. Cite minutes for actions, distinguish proposed from approved spending and extract votes directly from minutes. Use verified captions for discussion only. Revert to links on format changes until checks pass again.
+- [ ] Find posted minutes and publish [recaps](docs/recaps.md) automatically (#110). North Kingstown Town Council first, then Narragansett and South Kingstown.
 - [x] Verify board and session before saying minutes are pending. Link to the minutes index when verification fails.
 - [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours.
 

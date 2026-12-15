@@ -1,17 +1,18 @@
 {
   "week": "2026-12-14",
   "midweek": {
-    "1097247": "fab016ab7e3053022121711340f52444729a792071883009b35419386c931de2",
-    "1096915": "ed1f55e95e35b7be6b6e64457355e45dd475d9b6d31ee446d20f19851dc175f2",
-    "1097244": "49facbf199715054e0e44e18132c3843c1ad7a50317865c3a62c8a3ece24688b"
+    "1096970": "33ca7ddc60aeaebb67d96139500b1c213998fa95303f1e5a781f6c508a6af55c",
+    "1097281": "ebd165c28fcdaab01012c9d9f5b6fbec289c70cc436cb2d371032f38286cdc08",
+    "1097277": "1292f2d8168c0b47ecc18e938f820d67828d894e301cb3be80d56e8fd6ffde2e",
+    "1097264": "fbefaf82d16fa3fe8439c8559e38399a83055c3a43e10c53951e2935b29b7152"
   },
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
-    "Exeter": "Meeting notices are available, but the agendas need review.",
+    "Exeter": "Exeter fire commissioners will revisit the firefighter incentive program.",
     "Hopkinton": "A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide.",
     "Narragansett": "Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.",
     "New Shoreham": "The committee overseeing the Public Safety Complex project will interview companies that bid on the work.",
-    "North Kingstown": "Data centers would get a definition and a place in the town's zoning rules under a change up for a public hearing and second reading.",
+    "North Kingstown": "Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and a second reading, a later step in passing an ordinance.",
     "Richmond": "Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.",
     "South Kingstown": "The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.",
     "Westerly": "A revised preliminary plan for Champlin Woods, a major development on Shore Road facing Newbury Drive, is up for a public hearing that the board may act on or postpone."
@@ -731,8 +732,20 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf"
     },
     "1097247": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The board may vote to approve the district’s annual audit after the auditors present their findings.",
+        "The board will discuss the radio system at Station 61."
+      ],
+      "evidence": [
+        "Presentation of the annual audit and audited financial statements by the district auditors;\ndiscussion and possible vote to approve the audit.",
+        "Discussion of the Station 61 radio system."
+      ],
+      "flags": [
+        "vote"
+      ],
+      "fingerprint": "fab016ab7e3053022121711340f52444729a792071883009b35419386c931de2",
+      "status": "ready",
+      "score": 1,
       "town": "Richmond",
       "body": "Richmond - Carolina Fire District",
       "date": "2026-12-15",
@@ -786,24 +799,14 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4261%5C2026%5C573923.pdf"
     },
     "1096970": {
-      "bullets": [
-        "The Board of Canvassers will look back at how the Nov. 3, 2026, general election went and may take action.",
-        "The registrar will report on changes to voter records, including address changes reported to the Postal Service."
-      ],
-      "evidence": [
-        "Review of the November 3, 2026 General Election",
-        "NCOA & Voter Change Report"
-      ],
-      "flags": [],
-      "fingerprint": "898d8474d71d79d70b63c712c8e5417f425c23cf0111e30153f1ea079c03aa88",
-      "status": "ready",
-      "score": 0,
+      "status": "review",
+      "error": "Summary pending editorial review.",
       "town": "Westerly",
       "body": "Westerly Board of Canvassers",
       "date": "2026-12-16",
       "time": "13:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3917&MeetingID=1096970",
-      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4448%5C2026%5C573494.pdf"
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4448%5C2026%5C574044.pdf"
     },
     "1097190": {
       "bullets": [
@@ -876,29 +879,58 @@
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3972&MeetingID=1097079",
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573706.pdf"
     },
+    "1097281": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee - Building Sub-Committee",
+      "date": "2026-12-16",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7339&MeetingID=1097281",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7339%5C2026%5C574067.pdf"
+    },
+    "1097277": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Westerly",
+      "body": "Westerly Concerts On The Beach Committee",
+      "date": "2026-12-16",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3932&MeetingID=1097277",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4445%5C2026%5C574062.pdf"
+    },
     "1097229": {
       "bullets": [
-        "The Bonnet Shores Fire District council will vote on whether to approve a playground project.",
-        "Council members will also vote on whether to allow fire district assets to be used for events.",
-        "Members will get an update on the district's request for proposals for Wesquage Pond."
+        "The Land Trust’s budget could increase by $750 if the council approves the proposal.",
+        "The council will vote on whether to approve the playground project."
       ],
       "evidence": [
-        "Motion, discuss, vote to approve the Playground project",
-        "Motion, discuss, vote to approve the use of Fire District assets for any event",
-        "Update on Wesquage Pond RFP"
+        "Motion, discuss, approve to increase the budget for the Land Trust by $750",
+        "Motion, discuss, vote to approve the Playground project"
       ],
       "flags": [
+        "budget",
         "vote"
       ],
-      "fingerprint": "28e042ae798cb324db7cb49f0954e4fabd5efa91adba20a94925914c30ca6a55",
+      "fingerprint": "09bdbe59e5a2dab9ec5236950c1acb3f896a388b5389f8e61b9236585a61bab2",
       "status": "ready",
-      "score": 1,
+      "score": 4,
       "town": "Narragansett",
       "body": "Bonnet Shores Fire District Council",
       "date": "2026-12-16",
       "time": "18:30",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=284&MeetingID=1097229",
-      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C573974.pdf"
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C574020.pdf"
+    },
+    "1097264": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "New Shoreham",
+      "body": "New Shoreham Town Council",
+      "date": "2026-12-16",
+      "time": "18:45",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097264",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C574045.pdf"
     },
     "1096612": {
       "bullets": [
@@ -951,8 +983,22 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3976%5C2026%5C573755.pdf"
     },
     "1096915": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The zoning board will continue an appeal of a zoning enforcement decision.",
+        "An applicant wants to build a house closer to the front and side property lines than zoning rules allow.",
+        "Another applicant wants to build a deck 10 feet from the rear property line instead of the required 30 feet."
+      ],
+      "evidence": [
+        "the determination of the Zoning Enforcement Officer",
+        "The applicant seeks to construct a single-family dwelling 20’ from the front property line and 5’ from the side property line. The required front and side yard setbacks are 25’ and 10’",
+        "The deck will be 10' from the rear property line. The required rear yard setback is 30’"
+      ],
+      "flags": [
+        "zoning"
+      ],
+      "fingerprint": "ee71314491002fad9272de0cf195e24204c23efef74d5f8427c5b5fa82c1dcaa",
+      "status": "ready",
+      "score": 3,
       "town": "South Kingstown",
       "body": "South Kingstown Zoning Board of Review",
       "date": "2026-12-16",
@@ -1136,8 +1182,16 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4513%5C2026%5C573983.pdf"
     },
     "1097244": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "Exeter fire commissioners will revisit the firefighter incentive program."
+      ],
+      "evidence": [
+        "6. Old Business:\n(a) Firefighter’s incentive program"
+      ],
+      "flags": [],
+      "fingerprint": "49facbf199715054e0e44e18132c3843c1ad7a50317865c3a62c8a3ece24688b",
+      "status": "ready",
+      "score": 0,
       "town": "Exeter",
       "body": "Exeter Fire District",
       "date": "2026-12-17",

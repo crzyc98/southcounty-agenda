@@ -115,11 +115,11 @@
       "method": "clerk_html",
       "status": "reviewed",
       "reason": null,
-      "draft": "570b60ca92afe332d4340b08fb5eb3ef1fc38144b27f4fa7c348016e76910bbc",
-      "validated_at": "2026-12-12T21:47:24-05:00",
+      "validated_at": "2026-12-14T17:52:20-05:00",
+      "legacy_draft": "570b60ca92afe332d4340b08fb5eb3ef1fc38144b27f4fa7c348016e76910bbc",
       "preview": {
         "overview": [
-          "The School Committee joins councilors for a pre-budget meeting held under state law."
+          "Councilors and the School Committee hold a joint pre-budget meeting."
         ],
         "evidence": [
           "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)"
@@ -131,8 +131,8 @@
             "kind": "title_only"
           },
           {
-            "line": "Councilors and the School Committee meet together for a pre-budget meeting under state law.",
-            "evidence": "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)",
+            "line": "The School Committee joins councilors for a pre-budget meeting.",
+            "evidence": "a. Joint Pre-Budget Meeting with School Committee",
             "kind": "summary"
           },
           {
@@ -148,12 +148,14 @@
           "budget",
           "schools"
         ],
-        "generated_on": "2026-12-12",
+        "generated_on": "2026-12-14",
         "source_version": "929f5d9cd8e0bb132ceca5b9f4eb204dfa30a52e4f89ac5799ff0c6164529409",
         "document": "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk2.htm",
         "label": "AI-generated preview. May contain errors.",
         "prompt": "prompt-v3"
       },
+      "drafter": "claude-opus-5-5",
+      "draft": "1c6c1a0daf41300d2f6f031885cf9e3cc1a4ac3b49fba78744c662d8fee4801d",
       "review": "reviewed"
     },
     "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm": {
@@ -179,7 +181,7 @@
       "method": "clerk_html",
       "status": "reviewed",
       "reason": null,
-      "validated_at": "2026-12-12T21:47:36-05:00",
+      "validated_at": "2026-12-14T17:52:20-05:00",
       "rejected": [
         {
           "sha256": "1a27ddec93a7924b4302d6dc43eb53df5c48e9eca6ec915bcaa717920676a16b",
@@ -194,18 +196,19 @@
           "at": "2026-12-12T21:47:24-05:00"
         }
       ],
+      "legacy_draft": "f15d59394d2b6ca8932de1ec42a2f4c869c12f1b8717ef96706cbeb6fcb91906",
       "preview": {
         "overview": [
-          "Proposed changes to the residence tax exemption for elderly and totally disabled people are up for discussion, and councilors may schedule a public hearing for Jan. 11, 2027.",
-          "Two resolutions on the consent calendar would take $19,108.35 off the tax rolls and add $29,476.11 to the pro-rated tax rolls.",
-          "Councilors may also vote on their rules of procedure for 2026-2028 and the 2027 meeting schedule.",
-          "Councilors may interview and appoint two assistant solicitors, the Municipal Court and Probate Court judges and the town sergeant under the consent calendar."
+          "Councilors may discuss a proposed ordinance on the residence tax exemption for elderly and totally disabled people and may order it published for a Jan. 11, 2027 public hearing.",
+          "Two consent calendar resolutions would delete $19,108.35 from the tax rolls and add $29,476.11 to the pro-rated tax rolls.",
+          "Councilors may interview and appoint two assistant solicitors, a Municipal Court judge, a Probate Court judge and a town sergeant.",
+          "Councilors may also discuss and act on rules of procedure for the 2026-2028 council and on the 2027 meeting schedule."
         ],
         "evidence": [
-          "(Order Publication for Public Hearing on 1/11/27)",
-          "1. Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35)",
-          "b. Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action",
-          "3. Appointments: a. Assistant Solicitor for Prosecutions b. Assistant Solicitor for Planning & Zoning c. Municipal Court Judge d. Probate Court Judge e. Town Sergeant"
+          "§229-5. Deadline for filing) – Discussion and Possible Action (Order Publication for Public Hearing on 1/11/27)",
+          "1. Resolution Authorizing the Deletion to the Tax Rolls ($19,108.35) 2. Resolution Authorizing the Addition to the Pro-Rated Tax Rolls ($29,476.11)",
+          "3. Appointments: a. Assistant Solicitor for Prosecutions b. Assistant Solicitor for Planning & Zoning c. Municipal Court Judge d. Probate Court Judge e. Town Sergeant",
+          "b. Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action"
         ],
         "items": [
           {
@@ -229,9 +232,9 @@
             "kind": "title_only"
           },
           {
-            "line": "4. CITIZENS COMMENTS Sign-Up Sheets will be available at the Council Meeting for any citizens wishing to be heard. Citizens who do not sign up to speak will have an opportunity to be heard following the individuals listed on the sign-up sheet. When addressing the Council, please state your name and address; please conduct yourself in an orderly and respectful fashion. Citizens will have up to five (5) minutes and one opportunity to speak. The comments of citizens accessing this portion of our meeting are neither adopted nor endorsed by this body but heard as requested. Comments shall be limited to agenda items only. If the matter is scheduled for a public hearing, the comments shall be deferred to that agenda item. COUNCILORS’ RESPONSE (Councilors may have up to five (5) minutes to respond to Citizens’ Comments, should not engage in discussions between Councilors, shall maintain decorum, and shall refrain from personal attacks and disparaging remarks. A level of decorum is the expected standard.)",
-            "evidence": "4. CITIZENS COMMENTS",
-            "kind": "title_only"
+            "line": "Members of the public may speak once for up to five minutes on agenda items, and councilors may respond for up to five minutes.",
+            "evidence": "Citizens will have up to five (5) minutes and one opportunity to speak.",
+            "kind": "summary"
           },
           {
             "line": "5. CONSENT CALENDAR — a. Approval of Minutes None",
@@ -244,7 +247,7 @@
             "kind": "summary"
           },
           {
-            "line": "Councilors may interview and appoint two assistant solicitors, the Municipal Court and Probate Court judges and the town sergeant, and receive two board resignations and name council liaisons.",
+            "line": "On the consent calendar, councilors may take up two resignations, interview and appoint two assistant solicitors, two judges and a town sergeant, and make council liaison appointments.",
             "evidence": "c. Resignations and Appointments",
             "kind": "summary"
           },
@@ -259,17 +262,17 @@
             "kind": "title_only"
           },
           {
-            "line": "Changes to the residence tax exemption for elderly and totally disabled people, including how to apply and the filing deadline, are up for discussion, and councilors may schedule a Jan. 11, 2027 public hearing.",
-            "evidence": "(Order Publication for Public Hearing on 1/11/27)",
+            "line": "Councilors may discuss a proposed ordinance on the residence tax exemption for elderly and totally disabled people, its required proof and filing deadline, and may order publication for a Jan. 11, 2027 public hearing.",
+            "evidence": "Proposed Ordinance – “An Ordinance in Amendment of Article II, Exemption for Elderly and Totally Disabled Persons",
             "kind": "summary"
           },
           {
-            "line": "The rules of procedure for the 2026-2028 council are up for discussion and a possible vote.",
+            "line": "Councilors may discuss and act on rules of procedure for the 2026-2028 council.",
             "evidence": "Rules Of Procedure to Govern 2026-2028 Town Council – Discussion and Possible Action",
             "kind": "summary"
           },
           {
-            "line": "Councilors may vote on the 2027 schedule of council meetings after discussion.",
+            "line": "Councilors may discuss and act on the 2027 schedule of council meetings.",
             "evidence": "2027 Town Council Meetings Schedule – Discussion and Possible Action",
             "kind": "summary"
           },
@@ -314,9 +317,9 @@
             "kind": "title_only"
           },
           {
-            "line": "10. CITIZENS COMMENTS When addressing the Council, please state your name and address; please conduct yourself in an orderly and respectful fashion. Citizens will have up to five (5) minutes and one opportunity to speak. The comments of citizens accessing this portion of our meeting are neither adopted nor endorsed by this body but heard as requested. Comments shall be open to agenda items and any Town Government matter over which the Council has supervision, control, jurisdiction, or advisory power. Other matters may be heard by a majority vote of the Council. COUNCILORS’ RESPONSE (Councilors may have up to five (5) minutes to respond to Citizens’ Comments, should not engage in discussions between Councilors, shall maintain decorum, and shall refrain from personal attacks and disparaging remarks. A level of decorum is the expected standard.)",
-            "evidence": "10. CITIZENS COMMENTS",
-            "kind": "title_only"
+            "line": "Members of the public may speak once for up to five minutes on agenda items or any town government matter within the council's supervision, control, jurisdiction or advisory power.",
+            "evidence": "Comments shall be open to agenda items and any Town Government matter over which the Council has supervision, control, jurisdiction, or advisory power.",
+            "kind": "summary"
           },
           {
             "line": "11. POSSIBLE EXECUTIVE SESSION — a) 42-25-5(a)(2) Pending Litigation - Updates",
@@ -332,20 +335,21 @@
         "terms": {
           "tax rolls": "The tax rolls are the official lists of taxable property and the taxes billed on it.",
           "pro-rated": "A pro-rated tax is charged for only part of a year.",
-          "rules of procedure": "The rules of procedure are the written rules a board follows to run its meetings.",
-          "consent calendar": "A consent calendar groups items that a board usually votes on together in one motion."
+          "consent calendar": "A group of items a board can take up in one motion, though any item can be moved for separate discussion.",
+          "rules of procedure": "The rules of procedure are the written rules a board follows to run its meetings."
         },
         "tags": [
           "taxes",
           "appointments"
         ],
-        "generated_on": "2026-12-12",
+        "generated_on": "2026-12-14",
         "source_version": "1a27ddec93a7924b4302d6dc43eb53df5c48e9eca6ec915bcaa717920676a16b",
         "document": "https://clerkshq.com/Content/Westerly-ri/council/2026/dec14_26dk.htm",
         "label": "AI-generated preview. May contain errors.",
         "prompt": "prompt-v3"
       },
-      "draft": "f15d59394d2b6ca8932de1ec42a2f4c869c12f1b8717ef96706cbeb6fcb91906",
+      "drafter": "claude-opus-5-5",
+      "draft": "469a4e22587e135c1ad024b4813e2171aaccb49736641227ac1bc0fab51b5605",
       "review": "reviewed"
     },
     "https://southkingstownri.api.civicclerk.com/v1/Events(2395)": {
@@ -369,126 +373,1201 @@
         "time": "19:00"
       },
       "method": "pdf_text",
-      "status": "reviewed",
-      "reason": null,
-      "validated_at": "2026-12-13T07:54:39-05:00",
+      "status": "source_only",
+      "reason": "Draft rejected 3 times: Review: gpt-6.3-astra: zero for facts, meeting stage or privacy and neutrality; gpt-6.3-astra: Rule 1, item 11. The line gives $80,079.12 for aerial photos and $33,462.80 for case management software as proposed amounts, marking only the $65,000 court software figure as a cap. Sections 11.C and 11.I expressly make both other figures maximums too. Omitting both limits misleadingly suggests fixed prices.; Below panel threshold: {'gpt-6.3-astra': 6, 'gemini-4-neon': 8, 'claude-fable-5-2': 8}; gpt-6.3-astra: Facts and figures lose both points because item 11 drops the spending ceilings in 11.C and 11.I, changing the meaning of the two dollar amounts.; gpt-6.3-astra: Completeness loses one point for omitting the Saugatucket Park lighting increase of up to $25,650 and the $29,000 per year fireworks proposal for 2027 and 2028. The list is expressly selective.; gpt-6.3-astra: Resident clarity loses one point for repeated openings in the overview and the dense mix of five proposals in item 11.; gemini-4-neon: Facts and figures (-1): Item 11 lists the $80,079.12 aerial photography renewal (11.C) and $33,462.80 case management software contract (11.I) as flat amounts without noting they are 'not to exceed' maximums, while labeling $65,000 (11.B) a cap without noting it increases an existing $30,000 cap.; gemini-4-neon: Completeness (-1): Item 11 bundles 12 New Business items and omits several notable items, including the $25,650 Saugatucket Park lighting contract amendment and ARPA reallocation (11.L), the $29,000/year 2027-2028 fireworks contract (11.G), rescinding the CRMC pier objection (11.H), the bike path maintenance agreement (11.A), and the Water Task Force discussion (11.F).; claude-fable-5-2: Facts 1: item 11 gives '$80,079.12 for aerial photos' and '$33,462.80 for case management software' as flat amounts, but the agenda authorizes each 'at an amount not to exceed' that figure. The same line keeps the ceiling for the $65,000 court software item, so the other two read as fixed prices. Figures themselves are exact, so imprecise rather than unsupported.; claude-fable-5-2: Completeness 1: six of the twelve new business resolutions appear nowhere in the preview, including the Fourth of July fireworks contract ($29,000 per year for 2027 and 2028, more in total than the listed $33,462.80 item), the Saugatucket Park lighting contract amendment (up to $25,650 more, drawing on ARPA and fair share development fee funds), the discussion of a possible water task force and the letter rescinding the council's objection to a CRMC pier notice. 'Among other items' keeps the list honest, so this is a plain omission, not a violation.; claude-fable-5-2: No deduction: board, date and 7:00 PM start match the agenda; the public regular session begins at 7:30 PM, which the title-only items 1 and 2 show.; claude-fable-5-2: No deduction: 'a claim referral' in item 7 names no claimant and adds nothing beyond the consent agenda title, and it is absent from the overview, terms and tags, so I did not treat it as a rule 12 breach.; claude-fable-5-2: Checked and supported: all overview figures ($114,832.64, $95,049.00, $3,000, 10%), six interviews with no names, singular appointment wording, race and rain dates, hearings held at this meeting (hearing tag valid), same-address liquor transfer and renewal, all six term definitions general, all evidence excerpts verbatim.",
+      "validated_at": "2026-12-14T20:48:49-05:00",
       "rejected": [
         {
           "sha256": "6a969a3d691f170e44bccf0c4bcc59cab6475741038adcf75f30e57cae090f18",
           "draft": "e2c74f3ea5a522a3356bdcc7e8b034f53738b3cadc2891f755bfe201e4c0e110",
           "reason": "Review: rule 1: Item 6 (\"Two resolutions would appoint members to a board, committee or commission and an alternate to the Zoning Board of Review.\") states plural \"members\" for resolution 6.A, which is a singular template (\"for a term to expire .\") that does not support a plural count.; rule 1 (misleading omission): Item 7 (\"A petition to install poles along a public way, tax abatements of $2,799.51 and licenses for food businesses, farm sales and private detectives are on the consent agenda, a group of items handled in one motion.\") presents a closed list of consent-agenda items and license types while omitting the Firearms/Ammunition License renewal ((CA) I), the Shellfish and Farm Produce Peddler License renewal ((CA) J), and the resolution referring a claim to the Town Solicitor and insurance carrier ((CA) B).; rule 1: Item 7 (\"...on the consent agenda, a group of items handled in one motion.\") states unconditionally that consent-agenda items are handled in one motion, omitting that under Rule 13 any councilor or member of the public may request an item be removed for separate discussion.",
           "at": "2026-12-13T07:54:06-05:00"
+        },
+        {
+          "sha256": "6a969a3d691f170e44bccf0c4bcc59cab6475741038adcf75f30e57cae090f18",
+          "draft": "5790f84d9c8b6ef9dbf345dbce1719707557c47e92187e6f66653b494536d004",
+          "reason": "Review: gemini-4-neon: zero for facts, meeting stage or privacy and neutrality; gemini-4-neon: Rule 5 (Names) on Item 5 Source line (REVIEW.md:50): names private interviewee Sarah Schofield verbatim in the source excerpt.",
+          "at": "2026-12-14T17:57:56-05:00"
+        },
+        {
+          "sha256": "6a969a3d691f170e44bccf0c4bcc59cab6475741038adcf75f30e57cae090f18",
+          "draft": "1204f977b4365b9c1fed545682a5decef239f8016bef349093057a7bc5222327",
+          "reason": "Review: gpt-6.3-astra: zero for facts, meeting stage or privacy and neutrality; gpt-6.3-astra: Rule 1, item 11. The line gives $80,079.12 for aerial photos and $33,462.80 for case management software as proposed amounts, marking only the $65,000 court software figure as a cap. Sections 11.C and 11.I expressly make both other figures maximums too. Omitting both limits misleadingly suggests fixed prices.; Below panel threshold: {'gpt-6.3-astra': 6, 'gemini-4-neon': 8, 'claude-fable-5-2': 8}; gpt-6.3-astra: Facts and figures lose both points because item 11 drops the spending ceilings in 11.C and 11.I, changing the meaning of the two dollar amounts.; gpt-6.3-astra: Completeness loses one point for omitting the Saugatucket Park lighting increase of up to $25,650 and the $29,000 per year fireworks proposal for 2027 and 2028. The list is expressly selective.; gpt-6.3-astra: Resident clarity loses one point for repeated openings in the overview and the dense mix of five proposals in item 11.; gemini-4-neon: Facts and figures (-1): Item 11 lists the $80,079.12 aerial photography renewal (11.C) and $33,462.80 case management software contract (11.I) as flat amounts without noting they are 'not to exceed' maximums, while labeling $65,000 (11.B) a cap without noting it increases an existing $30,000 cap.; gemini-4-neon: Completeness (-1): Item 11 bundles 12 New Business items and omits several notable items, including the $25,650 Saugatucket Park lighting contract amendment and ARPA reallocation (11.L), the $29,000/year 2027-2028 fireworks contract (11.G), rescinding the CRMC pier objection (11.H), the bike path maintenance agreement (11.A), and the Water Task Force discussion (11.F).; claude-fable-5-2: Facts 1: item 11 gives '$80,079.12 for aerial photos' and '$33,462.80 for case management software' as flat amounts, but the agenda authorizes each 'at an amount not to exceed' that figure. The same line keeps the ceiling for the $65,000 court software item, so the other two read as fixed prices. Figures themselves are exact, so imprecise rather than unsupported.; claude-fable-5-2: Completeness 1: six of the twelve new business resolutions appear nowhere in the preview, including the Fourth of July fireworks contract ($29,000 per year for 2027 and 2028, more in total than the listed $33,462.80 item), the Saugatucket Park lighting contract amendment (up to $25,650 more, drawing on ARPA and fair share development fee funds), the discussion of a possible water task force and the letter rescinding the council's objection to a CRMC pier notice. 'Among other items' keeps the list honest, so this is a plain omission, not a violation.; claude-fable-5-2: No deduction: board, date and 7:00 PM start match the agenda; the public regular session begins at 7:30 PM, which the title-only items 1 and 2 show.; claude-fable-5-2: No deduction: 'a claim referral' in item 7 names no claimant and adds nothing beyond the consent agenda title, and it is absent from the overview, terms and tags, so I did not treat it as a rule 12 breach.; claude-fable-5-2: Checked and supported: all overview figures ($114,832.64, $95,049.00, $3,000, 10%), six interviews with no names, singular appointment wording, race and rain dates, hearings held at this meeting (hearing tag valid), same-address liquor transfer and renewal, all six term definitions general, all evidence excerpts verbatim.",
+          "at": "2026-12-14T20:53:33-05:00"
+        }
+      ],
+      "legacy_draft": "3b6795296004938df3554e09e02a9de76c4eef984a4ef2fcda73b040a6adc62a"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097010": {
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "31745d3c09830d21d5e246b571105f09e549bcfe0de93183743b355b5181307f",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-14",
+      "time": "18:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573579.pdf",
+      "posted_at": "2026-12-09T12:03",
+      "sha256": "31745d3c09830d21d5e246b571105f09e549bcfe0de93183743b355b5181307f",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097010",
+        "time": "18:30"
+      },
+      "method": "pdf_text",
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
+      "preview": {
+        "overview": [
+          "The school committee meets jointly with the Town Council for a pre-budget consultation.",
+          "Members of the public who wish to speak during public comment are asked to limit their comments to 3 minutes."
+        ],
+        "evidence": [
+          "Budget Consultation - requires a Joint Pre-Budget Meeting between the School",
+          "Public Comment - Those wishing to speak are respectfully requested to limit their"
+        ],
+        "items": [],
+        "terms": {},
+        "tags": [
+          "budget",
+          "schools"
+        ],
+        "generated_on": "2026-12-14",
+        "source_version": "31745d3c09830d21d5e246b571105f09e549bcfe0de93183743b355b5181307f",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573579.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-mythos-5-2",
+      "draft": "b9bcd0257916e497f4129ed12369e882b9de3f957ba45828262f420d83672e8d",
+      "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097180": {
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-15",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf",
+      "posted_at": "2026-12-11T12:19",
+      "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097180",
+        "time": "19:00"
+      },
+      "method": "pdf_text",
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-14T21:02:22-05:00",
+      "rejected": [
+        {
+          "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
+          "draft": "9c094c9616b49ffd8c683a672035d89385f0d2f75cf4b5d9c278aae2607be3a9",
+          "reason": "Review: rule 1: Item 18 (\"An advisory committee reports on two elementary redistricting models, one affecting 258 students and one affecting 197, with a third version to be presented at the next meeting.\") omits that \"the next meeting\" in the advisory committee's report refers to the advisory committee's Jan. 12, 2027 meeting, not the school committee's next meeting (Jan. 5, 2027); the agenda states the advisory committee aims to bring the three versions to the school committee after its March 9, 2027 vote, making the omission misleading about the meeting stage and body.",
+          "at": "2026-12-14T13:28:40-05:00"
+        },
+        {
+          "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
+          "draft": "47cd02879ec14e2539c8b8710ba7fde471489223f971ba12e6cdb278f7de83f1",
+          "reason": "Review: gpt-6.3-astra: zero for facts, meeting stage or privacy and neutrality; gpt-6.3-astra: Rule 12, L291. The fall school athletic teams presentation under Presentations/Recognitions concerns minors and is paraphrased instead of receiving title-only treatment.; Below panel threshold: {'gpt-6.3-astra': 6, 'gemini-4-neon': 9, 'claude-fable-5-2': 9}; gpt-6.3-astra: L291 fails the sensitive-item restriction for school athletic team recognition.; gpt-6.3-astra: L274–276 and L309 omit the forthcoming third redistricting model and opportunity for public map feedback.; gpt-6.3-astra: L313–317 repeat procedural wording, and L280 and L305 leave budget actuals unexplained.; gemini-4-neon: Resident clarity (-1): Leaves budget actuals and instructional rounds undefined, repeats phrasing between Overview and Items 16, 18 and 23, and uses stiff repeated wording in Items 21-22.; claude-fable-5-2: Clarity: budget actuals (overview 4, item 16) and program of studies (overview 3, item 23) are unexplained with no terms, and a section set for discussion and possible action repeats in overview 3 and items 21 and 22.",
+          "at": "2026-12-14T17:57:56-05:00"
         }
       ],
       "preview": {
         "overview": [
-          "Public hearings are set on eligibility for a snow shoveling exemption and on a liquor license transfer and renewal for a business on Old Tower Hill Road.",
-          "Councilors may give direction on emails asking for relief from development fees for owner-occupied accessory dwelling units.",
-          "The town manager gives updates on South Kingstown High School construction and on Veolia Water.",
-          "Councilors interview people for seats on town boards and may make appointments."
+          "An advisory committee's report on elementary school redistricting describes two models, one affecting 258 students and the other 197.",
+          "Residents can review maps of both models online and send comments through an online map tool.",
+          "The report's timeline shows a school committee vote on March 16, 2027, with new boundaries taking effect in the 2027–28 school year.",
+          "Members can act on a proposed program of studies for the high school covering the 2027/2028 school year."
         ],
         "evidence": [
-          "refine the eligibility criteria for a snow shoveling exemption, as attached.",
-          "requesting relief from Fair-Share Development Fees for owner-occupied",
-          "A. South Kingstown High School and Athletic Facility Construction Update",
-          "interview for appointment to the Historic District Commission"
+          "Version 2: 197 students affected (13%).",
+          "Maps for both versions are online for community review.",
+          "March 16, 2027: School Committee vote.",
+          "XIII.A North Kingstown High School Program of Studies School Year 2027/2028 School"
         ],
         "items": [
           {
-            "line": "1. Closed Executive Session - 7:00 PM A. A Closed Executive Session pursuant to RIGL §42-46-5(a)(1) to discuss matters pertaining to personnel.",
-            "evidence": "Closed Executive Session - 7:00 PM",
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "I. Meeting Organization — A. Call to Order to Reconvene into Open Session",
+            "evidence": "A. Call to Order to Reconvene into Open Session",
             "kind": "title_only"
           },
           {
-            "line": "2. Regular Session - 7:30 PM Please be advised that the Council intends to discuss and/or act upon each and every item appearing on this agenda. A. Pledge of Allegiance B. Land Acknowledgement Statement",
-            "evidence": "Regular Session - 7:30 PM",
+            "line": "I. Meeting Organization — B. Pledge of Allegiance",
+            "evidence": "B. Pledge of Allegiance",
             "kind": "title_only"
           },
           {
-            "line": "3. Roll Call",
-            "evidence": "3. Roll Call",
+            "line": "I. Meeting Organization — C. Roll Call",
+            "evidence": "C. Roll Call",
             "kind": "title_only"
           },
           {
-            "line": "Councilors may vote on the minutes of the regular sessions of Nov. 23 and Nov. 30, 2026.",
-            "evidence": "A. Regular Session - November 23 and November 30, 2026",
+            "line": "The building advisory committee meets Dec. 16, 2026, the policy advisory committee Dec. 21, 2026 and the school committee Jan. 5, 2027.",
+            "evidence": "1. Building Advisory Committee - 12/16/26 5:30PM",
             "kind": "summary"
           },
           {
-            "line": "Councilors interview six people for seats on the Historic District Commission, the Conservation Commission, the Affordable Housing Collaborative Committee, the recreation commission or the economic development committee.",
-            "evidence": "interview for appointment to the Historic District Commission",
-            "kind": "summary"
-          },
-          {
-            "line": "6. Appointments A. A resolution appointing to the Board/Committee/Commission for a term to expire . B. A resolution appointing to the Zoning Board of Review as Alternate # for a term to expire .",
-            "evidence": "A resolution appointing to the Zoning Board of Review as Alternate",
+            "line": "II. Presentations/Recognitions — II.A Presentation on Fall Athletic's Teams",
+            "evidence": "II.A Presentation on Fall Athletic's Teams",
             "kind": "title_only"
           },
           {
-            "line": "A petition to install poles, a resolution to refer a claim, tax abatements of $2,799.51 and several kinds of licenses are on the consent agenda, which is handled in one motion unless someone asks to remove an item.",
-            "evidence": "A resolution authorizing the Town Assessor to abate taxes in the amount of",
+            "line": "A presentation covers the results of a district technology survey.",
+            "evidence": "II.B NKSD Technology Survey Results Presentation",
             "kind": "summary"
           },
           {
-            "line": "Councilors may act on a permit for an annual race on Oct. 24, 2027, with a rain date of Oct. 31, 2027, and on a new victualling license for a business on Fortin Road.",
-            "evidence": "Rhode Race on Sunday, October 24, 2027 from 7:30 am to 1:00 pm with a rain",
+            "line": "Residents may address the committee during citizen's comments, with each speaker asked to keep comments to 5 minutes.",
+            "evidence": "individual's comments are respectfully requested to be limited to 5 minutes",
             "kind": "summary"
           },
           {
-            "line": "A 30-minute public comment period lets members of the public speak once for five minutes, or longer at the discretion of the council president.",
-            "evidence": "for public comment, once, for a period of five minutes, or longer at the",
+            "line": "The superintendent's report covers celebrations and district highlights, instructional rounds, the Wickford middle school groundbreaking ceremony, and redistricting, start times and transportation.",
+            "evidence": "3. Wickford Middle School Groundbreaking Ceremony",
             "kind": "summary"
           },
           {
-            "line": "Three public hearings cover proposed changes to eligibility for a snow shoveling exemption, a liquor license transfer for a business on Old Tower Hill Road and a liquor license renewal at the same address.",
-            "evidence": "refine the eligibility criteria for a snow shoveling exemption, as attached.",
-            "kind": "summary"
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
           },
           {
-            "line": "11. New Business A. A resolution, continued from September 28, 2026, authorizing the Town Manager to execute a Memorandum of Agreement with the Potter’s Farm Homeowners Association for the maintenance of two public bike path connector segments, subject to review and approval by the Town Solicitor as to form and substance, as further described in a memorandum from the Deputy Town Manager/DOAS to the Town Manager dated September 18, 2026, entitled “Potter’s Farm Bike Path Connector Maintenance Agreement.” B. A resolution authorizing an amendment to an award of contract for Judicial Case Management Systems, originally granted on March 27, 2023, from Curia Systems, Inc., 70 River Farm Drive, East Greenwich, Rhode Island from an amount not exceed $30,000.00 for a 3-year term with one-year extension to an amount not to exceed $65,000 with funding from the Municipal Court Computer/Software Maintenance Account (10113006-534016), as further described in a memorandum from the Town Clerk to the Town Manager dated December 8, 2026, titled “Contract Amendment - Judicial Court Management Systems.\" C. A resolution authorizing an award renewal to Pictometry International Corp. d/b/a Eagleview, 25 Methodist Hill Drive, Rochester, NY 14623 for Fall 2026-2027- 2028 aerial and oblique photography flight, at an amount not to exceed $80,079.12, from Computer Software Maintenance Account (10115001-534016), as further described in a purchasing recommendation from the Town Assessor to the Town Manager dated November 4, 2026, regarding \"Award of Contract-Fall 2026-2027-2028 Aerial & Oblique Photography Flight.\" D. A resolution authorizing an award of purchase to Dell Technologies, One Dell Way, Round Rock, TX 78682 for Microsoft Office and related licenses in the amount of $95,049.00 with a $3,000 contingency with a 3-year renewal option not to exceed a ten percent (10%) increase over the prior year as described in a memorandum from the Director of Technology to the Town Manager dated November 23, 2026 and titled \"Award of Purchase – Dell Technologies\". Funding is available within the Non-Major Technology Reserve Fund (0804). E. A resolution approving the annual 2027 Town Council meetings schedule. F. Discussion of the possible establishment of a Water Task Force for the Town of South Kingstown, as requested by Council Member Wegimont. G. A resolution authorizing an award of contract to Martin and Ware Inc., dba Central Maine Pyrotechnics, PO Box 322, Hallowell, Maine 04347 for Fourth of July fireworks displays in 2027 and 2028, in accordance with all bidding specifications, in an amount of $29,000 per year, funded from Parks and Recreation annual operating account, and as further described in a memorandum from the Director of Leisure Services to the Town Manager dated December 3, 2026, titled \"Fourth of July Fireworks Display.\" H. A resolution authorizing the Town Manager to submit a letter to CRMC on behalf of the Town Council RESCINDING their previous objection to CRMC Public Notice 2026-08-078 - Replace and improve existing timber pier so that the RIDEM Commercial Fisheries Laboratory is better equipped to access and berth vessels at their facility, based on the advisory of the Waterfront Advisory Commission that they have no objections to the plan as presented in revision 2 dated 11/5/26, and as further described in memorandum dated December 7, 2026, from the Harbormaster/NRO to the Town Manager, titled \"Rescinding of Objection - CRMC Public Notice for Application Pending 2026-089-078.” I. A resolution authorizing an award of contract to GovernmentJobs.com, Inc., d/b/a NEOGOV, 2120 Park Place, Suite 100, El Segundo, CA 90245, for the purchase, implementation, and subscription of the NEOGOV Case Management Enterprise software module for a term commencing January 1, 2027, and continuing through June 30, 2029, in an amount not to exceed thirty-three thousand four hundred sixty-two dollars and eighty cents ($33,462.80), through Sourcewell Contract No. 030425-PDMS, with funding through the Personnel Administration's Computer/Software Maintenance account (10112003-534016), as further described in a memorandum from the Deputy Town Manager/Director of Administrative Services to the Town Manager dated December 7, 2026, entitled “Recommendation for Purchase Award – NEOGOV Case Management Enterprise Software.” J. A resolution authorizing the Town Manager to execute change orders to the AIA A133-2019 Contract with Gilbane Building Company, 7 Jackson Walkway, Suite 2, Providence, Rhode Island 02903, in connection with Guaranteed Maximum Price (GMP) Agreement #2 for the South Kingstown High School Replacement Project, specifically ATP #18 – Choral Room Audio/Visual Changes, ATP #19 – Stairwell Roof Access Barrier, and Bulletin #21 – Public Address System Design and Product Upgrades, in the aggregate amount of $85,072.64, thereby increasing the total authorized contract amount from $114,862,765.00 to $114,947,837.64; and further authorizing the Town Manager to execute an amendment to the existing Owner's Project Management agreement with LeftField, LLC, 25240 Hancock Avenue, Suite 200, Murrieta, California 92562, for relocation management professional services in the amount of $29,760.00, thereby increasing the total authorized contract amount with LeftField, LLC, from $2,784,027.00 to $2,813,787.00; for a combined additional expenditure of $114,832.64, funded through current Bond Anticipation Notes and future school bond funding, as recommended by the School Building Change Order Task Force and School Building Committee and as further described in a memorandum from the Deputy Town Manager/Director of Administrative Services to the Town Manager dated December 10, 2026, entitled “A Resolution Authorizing the Town Manager to Execute Change Orders and Additional Professional Services Associated with the South Kingstown High School Replacement Project.” K. Discussion and potential action relative to Fair Share Development Fees for Accessory Dwelling Units (ADU), as requested by Council Members Bergner and Alley. L. A resolution authorizing an amendment to the existing contract with K Electric, Inc., 2646 Warwick Avenue, Warwick, RI 02889, for additional electrical infrastructure improvements associated with the Saugatucket Park Lighting Installation Project, Bid Reference SK0021TM, in an amount not to exceed $25,650, increasing the contract amount from $139,750 to $165,400, with the previously authorized $10,000 Town-controlled project contingency remaining in effect, for a total revised authorization not to exceed $175,400; further authorizing the reallocation of $25,030 in American Rescue Plan Act (ARPA) funds previously authorized for the purchase of decorative lighting equipment from Graybar Electric Company, Inc., 390 University Avenue, Westwood, MA 02090, to the K Electric contract; further authorizing the utilization of an additional $25,650 from Fund 402 – Fair Share Development Fees, of which $620 shall be allocated toward the K Electric contract amendment and $25,030 shall be allocated toward the purchase of decorative lighting equipment; and further authorizing the Town Manager to extend the contractual completion deadline to accommodate the anticipated delivery and installation of the decorative lighting equipment in early 2027, as further described in a memorandum from the Deputy Town Manager/Director of Administrative Services to the Town Manager dated December 7, 2026, entitled “Contract Amendment and Funding Reallocation – Saugatucket Park Infrastructure Improvements.”",
-            "evidence": "E. A resolution approving the annual 2027 Town Council meetings schedule.",
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "VII. C. Minutes Approval — VII.A Open Session Minutes - 11.17. 2026",
+            "evidence": "VII.A Open Session Minutes - 11.17. 2026",
             "kind": "title_only"
           },
           {
-            "line": "The town manager reports on construction of South Kingstown High School and an athletic facility and gives an update on Veolia Water.",
-            "evidence": "A. South Kingstown High School and Athletic Facility Construction Update",
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "The committee receives year-to-date budget actuals for fiscal year 27, along with first-quarter reports for that year.",
+            "evidence": "X.A Year To Date Fiscal Year 27 Budget Actuals and Fiscal Year 27-Q1 Quarterly Reports",
             "kind": "summary"
           },
           {
-            "line": "13. Public Comments - Continued",
-            "evidence": "13. Public Comments - Continued",
+            "line": "The diversity, equity and inclusion advisory committee reports on its Dec. 9, 2026 meeting, with topics including changing student demographics and potential budget recommendations.",
+            "evidence": "Meeting Date: December 9, 2026",
+            "kind": "summary"
+          },
+          {
+            "line": "The redistricting advisory committee reports that a third version will be presented at its next meeting, which its timeline lists for Jan. 12, 2027.",
+            "evidence": "Version 3 will be presented at the next meeting",
+            "kind": "summary"
+          },
+          {
+            "line": "XII. Unfinished Business — XII.A Revised emergency/safety plans for Wickford Middle School",
+            "evidence": "XII.A Revised emergency/safety plans for Wickford Middle School",
             "kind": "title_only"
           },
           {
-            "line": "Councilors receive an email about open space and emails asking for relief from development fees for owner-occupied accessory dwelling units, and may give further direction.",
-            "evidence": "are received, placed on file, and the Town",
+            "line": "XII. Unfinished Business — XII.B Third Read Revised Policy JLDBA - SUICIDE PREVENTION POLICY",
+            "evidence": "XII.B Third Read Revised Policy JLDBA - SUICIDE PREVENTION POLICY",
+            "kind": "title_only"
+          },
+          {
+            "line": "Members return to a discussion of evidence that educational software is effective and the criteria used to evaluate contract renewals.",
+            "evidence": "XII.C Discussion regarding Evidence of Educational Software Effectiveness and Evaluation Criteria for Contract Renewals",
             "kind": "summary"
           },
           {
-            "line": "15. Town Council Discussion Items - None",
-            "evidence": "15. Town Council Discussion Items - None",
+            "line": "Members could vote to add a meeting to the fiscal year 28 budget calendar.",
+            "evidence": "XII.D Fiscal Year 28 Budget Calendar - Potential Addition of Meeting",
+            "kind": "summary"
+          },
+          {
+            "line": "The high school's proposed course offerings for 2027/2028 come up as new business, open to a vote.",
+            "evidence": "XIII.A North Kingstown High School Program of Studies School Year 2027/2028 School Year Proposal",
+            "kind": "summary"
+          },
+          {
+            "line": "A new end zone camera and parts for the existing high school athletic camera system at the stadium are also new business.",
+            "evidence": "XIII.B Stadium: New Hudl Endzone Camera and Components for the Existing NKHS Athletic Camera System",
+            "kind": "summary"
+          },
+          {
+            "line": "The author's name and subject line of correspondence sent to the committee's official email address since its last meeting are read, with no discussion or action.",
+            "evidence": "No discussion will be entertained and no action will be taken.",
+            "kind": "summary"
+          },
+          {
+            "line": "XV. Adjourn",
+            "evidence": "XV. Adjourn",
             "kind": "title_only"
           }
         ],
         "terms": {
-          "consent agenda": "A group of items that a board can vote on together in one motion unless an item is pulled out for separate discussion.",
-          "accessory dwelling unit": "A smaller, separate home on the same lot as a main house.",
-          "victualling license": "A local license to prepare and sell food to the public."
+          "budget actuals": "The amounts actually received and spent so far, set against the amounts a budget planned.",
+          "program of studies": "A school's catalog of courses, describing what each course covers and who may take it.",
+          "instructional rounds": "A practice of structured classroom visits in which educators observe teaching and learning to find patterns and areas to improve.",
+          "redistricting": "The redrawing of the boundaries that decide which school a student attends."
         },
         "tags": [
-          "housing",
-          "hearing",
-          "licenses",
-          "appointments"
+          "schools",
+          "budget"
         ],
-        "generated_on": "2026-12-13",
-        "source_version": "6a969a3d691f170e44bccf0c4bcc59cab6475741038adcf75f30e57cae090f18",
-        "document": "https://southkingstownri.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8504,plainText=false)",
+        "generated_on": "2026-12-14",
+        "source_version": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf",
         "label": "AI-generated preview. May contain errors.",
-        "prompt": "prompt-v3"
+        "prompt": "board-v1"
       },
-      "draft": "3b6795296004938df3554e09e02a9de76c4eef984a4ef2fcda73b040a6adc62a",
+      "drafter": "claude-opus-5-5",
+      "draft": "22acb173a52daaeb77acee5b721bfd0cce1ed90e430eef7f8c5ff95f7d96a2c0",
       "review": "reviewed"
+    },
+    "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12152026-3005": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Planning Commission",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "a5fdc22ba3857d4677503eebc0148243606e6e1611651380bc5d28bfacee81d7",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-15",
+      "time": null,
+      "url": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12152026-3005",
+      "posted_at": "2026-12-09T14:27",
+      "sha256": "a5fdc22ba3857d4677503eebc0148243606e6e1611651380bc5d28bfacee81d7",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1097013",
+        "time": "18:30"
+      },
+      "method": "pdf_text",
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-14T20:48:49-05:00",
+      "rejected": [
+        {
+          "sha256": "a5fdc22ba3857d4677503eebc0148243606e6e1611651380bc5d28bfacee81d7",
+          "draft": "b4c78815d972bb317f36e8ef0518de823bf53ac19a1971934ec83e88cbae12a3",
+          "reason": "Review: gemini-4-neon: zero for facts, meeting stage or privacy and neutrality; gemini-4-neon: Rule 5 / board-v1 on Overview bullet 1 Source line (REVIEW.md:238): identifies private applicant GDQ ESS, LLC in board copy.; gemini-4-neon: board-v1 on Overview bullet 2 Source line (REVIEW.md:240): includes parcel identifier AP 177 Lots 29 & 30 in board copy.; Below panel threshold: {'gpt-6.3-astra': 9, 'gemini-4-neon': 6, 'claude-fable-5-2': 9}; gpt-6.3-astra: L248–256 leave groundwater wellhead protection overlay, comprehensive permit and surety reduction unexplained.; gemini-4-neon: Privacy and neutrality (-2): Overview Source lines (REVIEW.md:238, 240) disclose private applicant GDQ ESS, LLC and parcel identifier AP 177 Lots 29 & 30 contrary to board-v1.; gemini-4-neon: Completeness (-1): Overview omits the Quonset Business Park development package amendments (3.c) and Tags is none despite substantive zoning, housing and energy items.; gemini-4-neon: Resident clarity (-1): No terms are defined despite jargon (development plan review, pre-application review, comprehensive permit, groundwater wellhead protection overlay, advisory opinion, surety reduction), and Overview bullet 1 repeats Item 6 closely.; claude-fable-5-2: Clarity: items 3, 4 and 6 carry comprehensive permit, development plan review, groundwater wellhead protection overlay and advisory opinion with no terms defined.",
+          "at": "2026-12-14T17:57:56-05:00"
+        }
+      ],
+      "preview": {
+        "overview": [
+          "A proposed 208-megawatt battery energy storage facility in the Quonset business park is the subject of an advisory opinion the commission may discuss and act on.",
+          "A multi-unit and potential mixed use project on Frenchtown Road, proposed as a comprehensive permit project, comes before the commission for a pre-application review.",
+          "Changes to the Quonset business park development package, also called its uniform regulations, are up for discussion and possible action.",
+          "A proposed commercial building on Dry Bridge Road returns for development plan review after being continued from Nov. 17, 2026."
+        ],
+        "evidence": [
+          "for a License to Construct a 208 MW Battery Energy Storage",
+          "a multi-unit and potential mixed use project",
+          "Quonset Business Park Development Package (Uniform Regulations)",
+          "groundwater wellhead protection overlay (continued from November 17, 2026)."
+        ],
+        "items": [
+          {
+            "line": "1 Call to Order",
+            "evidence": "1 Call to Order",
+            "kind": "title_only"
+          },
+          {
+            "line": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
+            "evidence": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
+            "kind": "title_only"
+          },
+          {
+            "line": "The commission holds a development plan review for a commercial building with tenant spaces on land zoned light industrial within the groundwater wellhead protection overlay.",
+            "evidence": "zoned Light Industrial (LI) and within the groundwater wellhead protection overlay",
+            "kind": "summary"
+          },
+          {
+            "line": "The comprehensive permit project on Frenchtown Road sits on land zoned light industrial in groundwater recharge and wellhead protection overlay districts.",
+            "evidence": "zoned Light Industrial and located in the Groundwater recharge and wellhead protection overlay districts",
+            "kind": "summary"
+          },
+          {
+            "line": "The commission may discuss and act on amendments to the development package for the Quonset business park.",
+            "evidence": "Discussion and Possible Action: Amendments to the Quonset Development Corporation Quonset Business Park Development Package",
+            "kind": "summary"
+          },
+          {
+            "line": "The commission may also discuss and act on an advisory opinion for an energy facility siting board docket on a license application for a battery energy storage facility.",
+            "evidence": "Advisory Opinion - Energy Facility Siting Board",
+            "kind": "summary"
+          },
+          {
+            "line": "The commission takes up a surety reduction for one development.",
+            "evidence": "Surety Reduction",
+            "kind": "summary"
+          },
+          {
+            "line": "4 Administrative Actions Report",
+            "evidence": "4 Administrative Actions Report",
+            "kind": "title_only"
+          },
+          {
+            "line": "5 Minutes — 5.a December 1, 2026",
+            "evidence": "5.a December 1, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "5 Minutes — 5.b December 3, 2026 Site Visit",
+            "evidence": "5.b December 3, 2026 Site Visit",
+            "kind": "title_only"
+          },
+          {
+            "line": "6 Adjournment",
+            "evidence": "6 Adjournment",
+            "kind": "title_only"
+          }
+        ],
+        "terms": {
+          "development plan review": "In a development plan review, a planning board checks a proposed project's site layout and design against local standards.",
+          "pre-application review": "A pre-application review is an early, informal look by a planning board at a proposed project before a full application is considered.",
+          "comprehensive permit": "A comprehensive permit is a single local approval for a housing development that includes low- or moderate-income units, in place of separate permits from several boards.",
+          "groundwater wellhead protection overlay": "A groundwater wellhead protection overlay is a zoning district laid over existing zones that adds limits on land use to protect drinking water wells.",
+          "advisory opinion": "An advisory opinion is a nonbinding recommendation that one public body gives to another body that makes the final decision.",
+          "surety reduction": "A surety reduction lowers the bond or other financial guarantee a developer posts to ensure required improvements are completed."
+        },
+        "tags": [
+          "zoning",
+          "housing",
+          "utilities"
+        ],
+        "generated_on": "2026-12-14",
+        "source_version": "a5fdc22ba3857d4677503eebc0148243606e6e1611651380bc5d28bfacee81d7",
+        "document": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12152026-3005",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-opus-5-5",
+      "draft": "0169fbcb41e2d13c159012f7609cd17d9ae728f49da5dd426dc601e33dd0b5d6",
+      "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2101&MeetingID=1096612": {
+      "town": "Narragansett",
+      "body": "Narragansett School Committee",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "27978d5a5ba94cbc1df6726dcb1bb4041f797605cb1e20c255226bb6749ee9ed",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-16",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4677%5C2026%5C573679.pdf",
+      "posted_at": "2026-12-10T10:03",
+      "sha256": "27978d5a5ba94cbc1df6726dcb1bb4041f797605cb1e20c255226bb6749ee9ed",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2101&MeetingID=1096612",
+        "time": "19:00"
+      },
+      "method": "pdf_text",
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
+      "preview": {
+        "overview": [
+          "The program of studies for 2027-2028 and a district cardiac emergency response plan are each up for approval.",
+          "The 2027-2028 school calendar is set for discussion.",
+          "The reports on the consent agenda cover budget transfers, enrollment and maintenance."
+        ],
+        "evidence": [
+          "2. Approval of 2027-2028 Program of Studies",
+          "3. Discussion on 2027-2028 School Calendar",
+          "A. Budget Transfers"
+        ],
+        "items": [
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "I. CALL TO ORDER",
+            "evidence": "I. CALL TO ORDER",
+            "kind": "title_only"
+          },
+          {
+            "line": "II. PLEDGE OF ALLEGIANCE",
+            "evidence": "II. PLEDGE OF ALLEGIANCE",
+            "kind": "title_only"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "V. OPEN FORUM",
+            "evidence": "V. OPEN FORUM",
+            "kind": "title_only"
+          },
+          {
+            "line": "VI. ORAL REPORTS — 1. Student Liaison Report",
+            "evidence": "1. Student Liaison Report",
+            "kind": "title_only"
+          },
+          {
+            "line": "VI. ORAL REPORTS — 2. School Committee Reports",
+            "evidence": "2. School Committee Reports",
+            "kind": "title_only"
+          },
+          {
+            "line": "VI. ORAL REPORTS — 3. Superintendent’s Report",
+            "evidence": "3. Superintendent’s Report",
+            "kind": "title_only"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "The minutes of the Nov. 18, 2026 regular business meeting are on the consent agenda.",
+            "evidence": "B. November 18, 2026 | Regular Business Meeting (CA-1A)",
+            "kind": "summary"
+          },
+          {
+            "line": "A budget transfers report is on the consent agenda.",
+            "evidence": "A. Budget Transfers",
+            "kind": "summary"
+          },
+          {
+            "line": "An enrollment report is on the consent agenda.",
+            "evidence": "B. Enrollment",
+            "kind": "summary"
+          },
+          {
+            "line": "The consent agenda also holds a maintenance report.",
+            "evidence": "C. Maintenance Report",
+            "kind": "summary"
+          },
+          {
+            "line": "VIII. BUDGET REPORT",
+            "evidence": "VIII. BUDGET REPORT",
+            "kind": "title_only"
+          },
+          {
+            "line": "IX. SCHOOL COMMITTEE BUSINESS — 1. Approval of NHS Disney Music Trip in Spring of 2028",
+            "evidence": "1. Approval of NHS Disney Music Trip in Spring of 2028",
+            "kind": "title_only"
+          },
+          {
+            "line": "The program of studies for 2027-2028 is up for approval.",
+            "evidence": "2. Approval of 2027-2028 Program of Studies",
+            "kind": "summary"
+          },
+          {
+            "line": "The committee discusses the 2027-2028 school calendar.",
+            "evidence": "3. Discussion on 2027-2028 School Calendar",
+            "kind": "summary"
+          },
+          {
+            "line": "A district cardiac emergency response plan is up for approval.",
+            "evidence": "4. Approval of District Cardiac Emergency Response Plan",
+            "kind": "summary"
+          },
+          {
+            "line": "IX. SCHOOL COMMITTEE BUSINESS — 5. Approval of NHS Girls Hockey Overnight Tournament Trip to Martha’s Vineyard",
+            "evidence": "5. Approval of NHS Girls Hockey Overnight Tournament Trip to Martha’s Vineyard",
+            "kind": "title_only"
+          },
+          {
+            "line": "X. COMMUNICATIONS",
+            "evidence": "X. COMMUNICATIONS",
+            "kind": "title_only"
+          },
+          {
+            "line": "XI. FUTURE MEETINGS",
+            "evidence": "XI. FUTURE MEETINGS",
+            "kind": "title_only"
+          },
+          {
+            "line": "XII. ADJOURNMENT",
+            "evidence": "XII. ADJOURNMENT",
+            "kind": "title_only"
+          }
+        ],
+        "terms": {
+          "consent agenda": "A consent agenda is a group of items a board can handle in one motion unless an item is pulled for separate discussion."
+        },
+        "tags": [
+          "schools"
+        ],
+        "generated_on": "2026-12-14",
+        "source_version": "27978d5a5ba94cbc1df6726dcb1bb4041f797605cb1e20c255226bb6749ee9ed",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4677%5C2026%5C573679.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-mythos-5-2",
+      "draft": "6aa0263d59bbdf743b7089beea9418d8ebb6792894d87ded919aa6ab30b582e6",
+      "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2097&MeetingID=1096956": {
+      "town": "Narragansett",
+      "body": "Narragansett Planning Board",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "0d44d335fa3df0136d4467d558ddd88e64dddfef692e60aac9422febc48a4b61",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-15",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4250%5C2026%5C573466.pdf",
+      "posted_at": "2026-12-08T16:22",
+      "sha256": "0d44d335fa3df0136d4467d558ddd88e64dddfef692e60aac9422febc48a4b61",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2097&MeetingID=1096956",
+        "time": "18:00"
+      },
+      "method": "pdf_text",
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
+      "preview": {
+        "overview": [
+          "A request to amend a special district section of the zoning ordinance is new business for the board.",
+          "A presentation updates the board on a natural hazard and climate resilience ordinance.",
+          "A status report and discussion are planned on the comprehensive plan update.",
+          "The board may act on a draft schedule of its 2027 meetings."
+        ],
+        "evidence": [
+          "E.1 Request for Amendment to Zoning Ordinance: Breakwater Village Special District,",
+          "Natural Hazard and Climate Resilience Ordinance Update",
+          "D.1 Comprehensive Plan Update: Status / Discussion",
+          "A.5 2027 Meeting Schedule Draft: For Action"
+        ],
+        "items": [
+          {
+            "line": "The board may appoint a temporary chair for the evening.",
+            "evidence": "A.1 Vote to Appoint: Temporary Chair for the evening.",
+            "kind": "summary"
+          },
+          {
+            "line": "The board may appoint a liaison for the comprehensive plan update.",
+            "evidence": "A.2 Vote to Appoint: Planning Board Liaison for the Comprehensive Plan Update",
+            "kind": "summary"
+          },
+          {
+            "line": "A board liaison to the coastal access improvement committee may be appointed.",
+            "evidence": "A.3 Vote to Appoint: Planning Board Liaison to the Coastal Access Improvement Committee",
+            "kind": "summary"
+          },
+          {
+            "line": "A draft of the 2026 annual report is up for discussion and input.",
+            "evidence": "A.4 2026 Annual Report Draft: Discussion and Input",
+            "kind": "summary"
+          },
+          {
+            "line": "A draft 2027 meeting schedule is up for action.",
+            "evidence": "A.5 2027 Meeting Schedule Draft: For Action",
+            "kind": "summary"
+          },
+          {
+            "line": "A. ADMINISTRATIVE MATTERS — A.6 Quorum Confirmation: *January 2027 *date contingent on approval of 2027 meeting dates",
+            "evidence": "A.6 Quorum Confirmation: *January 2027 *date contingent on approval of 2027 meeting dates",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.1 September 10, 2026",
+            "evidence": "B.1 September 10, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.2 September 15, 2026",
+            "evidence": "B.2 September 15, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.3 October 1, 2026",
+            "evidence": "B.3 October 1, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.4 October 20, 2026",
+            "evidence": "B.4 October 20, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.5 October 26, 2026",
+            "evidence": "B.5 October 26, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.6 November 5, 2026",
+            "evidence": "B.6 November 5, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.7 November 17, 2026",
+            "evidence": "B.7 November 17, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.8 December 3, 2026",
+            "evidence": "B.8 December 3, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "The board hears a presentation on a natural hazard and climate resilience ordinance update.",
+            "evidence": "Natural Hazard and Climate Resilience Ordinance Update",
+            "kind": "summary"
+          },
+          {
+            "line": "The comprehensive plan update is up for a status report and discussion.",
+            "evidence": "D.1 Comprehensive Plan Update: Status / Discussion",
+            "kind": "summary"
+          },
+          {
+            "line": "The board takes up a request to amend the zoning ordinance section on a special district, with a property on Shore Road named in the request.",
+            "evidence": "E.1 Request for Amendment to Zoning Ordinance",
+            "kind": "summary"
+          },
+          {
+            "line": "A site review covers a property on Bonnet Point Road.",
+            "evidence": "F. SITE REVIEWS",
+            "kind": "summary"
+          },
+          {
+            "line": "The board's liaisons give updates on the coastal access improvement committee and the Land Conservancy Trust.",
+            "evidence": "G.1 Planning Board Liaison Updates:",
+            "kind": "summary"
+          },
+          {
+            "line": "The legislative updates cover zoning ordinances and subdivision regulations.",
+            "evidence": "G.2 Legislative Updates: Zoning Ordinances Subdivision Regulations",
+            "kind": "summary"
+          }
+        ],
+        "terms": {
+          "comprehensive plan": "A comprehensive plan is a long-range document a community uses to guide land use and development."
+        },
+        "tags": [
+          "zoning"
+        ],
+        "generated_on": "2026-12-14",
+        "source_version": "0d44d335fa3df0136d4467d558ddd88e64dddfef692e60aac9422febc48a4b61",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4250%5C2026%5C573466.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-mythos-5-2",
+      "draft": "17b1eb59d6e8ec24f0698417f00f1e081344f120c14da3201067cc1870139fa9",
+      "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2107&MeetingID=1096940": {
+      "town": "Narragansett",
+      "body": "Narragansett Zoning Board",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "1346c55bc2401a829830f8176f68bce33281b303c8d2f549f252e21a6a884a70",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-17",
+      "time": "18:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4251%5C2026%5C573441.pdf",
+      "posted_at": "2026-12-08T14:43",
+      "sha256": "1346c55bc2401a829830f8176f68bce33281b303c8d2f549f252e21a6a884a70",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2107&MeetingID=1096940",
+        "time": "18:30"
+      },
+      "method": "pdf_text",
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
+      "rejected": [
+        {
+          "sha256": "1346c55bc2401a829830f8176f68bce33281b303c8d2f549f252e21a6a884a70",
+          "draft": "ac7354df6f2100ee6abf999abbae582e14f314c67bc95b7f8f4568585faa27e2",
+          "reason": "Review: rule 1: Overview bullet 3 (\"Several continued appeals challenge actions of the building and zoning official.\") overstates the count of non-enforcement appeals challenging actions by that official: only two continued appeals (C.1 permit issuance and C.2 zoning determination) challenge actions of the Building and Zoning Official, while C.3 challenges a non-decision (not an action), C.5 does not attribute its merger-relief determination to the Building and Zoning Official, and C.4 is a withheld enforcement item (rescission of a Notice of Violation) that also does not name the Building and Zoning Official.",
+          "at": "2026-12-14T13:29:00-05:00"
+        }
+      ],
+      "preview": {
+        "overview": [
+          "The board holds public hearings on three requests for zoning relief, two of them for cabanas with pools.",
+          "The third hearing concerns a special use permit that would allow two unpermitted bedrooms, for a total of five bedrooms.",
+          "Two of the continued appeals challenge a permit issued and a zoning determination made by the building and zoning official.",
+          "The board may act on its rules of procedure and on draft 2027 meeting dates."
+        ],
+        "evidence": [
+          "D . PUBLIC HEARINGS",
+          "to permit two unpermitted bedrooms, resulting in a total of five bedrooms",
+          "appealing the Zoning Determination made by the Building and Zoning Official dated March",
+          "A.2 Zoning Board Rules of Procedure: For Action"
+        ],
+        "items": [
+          {
+            "line": "The board receives a status report on the comprehensive plan update.",
+            "evidence": "A.1 Comprehensive Plan Update: Status Report",
+            "kind": "summary"
+          },
+          {
+            "line": "The board's rules of procedure are up for action.",
+            "evidence": "A.2 Zoning Board Rules of Procedure: For Action",
+            "kind": "summary"
+          },
+          {
+            "line": "A draft 2026 annual report is up for discussion and input.",
+            "evidence": "A.3 Draft 2026 Annual Report: Discussion and input",
+            "kind": "summary"
+          },
+          {
+            "line": "A draft of the 2027 meeting dates is up for action.",
+            "evidence": "A.4 2027 Meeting Dates Draft: For Action",
+            "kind": "summary"
+          },
+          {
+            "line": "A. ADMINISTRATIVE MATTERS — A.5 Quorum Confirmation: *January 2027 *date dependent on approval of 2027 meeting dates",
+            "evidence": "A.5 Quorum Confirmation: *January 2027 *date dependent on approval of 2027 meeting dates",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.1 September 17, 2026",
+            "evidence": "B.1 September 17, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.2 October 22, 2026",
+            "evidence": "B.2 October 22, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. APPROVAL OF MINUTES — B.3 November 19, 2026",
+            "evidence": "B.3 November 19, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "A continued appeal challenges a permit the building and zoning official issued to the owner of a property on Newton Avenue.",
+            "evidence": "by the Building and Zoning Official to the property owner of",
+            "kind": "summary"
+          },
+          {
+            "line": "A continued appeal challenges a zoning determination about a property on Newton Avenue that the building and zoning official made on March 17, 2026.",
+            "evidence": "appealing the Zoning Determination made by the Building and Zoning Official dated March 17, 2026",
+            "kind": "summary"
+          },
+          {
+            "line": "A continued appeal concerns a non-decision of the building and zoning official about a property on Newton Avenue.",
+            "evidence": "appealing the non-decision of the Building and Zoning Official",
+            "kind": "summary"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "A continued appeal challenges a recorded determination of relief from the merger provision for a property on Pocono Road.",
+            "evidence": "appealing the Recorded Determination of Relief from the Merger Provision",
+            "kind": "summary"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "A continued public hearing covers a request for relief from coastal resources overlay district and dimensional rules to demolish a side yard shed and build a cabana with a plunge pool and stone patio.",
+            "evidence": "D. PUBLIC HEARINGS",
+            "kind": "summary"
+          },
+          {
+            "line": "A public hearing covers a request for relief from dimensional and coastal resources overlay district rules to build a cabana pool house with an inground pool and bluestone patio on Boston Neck Road.",
+            "evidence": "D. PUBLIC HEARINGS",
+            "kind": "summary"
+          },
+          {
+            "line": "A public hearing covers a request for a special use permit for homes exceeding four bedrooms, to permit two unpermitted bedrooms for a total of five bedrooms at a property on Allagash Trail.",
+            "evidence": "D. PUBLIC HEARINGS",
+            "kind": "summary"
+          }
+        ],
+        "terms": {
+          "special use permit": "A special use permit is permission for a use that zoning rules allow only when a board finds that set conditions are met."
+        },
+        "tags": [
+          "zoning",
+          "hearing",
+          "coastal"
+        ],
+        "generated_on": "2026-12-14",
+        "source_version": "1346c55bc2401a829830f8176f68bce33281b303c8d2f549f252e21a6a884a70",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4251%5C2026%5C573441.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-mythos-5-2",
+      "draft": "96f486b1e0d136f352756f4aeb783a376814c30239e55665ec7b9a4cd0700110",
+      "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3356&MeetingID=1096915": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Zoning Board of Review",
+      "first_seen": "2026-12-14T11:35:45-05:00",
+      "versions": [
+        {
+          "sha256": "57bd50eb914a61415f4169bb6142c76009220c850e36b7a2195dbbd601c7c2aa",
+          "seen": "2026-12-14T11:35:45-05:00"
+        }
+      ],
+      "date": "2026-12-16",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3952%5C2026%5C573389.pdf",
+      "posted_at": "2026-12-08T10:13",
+      "sha256": "57bd50eb914a61415f4169bb6142c76009220c850e36b7a2195dbbd601c7c2aa",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3356&MeetingID=1096915",
+        "time": "19:00"
+      },
+      "method": "pdf_ocr",
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-14T17:35:42-05:00",
+      "preview": {
+        "overview": [
+          "A continued petition seeks a dimensional variance to build a single-family dwelling closer to the front and side property lines than the required setbacks.",
+          "A second petition seeks a dimensional variance for a deck attached to an existing dwelling on Lafayette Avenue, 10 feet from the rear property line where a 30-foot setback is required."
+        ],
+        "evidence": [
+          "The applicant seeks to construct a single-family dwelling 20’ from the front property line and 5’ from the side property line.",
+          "The deck will be 10' from the rear property line."
+        ],
+        "items": [
+          {
+            "line": "A. Call to Order",
+            "evidence": "A. Call to Order",
+            "kind": "title_only"
+          },
+          {
+            "line": "B. Chairman Introductions and Instructions",
+            "evidence": "B. Chairman Introductions and Instructions",
+            "kind": "title_only"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "A continued petition seeks a dimensional variance to build a single-family dwelling on Silver Lake Avenue 20 feet from the front property line and 5 feet from the side line, where 25 feet and 10 feet are required.",
+            "evidence": "The applicant seeks to construct a single-family dwelling 20’ from the front property line and 5’ from the side property line.",
+            "kind": "summary"
+          },
+          {
+            "line": "A petition seeks a dimensional variance for a 12-by-14-foot deck attached to an existing dwelling on Lafayette Avenue, 10 feet from the rear property line where the required rear yard setback is 30 feet.",
+            "evidence": "The applicant seeks to construct a 12' x 14' deck attached to the existing dwelling.",
+            "kind": "summary"
+          },
+          {
+            "line": "Members take up attendance for the Jan. 20, 2027 meeting.",
+            "evidence": "I. Attendance for the January 20, 2027, Zoning Board of Review meeting",
+            "kind": "summary"
+          },
+          {
+            "line": "The minutes of the Nov. 18, 2026 meeting are up for approval.",
+            "evidence": "I. Approval of the November 18, 2026, Zoning Board of Review Minutes",
+            "kind": "summary"
+          },
+          {
+            "line": "D. Other Items — Ill. Adjournment",
+            "evidence": "Ill. Adjournment",
+            "kind": "title_only"
+          }
+        ],
+        "terms": {
+          "dimensional variance": "A dimensional variance is permission to depart from zoning rules on the size or placement of a structure.",
+          "setback": "A setback is the required distance between a structure and a property line."
+        },
+        "tags": [
+          "zoning"
+        ],
+        "generated_on": "2026-12-14",
+        "source_version": "57bd50eb914a61415f4169bb6142c76009220c850e36b7a2195dbbd601c7c2aa",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3952%5C2026%5C573389.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-mythos-5-2",
+      "draft": "bf096396cbe50b7272ef69101130715412948bf1ffd96e0eb10cbf0cb8279e74",
+      "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096773": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Town Council",
+      "first_seen": "2026-12-14T21:31:39-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-12-07",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C573092.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096773",
+        "time": "18:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096248": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Town Council",
+      "first_seen": "2026-12-14T21:31:39-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-23",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C572039.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096248",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1095607": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Town Council",
+      "first_seen": "2026-12-14T21:31:39-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-09",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C570768.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1095607",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096781": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-12-07",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C573220.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096781",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096730": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-12-07",
+      "time": "17:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C573001.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096730",
+        "time": "17:30"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096239": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-30",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C572023.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1096239",
+        "time": "18:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095894": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-16",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C571302.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095894",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095829": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-16",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C571196.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095829",
+        "time": "18:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095326": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-02",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C570246.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095326",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095312": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-02",
+      "time": "17:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C570225.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1095312",
+        "time": "17:30"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096764": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-12-07",
+      "time": "18:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C573075.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096764",
+        "time": "18:30"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096367": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-30",
+      "time": "20:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C572379.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096367",
+        "time": "20:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096217": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-23",
+      "time": "19:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C571984.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1096217",
+        "time": "19:30"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1095609": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2026-12-14T21:51:07-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-09",
+      "time": "19:15",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C570770.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1095609",
+        "time": "19:15"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
     }
   },
   "towns": {
@@ -496,16 +1575,16 @@
       "last_new": "2026-12-12"
     },
     "North Kingstown": {
-      "last_new": "2026-12-12"
+      "last_new": "2026-12-14"
     },
     "Westerly": {
       "last_new": "2026-12-12"
     },
     "Narragansett": {
-      "last_new": "2026-12-13"
+      "last_new": "2026-12-14"
     },
     "South Kingstown": {
-      "last_new": "2026-12-13"
+      "last_new": "2026-12-14"
     }
   }
 }

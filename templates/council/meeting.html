@@ -17,7 +17,7 @@
 <ul>{% for line in m.preview.overview %}<li>{{ line }}</li>{% endfor %}</ul>
 </div>
 {% else %}
-<p class="note">No preview yet. Read the agenda for what is scheduled.</p>
+<p class="note">{% if m.recap %}No preview was published for this meeting.{% else %}No preview yet. Read the agenda for what is scheduled.{% endif %}</p>
 {% endif %}
 </section>
 {% if m.preview %}
@@ -75,6 +75,7 @@
 </li>
 {% endfor %}
 </ul>
+{% if m.recap.others %}<p class="note">{{ m.recap.others }} other item{{ ' is' if m.recap.others == 1 else 's are' }} not summarized here. See the minutes.</p>{% endif %}
 </div>
 {% elif m.recap.status == 'pending' %}
 <p class="note">Minutes not yet posted for this meeting.</p>

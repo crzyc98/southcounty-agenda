@@ -1,3 +1,7 @@
+import json
+import shutil
+from pathlib import Path
+
 import httpx
 import pytest
 
@@ -6,7 +10,13 @@ from sca.verify_weekly import verify
 
 
 def test_live_build_checks_same_week_changes_and_homepage_fallback(tmp_path):
-    build_site(output=tmp_path, base="https://example.org/")
+    source = Path(__file__).parent / "fixtures/site/2026-12-14"
+    folder = tmp_path / "data" / source.name
+    shutil.copytree(source, folder)
+    rows = json.loads((folder / "meetings.json").read_text())
+    rows[-1]["cancelled"] = True
+    (folder / "meetings.json").write_text(json.dumps(rows))
+    build_site(data=folder.parent, output=tmp_path, base="https://example.org/")
     overrides = {}
 
     def serve(request):
@@ -32,6 +42,21 @@ def test_live_build_checks_same_week_changes_and_homepage_fallback(tmp_path):
         base_url="https://example.org/", transport=httpx.MockTransport(serve)
     ) as client:
         verify(client, tmp_path)
+        records = json.loads((tmp_path / "meetings.json").read_text())["meetings"]
+        cancelled = next(r for r in records if r["status"] == "cancelled")
+        path = f"meetings/{cancelled['id']}/"
+        # Even a byte-for-byte deployment can be wrong if the renderer lost
+        # the cancellation while the public export still indicates it.
+        detail = tmp_path / path / "index.html"
+        correct = detail.read_text()
+        detail.write_text(correct.replace("EventCancelled", "EventScheduled"))
+        with pytest.raises(ValueError, match="Missing cancellation"):
+            verify(client, tmp_path)
+        detail.write_text(correct)
+        overrides[path] = httpx.Response(200, html="<title>Stale</title>")
+        with pytest.raises(ValueError, match="Stale title"):
+            verify(client, tmp_path)
+        overrides.clear()
         overrides[""] = httpx.Response(
             200,
             html=(tmp_path / "index.html")

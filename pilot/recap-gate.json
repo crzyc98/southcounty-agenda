@@ -1,0 +1,908 @@
+{
+  "North Kingstown Town Council": {
+    "signature": "b6d496c1e5ed40684b015ccd0ab4671dde2cc48ee094d143a15d57d471149b35",
+    "generation": "9ccdb323b3014d6b97ba6d938398052e",
+    "reviews": {
+      "8f6fb0f2bf55ffcba933f122a199d1e70d74cbad884b97a4eb5c20afc4b0bf9e": {
+        "id": "8f6fb0f2bf55ffcba933f122a199d1e70d74cbad884b97a4eb5c20afc4b0bf9e",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "Councilors adopted a resolution limiting town police and staff involvement in federal civil immigration enforcement, generally requiring a judicial warrant before honoring detainers.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "summary",
+            "value": "Councilors added extra state aid received by the School Department to this year's school operating budget.",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "approved_amount",
+            "value": "$51,275.00",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "summary",
+            "value": "Councilors awarded the first phase of the Wilson Park DEM grant project, covering fitness area improvements, surfacing, a shade structure and installation.",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "approved_amount",
+            "value": "$251,340.85",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "summary",
+            "value": "Councilors authorized lease-purchase financing for a public works woodchipper and dump truck the town awarded bids for in October.",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "summary",
+            "value": "Councilors postponed the award for third-party quality and materials testing on the Wickford Middle School project to the December 14 meeting.",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "summary",
+            "value": "Councilors extended the public works fuel contract for gasoline, diesel and heating oil through December 1, 2028, at set per-gallon increments over a day-of-delivery oil price index.",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "summary",
+            "value": "Town staff briefed councilors on an out-of-district sewer agreement allowing 78 residential connections for the Reynolds Farm development, and on oversight of construction.",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "The council president said an asphalt company told him it is installing devices to address ongoing odor complaints in the West Davisville area.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "summary",
+            "value": "A town representative to the Quonset board reported on asphalt odor concerns, an air quality test and the outcome of a ballot question from the last election, and a councilor voiced concerns about data centers.",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "The finance director reported that despite expected environmental legal costs, vacancies in other departments let the town forecast a balanced budget.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 11,
+            "field": "summary",
+            "value": "Councilors set New Year's Eve rules: places with certain liquor licenses may serve food until 2 a.m. and must stop liquor sales at 1 a.m., and those with dance licenses may allow dancing until 2 a.m.",
+            "confirmed": true
+          },
+          {
+            "passage": 11,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "summary",
+            "value": "Councilors renewed a list of alcohol, victualling, entertainment and other business licenses through December 1, 2027, subject to conditions.",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Councilors approved transferring and renewing the alcohol and victualling licenses of a coal-fired pizza restaurant on Post Road to a new operator, subject to conditions.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "Motion: Drew / Second: McCoy · President Mancini: recused himself from the vote",
+            "confirmed": true
+          }
+        ]
+      },
+      "0d7853f167ac8142dd3557ba488b4040af2722f4ffce9f94e9da61e69af2d739": {
+        "id": "0d7853f167ac8142dd3557ba488b4040af2722f4ffce9f94e9da61e69af2d739",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "After a long public hearing, councilors adopted an amended animal ordinance adding rules on retail sales of dogs, cats and rabbits, effective January 1, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Councilors gave first reading to zoning amendments to the definitions and land use table relating to data centers, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "summary",
+            "value": "Councilors approved hiring a construction manager at risk for the Davisville Middle School capital improvement project.",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "parsed_vote",
+            "value": "Motion: Drew / Second: McCoy · President Mancini: recused himself from the vote",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "summary",
+            "value": "Councilors extended the project management contract for the Davisville Middle School and elementary school capital projects through March 31, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "summary",
+            "value": "Councilors adopted a debt policy and fiscal practices policy; the town manager said he does not expect voter-approved bonds to increase town debt.",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: McCoy",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "summary",
+            "value": "Councilors set rules for next year's budget, including zero-based budgeting and required justification for department requests rising more than 4 percent.",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "summary",
+            "value": "Councilors postponed the award for third-party quality and materials testing on the Wickford Middle School project to the November 23 meeting.",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "summary",
+            "value": "Planning staff briefed councilors on proposed amendments to the Quonset business park development rules, and a councilor raised concerns about review time and unrecorded meetings.",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "The council president said the asphalt company is trying three fixes for the West Davisville odor and that he plans to ask state regulators to require blue smoke recapture.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "Councilors gave first reading to a stop sign ordinance change for Park Place, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "Councilors gave first reading to a stop sign ordinance change for Esker Lane, Kettle Court and Pine Tree Circle, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "summary",
+            "value": "Councilors approved a sole-source purchase of an inflatable decontamination tent for the Fire Department.",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "approved_amount",
+            "value": "$13,398.30",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "summary",
+            "value": "Councilors licensed the Wickford Art Festival at Wilson Park on July 10 and 11, 2027, with up to 250 vendors, subject to conditions.",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Councilors approved changing a Tower Hill Road fraternal club's alcohol license to a limited class, and separately approved its alcohol, victualling and dance licenses through December 1, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          }
+        ]
+      }
+    }
+  },
+  "Narragansett Town Council": {
+    "signature": "9a297736b0a722b821c33d50cb31983c149bf614a4cbc8a5c15023a85613d2e8",
+    "generation": "68bd4578be194ca98b3c03be52de1d86",
+    "reviews": {
+      "0396961c15c9ba9080e760a63bfe8de8f39f3faee4ff6611772399d8f33ec2cf": {
+        "id": "0396961c15c9ba9080e760a63bfe8de8f39f3faee4ff6611772399d8f33ec2cf",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 14,
+            "field": "summary",
+            "value": "Councilors accepted a foundation's gift for the design, improvement and renovation of LeRoy Thompson Memorial playground and authorized the town manager to sign the application.",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "summary",
+            "value": "Councilors adopted a resolution supporting full funding of the skate park at Christofaro Park.",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "summary",
+            "value": "Councilors continued the hearing on renewing the alcohol license of a market on Boon Street to November 16 after its attorney asked for more time.",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "summary",
+            "value": "Councilors approved the one-year extension in the Public Works contract for seasonal trash barrel rubbish removal, at its second-year pricing and under the original terms.",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "approved_amount",
+            "value": "$50,387.50",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: R. Torrealday",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "summary",
+            "value": "Councilors awarded a one-year contract for trash, grit and other waste dumpster service at the Scarborough wastewater treatment facility to the lowest bidder.",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "The town manager reported early voting turnout and said the town solicitor has asked the state environmental agency to rename the Scarborough Wastewater Treatment Facility the South End Treatment Facility.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "summary",
+            "value": "Councilors approved filling a newly created part-time assistant zoning official position in the Building Inspector's office, which the town manager said is budgeted.",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: R. Torrealday / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "summary",
+            "value": "Councilors confirmed the appointment of a new Parks and Recreation Director.",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "summary",
+            "value": "Councilors accepted the Planning Board's updated rules of procedure after a councilor asked why a reference to Robert's Rules of Order was removed from the public hearing section.",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Councilors continued an appointment to the Affordable Housing Trust Collaborative to the next meeting so one more applicant can be considered alongside the others.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: D. Vignali / Second: J. Durkin",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Councilors allowed the electric and telephone utilities to install a new pole with wires on Congdon Street.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "summary",
+            "value": "Councilors appointed a full member to the Zoning Board of Review for a term expiring July 1, 2031.",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: D. Vignali / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "Councilors appointed five members to the Historical Cemetery Commission for terms ending between 2027 and 2029.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "5-0",
+            "confirmed": true
+          }
+        ]
+      }
+    }
+  },
+  "South Kingstown Town Council": {
+    "signature": "fbd7a8b2a9417ccb066013583db9fc56f8bc0947eb1baf49b7a5f2ae8d601060",
+    "generation": "a92c2e9492cd463ba5e29a14965b0119",
+    "reviews": {
+      "0b74c1dce8a1af4047bf238e9cdaabdef7492f921239b15f3495df3597afccb4": {
+        "id": "0b74c1dce8a1af4047bf238e9cdaabdef7492f921239b15f3495df3597afccb4",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 23,
+            "field": "summary",
+            "value": "Councilors authorized the town manager to award contracts to multiple vendors for technology equipment and infrastructure at the new South Kingstown High School, backed by the voter-approved bond.",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "Councilors approved the 60-name roster and inscription for a memorial to Revolutionary War patriots of African, Indigenous and multiracial heritage, allowing engraving proofs but not installation.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "Councilors affirmed the town manager's appointment of a new police chief, effective November 9, after a review of the outgoing chief's retirement.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Councilors set up a public hearing on proposed changes to who qualifies for the sidewalk snow shoveling penalty exemption, which would limit age or disability exemptions to owners living at the property.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "summary",
+            "value": "Councilors approved a larger engineering and design contract for the Saugatucket Road culvert, with the town's added matching share paid from its grant matching fund.",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "summary",
+            "value": "Councilors awarded a contract to supply, install and license security cameras at the Peace Dale and Kingston libraries, paid from library and technology capital reserves.",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Councilors awarded a fiscal 2027 service and maintenance contract for the town's UHF radio system, with the Union and Kingston fire districts sharing the cost and a three-year renewal option.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "summary",
+            "value": "Councilors awarded a bid to furnish and install audiovisual equipment in the Town Hall conference room, funded from the technology department's federal relief money with the balance from the town's contingency fund.",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "summary",
+            "value": "Project representatives updated councilors on construction at the new high school, the Curtis Corner schedule, demolition tracking and progress on the Athletic Complex.",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 26,
+            "field": "summary",
+            "value": "The town manager compared statistics from the 2022, 2024 and 2026 general elections, and councilors discussed expanding early voting and reducing the number of Election Day precinct locations.",
+            "confirmed": true
+          },
+          {
+            "passage": 26,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "After a public hearing, councilors renewed the license of the indoor shooting range on Rose Hill Road for the year beginning December 1, 2026.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "summary",
+            "value": "Councilors set up a public hearing on transferring the Class B liquor license of a restaurant on Old Tower Hill Road to a new operator.",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "summary",
+            "value": "Councilors licensed a charity 5K road race on November 22, with a November 29 rain date, benefiting a local health system and subject to an agreement holding the town harmless.",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "summary",
+            "value": "The finance director reviewed the town's general fund results for the first quarter, through September 30, 2026.",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          }
+        ]
+      }
+    }
+  }
+}

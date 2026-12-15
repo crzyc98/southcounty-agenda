@@ -6,7 +6,7 @@ Not affiliated with, endorsed by or run by any town, school district or the Stat
 
 ## Product direction
 
-Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site stays public and the repository private. The existing nine-town weekly service continues while the council pipeline is evaluated separately. Phases 2–4 can be built, tested and merged now. Council pages, expanded coverage and email each follow the release rules in TASKS.md.
+Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site stays public and the repository private. The nine-town weekly service and the council pages under `/council/` are both live. Phases 2–4 can be built, tested and merged now. Email and later phases follow the release rules in TASKS.md.
 
 ## Existing weekly implementation
 
@@ -68,6 +68,12 @@ in content order. Image-only pages in state filings trigger local Tesseract
 OCR. Each page must yield readable text and the header date and time must
 match the listing. Missing OCR, low confidence and date conflicts leave the
 official link in place and produce a warning.
+
+On refresh, the weekly pipeline reuses a verified transcription only if
+the downloaded PDF bytes, filing and agenda URLs, town, body, date, time and
+saved text still match its private OCR key. A changed scan requires another
+review even if the extracted words match. Bump the key version in `scan_key`
+when changing OCR acceptance rules.
 Extraction alone does not generate summaries.
 
 ## Build and review summaries
@@ -139,8 +145,14 @@ From Actions → Weekly digest → Run workflow on main, choose one mode.
 - `publish_saved` rebuilds the latest saved issue and archives without
   fetching or committing data. Use this after pushing reviewed edits.
 
-The workflow opens an issue for a failed publishing run, incomplete
-coverage or pending reviews. Check the run summary and the week's
+The council and weekly workflows each maintain separate bot issues for
+workflow failures and source or coverage problems. A repeat updates the open
+issue. A successful run clears the failure ticket, and a clean source report
+clears the coverage ticket. A failed build cannot clear a source warning.
+During refresh, queued midweek drafts appear in the run summary without
+triggering an alert. Source and validation errors still count.
+
+Check the run summary and the week's
 `failures.json`, `agendas.json` and `summaries.json`. An empty collection
 stops the run before deployment. The tracked site is a sample snapshot.
 Only newly rendered public files are uploaded to Cloudflare.
@@ -168,22 +180,18 @@ Do not resend an uncertain edition.
 
 ## Council pipeline
 
-Run `uv run python -m sca.daily audit` to recompute the streak from saved
-reviews without changing state. The `council` counts give one reason per
-review. Violations take precedence over repeats, then backfills, missing
-provenance and failed independence checks. Credited reviews count across
-the full history, while the streak counts only those since the last violation.
-The command exits unsuccessfully on disagreement
-with the saved gate. Including council pages in the weekly build requires both records to agree.
-Only clean first reviews of live filings with distinct recorded drafting
-and reviewing model IDs earn credit. These IDs are supplied by the agents.
-A repeated state meeting ID, source URL or document hash earns no credit,
-even after a reset. Historical reviews lacking provenance and first-run
-backfills earn no credit. Council violations reset the streak. Other boards require independent review and do not affect the council streak.
+There is no launch gate. Each council or board preview publishes once it passes independent scoring by Astra, Neon and Fable. It needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview.
 
+Run `uv run python -m sca.daily audit` to recompute approvals from
+saved ballots and compare them with the saved status. The qualified count
+tracks distinct council and board filings that have ever passed, including
+backfills. At build time,
+each preview also needs matching approval for its current filing, time,
+source version, drafter and exact text. A correction leaves other pages up.
 
-The public weekly build and its schedule continue separately. The council
-pipeline writes JSON under `pilot/` only and never touches the live site.
+The council pipeline writes JSON under `pilot/`. The weekly workflow builds
+the site from it, including `/council/`. To publish saved data by hand, run
+that workflow on `main` with `publish_saved`.
 
 `uv run python -m sca.daily run` runs at 7:13 and 12:13 Eastern in GitHub
 Actions. For Charlestown, North Kingstown and Westerly it reads the town's
@@ -207,22 +215,19 @@ times, then the document stays source only. `config/pilot.yaml` holds the
 local names, allowed tags and the per-town and per-content switches.
 
 `pilot/status.json` records each run: town health, alerts, warnings, counts,
-latency, review time and the gate streak. A failed source, a failed state
+latency, review time and the approved count. A failed source, a failed state
 listing or a town with no new council document for 14 days opens a private
 issue. `pilot/REVIEW.md` lists previews awaiting review. The owner reviews
-nothing. An independent automated reviewer, a different model from the
-drafter, follows [docs/reviewing.md](docs/reviewing.md) and records each
-result. `pilot/reviews.json` keeps the evidence for
-every review, pass or fail. A violation resets the streak and requeues the
-document. Repeats of one agenda earn no credit.
+nothing. The [review panel](docs/reviewing.md) returns independent ballots.
+`pilot/reviews.json` keeps the scores and findings for each completed round.
+Incomplete rounds stay pending. Rejected versions return to the drafter.
 
 `sca.pilot` and `pilot/2026-12-14/` are the earlier one-week replay, kept
 as regression fixtures. They do not count toward the gate.
 
 The screening rules are conservative heuristics. They cannot establish
 whether a named person is a private resident, or whether an excerpt supports
-the whole sentence. The independent reviewer covers that, and it can also be
-wrong. Keep the pilot separate until the twenty-agenda review gate is met.
+the whole sentence. The panel checks both. Readers can report errors on meeting pages.
 See TASKS.md.
 
 ### Public weekly meeting data

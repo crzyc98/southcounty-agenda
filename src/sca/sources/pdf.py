@@ -43,21 +43,25 @@ def check_header(text, meeting_date, *, required=False):
         )
 
 
-def garbled(text):
-    return bool(re.search(r"(?:\b[A-Za-z]{1,2}\s+){7,}", text[:450]) or "(cid:" in text)
+def garbled(text, tables=False):
+    """Find scrambled words. With `tables`, rows of capital codes are allowed."""
+    runs = re.findall(r"(?:\b[A-Za-z]{1,2}\s+){7,}", text[:450])
+    if tables:
+        runs = [run for run in runs if not run.isupper()]
+    return bool(runs) or "(cid:" in text
 
 
-def extract(content, meeting):
+def extract(content, meeting, *, tables=False):
     if not content.startswith(b"%PDF-"):
         raise ValueError("Expected a PDF")
     parts = []
     with pdfplumber.open(BytesIO(content)) as document:
         for page in document.pages:
             text = page.extract_text(x_tolerance=1, y_tolerance=2).strip()
-            if garbled(text):
+            if garbled(text, tables):
                 # Overprinted lines can still have intact PDF content order.
                 text = page.extract_text(use_text_flow=True).strip()
-                if garbled(text) or not text:
+                if garbled(text, tables) or not text:
                     raise ValueError(f"Garbled PDF text on page {page.page_number}")
             if not text and page.images:
                 raise ImageOnlyPage(

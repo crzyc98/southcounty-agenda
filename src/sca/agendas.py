@@ -2,6 +2,7 @@
 
 import json
 from functools import partial
+from hashlib import sha256
 from pathlib import Path
 from xml.etree.ElementTree import ParseError
 
@@ -13,7 +14,21 @@ from sca.extraction import ocr_pdf
 from sca.sources import civic, clerk, iqm, pdf
 
 
-def resolve(meeting, config, get):
+def scan_key(meeting, content, text):
+    """Bind the saved transcription to this filing, exact PDF and OCR policy."""
+    context = [
+        meeting.get(k) for k in ("source", "agenda_url", "town", "body", "date", "time")
+    ]
+    return sha256(
+        json.dumps(
+            ["state-ocr-v1", *context, sha256(content).hexdigest(), text]
+        ).encode()
+    ).hexdigest()
+
+
+def resolve(meeting, config, get, previous=None):
+    previous = previous if previous is not None else meeting.copy()
+    meeting.pop("ocr_key", None)
     errors = []
     platform = config["platform"]
     provider = {"ClerkBase": clerk, "CivicPlus": civic, "PDF": civic, "IQM2": iqm}[
@@ -41,12 +56,17 @@ def resolve(meeting, config, get):
                     # never triggers OCR. ocr_pdf checks confidence and time.
                     if source != "state":
                         raise
-                    text = ocr_pdf(content, meeting, require_all_pages=True)
+                    text = previous.get("agenda_text")
+                    if not text or previous.get("ocr_key") != scan_key(
+                        meeting, content, text
+                    ):
+                        text = ocr_pdf(content, meeting, require_all_pages=True)
                     pdf.check_header(text, meeting["date"], required=True)
                     if not meeting.get("time") or not clerk.TIME.search(text[:650]):
                         raise ValueError(
                             "Missing meeting time in scanned notice"
                         ) from exc
+                    meeting["ocr_key"] = scan_key(meeting, content, text)
             if not text.strip():
                 raise ValueError("No agenda text")
             return text, source, url, errors
@@ -58,9 +78,10 @@ def resolve(meeting, config, get):
     return None, None, None, errors
 
 
-def enrich(folder, client, kept=None):
+def enrich(folder, client, kept=None, previous=None):
     """Read each agenda. `kept` maps a source to its saved report, to leave as is."""
     kept = kept or {}
+    previous = previous or {}
     towns = yaml.safe_load(Path("config/towns.yaml").read_text())
     path = folder / "meetings.json"
     rows = json.loads(path.read_text())
@@ -79,9 +100,12 @@ def enrich(folder, client, kept=None):
                 ] = meeting["source"]
             continue
         if meeting.get("cancelled"):
+            meeting.pop("ocr_key", None)
             text, platform, url, errors = None, None, None, []
         else:
-            text, platform, url, errors = resolve(meeting, towns[meeting["town"]], get)
+            text, platform, url, errors = resolve(
+                meeting, towns[meeting["town"]], get, previous.get(meeting["source"])
+            )
         meeting["agenda_text"] = text
         result = {
             key: meeting[key] for key in ("town", "body", "date", "time", "source")

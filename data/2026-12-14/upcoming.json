@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14T10:00:39.828033-05:00",
+  "checked": "2026-12-15T03:59:13.220755-05:00",
   "state": [
     {
       "town": "Exeter",
@@ -30,7 +30,7 @@
       "body": "Fire District Board of Engineers",
       "start": "2026-12-22T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3938&MeetingID=1092020",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4555%5C2026%5C565447.pdf",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4555%5C2026%5C574085.pdf",
       "cancelled": false
     }
   ],
@@ -56,14 +56,6 @@
       "body": "Town Council",
       "start": "2027-01-11T19:00:00-05:00",
       "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2241",
-      "agenda": null,
-      "cancelled": false
-    },
-    {
-      "town": "North Kingstown",
-      "body": "Town Council",
-      "start": "2026-12-14T18:00:00-05:00",
-      "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2109",
       "agenda": null,
       "cancelled": false
     }

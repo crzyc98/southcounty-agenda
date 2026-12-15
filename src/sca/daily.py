@@ -13,17 +13,17 @@ import time
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 import httpx
 import yaml
 from bs4 import BeautifulSoup
 
-from sca import notices
+from sca import notices, panel
 from sca.discovery import BOARD, discover
 from sca.editorial import validate_preview
 from sca.extraction import extract
+from sca.panel import gate
 from sca.pilot_http import AGENT, Fetcher
 from sca.sources import ri
 
@@ -31,7 +31,6 @@ EASTERN = ZoneInfo("America/New_York")
 WINDOW = 21  # days ahead to look for council agendas
 SILENT = 14  # days without a new or revised document before alerting
 ATTEMPTS = 3  # rejected drafts per document version before giving up
-GATE = 20
 ROOT = Path("pilot")
 
 # Public text comes from fixed categories, never a reader or model message.
@@ -137,12 +136,21 @@ def screen(doc, settings, root, now):
         # deleted after review or replaced with a previously unseen draft.
         doc.pop("preview", None)
         doc["reason"] = f"Draft rejected {ATTEMPTS} times: {rejected[-1]['reason']}"
+    elif not load(root / "text" / f"{version}.json", {"items": []})["items"]:
+        # The page shows one line per item, so a preview could never appear.
+        doc.pop("preview", None)
+        doc["reason"] = "Agenda items could not be read"
     elif not path.exists():
         doc.pop("preview", None)
         doc.update(status="awaiting_draft", reason="Awaiting draft")
     else:
         raw = path.read_bytes()
         digest = sha256(raw).hexdigest()
+        if doc.get("legacy_draft") == digest:
+            doc.update(
+                status="awaiting_draft", reason="Missing original drafting model"
+            )
+            return
         if "preview" in doc and doc.get("draft") == digest:
             doc["status"] = doc.get("review", "awaiting_manual_review")
             doc["reason"] = None
@@ -195,45 +203,6 @@ def independent(drafter, reviewer, *, role="automated"):
     )
 
 
-def gate(reviews, *, historical=False, audit=None):
-    """A retry cannot earn credit, even after a reset or a change of URL.
-
-    The gate is council evidence. Other boards are released after it and each
-    of their previews still needs its own independent review.
-    """
-    streak, peak, seen = 0, 0, set()
-    for entry in reviews:
-        if not entry["body"].endswith(f" {BOARD}"):
-            continue
-        filing = entry.get("meeting_id")
-        identities = {("url", entry["url"]), ("hash", entry["sha256"])}
-        if filing:
-            identities.add(("filing", filing))
-        if entry["violations"]:
-            reason = "violation_reset"
-            streak = 0
-        elif not identities.isdisjoint(seen):
-            reason = "repeat"
-        elif entry.get("backfill") is True:
-            reason = "backfill"
-        elif (
-            not filing or entry.get("backfill") is not False or not entry.get("drafter")
-        ):
-            reason = "missing_provenance"
-        elif not independent(entry["drafter"], entry.get("reviewer")):
-            reason = "no_independent_reviewer"
-        else:
-            reason = "credited"
-            streak += 1
-        if audit is not None:
-            audit[reason] = audit.get(reason, 0) + 1
-        seen.update(identities)
-        peak = max(peak, streak)
-    if historical:
-        streak = peak
-    return {"streak": streak, "needed": GATE, "passed": streak >= GATE}
-
-
 def _hours(start, end):
     if not start or not end:
         return None
@@ -269,11 +238,7 @@ def review_sheet(documents):
     lines = [
         "# Council previews awaiting independent review",
         "",
-        (
-            "An automated reviewer that did not write the draft checks each preview against"
-            " the town document, following docs/reviewing.md. A violation resets the"
-            " 20-agenda streak and sends the preview back for a redraft."
-        ),
+        "Astra, Neon and Fable score each preview independently following docs/reviewing.md.",
     ]
     pending = [d for d in documents.values() if d["status"] == "awaiting_manual_review"]
     for doc in sorted(pending, key=lambda d: (d["date"], d["town"], d["time"] or "")):
@@ -287,6 +252,8 @@ def review_sheet(documents):
                 f"[Town document]({doc['url']}) · version `{short}` · "
                 f"{preview['label']} Generated {preview['generated_on']} with {preview['prompt']}."
             ),
+            "",
+            f"Ballot token: `{panel.token(panel.subject(doc))}`",
             "",
             "**Overview**",
             "",
@@ -398,8 +365,15 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
             if entry["ok"] and quiet >= SILENT:
                 alerts.append(f"{town}: no new council documents for {quiet} days")
     upcoming = [d for d in documents.values() if d["date"] >= today.isoformat()]
+    reviews = load(root / "reviews.json", [])
     for doc in upcoming:
         screen(doc, settings, root, now)
+        if doc["status"] == "reviewed" and not panel.matches(doc, reviews):
+            if not doc.get("drafter"):
+                doc["legacy_draft"] = doc["draft"]
+            doc.pop("review", None)
+            doc.pop("preview", None)
+            screen(doc, settings, root, now)
     names = settings.get("shared_names", [])
     save(
         root / "queue.json",
@@ -431,7 +405,6 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
     )
     save(root / "state.json", state)
     (root / "REVIEW.md").write_text(review_sheet(documents))
-    reviews = load(root / "reviews.json", [])
     status = load(root / "status.json", {})
     if not offline:
         status = {
@@ -471,6 +444,7 @@ def review(
     reviewer="owner",
     correction=None,
     reported_at=None,
+    ballots=None,
 ):
     """Record one review. Evidence is kept for passes and failures alike.
 
@@ -497,20 +471,26 @@ def review(
     drafter = doc.get("drafter")
     if correction and not independent(drafter, reviewer, role="reader report"):
         raise ValueError("A correction requires an independent reader report reviewer")
-    if not violations and not independent(drafter, reviewer):
-        raise ValueError("A clean review requires a different automated model")
-    query = parse_qs(urlsplit(doc["state"]["source"]).query)
+    entry = panel.subject(doc)
+    if ballots is not None:
+        if correction or violations or reviewer != "owner":
+            raise ValueError(
+                "Panel ballots cannot be combined with individual findings"
+            )
+        totals, violations = panel.evaluate(entry, ballots)
+        entry.update(panel=ballots, totals=totals)
+        reviewer = "panel"
+    elif not violations:
+        raise ValueError(
+            "A clean review requires a panel with a different automated model from the drafter"
+        )
     reviews = load(root / "reviews.json", [])
     reviews.append(
         {
-            **{k: doc[k] for k in ("town", "body", "date", "url", "sha256")},
+            **entry,
             "prompt": doc["preview"]["prompt"],
-            "preview": doc["preview"],
             "reviewed_at": now.isoformat(),
             "reviewer": reviewer,
-            "drafter": drafter,
-            "meeting_id": query.get("MeetingID", [None])[0],
-            "backfill": doc.get("backfill", False),
             "minutes": minutes,
             "violations": violations,
         }
@@ -558,6 +538,9 @@ def main():
     commands.add_parser("screen", help="Screen saved drafts without any requests")
     recorder = commands.add_parser("review", help="Record an independent review")
     recorder.add_argument("version", help="Start of the document sha256")
+    recorder.add_argument(
+        "--panel", type=Path, help="Three independent ballots as JSON"
+    )
     recorder.add_argument("--minutes", type=float)
     recorder.add_argument("--reviewer", default="owner")
     recorder.add_argument("--violation", action="append", default=[])
@@ -603,9 +586,10 @@ def main():
             args.reviewer,
             args.correction,
             args.reported_at,
+            json.loads(args.panel.read_text()) if args.panel else None,
         )
         run(settings, towns, None, now, offline=True)
-        print(f"Recorded. Gate streak {result['streak']} of {result['needed']}.")
+        print(f"Recorded. Council launch: {result}")
         return
     if args.command == "screen":
         status = run(settings, towns, None, now, offline=True)
@@ -626,14 +610,12 @@ def main():
     report += [f"  {name}: {count}" for name, count in status["counts"].items()]
     report += [f"  warning: {line}" for line in status["warnings"]]
     report += [f"  ALERT: {line}" for line in alerts]
-    report.append(
-        f"  gate: {status['gate']['streak']} of {status['gate']['needed']} clean reviews"
-    )
+    report.append(f"  council launch: {status['gate']}")
     print("\n".join(report))
     if args.command != "screen" and os.environ.get("GITHUB_OUTPUT"):
         with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
             print(f"alerts={len(alerts)}", file=output)
-            launched = gate(load(ROOT / "reviews.json", []), historical=True)["passed"]
+            launched = gate(load(ROOT / "reviews.json", []))["passed"]
             print(f"republish={str(launched).lower()}", file=output)
             print(f"alert_text={' | '.join(alerts)[:900]}", file=output)
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as summary:

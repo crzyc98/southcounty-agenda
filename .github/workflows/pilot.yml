@@ -39,15 +39,17 @@ jobs:
       - name: Discover, extract and screen
         id: run
         run: uv run python -m sca.daily run
+      - name: Find posted minutes
+        run: uv run python -m sca.minutes.collect
       - name: Reconcile the publication gate with recorded reviews
         run: uv run python -m sca.daily audit
       - name: Commit pipeline state
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- pilot/notices.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text
+          git add -- pilot/notices.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text pilot/minutes pilot/recaps.json pilot/recap-queue.json
           bash scripts/publish-state.sh "Update council pipeline state"
-      # After launch, publish withdrawals even if a violation reset the streak.
+      # Republish changes and withdrawals independently.
       - name: Republish council updates and withdrawals
         if: steps.run.outputs.republish == 'true'
         env:
@@ -56,23 +58,21 @@ jobs:
 
   alert:
     needs: pipeline
-    if: >-
-      always() && github.ref == 'refs/heads/main' &&
-      (needs.pipeline.result != 'success' || needs.pipeline.outputs.alerts != '0')
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
-      - name: Open one private issue per day for failures or silent towns
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconcile workflow and source alerts
+        uses: actions/github-script@v7
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          PIPELINE: Council pipeline
           RESULT: ${{ needs.pipeline.result }}
-          ALERTS: ${{ needs.pipeline.outputs.alert_text }}
-        run: |
-          title="Council pipeline needs attention ($(TZ=America/New_York date +%F))"
-          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
-            gh issue create --title "$title" \
-              --body "Run result $RESULT. ${ALERTS:-No alert text. The run failed before reporting.} See the [run]($url) and pilot/status.json."
-          fi
+          COUNT: ${{ needs.pipeline.outputs.alerts }}
+        with:
+          script: |
+            await require('./scripts/pipeline-alert.cjs')({github, context})

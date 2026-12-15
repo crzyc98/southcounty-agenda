@@ -1,31 +1,32 @@
 {
-  "sha256": "929f5d9cd8e0bb132ceca5b9f4eb204dfa30a52e4f89ac5799ff0c6164529409",
-  "generated_on": "2026-12-12",
-  "overview": [
-    "The School Committee joins councilors for a pre-budget meeting held under state law."
-  ],
-  "evidence": [
-    "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)"
-  ],
-  "items": [
-    {
-      "line": "1. CALL TO ORDER",
-      "evidence": "1. CALL TO ORDER"
-    },
-    {
-      "line": "Councilors and the School Committee meet together for a pre-budget meeting under state law.",
-      "evidence": "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)"
-    },
-    {
-      "line": "3. ADJOURNMENT",
-      "evidence": "3. ADJOURNMENT"
-    }
-  ],
-  "terms": {
-    "pre-budget meeting": "A pre-budget meeting is an early session where officials discuss spending needs before a budget is prepared."
+ "drafter": "claude-opus-5-5",
+ "sha256": "929f5d9cd8e0bb132ceca5b9f4eb204dfa30a52e4f89ac5799ff0c6164529409",
+ "generated_on": "2026-12-14",
+ "overview": [
+  "Councilors and the School Committee hold a joint pre-budget meeting."
+ ],
+ "evidence": [
+  "Joint Pre-Budget Meeting with School Committee Pursuant to RIGL §16-2-21(a)"
+ ],
+ "items": [
+  {
+   "line": "1. CALL TO ORDER",
+   "evidence": "1. CALL TO ORDER"
   },
-  "tags": [
-    "budget",
-    "schools"
-  ]
+  {
+   "line": "The School Committee joins councilors for a pre-budget meeting.",
+   "evidence": "a. Joint Pre-Budget Meeting with School Committee"
+  },
+  {
+   "line": "3. ADJOURNMENT",
+   "evidence": "3. ADJOURNMENT"
+  }
+ ],
+ "terms": {
+  "pre-budget meeting": "A pre-budget meeting is an early session where officials discuss spending needs before a budget is prepared."
+ },
+ "tags": [
+  "budget",
+  "schools"
+ ]
 }

@@ -13,12 +13,12 @@ from sca.__main__ import collect
 from sca.agendas import enrich
 from sca.build import council
 from sca.build.site import build_site
-from sca.daily import gate
+from sca.panel import gate
 from sca.summaries import build, fingerprint, meeting_id
 from sca.upcoming import save_upcoming
 
 
-def council_gate_passed(root=Path("pilot"), *, historical=False):
+def council_gate_passed(root=Path("pilot")):
     """Council pages publish themselves once the automated review gate passes."""
     status = root / "status.json"
     if not status.exists():
@@ -27,9 +27,7 @@ def council_gate_passed(root=Path("pilot"), *, historical=False):
     if not (root / "reviews.json").exists():
         return False
     reviews = read(root, "reviews.json")
-    return saved == gate(reviews) and (
-        saved["passed"] or (historical and gate(reviews, historical=True)["passed"])
-    )
+    return saved == gate(reviews) and saved["passed"]
 
 
 def next_monday(today: date) -> date:
@@ -75,10 +73,16 @@ def refresh(folder, client, now=None):
     monday = date.fromisoformat(folder.name)
     kept = {}
     versions = None
+    # Collection replaces rows (and removes the old agenda report). Keep the
+    # previous verified scans until we can compare the downloaded bytes.
+    previous = (
+        {row["source"]: row for row in read(folder, "meetings.json")}
+        if (folder / "meetings.json").exists()
+        else {}
+    )
     if now:
         versions = {
-            meeting_id(row["source"]): fingerprint(row)
-            for row in read(folder, "meetings.json")
+            meeting_id(row["source"]): fingerprint(row) for row in previous.values()
         }
         # Fetch everything again, but leave meetings that have started alone.
         shutil.rmtree(folder / "raw", ignore_errors=True)
@@ -92,7 +96,7 @@ def refresh(folder, client, now=None):
         raise RuntimeError(
             "No meetings collected. Check the state portal before publishing."
         )
-    enrich(folder, client, kept)
+    enrich(folder, client, kept, previous)
     build(folder, now=now, versions=versions)
     return warnings(folder) + save_upcoming(
         folder, client, datetime.now(ZoneInfo("America/New_York"))
@@ -124,9 +128,7 @@ def main():
             "A newer digest exists. Refusing to publish a different week."
         )
     public = Path(os.environ["PUBLISH_DIR"])
-    previews = council_gate_passed()
-    # Preserve source links and correction notices after a post-launch reset.
-    councils = previews or council_gate_passed(historical=True)
+    councils = council_gate_passed()
     published = {}
     if councils:
         council.build(
@@ -134,7 +136,6 @@ def main():
             digest=True,
             venues=council.notice_venues(data),
             published=published,
-            previews=previews,
         )
     build_site(data, public, os.environ["SITE_URL"], councils, published=published)
     report = f"## Week of {folder.name}\n\n{len(problems)} source or review warnings\n"
@@ -144,8 +145,17 @@ def main():
         summary.write(report)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
         print(f"week={folder.name}", file=output)
-        # The subscription drafter runs after the refresh.
-        count = 0 if mode == "refresh" else len(problems)
+        # Only queued drafts are expected. A refresh must still report
+        # conflicting dates, missing sources and failed validation.
+        count = len(problems)
+        if mode == "refresh":
+            saved = read(folder, "summaries.json")
+            count -= sum(
+                item["status"] == "review"
+                and item.get("error") == "Summary pending editorial review."
+                and key in saved.get("midweek", {})
+                for key, item in saved["meetings"].items()
+            )
         print(f"warnings={count}", file=output)
 
 
