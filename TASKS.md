@@ -88,7 +88,9 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Build the Sunday web archive and email from published entries. Name covered towns. Lead with upcoming decisions and open deadlines, then verified outcomes and events. Keep news links deferred pending scope confirmation.
 - [x] After town feeds and calendar subscriptions are live, configure signup, delivery and unsubscribe once. Skip stale or over-budget editions and never retry uncertain delivery.
 - [x] Trigger Sunday delivery from the Sunday refresh as well as the schedule, and claim each edition with a Git tag so a lost ledger cannot cause a second send.
-- [ ] Build each Sunday edition from live data and publish its web archive (#126). The renderer exists, but no workflow calls it, so there is nothing to send yet.
+- [x] Build each Sunday edition from live data and publish its web archive (#126). Until `content.digest` is on, each Sunday refresh rehearses privately. A December 15 rehearsal on saved data produced 19 upcoming decisions and 12 verified outcomes.
+- [ ] Verify a live Sunday rehearsal in the run summary.
+- [ ] Collect community event feeds on a schedule. The parsers exist (#33), but no workflow runs them, so editions have no events.
 - [ ] Gate: four consecutive weekly sends without manual edits.
 
 ## 5. County rollout

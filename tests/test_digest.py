@@ -1,11 +1,16 @@
+import json
 import re
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
 from bs4 import BeautifulSoup
 
-from sca import digest
+from sca import digest, weekly
+from sca.build import council
+from sca.build.site import build_site
+from sca.delivery import is_stale, save_ledger
 
 EASTERN = ZoneInfo("America/New_York")
 BASE = "https://southcountyagenda.org/"
@@ -258,45 +263,148 @@ def test_rejects_non_sunday_unpublished_internal_links_and_link_mismatch(tmp_pat
         digest.verify_edition_links(edition, web_html, email_html, tampered_text)
 
 
-def test_write_archive_retains_prior_dated_web_editions(tmp_path):
-    site_root = tmp_path / "site"
-    email_root = tmp_path / "pilot/digest"
-    store = email_root / "editions.json"
-    seed_site(site_root)
-
-    first = digest.build_edition(
-        sample_published(),
-        edition_date="2026-12-13",
-        base_url=BASE,
-        now=NOW,
-        site_root=site_root,
+def live_site(site_root, now=NOW):
+    """Build the public pages from saved data, as the weekly workflow does."""
+    published, collected = {}, {}
+    council.build(
+        output=site_root / "council",
+        digest=True,
+        published=published,
+        collected=collected,
+        now=now,
     )
-    web1, html1, txt1 = digest.write_archive(
-        first, site_output=site_root, email_output=email_root, archive_store=store
-    )
-    assert web1.exists() and html1.exists() and txt1.exists()
+    build_site(Path("data"), site_root, BASE, True, published=published, now=now)
+    return collected
 
-    second_data = {
-        "towns": ["North Kingstown", "Narragansett", "South Kingstown"],
-        "decisions": [],
-        "deadlines": [],
-        "outcomes": [],
-        "events": [],
+
+def test_sunday_edition_builds_from_saved_data(tmp_path):
+    site_root, store = tmp_path / "site", tmp_path / "digest"
+    collected = live_site(site_root)
+    week = weekly.load_week(Path("data/2026-12-14/summaries.json"))
+    # One cancelled council meeting must not reach readers.
+    cancelled = next(m for m in week["meetings"] if m["full"] == "Town Council")
+    cancelled["cancelled"] = True
+    collected["notices"]["North Kingstown"] = [
+        {
+            "items": [
+                {
+                    "kind": kind,
+                    "area": f"{kind} area",
+                    "ends": "Dec 18, 2026 at 10:00 AM EST",
+                    "closes": "2026-12-18T10:00:00-05:00",
+                    "url": "https://www.northkingstownri.gov/bids.aspx?bidID=404",
+                }
+                for kind in ("bid", "hearing", "road closure")
+            ]
+        }
+    ]
+    # Live recaps age out of the saved data, so supply one.
+    for m in collected["meetings"]:
+        m["recap"] = None
+    collected["meetings"][0]["recap"] = {
+        "status": "verified",
+        "items": [
+            {
+                "action_label": "Approved",
+                "summary": f"Councilors approved item {n}.",
+                "proposed_amount": None,
+                "approved_amount": None,
+                "vote": None,
+                "minutes_url": "https://opengov.sos.ri.gov/minutes.pdf",
+            }
+            for n in range(5)
+        ],
     }
-    second = digest.build_edition(
-        second_data,
-        edition_date="2026-12-20",
-        base_url=BASE,
-        now=datetime(2026, 12, 20, 8, 0, tzinfo=EASTERN),
-        site_root=site_root,
-    )
-    web2, html2, txt2 = digest.write_archive(
-        second, site_output=site_root, email_output=email_root, archive_store=store
-    )
+    args = {"store": store, "site_root": site_root, "base_url": BASE, "now": NOW}
+    edition = digest.prepare_edition(week, collected, **args)
 
-    # Both dated web editions remain on disk and appear newest-first in the archive index.
-    assert web1.exists() and web2.exists()
-    assert html2.exists() and txt2.exists()
+    assert not is_stale(edition, NOW)
+    agendas = {d["agenda_url"] for d in edition["decisions"]}
+    assert cancelled["url"] not in agendas
+    for m in week["meetings"]:
+        if m["hearing"] and not m["cancelled"] and not m["date_conflict"]:
+            assert m["url"] in agendas
+    assert len(edition["decisions"]) < len(week["meetings"])
+    notices = [d["title"] for d in edition["deadlines"] if d["title"].endswith("area")]
+    assert notices == ["bid area"]
+    assert len(edition["outcomes"]) == digest.MAX_OUTCOMES
+    folder = store / "2026-12-13"
+    assert json.loads((folder / "edition.json").read_text()) == edition
+    assert "&#39;" not in (folder / "email.txt").read_text()
+
+    # The web page shows the same entries, and the sitemap lists it.
+    digest.publish_archive(store, site_root, BASE)
+    page = BeautifulSoup(
+        (site_root / "digest/2026-12-13/index.html").read_text(), "html.parser"
+    )
+    assert len(page.select("#decisions .digest-entry p:not(:has(a))")) == sum(
+        bool(d["summary"]) for d in edition["decisions"]
+    )
+    assert f"{BASE}digest/2026-12-13/</loc>" in (site_root / "sitemap.xml").read_text()
+
+    # Next Sunday does not repeat these recaps.
+    records = digest.published_records(
+        week,
+        collected,
+        carried={o["url"].removeprefix(BASE) for o in edition["outcomes"]},
+    )
+    assert records["outcomes"] == []
+
+    # The saved edition stays fixed once delivery begins.
+    save_ledger(store / "sends.json", {"2026-12-13": {"status": "attempting"}})
+    assert digest.prepare_edition(week, collected, **args) is None
+
+
+def test_archive_keeps_past_editions_and_drops_withdrawn_copy(tmp_path):
+    site_root, store = tmp_path / "site", tmp_path / "digest"
+    seed_site(site_root)
+    (site_root / "sitemap.xml").write_text("<urlset>\n</urlset>")
+    for day in ("2026-12-13", "2026-12-20"):
+        folder = store / day
+        folder.mkdir(parents=True)
+        edition = digest.build_edition(
+            {**sample_published(), "towns": ["Narragansett"]},
+            edition_date=day,
+            base_url=BASE,
+            now=datetime.fromisoformat(day + "T08:00:00-05:00"),
+            site_root=site_root,
+        )
+        (folder / "edition.json").write_text(json.dumps(edition))
+    kept = "council/north-kingstown/2026-12-14-1800/index.html"
+    (site_root / kept).write_text(
+        "<p>Public hearing on zoning\n definitions for data centers.</p>"
+    )
+    digest.publish_archive(store, site_root, BASE)
+
     index = BeautifulSoup((site_root / "digest/index.html").read_text(), "html.parser")
     dates = [el.text for el in index.select(".pastlist .meta")]
     assert dates == ["2026-12-20", "2026-12-13"]
+    page = (site_root / "digest/2026-12-13/index.html").read_text()
+    assert "definitions for data centers" in page
+    # These pages no longer carry the preview or the recap.
+    assert "South Kingstown Town Council" in page
+    assert "snow shoveling" not in page
+    assert "seasonal trash removal" not in page
+
+
+def test_sunday_problem_is_reported_without_stopping_the_site(tmp_path):
+    folder = Path("data/2026-12-14")
+    site_root = tmp_path / "site"
+    collected = live_site(site_root)
+    line, problems = weekly.sunday_edition(folder, collected, site_root, BASE, NOW)
+    assert line.startswith("Rehearsed privately") and not problems
+    assert not (site_root / "digest").exists()
+    store = tmp_path / "digest"
+    line, problems = weekly.sunday_edition(
+        folder, collected, site_root, BASE, NOW, store
+    )
+    assert line.startswith("Saved") and not problems
+    assert (store / "2026-12-13/email.html").exists()
+
+    later = datetime(2026, 12, 20, 8, 0, tzinfo=EASTERN)
+    line, problems = weekly.sunday_edition(
+        folder, collected, site_root, BASE, later, store
+    )
+    assert line == "Not built."
+    assert "coming week is not saved" in problems[0]
+    assert not (store / "2026-12-20").exists()

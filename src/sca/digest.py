@@ -3,17 +3,18 @@
 import json
 import re
 from datetime import date, datetime, timedelta
-from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from sca.build.site import DEFAULT_BASE, listing, web_url
+from sca.delivery import load_ledger
 
 EASTERN = ZoneInfo("America/New_York")
 NEWS_MAX_AGE = timedelta(days=7)
+MAX_OUTCOMES = 3  # per meeting; its page has the rest
 PLAIN_URL = re.compile(r"https?://[^\s<>]+")
 
 
@@ -318,12 +319,13 @@ def verify_edition_links(edition, web_html, email_html, email_text):
 def _jinja_env():
     env = Environment(
         loader=FileSystemLoader("templates"),
-        autoescape=True,
+        autoescape=select_autoescape(),  # HTML only, not the plain-text email
         undefined=StrictUndefined,
         trim_blocks=True,
         lstrip_blocks=True,
     )
     env.filters["listing"] = listing
+    env.filters["long_date"] = lambda day: _long_date(date.fromisoformat(day))
     return env
 
 
@@ -339,58 +341,202 @@ def render_edition(edition, *, env=None):
     return web_html, email_html, email_text
 
 
-def write_archive(
-    edition,
-    *,
-    site_output=Path("site"),
-    email_output=Path("pilot/digest"),
-    archive_store=Path("pilot/digest/editions.json"),
-):
-    """Write a dated Sunday web edition, retain all prior dated editions, and emit email files."""
-    env = _jinja_env()
-    web_html, email_html, email_text = render_edition(edition, env=env)
+def published_records(week, collected, *, carried=()):
+    """Select a Sunday edition's entries from the pages in this site build.
 
-    # Retain dated edition metadata without dropping older editions.
-    stored = {}
-    if archive_store.exists():
-        for entry in json.loads(archive_store.read_text()):
-            stored[entry["date"]] = entry
-    stored[edition["date"]] = {
-        "date": edition["date"],
-        "label": edition["label"],
-        "url": edition["url"],
-        "towns": edition["towns"],
-        "counts": {
-            "decisions": len(edition["decisions"]),
-            "deadlines": len(edition["deadlines"]),
-            "outcomes": len(edition["outcomes"]),
-            "events": len(edition["events"]),
-            "news": len(edition["news"]),
-        },
+    `carried` holds the recap pages that earlier editions already linked.
+    """
+    councils = collected.get("meetings", [])
+    pages = {m["id"]: m for m in councils if m["id"]}
+    decisions = []
+    for m in week["meetings"]:
+        if m["cancelled"] or m["date_conflict"]:
+            continue
+        reviewed = next(
+            (
+                pages[f["id"]]
+                for f in (m, *m["also"])
+                if f["id"] in pages and pages[f["id"]]["preview"]
+            ),
+            None,
+        )
+        if not (m["hot"] or m["hearing"] or m["full"] == "Town Council" or reviewed):
+            continue
+        start = m["start"]
+        if reviewed:
+            url = f"council/{reviewed['path']}"
+        elif any(f["id"] in pages for f in (m, *m["also"])):
+            # The permanent page leaves this preview to the weekly listing.
+            url = f"archive/{m['week']}/#meeting-{m['id']}"
+        else:
+            url = f"meetings/{m['id']}/"
+        decisions.append(
+            {
+                "town": m["town"],
+                "body": m["full"] if m["names_town"] else f"{m['town']} {m['full']}",
+                "date": start.date().isoformat(),
+                # A filing without a start time is saved as midnight.
+                "when": m["when"] if start.hour or start.minute else m["date"],
+                "summary": reviewed["preview"]["overview"][0]
+                if reviewed
+                else m["lead"],
+                "url": url,
+                "agenda_url": m["url"],
+            }
+        )
+
+    # Hearings already appear as meetings and road closures have no deadline.
+    deadlines = [
+        {
+            "town": town,
+            "kind": "bid",
+            "title": item["area"],
+            "deadline": item["ends"],
+            "expires": item["closes"],
+            "url": item["url"],
+        }
+        for town, sources in collected.get("notices", {}).items()
+        for source in sources
+        for item in source["items"]
+        if item["kind"] == "bid"
+    ]
+    outcomes = []
+    for m in councils:
+        for info in (m["preview"] or {}).get("participation", []):
+            if info:
+                how = (
+                    f"{info['registration']} to speak in person"
+                    if info["channel"] == "In person"
+                    else info["channel"]
+                )
+                deadlines.append(
+                    {
+                        "town": m["town"],
+                        "kind": "public comment",
+                        "title": f"{how} · {m['body']}, {m['day']}",
+                        "deadline": info["deadline"],
+                        "expires": info["expires"],
+                        "url": f"council/{m['path']}",
+                    }
+                )
+        url = f"council/{m['path']}#recap"
+        recap = m["recap"] or {}
+        if recap.get("status") != "verified" or url in carried:
+            continue
+        # Recaps lead with what residents would care about most.
+        for item in [i for i in recap["items"] if i["summary"]][:MAX_OUTCOMES]:
+            outcomes.append(
+                {
+                    "status": "verified",
+                    "town": m["town"],
+                    "body": m["body"],
+                    "date": m["date"],
+                    "action": item["action_label"],
+                    "summary": item["summary"],
+                    "proposed_amount": item["proposed_amount"],
+                    "approved_amount": item["approved_amount"],
+                    "vote": item["vote"],
+                    "url": url,
+                    "minutes_url": item["minutes_url"],
+                }
+            )
+    events = [
+        {**e, "category": e["category_label"], "ends": e["expires"]}
+        for e in collected.get("events", [])
+    ]
+    return {
+        "decisions": decisions,
+        "deadlines": deadlines,
+        "outcomes": outcomes,
+        "events": events,
     }
-    history = [stored[k] for k in sorted(stored, reverse=True)]
-    archive_store.parent.mkdir(parents=True, exist_ok=True)
-    archive_store.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n")
 
-    # Write dated web edition and archive index.
-    edition_dir = site_output / "digest" / edition["date"]
-    edition_dir.mkdir(parents=True, exist_ok=True)
-    (edition_dir / "index.html").write_text(web_html)
 
-    index_html = env.get_template("digest/index.html").render(
-        editions=history,
-        base_url=edition["base_url"],
-        root="../",
-        councils=False,
+def saved_editions(store):
+    """Read committed editions, newest first."""
+    return [
+        json.loads(path.read_text())
+        for path in sorted(store.glob("????-??-??/edition.json"), reverse=True)
+    ]
+
+
+def prepare_edition(week, collected, *, store, site_root, base_url, now):
+    """Build and save today's edition. Return None once delivery has begun."""
+    current = now.astimezone(EASTERN)
+    day = current.date()
+    if week["week"] != (day + timedelta(days=1)).isoformat():
+        raise ValueError("The coming week is not saved")
+    if day.isoformat() in load_ledger(store / "sends.json"):
+        return None
+    carried = {
+        urlsplit(o["url"])._replace(scheme="", netloc="").geturl().lstrip("/")
+        for e in saved_editions(store)
+        if e["date"] < day.isoformat()
+        for o in e["outcomes"]
+    }
+    edition = build_edition(
+        published_records(week, collected, carried=carried),
+        edition_date=day,
+        base_url=base_url,
+        now=current,
+        site_root=site_root,
     )
-    (site_output / "digest" / "index.html").write_text(index_html)
-
-    # Write matching email edition artifacts privately (HTML, plain text, metadata).
-    mail_dir = email_output / edition["date"]
-    mail_dir.mkdir(parents=True, exist_ok=True)
-    (mail_dir / "email.html").write_text(email_html)
-    (mail_dir / "email.txt").write_text(email_text)
-    (mail_dir / "edition.json").write_text(
+    if not edition["decisions"]:
+        raise ValueError("No upcoming decisions")
+    edition["built_at"] = current.isoformat()
+    _, email_html, email_text = render_edition(edition)
+    folder = store / edition["date"]
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "email.html").write_text(email_html)
+    (folder / "email.txt").write_text(email_text)
+    (folder / "edition.json").write_text(
         json.dumps(edition, ensure_ascii=False, indent=2) + "\n"
     )
-    return edition_dir / "index.html", mail_dir / "email.html", mail_dir / "email.txt"
+    return edition
+
+
+def _still_published(edition, site_root):
+    """Drop copy that its linked page no longer shows, such as a withdrawn preview."""
+
+    def shows(row):
+        path = site_root / urlsplit(row["url"]).path.lstrip("/") / "index.html"
+        if not path.exists():
+            return None
+        text = BeautifulSoup(path.read_text(), "html.parser").get_text(" ")
+        return not row["summary"] or row["summary"] in _clean(text)
+
+    decisions = []
+    for row in edition["decisions"]:
+        shown = shows(row)
+        if shown is not None:
+            decisions.append(row if shown else {**row, "summary": None})
+    return {
+        **edition,
+        "decisions": decisions,
+        "outcomes": [row for row in edition["outcomes"] if shows(row)],
+    }
+
+
+def publish_archive(store, site_root, base_url):
+    """Render every saved edition into a fresh site build."""
+    editions = saved_editions(store)
+    if not editions:
+        return []
+    env = _jinja_env()
+    base = web_url(base_url).rstrip("/") + "/"
+    written = {
+        "": env.get_template("digest/index.html").render(
+            editions=editions, base_url=base, root="../", councils=False
+        )
+    }
+    for edition in editions:
+        page, _, _ = render_edition(_still_published(edition, site_root), env=env)
+        written[edition["date"] + "/"] = page
+    for path, page in written.items():
+        folder = site_root / "digest" / path
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(page)
+    sitemap = site_root / "sitemap.xml"
+    links = "".join(f"<url><loc>{base}digest/{path}</loc></url>\n" for path in written)
+    sitemap.write_text(sitemap.read_text().replace("</urlset>", links + "</urlset>"))
+    return editions

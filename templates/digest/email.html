@@ -40,7 +40,7 @@
 <ul style="list-style:none;padding:0;margin:0">
 {% for item in edition.outcomes %}
 <li class="digest-entry" style="margin:0 0 12px">
-<div style="font-size:13px;font-weight:600;color:#566267">{{ item.date }} · {{ item.town }} · {{ item.action }}</div>
+<div style="font-size:13px;font-weight:600;color:#566267">{{ item.date|long_date }} · {{ item.town }} · {{ item.action }}</div>
 <div><a href="{{ item.url }}" style="color:#0e5a6b;font-weight:700">{{ item.body }}</a></div>
 <div>{{ item.summary }}</div>
 {% if item.proposed_amount %}<div style="font-size:14px;color:#566267">Proposed cost: {{ item.proposed_amount }}</div>{% endif %}

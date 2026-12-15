@@ -158,7 +158,16 @@ successful Weekly digest run on main. It sends automatically only on Sunday
 from 6 a.m. to 8 p.m., so a late schedule cannot send at the wrong time.
 Delivery stays off until `content.digest` is true in `config/pilot.yaml`.
 
-Before sending, the job creates the Git tag `sunday-digest-<date>`. GitHub
+Each Sunday refresh builds the edition from the pages in that site build:
+council meetings, hearings, picked meetings and reviewed previews for the
+coming week, open bids and comment deadlines, and recaps that no earlier
+edition carried. With delivery off, it builds in a temporary folder, simulates
+the send and reports the counts in the run summary. With delivery on, it
+saves `pilot/digest/<date>/`, publishes `/digest/<date>/` and shows the signup
+link. Later site builds keep past editions but drop copy that its linked page
+no longer shows. A failed edition adds a warning and never holds back the site.
+
+Delivery checks that the edition's page is live. Before sending, the job creates the Git tag `sunday-digest-<date>`. GitHub
 allows that tag once, so later runs skip the edition even if the send ledger
 never reached main. Nothing removes a tag automatically, including after a
 rejected send. Delete one only after confirming in Buttondown that the

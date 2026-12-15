@@ -131,6 +131,7 @@ def for_town(state, town, now):
                         **item,
                         "starts": display(instant(item["starts"])),
                         "ends": display(end),
+                        "closes": end.isoformat(),
                         "expires": min(end, stale).isoformat(),
                     }
                 )

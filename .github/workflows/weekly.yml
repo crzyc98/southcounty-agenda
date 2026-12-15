@@ -59,6 +59,10 @@ jobs:
           if [ -f "data/$WEEK/upcoming.json" ]; then
             git add -- "data/$WEEK/upcoming.json"
           fi
+          # Present only after Sunday delivery is enabled.
+          if [ -d pilot/digest ]; then
+            git add -- pilot/digest
+          fi
           bash scripts/publish-state.sh "Update weekly digest for $WEEK"
       - uses: actions/upload-artifact@v4
         with:
