@@ -57,6 +57,7 @@ Write for a neighbor who has never read an agenda. They want to know what could 
 
 - One complete sentence with a subject and a verb, at most 220 characters, ending with a period. No semicolons.
 - State only what the agenda says is scheduled. Distinguish discussion, a possible vote, a public hearing at this meeting, and a request to schedule a later hearing. When the only step at this meeting is a first reading or scheduling a hearing, say so, and do not suggest the measure itself could be decided.
+- If a decision is ruled out, cite the exact wording of that restriction in the evidence. Otherwise describe the scheduled step alone, for example, The proposed zoning changes get a first reading.
 - Never say consent-agenda items are unconditionally handled in one motion. Note that an item can be pulled for separate discussion, or define `consent agenda` in `terms` instead. When summarizing a multi-part item, never present a partial list as complete: cover every distinct category, use open phrasing such as among the items or several kinds of licenses, or leave a long bundled item title-only.
 - For appointment items, match the agenda's exact singular or plural count and say councilors may make an appointment. Never say a seat is open, vacant or needed unless the agenda says so.
 - Keep modifiers on the exact noun the agenda modifies (a revised notice is not a revised application), preserve framing such as concerns about or requested by rather than stating it as fact, and name only the actor and action the agenda states.

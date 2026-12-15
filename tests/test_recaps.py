@@ -150,7 +150,7 @@ def test_independent_model_verifies_every_action_amount_and_vote(body, items):
     assert packet3 is not None and packet3["id"] != packet["id"] and verified3 == []
 
 
-def test_disagreement_revokes_qualification_until_requalified():
+def test_disagreement_withholds_only_that_recap():
     body = "Narragansett Town Council"
     state = {}
     recaps.qualify(state, body)
@@ -172,7 +172,7 @@ def test_disagreement_revokes_qualification_until_requalified():
         packet["claims"],
     )
 
-    # A reviewer rejecting any claim immediately revokes qualification (links only).
+    # A reviewer rejecting any claim withdraws this recap, not the whole format.
     disagreement = {
         "id": packet["id"],
         "reviewer": "gemini-4-neon (automated)",
@@ -183,10 +183,8 @@ def test_disagreement_revokes_qualification_until_requalified():
         ],
     }
     assert recaps.evaluate(state, source, draft, disagreement) == (None, [])
-    assert body not in state
-
-    # Links only persists even on clean input until requalified.
-    assert recaps.evaluate(state, source, draft) == (None, [])
+    assert body in state
+    assert recaps.evaluate(state, source, draft) == (packet, [])
 
     # Requalification issues a new generation and discards old reviews.
     recaps.qualify(state, body)

@@ -203,6 +203,27 @@ def _prose(line, scope, names):
             raise ValueError(f"Name missing from local list: {token}")
 
 
+def _stage_claims(line, scope):
+    """Check procedural claims against the cited excerpt or individual item."""
+    source = scope.casefold()
+    claim = re.search(
+        r"\bno (?:final )?(?:decision|action|vote)(?: on (?:it|them|this))? "
+        r"(?:is possible|can be (?:made|taken)|will be (?:made|taken))\b",
+        line.casefold(),
+    )
+    if claim and claim.group() not in source:
+        raise ValueError(
+            "Describe the scheduled step or cite the exact restriction on a decision"
+        )
+    revised = r"\brevised (?:(?!notice\b)[a-z-]+ ){0,6}application\b"
+    if (
+        "revised notice" in source
+        and re.search(revised, line.casefold())
+        and not re.search(revised, source)
+    ):
+        raise ValueError("A revised notice does not establish a revised application")
+
+
 def _caps(line, scope):
     """A figure the agenda caps must not read as a fixed price."""
     for figure in MONEY.finditer(line):
@@ -278,6 +299,7 @@ def validate_preview(draft, record, settings):
         if SENSITIVE.search(quote) or any(quote in t or t in quote for t in closed):
             raise ValueError("Overview draws on a sensitive item")
         _prose(line, text, names)
+        _stage_claims(line, quote)
         _caps(line, text)
 
     rows = draft["items"]
@@ -303,6 +325,7 @@ def validate_preview(draft, record, settings):
             items.append({"line": title, "evidence": quote, "kind": "title_only"})
             continue
         _prose(line, title, names)
+        _stage_claims(line, title)
         _caps(line, title)
         items.append({"line": line, "evidence": quote, "kind": "summary"})
 

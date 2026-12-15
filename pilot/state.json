@@ -1344,6 +1344,54 @@
       "drafter": "claude-mythos-5-2",
       "draft": "bf096396cbe50b7272ef69101130715412948bf1ffd96e0eb10cbf0cb8279e74",
       "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096773": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Town Council",
+      "first_seen": "2026-12-14T21:31:39-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-12-07",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C573092.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096773",
+        "time": "18:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096248": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Town Council",
+      "first_seen": "2026-12-14T21:31:39-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-23",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C572039.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096248",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1095607": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Town Council",
+      "first_seen": "2026-12-14T21:31:39-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2026-11-09",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4122%5C2026%5C570768.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1095607",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
     }
   },
   "towns": {

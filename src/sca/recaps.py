@@ -14,6 +14,7 @@ from sca.editorial import BOARD_IDENTIFIER, LIMIT, MARKUP, OUTCOME, sensitive_it
 from sca.minutes import narragansett, north_kingstown, south_kingstown
 
 CASES = {"discussion", "deferral", "approval"}
+ACTIONS = CASES | {"first_reading"}
 FIXTURES = Path("tests/fixtures/minutes")
 STATE = Path("pilot/recap-gate.json")
 CAPTION_VOTE = re.compile(
@@ -32,6 +33,7 @@ ACTION_LABELS = {
     "approval": "Approved",
     "deferral": "Deferred",
     "discussion": "Discussed",
+    "first_reading": "First reading",
 }
 # Register a body only with its own parser and three source-backed controls.
 FORMATS = {
@@ -68,6 +70,11 @@ def qualify(state, body):
     }
 
 
+def sensitive_passage(body, text):
+    """Check the title and motion. Resolution clauses cite many unrelated subjects."""
+    return sensitive_item(body, re.split(r"\bWHEREAS\b", text)[0])
+
+
 def claims(body, passages, draft):
     if (
         set(draft) != {"drafter", "items"}
@@ -95,7 +102,7 @@ def claims(body, passages, draft):
             raise ValueError("Invalid or repeated citation")
         seen.add(index)
         text = passages[index]
-        if sensitive_item(body, text) or item["action"] != FORMATS[body][1].classify(
+        if sensitive_passage(body, text) or item["action"] != FORMATS[body][1].classify(
             text
         ):
             raise ValueError("Unsupported outcome")
@@ -174,7 +181,7 @@ def evaluate(state, source, draft, review=None):
             entry["signature"] != signature(body)
             or not isinstance(passages, list)
             or not passages
-            or any(FORMATS[body][1].classify(text) not in CASES for text in passages)
+            or any(FORMATS[body][1].classify(text) not in ACTIONS for text in passages)
         ):
             raise ValueError("Minutes format changed")
     except (KeyError, TypeError, ValueError, OSError, AttributeError):
@@ -199,7 +206,8 @@ def evaluate(state, source, draft, review=None):
     if any(
         isinstance(check, dict) and check.get("confirmed") is False for check in checks
     ):
-        state.pop(body)
+        # Withhold this recap. Other meetings keep their own confirmed reviews.
+        entry["reviews"].pop(key, None)
         return None, []
     if checks != [dict(fact, confirmed=True) for fact in facts] or any(
         check["confirmed"] is not True for check in checks
@@ -383,6 +391,7 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
         "index_url": index_url,
         "minutes_url": minutes_url,
         "items": items,
+        "others": len(source["passages"]) - len(items) + source.get("others", 0),
         "captions": captions,
         "label": "AI recap · verified against posted minutes · may contain errors",
     }
@@ -433,9 +442,42 @@ def main():
     staging = commands.add_parser("stage")
     staging.add_argument("filing")
     staging.add_argument("record", type=Path)
+    commands.add_parser("packet").add_argument("filing")
+    publish = commands.add_parser("publish")
+    publish.add_argument("filing")
+    publish.add_argument("--review", type=Path, required=True)
     args = parser.parse_args()
     state = load(STATE, {})
-    if args.command == "stage":
+    if args.command in ("packet", "publish"):
+        root = STATE.parent
+        source = load(root / "minutes" / f"{args.filing}.json", {})["source"]
+        draft = load(root / "recap-drafts" / f"{args.filing}.json", {})
+        if args.command == "packet":
+            if source["body"] not in state:
+                raise SystemExit(f"Qualify {source['body']} first")
+            # Raises the reason a draft is refused, for the drafter to fix.
+            claims(source["body"], source["passages"], draft)
+            packet, _ = evaluate(state, source, draft)
+            print(json.dumps(packet, ensure_ascii=False, indent=2))
+            return
+        session = ("body", "date", "time", "meeting_id")
+        status = stage(
+            state,
+            args.filing,
+            {
+                "status": "posted",
+                "check": {"ok": True, **{k: source[k] for k in session}},
+                "source": source,
+                "draft": draft,
+                "review": json.loads(args.review.read_text()),
+            },
+        )
+        if status != "verified":
+            raise SystemExit("Not published. The reviewer did not confirm every claim.")
+        path = root / "recap-queue.json"
+        save(path, [r for r in load(path, []) if r["filing"] != args.filing])
+        print("Recap verified and staged")
+    elif args.command == "stage":
         print(stage(state, args.filing, json.loads(args.record.read_text())))
     elif args.command == "qualify":
         try:
