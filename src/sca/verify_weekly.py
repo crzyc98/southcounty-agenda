@@ -2,6 +2,7 @@
 
 import json
 import os
+from datetime import datetime, time
 from pathlib import Path
 
 import httpx
@@ -52,6 +53,31 @@ def verify(client, public):
                     raise ValueError(f"Missing cancellation in {path} for {row['id']}")
         if content != (public / path).read_bytes():
             raise ValueError(f"Stale {path}")
+
+    calendars = {}
+    for row in cancellations:
+        # The builder omits filings with no known start time from calendars.
+        if datetime.fromisoformat(row["start"]).time() == time.min:
+            continue
+        for path in (
+            "calendar.ics",
+            f"towns/{slug(row['town'])}/calendar.ics",
+            f"cal/{row['id']}.ics",
+        ):
+            calendars.setdefault(path, []).append(row["id"])
+    for path, ids in calendars.items():
+        content = fetch(path, "text/calendar")
+        if content != (public / path).read_bytes():
+            raise ValueError(f"Stale {path}")
+        events = [
+            block.splitlines()
+            for block in content.decode().split("BEGIN:VEVENT\r\n")[1:]
+        ]
+        for mid in ids:
+            uid = f"UID:meeting-{mid}@southcounty-agenda"
+            matches = [event for event in events if uid in event]
+            if len(matches) != 1 or "STATUS:CANCELLED" not in matches[0]:
+                raise ValueError(f"Missing cancellation in {path} for {mid}")
 
     for path in ("robots.txt", "llms.txt"):
         if fetch(path, "text/plain") != (public / path).read_bytes():
