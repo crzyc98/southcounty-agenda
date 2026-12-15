@@ -796,11 +796,12 @@ def _repair_roman(line: str) -> str:
     return re.sub(r"^([IVX]+\.[A-Z])\s+\.", r"\1.", line)
 
 
-def _split_roman_lettered(lines: list[str]) -> list[str]:
+def _split_roman_lettered(lines: list[str], *, short: bool = False) -> list[str]:
     """Split agendas with "I." sections and "I.A" (or bare "A.") lettered items.
 
     A timed block before section I that lists numbered topics (such as an
     executive session held before the business meeting) is kept as one item.
+    ``short`` accepts an agenda whose few sub-items carry bare letters only.
     """
     items: list[str] = []
     preamble: list[str] | None = None
@@ -850,7 +851,10 @@ def _split_roman_lettered(lines: list[str]) -> list[str]:
         elif not (_END_MARKER.match(line) or _LONG_PAREN.fullmatch(line)):
             (subs[-1] if subs else body).append(line)
 
-    if len(sections) < 2 or roman_subs < 2:
+    if short:
+        if len(sections) < 3 or not _is_adjournment(sections[-1][0]):
+            return []
+    elif len(sections) < 2 or roman_subs < 2:
         return []
     for header, body, subs in sections:
         prefix = _short_heading(header)
@@ -883,7 +887,8 @@ def split_items(text: str, row: dict | None = None) -> list[str]:
         items = strategy(lines)
         if items:
             return items
-    return []
+    # Last resort, so that no established format changes.
+    return _split_roman_lettered(lines, short=True)
 
 
 def extract(content: bytes, row: dict) -> dict[str, object]:
