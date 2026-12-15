@@ -214,7 +214,8 @@ def test_council_build_renders_filterable_events_page_behind_switch(tmp_path):
     state, _ = saved_state()
     (root / "events.json").write_text(json.dumps(state))
 
-    # Disabled by default: no events page or nav link.
+    # Switched off: no events page or nav link.
+    settings["content"]["events"] = False
     out_off = tmp_path / "off"
     build_council(root, out_off, date(2026, 12, 13), settings, now=NOW)
     assert not (out_off / "events/index.html").exists()
