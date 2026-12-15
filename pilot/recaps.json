@@ -537,5 +537,25 @@
         }
       ]
     }
+  },
+  "1097146": {
+    "status": "pending",
+    "check": {
+      "ok": true,
+      "body": "North Kingstown Town Council",
+      "date": "2026-12-14",
+      "time": "18:00",
+      "meeting_id": "1097146"
+    }
+  },
+  "1097130": {
+    "status": "pending",
+    "check": {
+      "ok": true,
+      "body": "South Kingstown Town Council",
+      "date": "2026-12-14",
+      "time": "19:00",
+      "meeting_id": "1097130"
+    }
   }
 }
