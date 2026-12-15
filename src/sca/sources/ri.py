@@ -63,3 +63,15 @@ def agenda_url(page):
         path = match[1].replace("\\\\", "\\")
         return BASE + "/Common/DownloadMeetingFiles?" + urlencode({"FilePath": path})
     return None
+
+
+def first_filed(page):
+    """When the agenda was first filed with the state, as local ISO time, or None."""
+    found = []
+    for link in page.select("a[onclick]"):
+        label = " ".join(link.get_text(" ").split())
+        if stamp := re.search(
+            r"Agenda filed on (\w{3} \d{1,2} \d{4}, \d{2}:\d{2}[AP]M)", label
+        ):
+            found.append(datetime.strptime(stamp[1], "%b %d %Y, %I:%M%p"))
+    return min(found).isoformat(timespec="minutes") if found else None

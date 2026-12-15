@@ -59,6 +59,8 @@ A week that falls short does not count, and the weeks need not be consecutive. T
 - Publish Sunday’s web edition and email from linked, published entries. Name the towns covered. Lead with upcoming decisions and open deadlines, then verified outcomes and events. Limit news to linked headlines from current feeds.
 - Email comes after the town feeds and calendar subscriptions, which need no outside service. Set up a provider once to handle signup, delivery and unsubscribe. Skip stale or over-budget editions. Never resend on uncertain delivery. Keep the dated web archive.
 
+`src/sca/quality.py` already measures the covered towns on each council pipeline run and posts the result on [#38](https://github.com/crzyc98/southcounty-agenda/issues/38): agendas live within 24 hours of posting, confirmed errors per 100 previews and corrections later than 48 hours, over the last four weeks. A missing posting time counts as a miss. It is a baseline and holds nothing back.
+
 Four consecutive weekly sends without manual edits unlock phase 5. Then settle the lighter coverage for the other six towns, keeping weekly listings wherever deeper coverage fails. Track errors and aim to preview 95% of agendas within 24 hours of posting.
 
 ## What waits and what stays out

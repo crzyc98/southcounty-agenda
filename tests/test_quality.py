@@ -1,0 +1,152 @@
+from datetime import datetime, timedelta
+
+import pytest
+from bs4 import BeautifulSoup
+
+from sca import daily, quality
+from sca.sources import ri
+
+START = datetime(2026, 12, 14, tzinfo=quality.EASTERN)
+SETTINGS = {
+    "content": {"preview": True},
+    "towns": {"Westerly": {"enabled": True, "coverage": []}},
+}
+
+
+def at(hours):
+    return (START + timedelta(hours=hours)).isoformat()
+
+
+class Evidence:
+    """A confirmed site build every ten hours. Corrections are in each one."""
+
+    log = ()
+
+    def weekly_runs(self):
+        return [{"id": n, "created_at": at(n * 10)} for n in range(1, 20)]
+
+    def live_check(self, run):
+        return run["created_at"] if run["id"] != 2 else None
+
+    def corrections(self, run):
+        return self.log
+
+
+def doc(meeting, posted, **changes):
+    return {
+        "town": "Westerly",
+        "body": "Westerly Town Council",
+        "date": "2026-12-21",
+        "first_seen": at(1),
+        "first_posted": posted,
+        "state": {"source": f"https://state/?MeetingID={meeting}", "time": "18:00"},
+        **changes,
+    }
+
+
+def review(meeting, hours, ok=True):
+    return {"meeting_id": meeting, "reviewed_at": at(hours), "ok": ok}
+
+
+@pytest.fixture
+def measure(monkeypatch):
+    monkeypatch.setattr(quality, "approved", lambda r: r["ok"])
+
+    def run(documents, reviews, corrections=(), hours=100):
+        github = Evidence()
+        github.log = list(corrections)
+        now = START + timedelta(hours=hours)
+        return quality.evaluate(
+            dict(enumerate(documents)), reviews, corrections, SETTINGS, github, now
+        )
+
+    return run
+
+
+def test_timeliness_runs_from_posting_to_the_confirmed_live_site(measure):
+    result = measure(
+        [
+            doc("1", "2026-12-14T00:00"),  # approved at 8, live at 10
+            doc("2", "2026-12-14T00:00"),  # approved at 15, run 2 failed, live at 30
+            doc("3", "2026-12-14T00:00"),  # only a failed review
+            doc("4", None),
+            doc("5", at(90)),
+        ],
+        [
+            review("1", 8),
+            review("1", 60),
+            review("2", 15),
+            review("3", 5, ok=False),
+            review("4", 5),
+        ],
+    )
+    assert [(a["result"], a["hours"]) for a in result["agendas"]] == [
+        ("on time", 10.0),
+        ("late", 30.0),
+        ("no preview", None),
+        ("no posting time", None),
+        ("pending", None),
+    ]
+    assert (result["due"], result["pending"], result["missing_times"]) == (4, 1, 1)
+    assert result["percent"] == 25.0
+    text = quality.report(result)
+    assert "1 of 4 (25.0%) | at least 95% | not met" in text
+    assert "Missing posting times: 1" in text
+
+
+def test_only_agendas_posted_while_previews_were_on_are_counted(measure):
+    result = measure(
+        [
+            doc("1", "2026-12-13T23:59"),
+            doc("2", "2026-12-14T09:00", backfill=True),
+            doc("3", "2026-12-14T09:00", body="Westerly Zoning Board"),
+        ],
+        [],
+    )
+    assert result["agendas"] == [] and result["percent"] is None
+    assert "0 agendas due | at least 95% | no data yet" in quality.report(result)
+    # The window moves on after four weeks.
+    old = measure([doc("1", "2026-12-14T09:00")], [], hours=24 * 40)
+    assert old["since"] == "2026-12-26" and old["agendas"] == []
+
+
+def test_errors_and_late_corrections(measure):
+    fix = {"meeting_id": "1", "reported_at": at(12), "withdrawn_at": at(13)}
+    late = {"meeting_id": "2", "reported_at": at(12), "withdrawn_at": at(75)}
+    reviews = [review(str(n), 5) for n in range(60)]
+    result = measure([], reviews, [fix])
+    assert (result["errors_per_100"], result["late_corrections"]) == (1.7, 0)
+    assert "1 in 60 previews | under 2 | met" in quality.report(result)
+    result = measure([], reviews, [fix, late])
+    assert (result["errors_per_100"], result["late_corrections"]) == (3.3, 1)
+    assert "1 of 2 | 0 | not met" in quality.report(result)
+
+
+STATE_PAGE = """
+<a onclick="x">Agenda filed on Dec 10 2026, 04:16PM by A Clerk</a>
+<a onclick="x">Agenda filed on Dec 9 2026, 12:57PM by A Clerk</a>
+<a onclick="x">Approved Minutes, Minutes filed on Dec 1 2026, 09:00AM by A Clerk</a>
+"""
+
+
+def test_first_posting_time_survives_revisions_and_falls_back_to_the_state():
+    page = BeautifulSoup(STATE_PAGE, "html.parser")
+    assert ri.first_filed(page) == "2026-12-09T12:57"
+    assert ri.first_filed(BeautifulSoup("", "html.parser")) is None
+
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        return STATE_PAGE.encode()
+
+    entry = doc("7", None)
+    daily.note_posting(entry, get)
+    assert entry["first_posted"] == "2026-12-09T12:57"
+    assert calls[0].endswith("ViewMeetingDetailByID?MeetingID=7")
+
+    entry = doc("8", None, posted_at="2026-12-09T08:00")
+    daily.note_posting(entry, get)
+    entry["posted_at"] = "2026-12-11T08:00"
+    daily.note_posting(entry, get)
+    assert entry["first_posted"] == "2026-12-09T08:00" and len(calls) == 1

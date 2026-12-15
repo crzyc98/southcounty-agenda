@@ -55,12 +55,22 @@ jobs:
           if [ -f "$RUNNER_TEMP/accuracy.md" ]; then
             cat "$RUNNER_TEMP/accuracy.md" >> "$GITHUB_STEP_SUMMARY"
           fi
+      # Reports only. Nothing is published or held back because of it.
+      - name: Measure preview timeliness
+        id: quality
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run python -m sca.quality --report "$RUNNER_TEMP/quality.md"
+          cat "$RUNNER_TEMP/quality.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit pipeline state
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -- pilot/notices.json pilot/events.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text pilot/minutes pilot/recaps.json pilot/recap-queue.json
           if [ -f pilot/accuracy.json ]; then git add -- pilot/accuracy.json; fi
+          if [ -f pilot/quality.json ]; then git add -- pilot/quality.json; fi
           bash scripts/publish-state.sh "Update council pipeline state"
       - name: Show the accuracy gate on its issue
         if: steps.accuracy.outcome == 'success'
@@ -71,6 +81,12 @@ jobs:
           if [ -f "$RUNNER_TEMP/accuracy.md" ]; then
             gh issue comment 32 --edit-last --create-if-none --body-file "$RUNNER_TEMP/accuracy.md"
           fi
+      - name: Show preview timeliness on its issue
+        if: steps.quality.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment 38 --edit-last --create-if-none --body-file "$RUNNER_TEMP/quality.md"
       # Republish changes and withdrawals independently.
       - name: Republish council updates and withdrawals
         if: steps.run.outputs.republish == 'true'

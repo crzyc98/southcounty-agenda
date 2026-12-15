@@ -102,10 +102,8 @@ class GitHub:
         return json.loads(base64.b64decode(saved["content"]))
 
 
-def evaluate(reviews, corrections, github, now):
-    now = now.astimezone(EASTERN)
-    reports = github.open_reports()
-    runs = github.weekly_runs()
+def live_checker(github):
+    """Look up each run's live check once."""
     checks = {}
 
     def check(run):
@@ -113,6 +111,11 @@ def evaluate(reviews, corrections, github, now):
             checks[run["id"]] = github.live_check(run)
         return checks[run["id"]]
 
+    return check
+
+
+def settle(corrections, github, runs, check):
+    """When each correction reached the live site."""
     fixes = []
     for entry in corrections:
         reported, withdrawn = (
@@ -143,6 +146,15 @@ def evaluate(reviews, corrections, github, now):
                 ),
             }
         )
+    return fixes
+
+
+def evaluate(reviews, corrections, github, now):
+    now = now.astimezone(EASTERN)
+    reports = github.open_reports()
+    runs = github.weekly_runs()
+    check = live_checker(github)
+    fixes = settle(corrections, github, runs, check)
 
     weeks = []
     monday = FIRST_WEEK
