@@ -660,11 +660,11 @@
     }
   },
   "South Kingstown Town Council": {
-    "signature": "fbd7a8b2a9417ccb066013583db9fc56f8bc0947eb1baf49b7a5f2ae8d601060",
-    "generation": "a92c2e9492cd463ba5e29a14965b0119",
+    "signature": "32e2a5709f429d2f3013de6c4b5e02b0a6d8cc7efc7983ce90a49e3d9427d166",
+    "generation": "1425d4be31794b5bb521473236123556",
     "reviews": {
-      "0b74c1dce8a1af4047bf238e9cdaabdef7492f921239b15f3495df3597afccb4": {
-        "id": "0b74c1dce8a1af4047bf238e9cdaabdef7492f921239b15f3495df3597afccb4",
+      "f11c3cfb84e143f0e528bcde5a279ad11d704521c01c2e317f75a86c14380449": {
+        "id": "f11c3cfb84e143f0e528bcde5a279ad11d704521c01c2e317f75a86c14380449",
         "reviewer": "gemini-4-neon (automated)",
         "checks": [
           {
@@ -897,6 +897,270 @@
           },
           {
             "passage": 25,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          }
+        ]
+      },
+      "6d029f2653f8ef8ea8a45c008bb1f47476ba516870fc6b15ee2fa6da8e520d2e": {
+        "id": "6d029f2653f8ef8ea8a45c008bb1f47476ba516870fc6b15ee2fa6da8e520d2e",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 17,
+            "field": "summary",
+            "value": "After a public hearing, councilors adopted the July 2026 update to the harbor management plan, which covers shoreline access, water quality, moorings, boating and storm readiness.",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "summary",
+            "value": "At the applicant's request, councilors continued to February 8, 2027 a public hearing on a proposed zoning district for Peace Dale Preserve that would allow uses such as guest rentals and a restaurant.",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "summary",
+            "value": "Councilors awarded a contract for emergency medical billing services running from January 1, 2027 through December 31, 2030, with the cost set as a share of collections.",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "summary",
+            "value": "Councilors awarded a contract to replace the Town Hall bell tower roof, paid from the facilities department's capital reserve.",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "summary",
+            "value": "Councilors approved a larger contract for electrical conduit installation in the Neighborhood Guild parking lot, paid from the town's grant matching fund.",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "summary",
+            "value": "Councilors referred a request for traffic-calming measures on Middlebridge Road to the town manager's office for further review and discussion at a future meeting.",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "summary",
+            "value": "Councilors authorized a letter to the state coastal agency objecting to a proposal to replace and improve a timber pier serving a state commercial fisheries laboratory.",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "After a public hearing, councilors renewed liquor licenses for the year beginning December 1, 2026, subject to conditions such as tax good standing, insurance and correction of fire code violations.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Councilors amended the town's rules on how many liquor licenses are authorized in each class.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "Councilors continued to December 14, 2026 a public hearing on transferring the Class B liquor license of a restaurant on Old Tower Hill Road, because no one was there to represent the proposed new operator.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Councilors awarded a contract to remove sidewalk trip hazards, paid from the highway division's operating budget for fiscal 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Councilors authorized the purchase and installation of audiovisual equipment for the multipurpose room at the Peace Dale Library Community Learning Center, paid from a grant fund.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "summary",
+            "value": "Councilors filled two places on the Bicycle-Pedestrian Advisory Committee and set a December 10, 2026 deadline for applications for current board vacancies.",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 27,
+            "field": "summary",
+            "value": "The town manager reviewed the demolition of the South Road and Wakefield elementary schools, with completion estimated for early spring.",
+            "confirmed": true
+          },
+          {
+            "passage": 27,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 28,
+            "field": "summary",
+            "value": "The town solicitor reviewed short-term rental regulations statewide, and councilors discussed placing the subject on a future agenda.",
+            "confirmed": true
+          },
+          {
+            "passage": 28,
             "field": "action",
             "value": "discussion",
             "confirmed": true
