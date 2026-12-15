@@ -330,11 +330,13 @@ def test_historical_reviews_cannot_launch():
 @pytest.mark.parametrize(
     "scores,veto,passed",
     [
-        ((9, 8, 9), False, True),
-        ((8, 7, 8), False, True),
-        ((9, 9, 6), False, False),
-        ((10, 7, 7), False, False),
-        ((10, 10, 10), True, False),
+        ((9, 8, 9), 0, True),
+        ((8, 7, 8), 0, True),
+        ((9, 9, 6), 0, False),
+        ((10, 7, 7), 0, False),
+        ((10, 10, 10), 1, True),
+        ((10, 10, 10), 2, False),
+        ((10, 9, 6), 1, False),
     ],
 )
 def test_panel_decision_and_retry(world, scores, veto, passed):
@@ -346,8 +348,8 @@ def test_panel_decision_and_retry(world, scores, veto, passed):
     votes = ballots(world["doc"](), scores)
     first = next(iter(votes.values()))
     first["notes"] = ["Explain the zoning term"]
-    if veto:
-        first["violations"] = ["rule 1: wrong figure"]
+    for vote in list(votes.values())[:veto]:
+        vote["violations"] = ["rule 1: wrong figure"]
     result = daily.review(root, version, None, [], NOW, ballots=votes)
     assert result["passed"] == passed
     world["run"](offline=True)
@@ -381,6 +383,8 @@ def test_incomplete_invalid_and_self_reviews_stay_pending(world):
         with pytest.raises(ValueError):
             daily.review(world["root"], version, None, [], NOW, ballots=invalid)
     votes[model]["scores"] = [0, 2, 2, 2, 2]
+    assert not panel.evaluate(panel.subject(doc), votes)[1]
+    votes[panel.MODELS[1]]["scores"] = [2, 0, 2, 2, 2]
     assert panel.evaluate(panel.subject(doc), votes)[1]
     doc["drafter"] = model.upper() + " (automated)"
     with pytest.raises(ValueError, match="different"):

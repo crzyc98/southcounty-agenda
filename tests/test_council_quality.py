@@ -224,7 +224,8 @@ def test_publication_is_bound_to_each_scored_preview(tmp_path):
     }
     reviews = load(root / "reviews.json", [])
     reviews[0].pop("panel")
-    reviews[1]["panel"]["gemini-4-neon"]["violations"] = ["wrong stage"]
+    for judge in ("gemini-4-neon", "claude-fable-5-2"):
+        reviews[1]["panel"][judge]["violations"] = ["wrong stage"]
     docs["3"]["preview"]["overview"][0] = "Replaced after review."
     reviews.append(dict(reviews[3], violations=["withdrawn"]))
     save(root / "reviews.json", reviews)

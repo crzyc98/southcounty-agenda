@@ -10,6 +10,7 @@ from sca.discovery import BOARD
 MODELS = ("gpt-6.3-astra", "gemini-4-neon", "claude-fable-5-2")
 THRESHOLD = 8
 FLOOR = 7
+QUORUM = 2
 FIELDS = ("town", "body", "date", "url", "sha256", "drafter", "preview")
 
 
@@ -43,7 +44,7 @@ def evaluate(entry, ballots):
     if not isinstance(ballots, dict) or set(ballots) != set(MODELS):
         raise ValueError("Require one ballot each from Astra, Neon and Fable")
     expected = token(entry)
-    totals, vetoes, notes = {}, [], []
+    totals, flagged, notes = {}, {}, []
     for model, vote in ballots.items():
         if not isinstance(vote, dict) or vote.get("token") != expected:
             raise ValueError("Ballot does not match this preview")
@@ -54,21 +55,29 @@ def evaluate(entry, ballots):
             or any(type(s) is not int or not 0 <= s <= 2 for s in scores)
         ):
             raise ValueError("Expected five integer scores from 0 to 2")
+        found = []
         if 0 in scores[:3]:
-            vetoes.append(
+            found.append(
                 f"{model}: zero for facts, meeting stage or privacy and neutrality"
             )
         totals[model] = sum(scores)
-        for field, target in (("violations", vetoes), ("notes", notes)):
+        for field, target in (("violations", found), ("notes", notes)):
             lines = vote.get(field)
             if not isinstance(lines, list) or any(
                 not isinstance(x, str) or not x.strip() for x in lines
             ):
                 raise ValueError(f"Invalid {field} for {model}")
             target.extend(f"{model}: {line}" for line in lines)
-    failures = vetoes.copy()
+        if found:
+            flagged[model] = found
+    # One judge alone cannot block. Its objection still costs points.
+    lone = len(flagged) < QUORUM
+    failures = [] if lone else [x for found in flagged.values() for x in found]
     if min(totals.values()) < FLOOR or median(totals.values()) < THRESHOLD:
-        failures.extend([f"Below panel threshold: {totals}", *notes])
+        failures.append(f"Below panel threshold: {totals}")
+        if lone:
+            failures.extend(x for found in flagged.values() for x in found)
+        failures.extend(notes)
     return totals, failures
 
 
