@@ -313,3 +313,59 @@ def test_excerpts_cannot_identify_private_parties_or_parcels(title, evidence, bo
 )
 def test_board_identifier_matches_addresses_not_word_prefixes(line, private):
     assert bool(BOARD_IDENTIFIER.search(line)) == private
+
+
+def test_charlestown_first_reading_does_not_establish_a_ban_on_action():
+    # December 14 panel history. Keep these excerpts independent of live state.
+    title = "Introduction and First Reading of Ordinance #438, an Ordinance Amending Chapter 218 – Zoning (Battery Energy Storage Systems)"
+    line = "Proposed zoning changes for battery energy storage systems get a first reading, so no final decision on them is possible at this meeting."
+    with pytest.raises(ValueError, match="decision"):
+        screened(title, line, "First Reading")
+    screened(title, "The zoning changes get a first reading.", "First Reading")
+    explicit = title + " — No final action will be taken."
+    screened(
+        explicit, "No final action will be taken.", "No final action will be taken"
+    )
+
+
+def test_north_kingstown_revised_notice_keeps_modifier_on_notice():
+    title = "Coastal Resources Management Council Application Number 2026-07-017 (revised notice) to replace and improve the existing timber pier"
+    evidence = "replace and improve the existing timber pier"
+    with pytest.raises(ValueError, match="revised notice"):
+        screened(
+            title, "Councilors take up a revised application for a pier.", evidence
+        )
+    screened(
+        title, "Councilors take up a revised notice about the application.", evidence
+    )
+    screened(
+        title.replace("Application", "Revised Application"),
+        "Councilors take up a revised application for a pier.",
+        evidence,
+    )
+
+
+def test_revised_application_checked_against_item_even_with_short_excerpt():
+    title = "Coastal Resources Management Council Application Number 2026-07-017 (revised notice) to replace and improve the existing timber pier"
+    record = {
+        **RECORD,
+        "town": "North Kingstown",
+        "body": "North Kingstown Town Council",
+        "text": title,
+        "items": [title],
+    }
+    excerpt = "replace and improve the existing timber pier"
+    draft = change(
+        overview=["The proposal would replace a timber pier."],
+        evidence=[excerpt],
+        items=[
+            {
+                "line": "Councilors take up a revised Coastal Resources Management Council application for a pier.",
+                "evidence": excerpt,
+            }
+        ],
+        terms={},
+        tags=[],
+    )
+    with pytest.raises(ValueError, match="revised notice"):
+        validate_preview(draft, record, SETTINGS)

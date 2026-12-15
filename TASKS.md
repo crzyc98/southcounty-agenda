@@ -77,6 +77,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Add [hearings, bids and road closures](docs/sources.md#dated-public-notices-29) with issuer, area, dates and town link. Expire notices automatically. On failed checks show only the last successful check time and link.
 - [x] [Recap gate](docs/sources.md#minutes-recap-gate-30), owner decision, December 13, 2026: each minutes format passes automated tests for discussion, deferral and approval, and an independent model checks every action, amount and vote against the cited passage. Links only on disagreement.
 - [x] After the recap gate, show recaps below original previews. Cite minutes for actions, distinguish proposed from approved spending and extract votes directly from minutes. Use verified captions for discussion only. Revert to links on format changes until checks pass again.
+- [ ] Find posted minutes and publish [recaps](docs/recaps.md) automatically (#110). North Kingstown Town Council first, then Narragansett and South Kingstown.
 - [x] Verify board and session before saying minutes are pending. Link to the minutes index when verification fails.
 - [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours.
 
