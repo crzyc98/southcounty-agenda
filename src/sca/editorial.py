@@ -37,7 +37,7 @@ BOARD_PRIVATE = re.compile(
 )
 BOARD_IDENTIFIER = re.compile(
     r"\b(?:\d+[a-z]?(?:-\d+)?\s+(?:[a-z.'’-]+\s+){1,5}"
-    r"(?:street|road|lane|court|circle|avenue|drive|way|trail|place|boulevard|highway|extension|st|rd|ln|ave|dr|blvd)"
+    r"(?:street|road|lane|court|circle|avenue|drive|way|trail|place|boulevard|highway|extension|st|rd|ln|ave|dr|blvd)\b"
     r"|(?:map|lot|plat|parcel|ap)\s*#?\s*\d+|(?:zbr|za)[:-]+\d+)",
     re.IGNORECASE,
 )

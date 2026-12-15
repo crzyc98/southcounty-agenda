@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from sca.editorial import SENSITIVE, WITHHELD, validate_preview
+from sca.editorial import BOARD_IDENTIFIER, SENSITIVE, WITHHELD, validate_preview
 
 SETTINGS = yaml.safe_load(Path("config/pilot.yaml").read_text())
 ROWS = json.loads(Path("data/2026-12-14/meetings.json").read_text())
@@ -299,3 +299,17 @@ def test_excerpts_cannot_identify_private_parties_or_parcels(title, evidence, bo
     with pytest.raises(ValueError, match="private party or parcel"):
         screened(title, "A project is set for review.", evidence, body)
     screened(title, "A project is set for review.", title.split()[-1], body)
+
+
+@pytest.mark.parametrize(
+    "line,private",
+    [
+        ("a License to Construct a 208 MW Battery Energy Storage", False),
+        ("2. Approval of 2027-2028 Program of Studies", False),
+        ("A.5 2027 Meeting Schedule Draft: For Action", False),
+        ("a deck at 14 Ocean View Dr", True),
+        ("relief for 120 Boston Neck Road", True),
+    ],
+)
+def test_board_identifier_matches_addresses_not_word_prefixes(line, private):
+    assert bool(BOARD_IDENTIFIER.search(line)) == private
