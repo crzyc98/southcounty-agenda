@@ -37,7 +37,7 @@ BOARD_PRIVATE = re.compile(
 )
 BOARD_IDENTIFIER = re.compile(
     r"\b(?:\d+[a-z]?(?:-\d+)?\s+(?:[a-z.'’-]+\s+){1,5}"
-    r"(?:street|road|lane|court|circle|avenue|drive|way|trail|place|boulevard|highway|extension|st|rd|ln|ave|dr|blvd)"
+    r"(?:street|road|lane|court|circle|avenue|drive|way|trail|place|boulevard|highway|extension|st|rd|ln|ave|dr|blvd)\b"
     r"|(?:map|lot|plat|parcel|ap)\s*#?\s*\d+|(?:zbr|za)[:-]+\d+)",
     re.IGNORECASE,
 )
@@ -59,6 +59,28 @@ MARKUP = re.compile(r"[<>\"“”`*_\[\]{}@\\]|https?:|www\.", re.IGNORECASE)
 # A sensitive title carrying any of these is withheld, never shown as a title.
 PERSON = re.compile(
     r"\b(?:Mr|Mrs|Ms|Dr|Esq|Jr|Sr)\b\.?|\bvs?\.\s|\b[A-Z][a-z]+ [A-Z]\. [A-Z][a-z]+"
+)
+# Reviewers read excerpts too. These catch the private details that slipped through.
+TITLED = re.compile(
+    r"\b(?:Mr|Mrs|Ms|Dr)\.? ([A-Z][a-z]+(?: [A-Z][a-z]+)?)|\b([A-Z][a-z]+), Esq"
+)
+PRIVATE_ROLE = re.compile(
+    r"\b(?:interviews? (?:of|with)|(?:re)?appointment of|resignation of"
+    r"|application of|petition of|claim of|request of|submitted by"
+    r"|applicants?:?|owners?:?)\s+((?:[A-Z][a-z]+\s?){2,3})"
+    r"|((?:[A-Z][a-z]+ ){2,3})(?:interview|resignation|appointment|application)\b"
+)
+PARCEL = re.compile(r"\b(?:map|lots?|plat|parcel|ap)\s*#?\s*\d+", re.IGNORECASE)
+ENTITY = re.compile(r"\b(?:LLC|L\.L\.C|Inc|Corp|LLP|L\.P)\b")
+MONEY = re.compile(r"\$\d[\d,]*(?:\.\d+)?")
+CAPPED = re.compile(
+    r"\b(?:not[\s-]+(?:to[\s-]+)?exceed|up to|maximum of|no more than)\b[^$]{0,120}$",
+    re.IGNORECASE,
+)
+CAP_WORDS = re.compile(
+    r"\b(?:up to|cap(?:ped)?|at most|no more than|maximum|not to exceed|limit(?:ed)?"
+    r"|ceiling)\b",
+    re.IGNORECASE,
 )
 TOKEN = re.compile(r"[A-Z][A-Za-z]*(?:[-'’][A-Za-z]+)*|\$?\d(?:[\d,.:/]*\d)?")
 STARTERS = {
@@ -181,10 +203,41 @@ def _prose(line, scope, names):
             raise ValueError(f"Name missing from local list: {token}")
 
 
-def _excerpt(quote, scope):
+def _caps(line, scope):
+    """A figure the agenda caps must not read as a fixed price."""
+    for figure in MONEY.finditer(line):
+        amount = figure.group()
+        capped = any(
+            CAPPED.search(scope[max(0, found.start() - 140) : found.start()])
+            for found in re.finditer(re.escape(amount) + r"(?!,?\d)", scope)
+        )
+        near = line[max(0, figure.start() - 40) : figure.end() + 25]
+        if capped and not CAP_WORDS.search(near):
+            raise ValueError(
+                f"{amount} is a spending cap in the agenda. Write up to or no more than"
+            )
+
+
+def _excerpt(quote, scope, names=None, board=False):
     quote = _clean(quote)
     if quote not in scope:
         raise ValueError("Excerpt missing from source")
+    if names is None:
+        return quote
+    people = [
+        next(filter(None, m.groups()))
+        for pattern in (TITLED, PRIVATE_ROLE)
+        for m in pattern.finditer(quote)
+    ]
+    if (
+        ENTITY.search(quote)
+        or any(_words(person) - names for person in people)
+        or (board and PARCEL.search(quote))
+    ):
+        raise ValueError(
+            "Excerpt may identify a private party or parcel. "
+            "Choose another excerpt or withhold the item"
+        )
     return quote
 
 
@@ -217,13 +270,15 @@ def validate_preview(draft, record, settings):
     ):
         raise ValueError("Expected 1–4 overview sentences with matching excerpts")
     overview = [_clean(line) for line in overview]
-    evidence = [_excerpt(quote, text) for quote in evidence]
+    board = not record["body"].endswith(" Town Council")
+    evidence = [_excerpt(quote, text, names, board) for quote in evidence]
     if len(set(overview)) != len(overview):
         raise ValueError("Repeated overview sentence")
     for line, quote in zip(overview, evidence, strict=True):
         if SENSITIVE.search(quote) or any(quote in t or t in quote for t in closed):
             raise ValueError("Overview draws on a sensitive item")
         _prose(line, text, names)
+        _caps(line, text)
 
     rows = draft["items"]
     if not isinstance(rows, list) or len(rows) != len(titles):
@@ -238,7 +293,7 @@ def validate_preview(draft, record, settings):
                 raise ValueError("Withheld items carry no excerpt")
             items.append({"line": WITHHELD, "evidence": "", "kind": "withheld"})
             continue
-        quote = _excerpt(row["evidence"], title)
+        quote = _excerpt(row["evidence"], title, names, board)
         if sensitive_item(record["body"], title):
             if PERSON.search(title):
                 raise ValueError("Sensitive title may name a person. Withhold it.")
@@ -248,6 +303,7 @@ def validate_preview(draft, record, settings):
             items.append({"line": title, "evidence": quote, "kind": "title_only"})
             continue
         _prose(line, title, names)
+        _caps(line, title)
         items.append({"line": line, "evidence": quote, "kind": "summary"})
 
     terms = draft["terms"]

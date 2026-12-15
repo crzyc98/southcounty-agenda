@@ -71,6 +71,18 @@ Write for a neighbor who has never read an agenda. They want to know what could 
 - Use the `hearing` tag only when a public hearing is held at this meeting. Cite “public hearing” in the summarized item’s evidence. Omit the tag for scheduling, advertising or publication requests. A second reading alone does not establish a hearing.
 - Write definitions in general terms. Say a board, not the council, and do not restate this town's procedure.
 
+## Check before you finish
+
+These are the mistakes that have failed review most often. Check every line and every excerpt against each one.
+
+1. **Spending caps.** When the agenda says not to exceed, up to or a maximum, write up to or no more than before the figure. Never give a capped amount as a fixed price. Apply this to every figure in the sentence, not only the first.
+2. **Partial lists.** A list that leaves anything out uses open wording such as among the items. Cover the largest spending and policy items before smaller ones.
+3. **Consent agenda.** Say an item can be pulled for separate discussion, or define the term.
+4. **Counts.** Give a number of appointments, items or people only when the agenda states that number.
+5. **Excerpts.** No excerpt may contain a private person, a private company, a parcel, plat or lot number, or a case number. Pick a different part of the item, or withhold it.
+6. **Whose meeting.** When a report mentions a next meeting or a later vote, say which body holds it and when, as the agenda states.
+7. **Unexplained terms.** Define any agenda term a neighbor would not know, in general words.
+
 ## Sensitive items
 
 An item is sensitive when it concerns personnel, litigation, an executive or closed session, discipline, job performance, minors, or candidates.

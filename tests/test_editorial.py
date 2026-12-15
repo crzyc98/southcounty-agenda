@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from sca.editorial import SENSITIVE, WITHHELD, validate_preview
+from sca.editorial import BOARD_IDENTIFIER, SENSITIVE, WITHHELD, validate_preview
 
 SETTINGS = yaml.safe_load(Path("config/pilot.yaml").read_text())
 ROWS = json.loads(Path("data/2026-12-14/meetings.json").read_text())
@@ -244,3 +244,72 @@ def test_hearing_tag_checks_full_item_even_with_cropped_evidence(prefix):
             validate_preview(draft, record, SETTINGS)
     else:
         assert validate_preview(draft, record, SETTINGS)["tags"] == ["hearing"]
+
+
+def screened(title, line, evidence, body="Westerly Town Council"):
+    record = {**RECORD, "body": body, "text": title, "items": [title]}
+    draft = change(
+        overview=[line],
+        evidence=[evidence],
+        items=[{"line": line, "evidence": evidence}],
+        terms={},
+        tags=[],
+    )
+    return validate_preview(draft, record, SETTINGS)
+
+
+def test_spending_caps_cannot_read_as_fixed_prices():
+    title = "Award of contract for aerial photography at an amount not to exceed $80,079.12, and a fee of $25.00"
+    evidence = "aerial photography"
+    with pytest.raises(ValueError, match="spending cap"):
+        screened(
+            title,
+            "A contract of $80,079.12 for aerial photography is proposed.",
+            evidence,
+        )
+    screened(
+        title,
+        "A contract of up to $80,079.12 for aerial photography is proposed.",
+        evidence,
+    )
+    screened(title, "A fee of $25.00 is proposed.", "a fee of $25.00")
+
+
+@pytest.mark.parametrize(
+    "title,evidence,body",
+    [
+        (
+            "Sarah Schofield interview for appointment to a commission",
+            "Sarah Schofield interview",
+            "Westerly Town Council",
+        ),
+        (
+            "Application of GDQ ESS, LLC for a license to construct storage",
+            "GDQ ESS, LLC",
+            "Westerly Town Council",
+        ),
+        (
+            "A project located at AP 177 Lots 29 & 30 for review",
+            "AP 177 Lots 29",
+            "Westerly Planning Board",
+        ),
+    ],
+)
+def test_excerpts_cannot_identify_private_parties_or_parcels(title, evidence, body):
+    with pytest.raises(ValueError, match="private party or parcel"):
+        screened(title, "A project is set for review.", evidence, body)
+    screened(title, "A project is set for review.", title.split()[-1], body)
+
+
+@pytest.mark.parametrize(
+    "line,private",
+    [
+        ("a License to Construct a 208 MW Battery Energy Storage", False),
+        ("2. Approval of 2027-2028 Program of Studies", False),
+        ("A.5 2027 Meeting Schedule Draft: For Action", False),
+        ("a deck at 14 Ocean View Dr", True),
+        ("relief for 120 Boston Neck Road", True),
+    ],
+)
+def test_board_identifier_matches_addresses_not_word_prefixes(line, private):
+    assert bool(BOARD_IDENTIFIER.search(line)) == private
