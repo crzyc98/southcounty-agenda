@@ -1,5 +1,8 @@
 {
   "week": "2026-12-14",
+  "midweek": {
+    "1096946": "69a459246b63e6074cb88175133093c021a33302d4f91f98b08ac04704f15d2d"
+  },
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
     "Exeter": "Exeter fire commissioners will revisit the firefighter incentive program.",
@@ -1129,28 +1132,14 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6540%5C2026%5C573823.pdf"
     },
     "1096946": {
-      "bullets": [
-        "The trust may act on a draft study of heating and air conditioning options for the Kinney Bungalow.",
-        "Trustees may vote to meet in closed session on acquiring land for public purposes.",
-        "The trust may appoint a member to the Sunset Farm management plan subcommittee."
-      ],
-      "evidence": [
-        "Kinney Bungalow HVAC: Discussion and possible action regarding the DRAFT HVAC feasibility study",
-        "land acquisition for public purposes",
-        "appoint a member to the Sunset Farm Management Plan subcommittee"
-      ],
-      "flags": [
-        "vote"
-      ],
-      "fingerprint": "efeff97e9102419eb7cd1915f4181866f727ef49bb92626c8c7b1b2cd1bfa8e9",
-      "status": "ready",
-      "score": 1,
+      "status": "review",
+      "error": "Summary pending editorial review.",
       "town": "Narragansett",
       "body": "Narragansett Land Conservancy Trust",
       "date": "2026-12-17",
       "time": "17:30",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2093&MeetingID=1096946",
-      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4264%5C2026%5C573449.pdf"
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4264%5C2026%5C574142.pdf"
     },
     "1096940": {
       "bullets": [
