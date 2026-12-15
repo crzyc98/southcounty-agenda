@@ -24,7 +24,7 @@ Explain each deduction in notes. A factual, stage or privacy failure must also a
 
 ## Recording
 
-The coordinator combines the three unchanged model entries for one token into one private temporary JSON file outside the checkout. Run `uv run python -m sca.daily review <sha256 prefix> --panel <file>` once per preview, serially. Delete temporary files afterward. Never invent a score or alter a finding. The CLI computes totals and records the evidence. A median of at least 8/10 and a minimum of 7 are required. Violations block only when two or more judges report one. A single judge's violation or zero lowers its own score without blocking, and stays in the recorded ballot. Incomplete or stale ballots leave the preview pending without spending an attempt. Each rejected revision needs a new blind panel. Only the first passing live council filing opens council publication. Earlier single reviews never count.
+The coordinator combines the three unchanged model entries for one token into one private temporary JSON file outside the checkout. Run `uv run python -m sca.daily review <sha256 prefix> --panel <file>` once per preview, serially. Delete temporary files afterward. Never invent a score or alter a finding. The CLI computes totals and records the evidence. A median of at least 8/10 and a minimum of 7 are required. Violations block only when two or more judges report one. A single judge's violation or zero lowers its own score without blocking, and stays in the recorded ballot. Incomplete or stale ballots leave the preview pending without spending an attempt. Each rejected revision needs a new blind panel. Each passing preview publishes on its own. Earlier single reviews never count.
 
 ## Hard stops
 

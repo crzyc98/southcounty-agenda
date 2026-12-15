@@ -5,8 +5,6 @@ from hashlib import sha256
 from statistics import median
 from urllib.parse import parse_qs, urlsplit
 
-from sca.discovery import BOARD
-
 MODELS = ("gpt-6.3-astra", "gemini-4-neon", "claude-fable-5-2")
 THRESHOLD = 8
 FLOOR = 7
@@ -109,17 +107,13 @@ def matches(doc, reviews):
 
 
 def gate(reviews, *, audit=None):
-    """Launch once. Later withdrawals affect only the individual filing."""
+    """Each preview publishes on its own panel. Open once any preview has passed."""
     qualified = set()
     for entry in reviews:
-        if not entry["body"].endswith(f" {BOARD}"):
-            continue
         if entry.get("violations"):
             reason = "failed"
         elif not approved(entry):
             reason = "unscored_or_invalid"
-        elif entry.get("backfill") is not False:
-            reason = "backfill"
         else:
             reason = "qualified"
             qualified.add(entry["meeting_id"])
