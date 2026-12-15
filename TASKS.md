@@ -42,7 +42,7 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 Develop and test privately now. Verify the live release after publication.
 - [x] Show the notice venue beside the time. Link weekly rows to published council pages only on matching state meeting IDs.
 - [x] Check in a private build that previews show an overview, one line per covered item, short definitions and a dated AI warning with the source version. Count sensitive items without displaying titles or summaries that could identify residents.
-- [ ] Verify automatic deployment under `/council/` for all five councils as reviewed records become available (#22).
+- [ ] Verify automatic deployment under `/council/` for all five councils as reviewed records become available (#22). On December 15 the live council index, methodology and both December 14 Westerly council previews matched the local build byte for byte. Deployment checks compare each listed council preview with its reviewed build. Charlestown, North Kingstown, Narragansett and South Kingstown still need live previews.
 - [x] Test revisions and corrections with synthetic private reports. Withdraw stale previews immediately, show the revised agenda during review and keep only the source after three failures. Check dated corrections against the 48-hour deadline without exposing reader messages.
 - [ ] Verify correction delivery times from the weekly deployment summaries.
 
