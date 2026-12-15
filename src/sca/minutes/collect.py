@@ -8,6 +8,7 @@ beyond a "minutes not yet posted" note. A draft filing is never used.
 import re
 from datetime import datetime, timedelta
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
@@ -18,6 +19,8 @@ from bs4 import BeautifulSoup
 from sca import recaps
 from sca.build.site import filing_id
 from sca.daily import EASTERN, load, save
+from sca.extraction import _parse_tesseract_tsv, _run_tesseract
+from sca.minutes import IMAGE
 from sca.pilot_http import AGENT, Fetcher
 from sca.sources import pdf, ri
 
@@ -29,6 +32,49 @@ SKIP = re.compile(
     r"|approval of minutes|correspondence|letters? of resignation|adjournment)",
     re.IGNORECASE,
 )
+MIN_IMAGE_CONFIDENCE = 80.0
+
+
+def read_images(page, text):
+    """OCR a page that carries slides or charts. Returns marked lines, or nothing.
+
+    Only lines missing from the text layer are kept, each marked as image text.
+    A parser may use them to describe a report, never for decisions or numbers.
+    """
+    buffer = BytesIO()
+    try:
+        page.to_image(resolution=300).original.save(buffer, format="PNG")
+        found, confidence = _parse_tesseract_tsv(
+            _run_tesseract(buffer.getvalue(), timeout=90)
+        )
+    except Exception:  # noqa: BLE001
+        # Rendering and OCR fail in many ways. The text layer still stands.
+        return ""
+    if not confidence or sum(confidence) / len(confidence) < MIN_IMAGE_CONFIDENCE:
+        return ""
+    layer = re.sub(r"\W", "", text).lower()
+    lines = [
+        " ".join(line.split())
+        for line in found.splitlines()
+        if len(re.sub(r"\W", "", line)) > 3
+        and re.sub(r"\W", "", line).lower() not in layer
+    ]
+    return "".join(f"\n{IMAGE}{line}" for line in lines)
+
+
+def kept(parser, item):
+    if parser_public(parser) and recaps.PUBLIC_COMMENT.match(item):
+        return True
+    return not SKIP.match(item)
+
+
+def parser_public(parser):
+    return getattr(parser, "PUBLIC_COMMENT", False)
+
+
+def version_of(parser, data):
+    """Saved minutes are split again when the file or its parser changes."""
+    return sha256(data + Path(parser.__file__).read_bytes()).hexdigest()
 
 
 def soup(get, url):
@@ -79,7 +125,7 @@ def minutes_link(page):
 def decisions(body, text):
     """Recognized passages, plus a count of the other items of business."""
     parser = recaps.FORMATS[body][1]
-    items = [item for item in parser.split(text) if not SKIP.match(item)]
+    items = [item for item in parser.split(text) if kept(parser, item)]
     known = [item for item in items if parser.classify(item) in recaps.ACTIONS]
     # A few unusual motions are normal. Many mean that the layout changed.
     if len(known) < 3 or len(known) < 0.7 * len(items):
@@ -156,12 +202,20 @@ def collect_body(body, documents, records, get, now, root):
             saved.unlink(missing_ok=True)
             continue
         data = get(url)
-        version = sha256(data).hexdigest()
+        parser = recaps.FORMATS[body][1]
+        version = version_of(parser, data)
         if load(saved, {}).get("sha256") != version:
             records[filing] = {"check": {"ok": False}}
             saved.unlink(missing_ok=True)
             try:
-                text = pdf.extract(data, session, tables=True)
+                text = pdf.extract(
+                    data,
+                    session,
+                    tables=True,
+                    read_images=read_images
+                    if getattr(parser, "OCR_IMAGES", False)
+                    else None,
+                )
                 passages, others = decisions(body, text)
             except ValueError as exc:
                 # Keep the minutes link. Older meetings can still be read.

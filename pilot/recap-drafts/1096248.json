@@ -1,15 +1,93 @@
-{"drafter": "claude-opus-5-5", "items": [
-{"passage": 18, "action": "approval", "summary": "Councilors adopted a resolution limiting town police and staff involvement in federal civil immigration enforcement, generally requiring a judicial warrant before honoring detainers."},
-{"passage": 16, "action": "approval", "summary": "Councilors added extra state aid received by the School Department to this year's school operating budget.", "approved_amount": "$51,275.00"},
-{"passage": 8, "action": "approval", "summary": "Councilors awarded the first phase of the Wilson Park DEM grant project, covering fitness area improvements, surfacing, a shade structure and installation.", "approved_amount": "$251,340.85"},
-{"passage": 10, "action": "approval", "summary": "Councilors authorized lease-purchase financing for a public works woodchipper and dump truck the town awarded bids for in October."},
-{"passage": 15, "action": "deferral", "summary": "Councilors postponed the award for third-party quality and materials testing on the Wickford Middle School project to the December 14 meeting."},
-{"passage": 9, "action": "approval", "summary": "Councilors extended the public works fuel contract for gasoline, diesel and heating oil through December 1, 2028, at set per-gallon increments over a day-of-delivery oil price index."},
-{"passage": 2, "action": "discussion", "summary": "Town staff briefed councilors on an out-of-district sewer agreement allowing 78 residential connections for the Reynolds Farm development, and on oversight of construction."},
-{"passage": 0, "action": "discussion", "summary": "The council president said an asphalt company told him it is installing devices to address ongoing odor complaints in the West Davisville area."},
-{"passage": 1, "action": "discussion", "summary": "A town representative to the Quonset board reported on asphalt odor concerns, an air quality test and the outcome of a ballot question from the last election, and a councilor voiced concerns about data centers."},
-{"passage": 3, "action": "discussion", "summary": "The finance director reported that despite expected environmental legal costs, vacancies in other departments let the town forecast a balanced budget."},
-{"passage": 11, "action": "approval", "summary": "Councilors set New Year's Eve rules: places with certain liquor licenses may serve food until 2 a.m. and must stop liquor sales at 1 a.m., and those with dance licenses may allow dancing until 2 a.m."},
-{"passage": 5, "action": "approval", "summary": "Councilors renewed a list of alcohol, victualling, entertainment and other business licenses through December 1, 2027, subject to conditions."},
-{"passage": 4, "action": "approval", "summary": "Councilors approved transferring and renewing the alcohol and victualling licenses of a coal-fired pizza restaurant on Post Road to a new operator, subject to conditions."}
-]}
+{
+ "drafter": "claude-mythos-5-2",
+ "items": [
+  {
+   "passage": 22,
+   "action": "approval",
+   "summary": "Councilors adopted a resolution limiting town police and staff involvement in federal civil immigration enforcement, generally requiring a judicial warrant before honoring detainers."
+  },
+  {
+   "passage": 17,
+   "action": "approval",
+   "summary": "Councilors amended town employee rules: among other changes, staff may live outside town without permission, hiring must be merit-based and free of discrimination, and political activity is barred during work hours."
+  },
+  {
+   "passage": 19,
+   "action": "approval",
+   "summary": "Councilors added extra state aid received by the School Department to this year's school operating budget.",
+   "approved_amount": "$51,275.00"
+  },
+  {
+   "passage": 10,
+   "action": "approval",
+   "summary": "Councilors awarded the first phase of the Wilson Park DEM grant project, covering fitness area improvements, surfacing, a shade structure and installation.",
+   "approved_amount": "$251,340.85"
+  },
+  {
+   "passage": 12,
+   "action": "approval",
+   "summary": "Councilors authorized lease-purchase financing for a public works woodchipper and dump truck covered by a bid the town awarded in October.",
+   "capped_amount": "$203,550.60"
+  },
+  {
+   "passage": 18,
+   "action": "deferral",
+   "summary": "Councilors postponed the award for third-party quality and materials testing on the Wickford Middle School project to the December 14 meeting."
+  },
+  {
+   "passage": 21,
+   "action": "no_objection",
+   "summary": "Councilors chose not to object to a state water quality permit for replacing a deteriorated seawall on Whitecap Drive with a new revetment, a longer stormwater outfall and native plantings."
+  },
+  {
+   "passage": 0,
+   "action": "discussion",
+   "summary": "The town manager reported that Flock cameras are covered and offline awaiting removal, that work on the new middle school is about to start, and that staff are preparing comments on a Quonset battery storage plan."
+  },
+  {
+   "passage": 7,
+   "action": "discussion",
+   "summary": "At public comment, several residents raised concerns about a proposed no turn on red sign at Beach Street and Boston Neck Road, and others spoke about a resolution on the agenda and nomination paper requirements."
+  },
+  {
+   "passage": 3,
+   "action": "discussion",
+   "summary": "Town staff briefed councilors on an out-of-district sewer agreement allowing 78 residential connections for the Reynolds Farm development, and on oversight of construction."
+  },
+  {
+   "passage": 1,
+   "action": "discussion",
+   "summary": "The council president said Bitumar told him it is installing devices to address the ongoing odor complaints in the West Davisville area."
+  },
+  {
+   "passage": 2,
+   "action": "discussion",
+   "summary": "A town representative to the Quonset board reported on odor complaints and an air quality test, and said voters turning down Question 3 affects Quonset's funding; a councilor raised concerns about data centers."
+  },
+  {
+   "passage": 4,
+   "action": "discussion",
+   "summary": "The finance director reported that despite expected environmental legal costs, vacancies in other departments let the town forecast a balanced budget."
+  },
+  {
+   "passage": 11,
+   "action": "approval",
+   "summary": "Councilors extended the public works fuel contract for gasoline, diesel and heating oil through December 1, 2028, at set per-gallon increments over a day-of-delivery oil price index."
+  },
+  {
+   "passage": 13,
+   "action": "approval",
+   "summary": "Councilors set New Year's Eve rules: places with certain liquor licenses may serve food until 2 a.m. and must stop liquor sales at 1 a.m., and those with dance licenses may allow dancing until 2 a.m."
+  },
+  {
+   "passage": 6,
+   "action": "approval",
+   "summary": "Councilors renewed a list of alcohol, victualling, entertainment and other business licenses through December 1, 2027, subject to conditions."
+  },
+  {
+   "passage": 5,
+   "action": "approval",
+   "summary": "Councilors approved transferring and renewing the alcohol and victualling licenses of a coal-fired pizza restaurant on Post Road to a new operator, subject to conditions."
+  }
+ ]
+}

@@ -51,7 +51,18 @@ def garbled(text, tables=False):
     return bool(runs) or "(cid:" in text
 
 
-def extract(content, meeting, *, tables=False):
+def image_share(page):
+    """The part of the page covered by pasted images, from 0 to 1."""
+    covered = 0
+    for image in page.images:
+        width = min(image["x1"], page.width) - max(image["x0"], 0)
+        height = min(image["bottom"], page.height) - max(image["top"], 0)
+        covered += max(width, 0) * max(height, 0)
+    return covered / (page.width * page.height)
+
+
+def extract(content, meeting, *, tables=False, read_images=None):
+    """Read the text layer. `read_images(page, text)` may add marked image text."""
     if not content.startswith(b"%PDF-"):
         raise ValueError("Expected a PDF")
     parts = []
@@ -67,6 +78,8 @@ def extract(content, meeting, *, tables=False):
                 raise ImageOnlyPage(
                     f"Page {page.page_number} has images without readable text"
                 )
+            if text and read_images and image_share(page) >= 0.15:
+                text += read_images(page, text)
             if text:
                 parts.append(text)
             page.close()

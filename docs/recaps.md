@@ -13,9 +13,13 @@ For each entry in `pilot/recap-queue.json`, read `input` and write one JSON obje
 ```
 
 - `passage` is the zero-based position in `source.passages`. Use each passage once at most. Put the items residents would care about most first.
-- `action` is `approval`, `deferral`, `first_reading` or `discussion`, as the passage records it. A first reading is not adoption.
+- `action` is `approval`, `deferral`, `first_reading`, `no_objection` or `discussion`, as the passage records it. A first reading is not adoption. `no_objection` is a vote to file no objection to someone else's permit.
+- Lines that start with `[image text]` were read by OCR from slides and charts pasted into the minutes. Use them to say what a report covered. Never take a number, date or amount from them: OCR misreads digits, and the check refuses any number the clerk did not type.
+- `Consent agenda motion:` and the lines under it are the single motion that passed every consent item. The page shows it as that item's vote.
+- A public comment passage gets one summary of the subjects raised. Name no speaker and give no address. The check refuses both.
+- Rules that apply to all town staff, such as the Personnel Rules & Regulations, are policy and may be summarized. A matter about a particular employee is still skipped. Avoid the words personnel and candidate in the summary.
 - `summary` is one plain sentence of at most 220 characters. Leave out money, vote counts, the words motion and vote, and quotation marks. Say what the decision does.
-- `approved_amount` is copied exactly and is allowed only when the council approved spending that sum. Use `proposed_amount` for a sum not yet approved. When the minutes cap the sum or it is not a cost, leave the amount out.
+- `approved_amount` is copied exactly and is allowed only when the council approved spending that sum. Use `proposed_amount` for a sum not yet approved. When the minutes set a ceiling, such as an amount not to exceed, use `capped_amount` instead, which the page shows as “Approved up to”. When the sum is not a cost, leave the amount out.
 - The page takes votes from the minutes itself. Do not add them.
 - Name no private person, applicant, business owner, honoree or speaker. Describe the thing instead. Omit house numbers.
 - Skip sensitive matters: personnel, litigation, closed sessions, discipline and minors.
@@ -28,7 +32,7 @@ Run `uv run python -m sca.recaps packet <filing>` until it prints a packet. An e
 
 A different model checks the packet against `source.passages`. It must be independent of the drafter. Use one read-only `gemini-4-neon` delegate. If it is unavailable, leave the recap queued.
 
-The reviewer checks every claim: the action, each amount, the vote and whether each summary is accurate, complete enough not to mislead, neutral and free of private names. It returns:
+The reviewer checks every claim: the action, each amount, the vote and whether each summary is accurate, complete enough not to mislead, neutral and free of private names. A summary that rests on `[image text]` lines must match them in substance and use no number from them. A vote that begins “Voted on with the consent agenda” is checked against the consent agenda motion copied into the passage. It returns:
 
 ```json
 {"id": "<packet id>", "reviewer": "gemini-4-neon (automated)", "checks": [{"passage": 0, "field": "summary", "value": "<copied>", "confirmed": true}]}

@@ -2,6 +2,13 @@
 
 import re
 
+from sca.minutes import CONSENT, IMAGE, typed
+
+# Slides and charts pasted into the minutes are read by OCR and marked.
+OCR_IMAGES = True
+# Public comment is kept as one passage. Speakers are never named in a recap.
+PUBLIC_COMMENT = True
+
 # North Kingstown records substantive motions as "VOTED: To <verb>" (capital T)
 # or "A resolution was passed as follows:", and narrative reports as numbered
 # items without a vote line.
@@ -19,6 +26,9 @@ APPROVAL = re.compile(
     r"|\bA resolution was passed as follows:"
     r"|\bvoted\s+to\s+adopt\s+the\s+following\s+resolution:"
 )
+NO_OBJECTION = re.compile(
+    r"\b(?:FURTHER\s+)?VOTED:\s+That\s+no\s+substantive\s+objection\s+be\s+filed\b"
+)
 FIRST_READING = re.compile(
     r"\bVOTED:\s+That\s+this\s+shall\s+constitute\s+the\s+First\s+Reading\b"
 )
@@ -29,6 +39,18 @@ DECISION = re.compile(
 )
 PAGE = re.compile(r"^(?:[A-Z]+ \d{1,2}, \d{4} BOOK \d+ PAGE|\d{1,3})$")
 SECTION = re.compile(r"^[IVX]+\.? [A-Z][A-Z &/,'’-]+$")
+CONSENT_SECTION = re.compile(r"^[IVX]+\.? CONSENT AGENDA$")
+CONSENT_RANGE = re.compile(
+    r"VOTED:\s+To\s+approve\s+Consent\s+Agenda\s+Item\s+Numbers?\s+(\d+)\s+"
+    r"through\s+(\d+)\b(.*)",
+    re.IGNORECASE | re.DOTALL,
+)
+# A speaker is introduced by name, often with a home address.
+SPEAKER = re.compile(
+    r"(?:^|(?<=[.!?]\s))((?:[A-Z][A-Za-z.'’-]+ ){1,3}[A-Z][A-Za-z'’-]+)"
+    r"(?:, [^,\n]{3,60},)? (?:stated|spoke|thanked|asked|said|read)\b",
+    re.MULTILINE,
+)
 ITEM = re.compile(r"^(\d{1,3})\. \S")
 NARRATIVE = re.compile(
     r"\b(?:stated|spoke|explained|noted|asked|updated|gave\s+the\s+following\s+report"
@@ -36,13 +58,14 @@ NARRATIVE = re.compile(
     re.IGNORECASE,
 )
 MOTION_UNANIMOUS = re.compile(
-    r"Motion\s+(?:was\s+made\s+)?by\s+Councilor\s+([A-Za-z.'’-]+),\s*seconded\s+by"
-    r"\s+Councilor\s+([A-Za-z.'’-]+)\s+and\s+unanimously\s+VOTED\b",
+    r"Motion\s+(?:was\s+made\s+)?by\s+Councilor\s+"
+    r"([A-Za-z.'’-]+(?: [A-Z][A-Za-z.'’-]+)?),\s*seconded\s+by\s+Councilor\s+"
+    r"([A-Za-z.'’-]+(?: [A-Z][A-Za-z.'’-]+)?)\s+and\s+unanimously\s+VOTED\b",
     re.IGNORECASE,
 )
 MOTION_SPLIT = re.compile(
-    r"Motion\s+by\s+Councilor\s+([A-Za-z.'’-]+),\s*seconded\s+by\s+Councilor\s+"
-    r"([A-Za-z.'’-]+)\s+and\s+was\s+VOTED:",
+    r"Motion\s+by\s+Councilor\s+([A-Za-z.'’-]+(?: [A-Z][A-Za-z.'’-]+)?),\s*seconded"
+    r"\s+by\s+Councilor\s+([A-Za-z.'’-]+(?: [A-Z][A-Za-z.'’-]+)?)\s+and\s+was\s+VOTED:",
     re.IGNORECASE,
 )
 TALLY = re.compile(r"\bVote:\s*(\d+-\d+)\b|\b(\d+-\d+)\s+vote\b", re.IGNORECASE)
@@ -58,6 +81,16 @@ def extract_vote(text):
     """Extract vote tally and individual notes directly from North Kingstown minutes."""
     if not isinstance(text, str) or not text.strip():
         return None
+    own, _, consent = typed(text).partition(CONSENT)
+    found = _vote(own)
+    if found or not consent:
+        return found
+    # The item has no motion of its own. It passed with the consent agenda.
+    found = _vote(consent)
+    return found and {**found, "consent": True}
+
+
+def _vote(text):
     cleaned = PROCEDURAL_VOTE.sub("", text.strip())
     tally = None
     mover = None
@@ -80,14 +113,41 @@ def extract_vote(text):
     }
 
 
+def speakers(text):
+    """Names of the people who spoke in a passage, so a recap can leave them out."""
+    return [match[1] for match in SPEAKER.finditer(typed(text))]
+
+
+def consent_items(motion):
+    """Item numbers one consent agenda motion covers, or none when unclear."""
+    match = CONSENT_RANGE.search(" ".join(motion.split()))
+    if not match:
+        return set()
+    first, last, rest = int(match[1]), int(match[2]), match[3]
+    if not first <= last <= first + 60:
+        return set()
+    excepted = set()
+    if re.search(r"\bexception\b|\bexcept\b|\bexcluding\b", rest, re.IGNORECASE):
+        excepted = {int(n) for n in re.findall(r"\b\d{1,3}\b", rest)}
+    elif rest.strip(" .") not in ("", "as presented"):
+        return set()
+    return set(range(first, last + 1)) - excepted
+
+
 def split(text):
-    """Split the minutes into numbered items. Items can be taken out of order."""
+    """Split the minutes into numbered items. Items can be taken out of order.
+
+    The consent agenda is passed by one motion recorded under its heading. That
+    motion is copied, marked, under each item it names.
+    """
     items, seen, current = [], set(), None
+    motion, collecting = [], False
     for line in map(str.strip, text.splitlines()):
         if not line or PAGE.match(line):
             continue
         if SECTION.match(line):
             current = None
+            collecting = bool(CONSENT_SECTION.match(line)) and not motion
             continue
         match = ITEM.match(line)
         number = int(match[1]) if match else 0
@@ -96,24 +156,42 @@ def split(text):
             if not seen and number != 1:
                 continue
             seen.add(number)
+            collecting = False
             current = [line]
             items.append(current)
         elif current is not None:
             current.append(line)
-    return ["\n".join(item) for item in items]
+        elif collecting and not line.startswith(IMAGE.strip()):
+            motion.append(line)
+    covered = consent_items(" ".join(motion))
+    result = []
+    for item in items:
+        number = int(ITEM.match(item[0])[1])
+        if number in covered and not re.search(
+            r"\bmotion\b", " ".join(item), re.IGNORECASE
+        ):
+            item = [*item, CONSENT, *motion]
+        result.append("\n".join(item))
+    return result
 
 
 def classify(text):
     """Classify one North Kingstown Town Council minutes passage, or None on drift."""
     if not isinstance(text, str) or not text.strip():
         return None
-    stripped = text.strip()
+    # Image text and the shared consent motion never decide what an item was.
+    stripped = typed(text).partition(CONSENT)[0].strip()
+    if not stripped:
+        return None
     cleaned = PROCEDURAL_VOTE.sub("", stripped)
     deferred = bool(DEFERRAL.search(cleaned))
     approved = bool(APPROVAL.search(cleaned))
     first_reading = bool(FIRST_READING.search(cleaned))
-    if deferred + approved + first_reading > 1:
+    no_objection = bool(NO_OBJECTION.search(cleaned))
+    if deferred + approved + first_reading + no_objection > 1:
         return None
+    if no_objection:
+        return "no_objection"
     if first_reading:
         return "first_reading"
     if deferred:
