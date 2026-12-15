@@ -61,7 +61,16 @@ def minutes_link(page):
     for link in page.select("a[onclick]"):
         label = " ".join(link.get_text(" ").split())
         path = re.fullmatch(r"DownloadMeetingFiles\('([^']+)'\)", link["onclick"])
-        if "Minutes filed on" in label and path:
+        # Presentations and other attachments are filed under minutes too.
+        name = label.partition("Minutes filed on")[0]
+        if (
+            "Minutes filed on" in label
+            and path
+            and (
+                not name.strip()
+                or re.search(r"\b(?:minutes|draft)\b", name, re.IGNORECASE)
+            )
+        ):
             query = urlencode({"FilePath": path[1].replace("\\\\", "\\")})
             return label, f"{ri.BASE}/Common/DownloadMeetingFiles?{query}"
     return None
@@ -84,6 +93,9 @@ def entity(body, documents):
         source = (doc.get("state") or {}).get("source")
         if doc["body"] == body and source:
             return parse_qs(urlsplit(source).query)["EntityID"][0]
+    index = recaps.MINUTES_INDEX[body.removesuffix(" Town Council")]
+    if found := parse_qs(urlsplit(index).query).get("EntityID"):
+        return found[0]
     raise ValueError("No state filing seen for this body yet")
 
 
@@ -95,6 +107,7 @@ def collect_body(body, documents, records, get, now, root):
     past = list(rows(page, "YesterDayEntitiesSummary", "hdnDateSeq"))
     if not past:
         raise ValueError("No past meetings listed")
+    problems = []
     by_filing = {
         filing_id((d.get("state") or {}).get("source")) for d in documents.values()
     }
@@ -147,7 +160,13 @@ def collect_body(body, documents, records, get, now, root):
         if load(saved, {}).get("sha256") != version:
             records[filing] = {"check": {"ok": False}}
             saved.unlink(missing_ok=True)
-            passages, others = decisions(body, pdf.extract(data, session))
+            try:
+                text = pdf.extract(data, session, tables=True)
+                passages, others = decisions(body, text)
+            except ValueError as exc:
+                # Keep the minutes link. Older meetings can still be read.
+                problems.append(f"{body} minutes {day}: {exc}")
+                continue
             save(
                 saved,
                 {
@@ -160,6 +179,7 @@ def collect_body(body, documents, records, get, now, root):
                     },
                 },
             )
+    return problems
 
 
 def queue(records, root):
@@ -189,7 +209,7 @@ def collect(settings, get, now, root=ROOT):
         if not hasattr(parser, "split") or not town.get("enabled"):
             continue
         try:
-            collect_body(body, state["documents"], records, get, now, root)
+            problems += collect_body(body, state["documents"], records, get, now, root)
         except (httpx.HTTPError, ValueError, KeyError) as exc:
             problems.append(f"{body} minutes: {exc or type(exc).__name__}")
     waiting = queue(records, root)

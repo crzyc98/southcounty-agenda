@@ -6,6 +6,24 @@ import re
 # "to") or "UNANIMOUSLY VOTED: that ..." and discussion-only items with
 # "Discussion ensues." (often followed by "No action is taken.").
 ANY_VOTE = re.compile(r"\b(?:UNANIMOUSLY\s+)?VOTED:")
+# Running the meeting is not a decision. "Continue past 11 PM" is not a deferral.
+PROCEDURAL = re.compile(
+    r"\b(?:UNANIMOUSLY\s+)?VOTED:\s+to\s+(?:(?:open|close)\s+the\s+Public\s+Hearing"
+    r"|continue\s+the\s+meeting\s+past|adjourn|recess|reconvene"
+    r"|approve\s+the\s+Consent\s+Agenda)\b"
+)
+FAILED = re.compile(
+    r"\b(?:motion|vote)\s+(?:fails|failed|does\s+not|did\s+not)\b", re.IGNORECASE
+)
+PAGE = re.compile(r"^(?:[A-Z]+ SESSION|[A-Z]+ \d{1,2}, \d{4}|\d{1,3})$")
+SECTION = re.compile(r"^(\d{1,2})\. (?:[A-Z]\. )?([A-Z][A-Z &/,'’-]{3,}.*)$")
+ITEM = re.compile(r"^(?:\(CA\) )?(\d{1,2})?([A-Z])\. \S")
+MOVED = re.compile(r"\bis brought forward\.$")
+# Procedure, and letters or remarks from residents speaking as private people.
+SKIP = re.compile(
+    r"SESSION|ROLL CALL|MINUTES OF|SWEARING|INTERVIEW|PUBLIC COMMENT|COMMUNICATIONS"
+    r"|ADJOURN"
+)
 DEFERRAL = re.compile(
     r"\b(?:UNANIMOUSLY\s+)?VOTED:\s+to\s+(?:continue|table|defer|postpone|refer)\b"
 )
@@ -14,7 +32,10 @@ APPROVAL = re.compile(
     r"(?:approve|award|authorize|adopt|accept|grant|affirm|amend|appoint|reappoint|execute|ratify)\b"
     r"|that\b[^.]*\b(?:accepted|approved|adopted)\b)"
 )
-DISCUSSION = re.compile(r"\bDiscussion ensues\.")
+DISCUSSION = re.compile(
+    r"\bDiscussion ensues\b|\b(?:reviews|presents|announces|notes|explains)\b"
+)
+DECISION = re.compile(r"\bVOTED\b|\bvotes?\s+(?:no|nay|yes|aye)\b|\babstains?\b")
 UNANIMOUS = re.compile(r"\bUNANIMOUSLY\s+VOTED:")
 TALLY = re.compile(r"\bVote:\s*(\d+-\d+)\b", re.IGNORECASE)
 INDIVIDUAL = re.compile(
@@ -28,7 +49,9 @@ def extract_vote(text):
     """Extract vote tally and individual votes directly from South Kingstown minutes."""
     if not isinstance(text, str) or not text.strip():
         return None
-    tally = "Unanimous" if UNANIMOUS.search(text) else None
+    text = PROCEDURAL.sub("", text)
+    votes = len(ANY_VOTE.findall(text))
+    tally = "Unanimous" if votes and votes == len(UNANIMOUS.findall(text)) else None
     if not tally and ANY_VOTE.search(text) and (match := TALLY.search(text)):
         tally = match.group(1)
     individual = [f"{who}: {stance}" for who, stance in INDIVIDUAL.findall(text)]
@@ -42,11 +65,37 @@ def extract_vote(text):
     }
 
 
+def split(text):
+    """Split the minutes into lettered items. Items can be taken out of order."""
+    items, seen, current = [], set(), None
+    section, skipping = 0, True
+    for line in map(str.strip, text.splitlines()):
+        if not line or PAGE.match(line) or MOVED.search(line):
+            continue
+        heading = SECTION.match(line)
+        if heading:
+            section, current = int(heading[1]), None
+            skipping = bool(SKIP.search(heading[2]))
+            continue
+        match = ITEM.match(line)
+        # "12A." names its own section when the council takes it early.
+        key = (int(match[1] or section), match[2]) if match else None
+        if key and key not in seen and (match[1] or not skipping):
+            seen.add(key)
+            current = [line]
+            items.append(current)
+        elif current is not None:
+            current.append(line)
+    return ["\n".join(item) for item in items]
+
+
 def classify(text):
     """Classify one South Kingstown Town Council minutes passage, or None on drift."""
     if not isinstance(text, str) or not text.strip():
         return None
-    stripped = text.strip()
+    stripped = PROCEDURAL.sub("", text.strip())
+    if FAILED.search(stripped):
+        return None
     deferred = bool(DEFERRAL.search(stripped))
     approved = bool(APPROVAL.search(stripped))
     if deferred and approved:
@@ -55,7 +104,7 @@ def classify(text):
         return "deferral"
     if approved:
         return "approval"
-    if ANY_VOTE.search(stripped):
+    if DECISION.search(stripped):
         return None
     if DISCUSSION.search(stripped):
         return "discussion"

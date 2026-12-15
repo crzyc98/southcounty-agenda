@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "filing": "1095326",
+    "body": "Narragansett Town Council",
+    "date": "2026-11-02",
+    "input": "pilot/minutes/1095326.json",
+    "output": "pilot/recap-drafts/1095326.json"
+  },
+  {
+    "filing": "1095609",
+    "body": "South Kingstown Town Council",
+    "date": "2026-11-09",
+    "input": "pilot/minutes/1095609.json",
+    "output": "pilot/recap-drafts/1095609.json"
+  }
+]

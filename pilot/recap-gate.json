@@ -412,5 +412,15 @@
         ]
       }
     }
+  },
+  "Narragansett Town Council": {
+    "signature": "9a297736b0a722b821c33d50cb31983c149bf614a4cbc8a5c15023a85613d2e8",
+    "generation": "68bd4578be194ca98b3c03be52de1d86",
+    "reviews": {}
+  },
+  "South Kingstown Town Council": {
+    "signature": "fbd7a8b2a9417ccb066013583db9fc56f8bc0947eb1baf49b7a5f2ae8d601060",
+    "generation": "a92c2e9492cd463ba5e29a14965b0119",
+    "reviews": {}
   }
 }

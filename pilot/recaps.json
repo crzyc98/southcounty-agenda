@@ -233,5 +233,85 @@
         }
       ]
     }
+  },
+  "1096781": {
+    "status": "pending",
+    "check": {
+      "ok": true,
+      "body": "Narragansett Town Council",
+      "date": "2026-12-07",
+      "time": "19:00",
+      "meeting_id": "1096781"
+    }
+  },
+  "1096730": {
+    "status": "pending",
+    "check": {
+      "ok": true,
+      "body": "Narragansett Town Council",
+      "date": "2026-12-07",
+      "time": "17:30",
+      "meeting_id": "1096730"
+    }
+  },
+  "1096239": {
+    "check": {
+      "ok": false
+    }
+  },
+  "1095894": {
+    "check": {
+      "ok": false
+    }
+  },
+  "1095829": {
+    "check": {
+      "ok": false
+    }
+  },
+  "1095326": {
+    "check": {
+      "ok": false
+    }
+  },
+  "1095312": {
+    "check": {
+      "ok": false
+    }
+  },
+  "1096764": {
+    "status": "pending",
+    "check": {
+      "ok": true,
+      "body": "South Kingstown Town Council",
+      "date": "2026-12-07",
+      "time": "18:30",
+      "meeting_id": "1096764"
+    }
+  },
+  "1096367": {
+    "status": "pending",
+    "check": {
+      "ok": true,
+      "body": "South Kingstown Town Council",
+      "date": "2026-11-30",
+      "time": "20:00",
+      "meeting_id": "1096367"
+    }
+  },
+  "1096217": {
+    "status": "pending",
+    "check": {
+      "ok": true,
+      "body": "South Kingstown Town Council",
+      "date": "2026-11-23",
+      "time": "19:30",
+      "meeting_id": "1096217"
+    }
+  },
+  "1095609": {
+    "check": {
+      "ok": false
+    }
   }
 }
