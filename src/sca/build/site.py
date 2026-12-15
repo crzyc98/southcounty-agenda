@@ -194,6 +194,14 @@ def load_week(path):
     if digest["week"] != week or start.weekday() != 0:
         raise ValueError(f"Invalid digest week {week}")
     rows = json.loads((path.parent / "meetings.json").read_text())
+    report = path.parent / "agendas.json"
+    conflicts = {
+        (item["source"], item["date"], error.get("url"))
+        for item in (json.loads(report.read_text()) if report.exists() else [])
+        if not item.get("platform")
+        for error in item["errors"]
+        if error["error"].startswith("First date in document")
+    }
     saved = digest["meetings"]
     by_id = {meeting_id(row["source"]): row for row in rows}
     if len(by_id) != len(rows) or set(saved) != set(by_id):
@@ -264,6 +272,9 @@ def load_week(path):
             "day": offset,
             "time": when.strftime("%-I:%M %p"),
             "when": when.strftime("%a, %b %-d · %-I:%M %p"),
+            "date_conflict": not notice
+            and entry["status"] == "unavailable"
+            and (row["source"], row["date"], row["agenda_url"]) in conflicts,
             "pending": entry["status"] == "review",
             "cancelled": bool(row.get("cancelled")),
             "bullets": bullets,

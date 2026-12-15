@@ -1,0 +1,78 @@
+const reconcile = require('./pipeline-alert.cjs');
+
+const hour = 3600000;
+const day = 24 * hour;
+const eastern = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+
+// Compare local calendar minutes. All monitored slots are after the DST transition.
+function wallTime(instant) {
+  const p = Object.fromEntries(eastern.formatToParts(new Date(instant)).map(x => [x.type, x.value]));
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+}
+
+function due(now) {
+  const local = wallTime(now);
+  const today = Math.floor(local / day) * day;
+  const slots = new Map();
+  function add(date, time, label, file, steps) {
+    const [h, m] = time.split(':').map(Number);
+    const start = date + h * hour + m * 60000;
+    if (start + 3 * hour <= local && !slots.has(label)) {
+      slots.set(label, {label, file, steps, start,
+        when: new Date(date).toISOString().slice(0, 10) + ' ' + time + ' ET'});
+    }
+  }
+  for (let date = today; date >= today - 7 * day; date -= day) {
+    const weekday = new Date(date).getUTCDay();
+    const council = ['Discover, extract and screen', 'Commit pipeline state'];
+    add(date, '07:13', 'Morning council', 'pilot.yml', council);
+    add(date, '12:13', 'Noon council', 'pilot.yml', council);
+    add(date, weekday === 6 ? '08:17' : '06:41', weekday === 6 ? 'Saturday build' : 'Weekly refresh', 'weekly.yml',
+      ['Build weekly digest', 'Commit weekly data', 'Check the live site serves this build']);
+    if (weekday === 0) add(date, '08:15', 'Sunday delivery check', 'sunday-digest.yml',
+      ['Deliver or simulate Sunday edition', 'Verify scheduled delivery result']);
+  }
+  return [...slots.values()];
+}
+
+async function monitor({github, context, core, now = Date.now()}) {
+  const api = github.rest.actions;
+  // Do not report missed runs from before this workflow was installed.
+  const {data} = await api.getWorkflow({...context.repo, workflow_id: 'schedule-monitor.yml'});
+  const installed = wallTime(data.created_at);
+  const history = new Map();
+  const problems = [];
+  for (const slot of due(now)) {
+    if (slot.start < installed) continue;
+    if (!history.has(slot.file)) {
+      history.set(slot.file, await github.paginate(api.listWorkflowRuns, {
+        ...context.repo, workflow_id: slot.file, branch: 'main', event: 'schedule',
+        created: '>=' + new Date(now - 9 * day).toISOString(), per_page: 100
+      }));
+    }
+    const run = history.get(slot.file).find(r => {
+      const elapsed = wallTime(r.created_at) - slot.start;
+      return r.event === 'schedule' && r.head_branch === 'main' && elapsed >= 0 && elapsed < 3 * hour;
+    });
+    let reason;
+    if (!run) reason = 'No scheduled run found within three hours';
+    else if (run.conclusion !== 'success') reason = run.conclusion || run.status;
+    else {
+      const jobs = await github.paginate(api.listJobsForWorkflowRun, {
+        ...context.repo, run_id: run.id, filter: 'latest', per_page: 100
+      });
+      const missing = slot.steps.filter(name => !jobs.some(job =>
+        job.conclusion === 'success' && job.steps?.some(s => s.name === name && s.conclusion === 'success')));
+      if (missing.length) reason = 'Incomplete steps: ' + missing.join(', ');
+    }
+    const line = slot.label + ' (' + slot.when + ')';
+    core.info(line + ' — ' + (reason || 'completed'));
+    if (reason) problems.push('- ' + line + ' — ' + reason + (run ? ' [Run](' + run.html_url + ')' : ''));
+  }
+  // Reconcile only after every API read succeeds. Never clear an alert on partial history.
+  await reconcile({github, context, env: {...process.env, PIPELINE: 'Pipeline monitor'}, scheduleProblems: problems});
+}
+module.exports = Object.assign(monitor, {due});

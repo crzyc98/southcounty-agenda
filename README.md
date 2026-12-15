@@ -128,6 +128,21 @@ and feed links default to `https://southcountyagenda.org/`.
 Use `--site --base-url https://example.org/path/` to build for another
 address. This only writes files. Publishing and email signup are separate steps.
 
+## Scheduled run monitoring
+
+The hourly Scheduled pipeline monitor checks GitHub Actions history on main.
+It allows three hours from each Eastern start time for a scheduled run to
+finish. It checks the latest due morning and noon council runs, Saturday
+build, Sunday–Friday refresh and Sunday email check separately. Manual
+dispatches do not count. The Sunday check permits disabled delivery. When
+enabled, it requires a send or an existing send recorded for the edition.
+
+One bot issue tracks missed, stalled, failed or incomplete runs and closes
+when all five schedules are healthy. Source warnings remain separate.
+The monitor never sends mail or replays a job. It cannot detect an outage
+of GitHub Actions itself or monitor external subscription tasks. Update
+scripts/schedule-monitor.cjs when changing cron times or required step names.
+
 ## Saturday publishing
 
 The repository runs **Weekly digest** at 8:17 a.m. Rhode Island

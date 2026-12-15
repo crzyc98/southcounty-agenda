@@ -1,6 +1,6 @@
 // Workflow concurrency serializes updates for each pipeline. Only manage our
 // own bot issues. In particular, never edit a reader report with a similar title.
-module.exports = async ({github, context, env = process.env}) => {
+module.exports = async ({github, context, env = process.env, scheduleProblems}) => {
   const repo = context.repo;
   const api = github.rest.issues;
   const url = `${env.GITHUB_SERVER_URL}/${repo.owner}/${repo.repo}/actions/runs/${env.GITHUB_RUN_ID}`;
@@ -25,6 +25,9 @@ module.exports = async ({github, context, env = process.env}) => {
       await api.create({...repo, title, body});
     }
   };
+  if (scheduleProblems !== undefined) {
+    return update('scheduled runs', scheduleProblems.join('\n'));
+  }
   // An incomplete run cannot establish that earlier source issues cleared.
   if (env.RESULT !== 'success' || !/^\d+$/.test(env.COUNT || '')) {
     await update('workflow failure', `Run result: ${env.RESULT}. Check the failed step and reporting outputs.`);
