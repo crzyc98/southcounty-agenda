@@ -13,14 +13,14 @@ function wallTime(instant) {
   return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
 }
 
-function due(now) {
+function due(now, grace = 3 * hour) {
   const local = wallTime(now);
   const today = Math.floor(local / day) * day;
   const slots = new Map();
   function add(date, time, label, file, steps) {
     const [h, m] = time.split(':').map(Number);
     const start = date + h * hour + m * 60000;
-    if (start + 3 * hour <= local && !slots.has(label)) {
+    if (start + grace <= local && !slots.has(label)) {
       slots.set(label, {label, file, steps, start,
         when: new Date(date).toISOString().slice(0, 10) + ' ' + time + ' ET'});
     }
@@ -38,6 +38,24 @@ function due(now) {
   return [...slots.values()];
 }
 
+// The council pipeline only collects and screens, so any full run covers a slot
+// and repeating one is safe. Weekly modes differ and mail must never repeat.
+const repeatable = file => file === 'pilot.yml';
+
+// GitHub can start scheduled runs many hours late or not at all.
+async function catchUp({github, context, core, now, installed}) {
+  const slot = due(now, hour / 2).filter(s => repeatable(s.file)).sort((a, b) => b.start - a.start)[0];
+  if (!slot || slot.start < installed) return;
+  const target = {...context.repo, workflow_id: slot.file};
+  const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+    ...target, branch: 'main', created: '>=' + new Date(now - 2 * day).toISOString(), per_page: 100
+  });
+  // A failed run is reported, never retried here.
+  if (runs.some(r => wallTime(r.created_at) >= slot.start)) return;
+  await github.rest.actions.createWorkflowDispatch({...target, ref: 'main'});
+  core.info('Started ' + slot.label + ' (' + slot.when + ') because no run had appeared');
+}
+
 async function monitor({github, context, core, now = Date.now()}) {
   const api = github.rest.actions;
   // Do not report missed runs from before this workflow was installed.
@@ -49,16 +67,19 @@ async function monitor({github, context, core, now = Date.now()}) {
     if (slot.start < installed) continue;
     if (!history.has(slot.file)) {
       history.set(slot.file, await github.paginate(api.listWorkflowRuns, {
-        ...context.repo, workflow_id: slot.file, branch: 'main', event: 'schedule',
+        ...context.repo, workflow_id: slot.file, branch: 'main',
+        ...(repeatable(slot.file) ? {} : {event: 'schedule'}),
         created: '>=' + new Date(now - 9 * day).toISOString(), per_page: 100
       }));
     }
-    const run = history.get(slot.file).find(r => {
+    const runs = history.get(slot.file).filter(r => {
       const elapsed = wallTime(r.created_at) - slot.start;
-      return r.event === 'schedule' && r.head_branch === 'main' && elapsed >= 0 && elapsed < 3 * hour;
+      if (r.head_branch !== 'main' || elapsed < 0) return false;
+      return repeatable(slot.file) || (r.event === 'schedule' && elapsed < 3 * hour);
     });
+    const run = runs.find(r => r.conclusion === 'success') || runs[0];
     let reason;
-    if (!run) reason = 'No scheduled run found within three hours';
+    if (!run) reason = repeatable(slot.file) ? 'No run found' : 'No scheduled run found within three hours';
     else if (run.conclusion !== 'success') reason = run.conclusion || run.status;
     else {
       const jobs = await github.paginate(api.listJobsForWorkflowRun, {
@@ -74,5 +95,6 @@ async function monitor({github, context, core, now = Date.now()}) {
   }
   // Reconcile only after every API read succeeds. Never clear an alert on partial history.
   await reconcile({github, context, env: {...process.env, PIPELINE: 'Pipeline monitor'}, scheduleProblems: problems});
+  await catchUp({github, context, core, now, installed});
 }
 module.exports = Object.assign(monitor, {due});
