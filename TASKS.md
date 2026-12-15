@@ -65,7 +65,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Queue and validate [midweek previews](docs/midweek.md) for new and revised upcoming filings. Keep links available while pending or on failure.
 - [x] Verify live midweek drafting through the protected branch and deployment. The December 14 manual trigger used the subscription task, [PR #96](https://github.com/crzyc98/southcounty-agenda/pull/96) and [verified publication](https://github.com/crzyc98/southcounty-agenda/actions/runs/49337281453). Richmond and Narragansett published. Exeter stayed link-only in that run.
 - [x] Start a missed council run from the [schedule monitor](README.md#scheduled-run-monitoring). By 11:30 a.m. on December 15, GitHub had started two scheduled council runs for five slots, at least ten hours late, and none of the monitor's hourly runs.
-- [ ] Verify that the monitor starts a missed council run on the live repository.
+- [x] Verify that the monitor starts a missed council run on the live repository. On December 15 a CI run on main led the [monitor](https://github.com/crzyc98/southcounty-agenda/actions/workflows/schedule-monitor.yml) to start the missed morning run at 11:36 a.m.
 - [ ] Verify a scheduled midweek draft and publication without a manual trigger.
 - [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
@@ -87,6 +87,8 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Filter verified [library, recreation and land trust events](docs/sources.md#community-event-feeds-33) by date, town and category. Link to organizers and drop canceled, expired or stale entries.
 - [x] Build the Sunday web archive and email from published entries. Name covered towns. Lead with upcoming decisions and open deadlines, then verified outcomes and events. Keep news links deferred pending scope confirmation.
 - [x] After town feeds and calendar subscriptions are live, configure signup, delivery and unsubscribe once. Skip stale or over-budget editions and never retry uncertain delivery.
+- [x] Trigger Sunday delivery from the Sunday refresh as well as the schedule, and claim each edition with a Git tag so a lost ledger cannot cause a second send.
+- [ ] Build each Sunday edition from live data and publish its web archive (#126). The renderer exists, but no workflow calls it, so there is nothing to send yet.
 - [ ] Gate: four consecutive weekly sends without manual edits.
 
 ## 5. County rollout

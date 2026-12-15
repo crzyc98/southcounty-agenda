@@ -281,3 +281,80 @@ def test_disabled_simulate_and_cli_roundtrip(tmp_path, monkeypatch, capsys):
     delivery.main()
     out = json.loads(capsys.readouterr().out)
     assert out["status"] == "simulated"
+
+
+def test_claim_blocks_a_resend_when_the_ledger_was_lost(tmp_path):
+    claimed, posts = set(), []
+
+    def claim(day):
+        if day in claimed:
+            return False
+        claimed.add(day)
+        return True
+
+    def handler(request):
+        if request.method == "GET":
+            return httpx.Response(200, json={"count": 25})
+        posts.append(request)
+        return httpx.Response(201, json={"id": "email-1"})
+
+    with mock_client(handler) as client:
+        # Each run starts from a fresh checkout without the other's ledger.
+        results = [
+            delivery.deliver(
+                EDITION,
+                HTML,
+                ledger_path=tmp_path / run / "sends.json",
+                api_key="secret-key",
+                client=client,
+                now=SUNDAY,
+                enabled=True,
+                claim=claim,
+            )["status"]
+            for run in ("first", "second")
+        ]
+
+        def broken(day):
+            raise RuntimeError("GitHub unavailable")
+
+        with pytest.raises(RuntimeError):
+            delivery.deliver(
+                EDITION,
+                HTML,
+                ledger_path=tmp_path / "third/sends.json",
+                api_key="secret-key",
+                client=client,
+                now=SUNDAY,
+                enabled=True,
+                claim=broken,
+            )
+    assert results == ["sent", "skipped_uncertain"]
+    assert len(posts) == 1
+
+
+@pytest.mark.parametrize(
+    ("code", "output", "expected"),
+    [
+        (0, "{}", True),
+        (1, '{"message":"Reference already exists","status":"422"}', False),
+        (1, '{"message":"Bad credentials","status":"401"}', None),
+    ],
+)
+def test_claim_distinguishes_existing_tag_from_errors(
+    monkeypatch, code, output, expected
+):
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_SHA", "abc")
+    calls = []
+
+    def run(args, **_):
+        calls.append(args)
+        return delivery.subprocess.CompletedProcess(args, code, output, "")
+
+    monkeypatch.setattr(delivery.subprocess, "run", run)
+    if expected is None:
+        with pytest.raises(RuntimeError):
+            delivery.claim_send("2026-12-13")
+    else:
+        assert delivery.claim_send("2026-12-13") is expected
+    assert "ref=refs/tags/sunday-digest-2026-12-13" in calls[0]

@@ -71,7 +71,9 @@ def test_scheduled_writers_use_pr(workflow, job):
     config = yaml.safe_load(Path(f".github/workflows/{workflow}.yml").read_text())
     writer = config["jobs"][job]
     assert writer["permissions"]["pull-requests"] == "write"
-    assert writer["if"] == "github.ref == 'refs/heads/main'"
+    # Further conditions may narrow the main-only guard, never widen it.
+    assert writer["if"].split(" && ")[0] == "github.ref == 'refs/heads/main'"
+    assert "||" not in writer["if"]
     [step] = [
         s
         for s in writer["steps"]

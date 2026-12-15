@@ -42,6 +42,17 @@ function due(now, grace = 3 * hour) {
 // and repeating one is safe. Weekly modes differ and mail must never repeat.
 const repeatable = file => file === 'pilot.yml';
 
+// Can this run have done the slot's work?
+function covers(slot, run) {
+  const created = wallTime(run.created_at);
+  if (run.head_branch !== 'main') return false;
+  // The Sunday refresh can lead to delivery before or after the scheduled time.
+  if (slot.file === 'sunday-digest.yml') return run.event !== 'workflow_dispatch' &&
+    Math.floor(created / day) === Math.floor(slot.start / day);
+  if (created < slot.start) return false;
+  return repeatable(slot.file) || (run.event === 'schedule' && created - slot.start < 3 * hour);
+}
+
 // GitHub can start scheduled runs many hours late or not at all.
 async function catchUp({github, context, core, now, installed}) {
   const slot = due(now, hour / 2).filter(s => repeatable(s.file)).sort((a, b) => b.start - a.start)[0];
@@ -68,26 +79,23 @@ async function monitor({github, context, core, now = Date.now()}) {
     if (!history.has(slot.file)) {
       history.set(slot.file, await github.paginate(api.listWorkflowRuns, {
         ...context.repo, workflow_id: slot.file, branch: 'main',
-        ...(repeatable(slot.file) ? {} : {event: 'schedule'}),
         created: '>=' + new Date(now - 9 * day).toISOString(), per_page: 100
       }));
     }
-    const runs = history.get(slot.file).filter(r => {
-      const elapsed = wallTime(r.created_at) - slot.start;
-      if (r.head_branch !== 'main' || elapsed < 0) return false;
-      return repeatable(slot.file) || (r.event === 'schedule' && elapsed < 3 * hour);
-    });
-    const run = runs.find(r => r.conclusion === 'success') || runs[0];
-    let reason;
-    if (!run) reason = repeatable(slot.file) ? 'No run found' : 'No scheduled run found within three hours';
-    else if (run.conclusion !== 'success') reason = run.conclusion || run.status;
-    else {
+    const runs = history.get(slot.file).filter(r => covers(slot, r));
+    let run = runs[0];
+    let reason = slot.file === 'weekly.yml' ? 'No scheduled run found within three hours' : 'No run found';
+    if (run) reason = run.conclusion || run.status;
+    // A successful run can still have skipped the work, so check each one.
+    for (const candidate of runs.filter(r => r.conclusion === 'success')) {
+      run = candidate;
       const jobs = await github.paginate(api.listJobsForWorkflowRun, {
         ...context.repo, run_id: run.id, filter: 'latest', per_page: 100
       });
       const missing = slot.steps.filter(name => !jobs.some(job =>
         job.conclusion === 'success' && job.steps?.some(s => s.name === name && s.conclusion === 'success')));
-      if (missing.length) reason = 'Incomplete steps: ' + missing.join(', ');
+      reason = missing.length ? 'Incomplete steps: ' + missing.join(', ') : null;
+      if (!reason) break;
     }
     const line = slot.label + ' (' + slot.when + ')';
     core.info(line + ' — ' + (reason || 'completed'));
