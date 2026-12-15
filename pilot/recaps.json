@@ -397,23 +397,13 @@
     }
   },
   "1096367": {
-    "status": "pending",
     "check": {
-      "ok": true,
-      "body": "South Kingstown Town Council",
-      "date": "2026-11-30",
-      "time": "20:00",
-      "meeting_id": "1096367"
+      "ok": false
     }
   },
   "1096217": {
-    "status": "pending",
     "check": {
-      "ok": true,
-      "body": "South Kingstown Town Council",
-      "date": "2026-11-23",
-      "time": "19:30",
-      "meeting_id": "1096217"
+      "ok": false
     }
   },
   "1095609": {
