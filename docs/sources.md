@@ -123,7 +123,7 @@ When `content.recap` is enabled in `config/pilot.yaml`, `sca.build.council` read
 
 ### Staging verified recaps (#31)
 
-The private minutes workflow uses the state filing ID. It runs separately from preview review and never changes an agenda preview or earns credit toward the council gate.
+The private minutes workflow uses the state filing ID. It runs separately from preview review and never changes an agenda preview.
 
 1. On initial qualification or after a format reset, run `uv run python -m sca.recaps qualify "North Kingstown Town Council"` with the exact registered body. Requalification invalidates all previous reviews for that body.
 2. For posted minutes, run `uv run python -m sca.recaps check source.json draft.json`. The source contains `body`, ISO `date`, `meeting_id`, official minutes `url` and ordered full decision `passages`. The draft contains `drafter` and `items`. Each item names a zero-based `passage` and an `action` (discussion, deferral or approval). Use explicit `proposed_amount` and `approved_amount` fields. A generic amount has no public spending label. Keep votes and money out of summary prose.

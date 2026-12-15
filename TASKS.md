@@ -26,13 +26,15 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 - [x] Enforce the PRD's content rules that apply to previews. Withhold unsafe copy, retry rejected drafts, add town and content switches.
 - [x] Run morning and midday discovery, record health and alert on failures or 14 silent days. Track latency, review time and cost.
 - [x] Owner decision, December 12, 2026: the owner reviews nothing. An independent automated reviewer, a different model from the drafter, checks each preview following [docs/reviewing.md](docs/reviewing.md). This replaces the PRD's manual review.
-- [x] Recheck discovery after #89. The [December 14 rerun](https://github.com/crzyc98/southcounty-agenda/actions/runs/49336660250) collected all five towns with no alerts and saved seven board filings through [PR #98](https://github.com/crzyc98/southcounty-agenda/pull/98). Board reviews do not count toward the council gate.
+- [x] Recheck discovery after #89. The [December 14 rerun](https://github.com/crzyc98/southcounty-agenda/actions/runs/49336660250) collected all five towns with no alerts and saved seven board filings through [PR #98](https://github.com/crzyc98/southcounty-agenda/pull/98).
 - [x] Implement [per-agenda review](docs/reviewing.md). There is no launch gate. Each council or board preview publishes once it passes independent scoring by Astra, Neon and Fable. It needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview.
-- [ ] Verify the first qualifying live council filing and public page. Check the ballots in `pilot/reviews.json` against `pilot/status.json`. Historical single reviews do not qualify.
+- [x] Publish the first approved previews. Eight went live under `/council/` on December 14, 2026: six board previews and two Westerly council sessions.
+- [ ] Get a newly posted council agenda through the panel. Charlestown, North Kingstown and South Kingstown each failed three times on December 14. Screening, the prompt checklist and revise-in-place redrafts (#108) are meant to fix this.
+- [ ] Fix item extraction for the December 14 North Kingstown School Committee agenda. It produced an empty item list, so the approved preview cannot render.
 
 ## 2. Public site pilot
 - [x] Build home, town, meeting and methodology pages from reviewed pipeline state with `uv run python -m sca.build.council`. Dated AI labels, source version, agenda wording, source links, corrections history and limitations. No project traces. Output goes to `site-council/`, which is not deployed.
-- [x] Publish automatically. Once the Phase 1 gate passes, each pipeline run republishes the site with council pages under `/council/`. No approval step.
+- [x] Publish automatically. Each pipeline run republishes the site with council pages under `/council/`. No approval step.
 - [x] Reader feedback: a Spot a mistake form on every published meeting page files a private issue through `functions/api/feedback.js`. The scheduled agent follows [docs/feedback.md](docs/feedback.md): an independent re-review, and a confirmed error is withdrawn, logged on the page and redrafted.
 - [x] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, this repository).
 - [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
@@ -40,9 +42,9 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 Develop and test privately now. Verify the live release after publication.
 - [x] Show the notice venue beside the time. Link weekly rows to published council pages only on matching state meeting IDs.
 - [x] Check in a private build that previews show an overview, one line per covered item, short definitions and a dated AI warning with the source version. Count sensitive items without displaying titles or summaries that could identify residents.
-- [ ] After launch, verify automatic deployment under `/council/` for all five councils as reviewed records become available (#22).
+- [ ] Verify automatic deployment under `/council/` for all five councils as reviewed records become available (#22).
 - [x] Test revisions and corrections with synthetic private reports. Withdraw stale previews immediately, show the revised agenda during review and keep only the source after three failures. Check dated corrections against the 48-hour deadline without exposing reader messages.
-- [ ] After launch, verify correction delivery times from the weekly deployment summaries.
+- [ ] Verify correction delivery times from the weekly deployment summaries.
 
 ## 1a. Priority town connectors
 - [x] Narragansett Town Council: the town's Granicus index bars all robots, so agendas come from the copy the town files with the state. The yearly meeting schedule, which is filed as a meeting, is skipped.

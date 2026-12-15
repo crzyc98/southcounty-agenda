@@ -47,7 +47,7 @@ jobs:
         run: |
           git add -- pilot/notices.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text
           bash scripts/publish-state.sh "Update council pipeline state"
-      # After launch, republish changes and withdrawals independently.
+      # Republish changes and withdrawals independently.
       - name: Republish council updates and withdrawals
         if: steps.run.outputs.republish == 'true'
         env:

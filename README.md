@@ -6,7 +6,7 @@ Not affiliated with, endorsed by or run by any town, school district or the Stat
 
 ## Product direction
 
-Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site stays public and the repository private. The existing nine-town weekly service continues while the council pipeline is evaluated separately. Phases 2–4 can be built, tested and merged now. Council pages, expanded coverage and email each follow the release rules in TASKS.md.
+Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site stays public and the repository private. The nine-town weekly service and the council pages under `/council/` are both live. Phases 2–4 can be built, tested and merged now. Email and later phases follow the release rules in TASKS.md.
 
 ## Existing weekly implementation
 
@@ -182,14 +182,16 @@ Do not resend an uncertain edition.
 
 There is no launch gate. Each council or board preview publishes once it passes independent scoring by Astra, Neon and Fable. It needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview.
 
-Run `uv run python -m sca.daily audit` to recompute launch eligibility from
-saved ballots and compare it with the saved status. The qualified count
-tracks distinct live council filings that have ever passed. At build time,
+Run `uv run python -m sca.daily audit` to recompute approvals from
+saved ballots and compare them with the saved status. The qualified count
+tracks distinct council and board filings that have ever passed, including
+backfills. At build time,
 each preview also needs matching approval for its current filing, time,
 source version, drafter and exact text. A correction leaves other pages up.
 
-The public weekly build and its schedule continue separately. The council
-pipeline writes JSON under `pilot/` only and never touches the live site.
+The council pipeline writes JSON under `pilot/`. The weekly workflow builds
+the site from it, including `/council/`. To publish saved data by hand, run
+that workflow on `main` with `publish_saved`.
 
 `uv run python -m sca.daily run` runs at 7:13 and 12:13 Eastern in GitHub
 Actions. For Charlestown, North Kingstown and Westerly it reads the town's
@@ -213,7 +215,7 @@ times, then the document stays source only. `config/pilot.yaml` holds the
 local names, allowed tags and the per-town and per-content switches.
 
 `pilot/status.json` records each run: town health, alerts, warnings, counts,
-latency, review time and launch eligibility. A failed source, a failed state
+latency, review time and the approved count. A failed source, a failed state
 listing or a town with no new council document for 14 days opens a private
 issue. `pilot/REVIEW.md` lists previews awaiting review. The owner reviews
 nothing. The [review panel](docs/reviewing.md) returns independent ballots.
