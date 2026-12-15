@@ -29,6 +29,7 @@ def test_live_build_checks_same_week_changes_and_homepage_fallback(tmp_path):
         if not file.exists():
             return httpx.Response(404)
         mime = {
+            ".ics": "text/calendar",
             ".json": "application/json",
             ".xml": "application/xml",
             ".txt": "text/plain",
@@ -44,6 +45,19 @@ def test_live_build_checks_same_week_changes_and_homepage_fallback(tmp_path):
         verify(client, tmp_path)
         records = json.loads((tmp_path / "meetings.json").read_text())["meetings"]
         cancelled = next(r for r in records if r["status"] == "cancelled")
+        calendar = tmp_path / "calendar.ics"
+        original = calendar.read_bytes()
+        stale = original.replace(b"STATUS:CANCELLED", b"STATUS:CONFIRMED")
+        overrides["calendar.ics"] = httpx.Response(
+            200, content=stale, headers={"Content-Type": "text/calendar"}
+        )
+        with pytest.raises(ValueError, match="Stale calendar.ics"):
+            verify(client, tmp_path)
+        overrides.clear()
+        calendar.write_bytes(stale)
+        with pytest.raises(ValueError, match="Missing cancellation in calendar.ics"):
+            verify(client, tmp_path)
+        calendar.write_bytes(original)
         path = f"meetings/{cancelled['id']}/"
         # Even a byte-for-byte deployment can be wrong if the renderer lost
         # the cancellation while the public export still indicates it.
