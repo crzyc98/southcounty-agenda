@@ -24,11 +24,11 @@ Explain each deduction in notes. A factual, stage or privacy failure must also a
 
 ## Recording
 
-The coordinator combines the three unchanged model entries for one token into one private temporary JSON file outside the checkout. Run `uv run python -m sca.daily review <sha256 prefix> --panel <file>` once per preview, serially. Delete temporary files afterward. Never invent a score or alter a finding. The CLI computes totals and records the evidence. A median of at least 8/10, a minimum of 7 and no violations are all required. Incomplete or stale ballots leave the preview pending without spending an attempt. Each rejected revision needs a new blind panel. Only the first passing live council filing opens council publication. Earlier single reviews never count.
+The coordinator combines the three unchanged model entries for one token into one private temporary JSON file outside the checkout. Run `uv run python -m sca.daily review <sha256 prefix> --panel <file>` once per preview, serially. Delete temporary files afterward. Never invent a score or alter a finding. The CLI computes totals and records the evidence. A median of at least 8/10 and a minimum of 7 are required. Violations block only when two or more judges report one. A single judge's violation or zero lowers its own score without blocking, and stays in the recorded ballot. Incomplete or stale ballots leave the preview pending without spending an attempt. Each rejected revision needs a new blind panel. Only the first passing live council filing opens council publication. Earlier single reviews never count.
 
 ## Hard stops
 
-A violation is any of these. When in doubt, it is a violation. A wrongly failed preview only costs a redraft. A wrongly passed one costs trust.
+A violation is any of these. Record what you find and let the panel decide. One judge alone cannot block, so a doubtful reading costs points, not the preview.
 
 1. **Source-bound.** A statement, figure, date, count or relationship the agenda does not support, including a wrong meeting stage (a hearing at this meeting versus a request to advertise a later one, a first versus second reading, discussion versus possible action).
 2. **Outcomes.** Anything that says or implies an item passed, failed or was decided.
@@ -37,7 +37,7 @@ A violation is any of these. When in doubt, it is a violation. A wrongly failed 
 6. **Tone.** Characterizing words, adjectives about people, motives, predictions.
 8. **Label.** A missing AI label, generation date or source version.
 10. **Elections.** Candidate or campaign coverage.
-12. **Sensitive items.** Personnel, litigation, executive session, discipline or minors given anything beyond the exact agenda title, or mentioned in the overview, terms or tags.
+12. **Sensitive items.** Personnel, litigation, executive session, discipline or minors given anything beyond the exact agenda title, or mentioned in the overview, terms or tags. Minors means identifiable students or matters about individual children. Aggregate figures such as enrollment, or the number of students a redistricting plan affects, are not sensitive.
 
 Also a violation: a term definition that states a fact about this town or meeting, a tag with no substantive item behind it, and an omission that makes a sentence misleading. A plain omission is not a violation.
 

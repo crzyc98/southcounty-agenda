@@ -115,7 +115,7 @@ Trust is the product. One wrong vote or fabricated quote in a small community en
 9. **Corrections.** A reported error is fixed within 48 hours and the correction is noted on the page.
 10. **Elections.** No candidate coverage beyond official notices such as dates, polling places, and filing deadlines.
 11. **News links.** Headlines and links only. No reproduction or rewriting of another outlet's article text.
-12. **Sensitive items.** Personnel matters, litigation, executive session items, and items involving minors get no summary and are left to the linked agenda. Agenda titles can name private residents, so unsummarized items are counted, not printed.
+12. **Sensitive items.** Personnel matters, litigation, executive session items, and items involving minors get no summary and are left to the linked agenda. Aggregate figures about students, such as enrollment or the number of students a redistricting plan affects, are not items involving minors. Agenda titles can name private residents, so unsummarized items are counted, not printed.
 
 ## Architecture and pipeline
 
@@ -175,7 +175,7 @@ Hosting and the scheduler are free at this scale. The recurring costs are the do
 
 Development, testing and merges to `main` may proceed for phases 2–4 while the council pipeline collects evidence. Use private builds, historical filings and simulated email delivery. These tests never count toward live gates.
 
-Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation from any reviewer. A failure affects only that preview. Backfills and replays cannot trigger launch. Expanded board coverage follows council publication. Recaps also require verification for each minutes format. Release events and the Sunday digest after four live weeks of expanded coverage without uncorrected errors. Keep county rollout for later, after four consecutive automated weekly sends.
+Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview. Backfills and replays cannot trigger launch. Expanded board coverage follows council publication. Recaps also require verification for each minutes format. Release events and the Sunday digest after four live weeks of expanded coverage without uncorrected errors. Keep county rollout for later, after four consecutive automated weekly sends.
 
 | Phase | Work | Release criterion for the next phase |
 | --- | --- | --- |

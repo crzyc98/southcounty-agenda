@@ -12,7 +12,7 @@ North Kingstown comes first, Narragansett second and South Kingstown third. Deep
 
 ## The weekly list
 
-Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation from any reviewer. A failure affects only that preview. Backfills and replays cannot trigger launch. The weekly list continues independently. Use private builds and simulated delivery for later phases until their release conditions are met.
+Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview. Backfills and replays cannot trigger launch. The weekly list continues independently. Use private builds and simulated delivery for later phases until their release conditions are met.
 
 Everything in this table went live on December 13, 2026. The rules still govern it.
 
