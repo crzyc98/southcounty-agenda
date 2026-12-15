@@ -1,12 +1,18 @@
 {
   "week": "2026-12-14",
+  "midweek": {
+    "1096970": "33ca7ddc60aeaebb67d96139500b1c213998fa95303f1e5a781f6c508a6af55c",
+    "1097281": "ebd165c28fcdaab01012c9d9f5b6fbec289c70cc436cb2d371032f38286cdc08",
+    "1097277": "1292f2d8168c0b47ecc18e938f820d67828d894e301cb3be80d56e8fd6ffde2e",
+    "1097264": "fbefaf82d16fa3fe8439c8559e38399a83055c3a43e10c53951e2935b29b7152"
+  },
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
     "Exeter": "Exeter fire commissioners will revisit the firefighter incentive program.",
     "Hopkinton": "A property owner on Ashaway Road wants a 34-foot exception from zoning size and placement rules to build a greenhouse; the board holds a hearing and may decide.",
     "Narragansett": "Property owners on Col. John Gardner Road and Boston Neck Road seek zoning relief in a coastal area to build pool cabanas with patios, at public hearings.",
     "New Shoreham": "The committee overseeing the Public Safety Complex project will interview companies that bid on the work.",
-    "North Kingstown": "Data centers would get a definition and a place in the town's zoning rules under a change up for a public hearing and second reading.",
+    "North Kingstown": "Proposed changes to the zoning definitions and land use table dealing with data centers are up for a public hearing and a second reading, a later step in passing an ordinance.",
     "Richmond": "Maron LLC wants to expand the light industrial zoning on a Tefft Hill Road property from about 2.1 to about 4 acres; the council may send it to the Planning Board.",
     "South Kingstown": "The council may add $114,832.64 to the South Kingstown High School replacement project for choral room, roof access and public address changes plus help managing the move.",
     "Westerly": "A revised preliminary plan for Champlin Woods, a major development on Shore Road facing Newbury Drive, is up for a public hearing that the board may act on or postpone."
@@ -793,24 +799,14 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4261%5C2026%5C573923.pdf"
     },
     "1096970": {
-      "bullets": [
-        "The Board of Canvassers will look back at how the Nov. 3, 2026, general election went and may take action.",
-        "The registrar will report on changes to voter records, including address changes reported to the Postal Service."
-      ],
-      "evidence": [
-        "Review of the November 3, 2026 General Election",
-        "NCOA & Voter Change Report"
-      ],
-      "flags": [],
-      "fingerprint": "898d8474d71d79d70b63c712c8e5417f425c23cf0111e30153f1ea079c03aa88",
-      "status": "ready",
-      "score": 0,
+      "status": "review",
+      "error": "Summary pending editorial review.",
       "town": "Westerly",
       "body": "Westerly Board of Canvassers",
       "date": "2026-12-16",
       "time": "13:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3917&MeetingID=1096970",
-      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4448%5C2026%5C573494.pdf"
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4448%5C2026%5C574044.pdf"
     },
     "1097190": {
       "bullets": [
@@ -883,6 +879,26 @@
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3972&MeetingID=1097079",
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C573706.pdf"
     },
+    "1097281": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee - Building Sub-Committee",
+      "date": "2026-12-16",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7339&MeetingID=1097281",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7339%5C2026%5C574067.pdf"
+    },
+    "1097277": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Westerly",
+      "body": "Westerly Concerts On The Beach Committee",
+      "date": "2026-12-16",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3932&MeetingID=1097277",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4445%5C2026%5C574062.pdf"
+    },
     "1097229": {
       "bullets": [
         "The Land Trust’s budget could increase by $750 if the council approves the proposal.",
@@ -905,6 +921,16 @@
       "time": "18:30",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=284&MeetingID=1097229",
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6581%5C2026%5C574020.pdf"
+    },
+    "1097264": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "New Shoreham",
+      "body": "New Shoreham Town Council",
+      "date": "2026-12-16",
+      "time": "18:45",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097264",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C574045.pdf"
     },
     "1096612": {
       "bullets": [
