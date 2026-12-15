@@ -5,6 +5,7 @@ from datetime import date, datetime
 from hashlib import sha256
 from pathlib import Path
 
+import pytest
 import yaml
 from bs4 import BeautifulSoup
 from panel_helpers import evidence
@@ -12,6 +13,7 @@ from panel_helpers import evidence
 from sca.build.council import build
 from sca.daily import load, save
 from sca.editorial import WITHHELD, validate_preview
+from sca.verify_weekly import verify_councils
 
 TOWNS = (
     "Charlestown",
@@ -92,6 +94,25 @@ def test_all_councils_render_reviewed_public_fields_only(tmp_path):
     published = {}
     build(root, out, date(2026, 12, 13), settings, digest=True, published=published)
     assert published.keys() == docs.keys()
+
+    served = {}
+
+    def fetch(route, mime):
+        assert mime == "text/html"
+        return served.setdefault(
+            route, (out.parent / route / "index.html").read_bytes()
+        )
+
+    verify_councils(fetch, out.parent)
+    assert set(served) == {
+        "council/",
+        "council/about/",
+        *("council/" + path.removesuffix("index.html") for path in published.values()),
+    }
+    route = "council/" + published["5"].removesuffix("index.html")
+    served[route] += b"<!-- Private Resident -->"
+    with pytest.raises(ValueError, match="unexpected council content"):
+        verify_councils(fetch, out.parent)
 
     home = BeautifulSoup((out / "index.html").read_text(), "html.parser")
     for mid, doc in docs.items():

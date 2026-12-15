@@ -12,6 +12,28 @@ from defusedxml.ElementTree import fromstring
 from sca.build.site import slug
 
 
+def verify_councils(fetch, public):
+    """Check the entire page so extra content, including omitted titles, fails."""
+    root = public / "council"
+    if not root.is_dir():
+        return
+
+    def check(path):
+        route = path.parent.relative_to(public).as_posix() + "/"
+        if fetch(route, "text/html") != path.read_bytes():
+            raise ValueError(f"Stale or unexpected council content at /{route}")
+        return route
+
+    index = root / "index.html"
+    check(index)
+    check(root / "about/index.html")
+    home = BeautifulSoup(index.read_text(), "html.parser")
+    for link in home.select("li:has(p.label) h3 a"):
+        if link.get_text(strip=True).endswith("Town Council"):
+            route = check(root / link["href"])
+            print(f"Verified reviewed council preview at /{route}")
+
+
 def verify(client, public):
     export = json.loads((public / "meetings.json").read_bytes())
     week = export["week"]
@@ -125,6 +147,7 @@ def verify(client, public):
                     or statuses.get(row["url"]) != "https://schema.org/EventCancelled"
                 ):
                     raise ValueError(f"Missing cancellation for {row['id']} at /{path}")
+    verify_councils(fetch, public)
     for row in cancellations:
         print(
             f"Verified cancellation on listing, archive, detail page, RSS and structured data: {row['url']}"
