@@ -19,7 +19,7 @@ import httpx
 import yaml
 from bs4 import BeautifulSoup
 
-from sca import notices, panel
+from sca import events, notices, panel
 from sca.discovery import BOARD, discover
 from sca.editorial import validate_preview
 from sca.extraction import extract
@@ -605,6 +605,16 @@ def main():
             for url, check in checks.items():
                 if check["failed"]:
                     status["warnings"].append(f"Notice check failed for {url}")
+            path = ROOT / "events.json"
+            feeds = events.refresh(
+                events.FEEDS,
+                load(path, {}),
+                lambda url: get(url).decode("utf-8-sig"),
+            )
+            save(path, feeds)
+            for feed, check in feeds.items():
+                if check["failed"]:
+                    status["warnings"].append(f"Event check failed for {feed}")
     alerts = status.get("alerts", [])
     report = [f"Council pipeline {status.get('run_at', now.isoformat())}"]
     report += [f"  {name}: {count}" for name, count in status["counts"].items()]

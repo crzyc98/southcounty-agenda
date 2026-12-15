@@ -249,3 +249,32 @@ def test_council_build_renders_filterable_events_page_behind_switch(tmp_path):
     assert not re.search(
         r"github|crzyc|pages\.dev|author|generator", html, re.IGNORECASE
     )
+
+
+def test_collection_skips_meetings_and_distant_events_and_keeps_address_lines():
+    def vevent(title, day):
+        return (
+            f"BEGIN:VEVENT\nUID:{title}\nSUMMARY:{title}\nDTSTART:{day}T150000Z\n"
+            f"DTEND:{day}T160000Z\nURL:https://skpl.libcal.com/event/1\nEND:VEVENT\n"
+        )
+
+    feed = feed_by_id("sk-library-peacedale")
+    ics = (
+        "BEGIN:VCALENDAR\n"
+        + vevent("Family Storytime", "20270107")
+        + vevent("Family Storytime in spring", "20270401")
+        + vevent("Library Board of Trustees Monthly Meeting", "20270105")
+        + "END:VCALENDAR"
+    )
+    state = events.refresh([feed], {}, lambda url: ics, now=NOW)
+    assert [e["title"] for e in state[feed["id"]]["items"]] == ["Family Storytime"]
+
+    items, _ = events.active_events(*saved_state()[:1], NOW)
+    nk = next(i for i in items if i["town"] == "North Kingstown")
+    assert nk["location"] == "80 Boston Neck Road, North Kingstown, RI 02852"
+
+
+def test_publication_switches_sit_where_the_code_reads_them():
+    settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
+    assert {"digest", "events"} <= settings["content"].keys()
+    assert not {"digest", "events"} & settings["email"].keys()

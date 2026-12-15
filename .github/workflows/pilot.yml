@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- pilot/notices.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text pilot/minutes pilot/recaps.json pilot/recap-queue.json
+          git add -- pilot/notices.json pilot/events.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text pilot/minutes pilot/recaps.json pilot/recap-queue.json
           bash scripts/publish-state.sh "Update council pipeline state"
       # Republish changes and withdrawals independently.
       - name: Republish council updates and withdrawals

@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
-from sca.build.site import DEFAULT_BASE, listing, web_url
+from sca.build.site import COLORS, DEFAULT_BASE, listing, web_url
 from sca.delivery import load_ledger
 
 EASTERN = ZoneInfo("America/New_York")
@@ -221,7 +221,8 @@ def build_edition(
             *(d["town"] for d in decisions),
             *(d["town"] for d in deadlines),
             *(o["town"] for o in outcomes),
-            *(e["town"] for e in event_rows),
+            # A countywide organizer does not make the county a covered town.
+            *(e["town"] for e in event_rows if e["town"] in COLORS),
             *(n["town"] for n in news if n.get("town")),
             *(_clean(t) for t in published.get("towns", ()) if _clean(t)),
         }
