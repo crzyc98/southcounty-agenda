@@ -136,6 +136,10 @@ def screen(doc, settings, root, now):
         # deleted after review or replaced with a previously unseen draft.
         doc.pop("preview", None)
         doc["reason"] = f"Draft rejected {ATTEMPTS} times: {rejected[-1]['reason']}"
+    elif not load(root / "text" / f"{version}.json", {"items": []})["items"]:
+        # The page shows one line per item, so a preview could never appear.
+        doc.pop("preview", None)
+        doc["reason"] = "Agenda items could not be read"
     elif not path.exists():
         doc.pop("preview", None)
         doc.update(status="awaiting_draft", reason="Awaiting draft")
