@@ -70,6 +70,7 @@
 {% if item.summary %}<span class="recap-summary">{{ item.summary }}</span>{% endif %}
 {% if item.proposed_amount %}<div class="recap-meta">Proposed cost: {{ item.proposed_amount }}</div>{% endif %}
 {% if item.approved_amount %}<div class="recap-meta">Approved spending: {{ item.approved_amount }}</div>{% endif %}
+{% if item.capped_amount %}<div class="recap-meta">Approved up to: {{ item.capped_amount }}</div>{% endif %}
 {% if item.vote %}<div class="recap-meta">Vote from minutes: {{ item.vote }}</div>{% endif %}
 <a class="notice-link" href="{{ item.minutes_url }}">Cited in minutes <span aria-hidden="true">↗</span></a>
 </li>

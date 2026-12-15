@@ -10,11 +10,28 @@ from uuid import uuid4
 
 from sca.build.site import filing_id
 from sca.daily import independent, load, save
-from sca.editorial import BOARD_IDENTIFIER, LIMIT, MARKUP, OUTCOME, sensitive_item
-from sca.minutes import narragansett, north_kingstown, south_kingstown
+from sca.editorial import (
+    BOARD_IDENTIFIER,
+    CAPPED,
+    LIMIT,
+    MARKUP,
+    OUTCOME,
+    SENSITIVE,
+    sensitive_item,
+)
+from sca.minutes import (
+    CONSENT,
+    IMAGE,
+    narragansett,
+    north_kingstown,
+    south_kingstown,
+    typed,
+)
 
 CASES = {"discussion", "deferral", "approval"}
-ACTIONS = CASES | {"first_reading"}
+ACTIONS = CASES | {"first_reading", "no_objection"}
+PUBLIC_COMMENT = re.compile(r"^\d+\.\W*public comment", re.IGNORECASE)
+TITLES = {"President", "Councilor", "Councilwoman", "Councilman", "Mr", "Mrs", "Ms"}
 FIXTURES = Path("tests/fixtures/minutes")
 STATE = Path("pilot/recap-gate.json")
 CAPTION_VOTE = re.compile(
@@ -34,6 +51,7 @@ ACTION_LABELS = {
     "deferral": "Deferred",
     "discussion": "Discussed",
     "first_reading": "First reading",
+    "no_objection": "No objection filed",
 }
 # Register a body only with its own parser and three source-backed controls.
 FORMATS = {
@@ -71,8 +89,45 @@ def qualify(state, body):
 
 
 def sensitive_passage(body, text):
-    """Check the title and motion. Resolution clauses cite many unrelated subjects."""
-    return sensitive_item(body, re.split(r"\bWHEREAS\b", text)[0])
+    """Check the title, the motion and what the clerk typed about the item.
+
+    Resolution clauses cite many unrelated subjects, and so do slides pasted
+    into a report, so neither is checked. The bare word personnel counts in a
+    title or motion only: reports use it for staff in general.
+    """
+    own = typed(re.split(r"\bWHEREAS\b", text)[0]).partition(CONSENT)[0]
+    lines = own.splitlines()
+    formal = lines[:2] + [
+        line
+        for line in lines[2:]
+        if re.search(r"\bvoted\b|\bmotion\b", line, re.IGNORECASE)
+    ]
+    if sensitive_item(body, "\n".join(formal)):
+        return True
+    return any(
+        not match[0].lower().startswith("personnel")
+        for match in SENSITIVE.finditer(own)
+    )
+
+
+def named(body, passage, summary):
+    """A public comment speaker named in the summary, if any."""
+    parser = FORMATS[body][1]
+    if not PUBLIC_COMMENT.match(passage) or not hasattr(parser, "speakers"):
+        return None
+    for name in parser.speakers(passage):
+        for word in set(name.replace(".", "").split()) - TITLES:
+            if len(word) > 2 and re.search(rf"\b{re.escape(word)}\b", summary):
+                return word
+    return None
+
+
+def image_only_numbers(passage, summary):
+    """Numbers in the summary that only OCR text supports. OCR misreads digits."""
+    if IMAGE.strip() not in passage:
+        return []
+    clerk = typed(passage)
+    return [n for n in re.findall(r"\d[\d,.]*\d|\d", summary) if n not in clerk]
 
 
 def claims(body, passages, draft):
@@ -93,6 +148,7 @@ def claims(body, passages, draft):
             "amount",
             "proposed_amount",
             "approved_amount",
+            "capped_amount",
             "vote",
             "summary",
         }:
@@ -108,6 +164,17 @@ def claims(body, passages, draft):
             raise ValueError("Unsupported outcome")
         if "approved_amount" in item and item["action"] != "approval":
             raise ValueError("Approved amount requires an approval action")
+        if "capped_amount" in item:
+            # A ceiling is shown as "up to", so the minutes must word it as one.
+            cap = item["capped_amount"]
+            at = typed(text).find(cap) if isinstance(cap, str) and cap else -1
+            if (
+                item["action"] != "approval"
+                or "approved_amount" in item
+                or at < 0
+                or not CAPPED.search(typed(text)[max(0, at - 140) : at])
+            ):
+                raise ValueError("A capped amount needs an approved ceiling")
         if "summary" in item:
             summary = item["summary"]
             if (
@@ -124,6 +191,14 @@ def claims(body, passages, draft):
                 )
             ):
                 raise ValueError("Invalid recap summary")
+            if PUBLIC_COMMENT.match(text) and BOARD_IDENTIFIER.search(summary):
+                raise ValueError("A public comment summary gives no addresses")
+            if word := named(body, text, summary):
+                raise ValueError(f"A public comment summary names no speaker: {word}")
+            if numbers := image_only_numbers(text, summary):
+                raise ValueError(
+                    f"Numbers read only from an image are not used: {numbers[0]}"
+                )
             result.append(
                 {
                     "passage": index,
@@ -131,7 +206,14 @@ def claims(body, passages, draft):
                     "value": " ".join(summary.split()),
                 }
             )
-        for field in ("action", "amount", "proposed_amount", "approved_amount", "vote"):
+        for field in (
+            "action",
+            "amount",
+            "proposed_amount",
+            "approved_amount",
+            "capped_amount",
+            "vote",
+        ):
             if field not in item:
                 continue
             value = item[field]
@@ -142,7 +224,8 @@ def claims(body, passages, draft):
                     not isinstance(value, str)
                     or not value.strip()
                     or not re.search(
-                        rf"(?<![\w$.,-]){re.escape(value)}(?!\w|[.,-]\d)", text
+                        rf"(?<![\w$.,-]){re.escape(value)}(?!\w|[.,-]\d)",
+                        typed(text),
                     )
                 ):
                     raise ValueError("Uncited amount or vote")
@@ -150,6 +233,7 @@ def claims(body, passages, draft):
                     "amount",
                     "proposed_amount",
                     "approved_amount",
+                    "capped_amount",
                 } and not re.fullmatch(
                     r"\$(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?", value
                 ):
@@ -299,6 +383,8 @@ def format_vote(parsed):
     if not parsed:
         return None
     parts = []
+    if parsed.get("consent"):
+        parts.append("Voted on with the consent agenda")
     if parsed.get("tally"):
         parts.append(parsed["tally"])
     if parsed.get("mover") and parsed.get("seconder"):
@@ -382,6 +468,7 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
                 else None,
                 "proposed_amount": item.get("proposed_amount"),
                 "approved_amount": item.get("approved_amount"),
+                "capped_amount": item.get("capped_amount"),
                 "vote": votes.get(item["passage"]),
                 "minutes_url": minutes_url,
             }

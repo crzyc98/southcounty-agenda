@@ -57,12 +57,13 @@ def test_split_and_classify_real_layout():
     passages, others = collect.decisions(BODY, MINUTES)
     assert [north_kingstown.classify(p) for p in passages] == [
         "discussion",
+        "discussion",  # public comment, kept as one passage
         "approval",
         "first_reading",
         "approval",
     ]
     assert others == 1  # the personnel report
-    assert north_kingstown.extract_vote(passages[3])["mover"] == "Page"
+    assert north_kingstown.extract_vote(passages[4])["mover"] == "Page"
 
 
 def test_a_passage_with_an_unfamiliar_motion_is_never_a_discussion():
@@ -291,3 +292,121 @@ def test_attachments_filed_as_minutes_are_not_the_minutes():
         "html.parser",
     )
     assert collect.minutes_link(page)[0] == "Minutes filed on Oct 26"
+
+
+CONSENT_MINUTES = """NOVEMBER 23, 2026 BOOK 112 PAGE
+1
+1. Call to Order
+The meeting was called to order.
+I. REPORTS
+2. Report by the Town Manager
+Town Manager Mollis gave the following report:
+[image text] Flock Cameras
+[image text] A potential motion to intervene may require an Executive Session
+[image text] Human Services $737,7097
+Councilor Drew asked about road work and the changes in personnel at the state.
+II PUBLIC HEARING
+3. Public Comment
+Jennifer Lima, 4 Hickory Drive East, stated that she supports the resolution.
+Bill Pennoyer spoke about a ceremony. He welcomed the community to attend.
+III. CONSENT AGENDA
+Motion by Councilor Page, seconded by Councilor Drew and unanimously
+VOTED: To approve Consent Agenda Item Numbers 4 through 6 as presented with the
+exception of Agenda Item Number 6.
+4. Award of Grant
+VOTED: To award the Wilson Park project in the amount of $251,340.85.
+5. Request for approval of Resolution amending the Personnel Rules & Regulations
+A resolution was passed as follows:
+WHEREAS, no employee shall continue after becoming a candidate.
+6. Approval of Testing
+Motion by Councilor Page, seconded by Councilor Drew and unanimously
+VOTED: To continue the award to the December 14, 2026 meeting.
+IV. NEW BUSINESS
+7. Water Quality Certification
+Motion by Councilor Page, seconded by Councilor Drew and unanimously
+VOTED: That no substantive objection be filed to the certification.
+8. Personnel matter
+Mr. Mollis explained the matter.
+V. ADJOURNMENT
+"""
+
+
+def test_reports_policy_consent_votes_and_objections_are_kept():
+    passages, others = collect.decisions(BODY, CONSENT_MINUTES)
+    assert [(p.split(".")[0], north_kingstown.classify(p)) for p in passages] == [
+        ("2", "discussion"),  # slides mention a motion and a closed session
+        ("3", "discussion"),
+        ("4", "approval"),
+        ("5", "approval"),  # rules for all staff are policy, not a personnel matter
+        ("6", "deferral"),
+        ("7", "no_objection"),
+    ]
+    assert others == 1  # item 8 is still withheld
+    votes = [recaps.format_vote(north_kingstown.extract_vote(p)) for p in passages]
+    shared = (
+        "Voted on with the consent agenda · Unanimous · Motion: Page / Second: Drew"
+    )
+    assert votes == [
+        None,
+        None,
+        shared,
+        shared,
+        *["Unanimous · Motion: Page / Second: Drew"] * 2,
+    ]
+    assert "Consent agenda motion:" not in passages[4]  # excepted from the motion
+    assert north_kingstown.speakers(passages[1]) == ["Jennifer Lima", "Bill Pennoyer"]
+
+
+def test_an_unclear_consent_motion_is_attached_to_nothing():
+    text = CONSENT_MINUTES.replace("Item Numbers 4 through 6", "the items listed")
+    passages, _ = collect.decisions(BODY, text)
+    assert not any("Consent agenda motion:" in p for p in passages)
+
+
+def draft_for(passages, index, action, summary, **extra):
+    item = {"passage": index, "action": action, "summary": summary, **extra}
+    return recaps.claims(BODY, passages, {"drafter": "claude-test", "items": [item]})
+
+
+def test_public_comment_and_image_text_limits():
+    passages, _ = collect.decisions(BODY, CONSENT_MINUTES)
+    ok = "At public comment, residents backed a resolution and invited people to a ceremony."
+    assert draft_for(passages, 1, "discussion", ok)
+    for bad in (
+        "At public comment, Jennifer Lima backed the resolution.",
+        "At public comment, Mr. Pennoyer invited people to a ceremony.",
+        "A resident of 4 Hickory Drive East backed the resolution.",
+    ):
+        with pytest.raises(ValueError, match="public comment"):
+            draft_for(passages, 1, "discussion", bad)
+    assert draft_for(passages, 0, "discussion", "The town manager reported on cameras.")
+    with pytest.raises(ValueError, match="image"):
+        draft_for(
+            passages, 0, "discussion", "Human services spending reached 737,7097."
+        )
+    with pytest.raises(ValueError, match="Uncited"):
+        draft_for(
+            passages, 0, "discussion", "The manager reported.", amount="$737,7097"
+        )
+    facts = draft_for(passages, 2, "approval", "Councilors awarded the park project.")
+    assert facts[-1]["value"].startswith("Voted on with the consent agenda")
+
+
+def test_a_ceiling_is_shown_only_as_a_capped_amount():
+    passage = (
+        "4. Lease financing\nA resolution was passed as follows:\n"
+        "the total amount financed shall not exceed\n$203,550.60 without further action."
+        " A fee of $500.00 applies."
+    )
+    draft = {"passage": 0, "action": "approval", "summary": "Councilors approved it."}
+    facts = recaps.claims(
+        BODY,
+        [passage],
+        {"drafter": "x", "items": [{**draft, "capped_amount": "$203,550.60"}]},
+    )
+    assert {"passage": 0, "field": "capped_amount", "value": "$203,550.60"} in facts
+    for wrong in ({"capped_amount": "$500.00"}, {"capped_amount": "$1.00"}):
+        with pytest.raises(ValueError):
+            recaps.claims(
+                BODY, [passage], {"drafter": "x", "items": [{**draft, **wrong}]}
+            )

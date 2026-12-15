@@ -20,7 +20,8 @@ OUTCOME = re.compile(
     re.IGNORECASE,
 )
 SENSITIVE = re.compile(
-    r"\b(personnel(?!\s+administration\b)|litigation|lawsuits?"
+    r"\b(personnel(?!\s+(?:administration|rules|regulations|polic(?:y|ies))\b)"
+    r"|litigation|lawsuits?"
     r"|(?:executive|closed)[\s‑–-]+sessions?|closed[\s‑–-]+meetings?"
     r"|minors|minor(?!\s+(?:subdivisions?|amendments?|modifications?|repairs?)\b)"
     r"|juveniles?|under[\s‑–-]+18|home[\s‑–-]?school\w*"
