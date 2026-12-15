@@ -2,6 +2,11 @@ name: Scheduled pipeline monitor
 on:
   schedule:
     - cron: '29 * * * *'
+  # Scheduled events can be hours late. Completed runs also trigger a check.
+  workflow_run:
+    workflows: [CI, Weekly digest, Council pipeline]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions: {}
@@ -16,7 +21,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      actions: read
+      actions: write # starts a missed council run
       issues: write
     steps:
       - uses: actions/checkout@v4
