@@ -468,9 +468,9 @@
         "time": "19:00"
       },
       "method": "pdf_text",
-      "status": "source_only",
-      "reason": "Draft rejected 3 times: Review: gpt-6.3-astra: zero for facts, meeting stage or privacy and neutrality; gpt-6.3-astra: Rule 12, overview 1–3, item 18 and the redistricting term. XI.B describes moving elementary pupils between schools. Overview 1 gives counts of 258 and 197 affected children beyond the title. The other two overview lines, item 18 and the glossary also cover that same sensitive report. Rule 12 provides no exception for aggregate counts of minors.; gpt-6.3-astra: Rule 12, item 17. The summary goes beyond the XI.A report title to discuss changing student demographics from point 3 of the advisory report. That is information about minors even though no child is named.",
-      "validated_at": "2026-12-14T20:48:49-05:00",
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-14T21:02:22-05:00",
       "rejected": [
         {
           "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
@@ -483,14 +483,172 @@
           "draft": "47cd02879ec14e2539c8b8710ba7fde471489223f971ba12e6cdb278f7de83f1",
           "reason": "Review: gpt-6.3-astra: zero for facts, meeting stage or privacy and neutrality; gpt-6.3-astra: Rule 12, L291. The fall school athletic teams presentation under Presentations/Recognitions concerns minors and is paraphrased instead of receiving title-only treatment.; Below panel threshold: {'gpt-6.3-astra': 6, 'gemini-4-neon': 9, 'claude-fable-5-2': 9}; gpt-6.3-astra: L291 fails the sensitive-item restriction for school athletic team recognition.; gpt-6.3-astra: L274–276 and L309 omit the forthcoming third redistricting model and opportunity for public map feedback.; gpt-6.3-astra: L313–317 repeat procedural wording, and L280 and L305 leave budget actuals unexplained.; gemini-4-neon: Resident clarity (-1): Leaves budget actuals and instructional rounds undefined, repeats phrasing between Overview and Items 16, 18 and 23, and uses stiff repeated wording in Items 21-22.; claude-fable-5-2: Clarity: budget actuals (overview 4, item 16) and program of studies (overview 3, item 23) are unexplained with no terms, and a section set for discussion and possible action repeats in overview 3 and items 21 and 22.",
           "at": "2026-12-14T17:57:56-05:00"
-        },
-        {
-          "sha256": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
-          "draft": "22acb173a52daaeb77acee5b721bfd0cce1ed90e430eef7f8c5ff95f7d96a2c0",
-          "reason": "Review: gpt-6.3-astra: zero for facts, meeting stage or privacy and neutrality; gpt-6.3-astra: Rule 12, overview 1–3, item 18 and the redistricting term. XI.B describes moving elementary pupils between schools. Overview 1 gives counts of 258 and 197 affected children beyond the title. The other two overview lines, item 18 and the glossary also cover that same sensitive report. Rule 12 provides no exception for aggregate counts of minors.; gpt-6.3-astra: Rule 12, item 17. The summary goes beyond the XI.A report title to discuss changing student demographics from point 3 of the advisory report. That is information about minors even though no child is named.",
-          "at": "2026-12-14T20:53:33-05:00"
         }
-      ]
+      ],
+      "preview": {
+        "overview": [
+          "An advisory committee's report on elementary school redistricting describes two models, one affecting 258 students and the other 197.",
+          "Residents can review maps of both models online and send comments through an online map tool.",
+          "The report's timeline shows a school committee vote on March 16, 2027, with new boundaries taking effect in the 2027–28 school year.",
+          "Members can act on a proposed program of studies for the high school covering the 2027/2028 school year."
+        ],
+        "evidence": [
+          "Version 2: 197 students affected (13%).",
+          "Maps for both versions are online for community review.",
+          "March 16, 2027: School Committee vote.",
+          "XIII.A North Kingstown High School Program of Studies School Year 2027/2028 School"
+        ],
+        "items": [
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "I. Meeting Organization — A. Call to Order to Reconvene into Open Session",
+            "evidence": "A. Call to Order to Reconvene into Open Session",
+            "kind": "title_only"
+          },
+          {
+            "line": "I. Meeting Organization — B. Pledge of Allegiance",
+            "evidence": "B. Pledge of Allegiance",
+            "kind": "title_only"
+          },
+          {
+            "line": "I. Meeting Organization — C. Roll Call",
+            "evidence": "C. Roll Call",
+            "kind": "title_only"
+          },
+          {
+            "line": "The building advisory committee meets Dec. 16, 2026, the policy advisory committee Dec. 21, 2026 and the school committee Jan. 5, 2027.",
+            "evidence": "1. Building Advisory Committee - 12/16/26 5:30PM",
+            "kind": "summary"
+          },
+          {
+            "line": "II. Presentations/Recognitions — II.A Presentation on Fall Athletic's Teams",
+            "evidence": "II.A Presentation on Fall Athletic's Teams",
+            "kind": "title_only"
+          },
+          {
+            "line": "A presentation covers the results of a district technology survey.",
+            "evidence": "II.B NKSD Technology Survey Results Presentation",
+            "kind": "summary"
+          },
+          {
+            "line": "Residents may address the committee during citizen's comments, with each speaker asked to keep comments to 5 minutes.",
+            "evidence": "individual's comments are respectfully requested to be limited to 5 minutes",
+            "kind": "summary"
+          },
+          {
+            "line": "The superintendent's report covers celebrations and district highlights, instructional rounds, the Wickford middle school groundbreaking ceremony, and redistricting, start times and transportation.",
+            "evidence": "3. Wickford Middle School Groundbreaking Ceremony",
+            "kind": "summary"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "VII. C. Minutes Approval — VII.A Open Session Minutes - 11.17. 2026",
+            "evidence": "VII.A Open Session Minutes - 11.17. 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "The committee receives year-to-date budget actuals for fiscal year 27, along with first-quarter reports for that year.",
+            "evidence": "X.A Year To Date Fiscal Year 27 Budget Actuals and Fiscal Year 27-Q1 Quarterly Reports",
+            "kind": "summary"
+          },
+          {
+            "line": "The diversity, equity and inclusion advisory committee reports on its Dec. 9, 2026 meeting, with topics including changing student demographics and potential budget recommendations.",
+            "evidence": "Meeting Date: December 9, 2026",
+            "kind": "summary"
+          },
+          {
+            "line": "The redistricting advisory committee reports that a third version will be presented at its next meeting, which its timeline lists for Jan. 12, 2027.",
+            "evidence": "Version 3 will be presented at the next meeting",
+            "kind": "summary"
+          },
+          {
+            "line": "XII. Unfinished Business — XII.A Revised emergency/safety plans for Wickford Middle School",
+            "evidence": "XII.A Revised emergency/safety plans for Wickford Middle School",
+            "kind": "title_only"
+          },
+          {
+            "line": "XII. Unfinished Business — XII.B Third Read Revised Policy JLDBA - SUICIDE PREVENTION POLICY",
+            "evidence": "XII.B Third Read Revised Policy JLDBA - SUICIDE PREVENTION POLICY",
+            "kind": "title_only"
+          },
+          {
+            "line": "Members return to a discussion of evidence that educational software is effective and the criteria used to evaluate contract renewals.",
+            "evidence": "XII.C Discussion regarding Evidence of Educational Software Effectiveness and Evaluation Criteria for Contract Renewals",
+            "kind": "summary"
+          },
+          {
+            "line": "Members could vote to add a meeting to the fiscal year 28 budget calendar.",
+            "evidence": "XII.D Fiscal Year 28 Budget Calendar - Potential Addition of Meeting",
+            "kind": "summary"
+          },
+          {
+            "line": "The high school's proposed course offerings for 2027/2028 come up as new business, open to a vote.",
+            "evidence": "XIII.A North Kingstown High School Program of Studies School Year 2027/2028 School Year Proposal",
+            "kind": "summary"
+          },
+          {
+            "line": "A new end zone camera and parts for the existing high school athletic camera system at the stadium are also new business.",
+            "evidence": "XIII.B Stadium: New Hudl Endzone Camera and Components for the Existing NKHS Athletic Camera System",
+            "kind": "summary"
+          },
+          {
+            "line": "The author's name and subject line of correspondence sent to the committee's official email address since its last meeting are read, with no discussion or action.",
+            "evidence": "No discussion will be entertained and no action will be taken.",
+            "kind": "summary"
+          },
+          {
+            "line": "XV. Adjourn",
+            "evidence": "XV. Adjourn",
+            "kind": "title_only"
+          }
+        ],
+        "terms": {
+          "budget actuals": "The amounts actually received and spent so far, set against the amounts a budget planned.",
+          "program of studies": "A school's catalog of courses, describing what each course covers and who may take it.",
+          "instructional rounds": "A practice of structured classroom visits in which educators observe teaching and learning to find patterns and areas to improve.",
+          "redistricting": "The redrawing of the boundaries that decide which school a student attends."
+        },
+        "tags": [
+          "schools",
+          "budget"
+        ],
+        "generated_on": "2026-12-14",
+        "source_version": "f30f9faef1e92f0aab122ea10e6f1cab379aed5cd6379bddbc2e83c2d087a3d8",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C573901.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-opus-5-5",
+      "draft": "22acb173a52daaeb77acee5b721bfd0cce1ed90e430eef7f8c5ff95f7d96a2c0",
+      "review": "reviewed"
     },
     "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12152026-3005": {
       "town": "North Kingstown",
