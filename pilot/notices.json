@@ -1,6 +1,6 @@
 {
   "https://www.northkingstownri.gov/Bids.aspx": {
-    "checked": "2026-12-15T11:41:16-05:00",
+    "checked": "2026-12-15T12:59:28-05:00",
     "failed": false,
     "items": [
       {
@@ -14,27 +14,27 @@
     ]
   },
   "https://www.northkingstownri.gov/RSSFeed.aspx?ModID=1&CID=All-0": {
-    "checked": "2026-12-15T11:41:26-05:00",
+    "checked": "2026-12-15T12:59:38-05:00",
     "failed": false,
     "items": []
   },
   "https://www.narragansettri.gov/Bids.aspx": {
-    "checked": "2026-12-15T11:41:37-05:00",
+    "checked": "2026-12-15T12:59:49-05:00",
     "failed": false,
     "items": []
   },
   "https://www.narragansettri.gov/RSSFeed.aspx?ModID=1&CID=All-0": {
-    "checked": "2026-12-15T11:41:47-05:00",
+    "checked": "2026-12-15T12:59:59-05:00",
     "failed": false,
     "items": []
   },
   "https://www.southkingstownri.gov/Bids.aspx": {
-    "checked": "2026-12-15T11:41:58-05:00",
+    "checked": "2026-12-15T13:00:10-05:00",
     "failed": false,
     "items": []
   },
   "https://www.southkingstownri.gov/RSSFeed.aspx?ModID=1&CID=All-0": {
-    "checked": "2026-12-15T11:42:08-05:00",
+    "checked": "2026-12-15T13:00:20-05:00",
     "failed": false,
     "items": []
   }
