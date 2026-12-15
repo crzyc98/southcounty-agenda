@@ -84,7 +84,7 @@ def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
             if launched:
                 page = (public / target).read_text()
                 assert "PM · 45 Broad Street" in page
-                assert "AI preview" not in page
+                assert "AI preview" in page
     assert "../index.html" in (public / "council/index.html").read_text()
 
 

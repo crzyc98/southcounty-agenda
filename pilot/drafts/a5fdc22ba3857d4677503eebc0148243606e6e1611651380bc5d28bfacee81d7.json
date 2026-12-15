@@ -1,15 +1,17 @@
 {
-  "drafter": "claude-mythos-5-2",
+  "drafter": "claude-opus-5-5",
   "sha256": "a5fdc22ba3857d4677503eebc0148243606e6e1611651380bc5d28bfacee81d7",
   "generated_on": "2026-12-14",
   "overview": [
-    "An application for a license to construct a 208-megawatt battery energy storage facility in the Quonset business park is the subject of an advisory opinion the commission may discuss and act on.",
-    "A multi-unit and potential mixed use project proposed on Frenchtown Road gets a pre-application review.",
+    "A proposed 208-megawatt battery energy storage facility in the Quonset business park is the subject of an advisory opinion the commission may discuss and act on.",
+    "A multi-unit and potential mixed use project on Frenchtown Road, proposed as a comprehensive permit project, comes before the commission for a pre-application review.",
+    "Changes to the Quonset business park development package, also called its uniform regulations, are up for discussion and possible action.",
     "A proposed commercial building on Dry Bridge Road returns for development plan review after being continued from Nov. 17, 2026."
   ],
   "evidence": [
-    "and GDQ ESS, LLC for a License to Construct a 208 MW Battery Energy Storage",
-    "potential mixed use project located at AP 177 Lots 29 & 30, Frenchtown Road,",
+    "for a License to Construct a 208 MW Battery Energy Storage",
+    "a multi-unit and potential mixed use project",
+    "Quonset Business Park Development Package (Uniform Regulations)",
     "groundwater wellhead protection overlay (continued from November 17, 2026)."
   ],
   "items": [
@@ -22,24 +24,24 @@
       "evidence": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website"
     },
     {
-      "line": "A development plan review covers a request to construct a commercial building with tenant spaces on Dry Bridge Road, on land zoned light industrial within the groundwater wellhead protection overlay.",
-      "evidence": "for the construction of a commercial building with tenant spaces"
+      "line": "The commission holds a development plan review for a commercial building with tenant spaces on land zoned light industrial within the groundwater wellhead protection overlay.",
+      "evidence": "zoned Light Industrial (LI) and within the groundwater wellhead protection overlay"
     },
     {
-      "line": "The commission holds a pre-application review of a comprehensive permit application for a major land development project on Frenchtown Road, described as a multi-unit and potential mixed use project.",
-      "evidence": "Pre-application review of a comprehensive permit major land development project"
+      "line": "The comprehensive permit project on Frenchtown Road sits on land zoned light industrial in groundwater recharge and wellhead protection overlay districts.",
+      "evidence": "zoned Light Industrial and located in the Groundwater recharge and wellhead protection overlay districts"
     },
     {
       "line": "The commission may discuss and act on amendments to the development package for the Quonset business park.",
-      "evidence": "3.c Discussion and Possible Action: Amendments to the Quonset Development Corporation Quonset Business Park Development Package"
+      "evidence": "Discussion and Possible Action: Amendments to the Quonset Development Corporation Quonset Business Park Development Package"
     },
     {
-      "line": "The commission may discuss and act on an advisory opinion on an application for a license to construct a 208-megawatt battery energy storage facility in the Quonset business park.",
-      "evidence": "for a License to Construct a 208 MW Battery Energy Storage Facility in the Quonset Business Park"
+      "line": "The commission may also discuss and act on an advisory opinion for an energy facility siting board docket on a license application for a battery energy storage facility.",
+      "evidence": "Advisory Opinion - Energy Facility Siting Board"
     },
     {
-      "line": "3 General Business — 3.e Surety Reduction: The Preserve at Rolling Greens",
-      "evidence": "3.e Surety Reduction: The Preserve at Rolling Greens"
+      "line": "The commission takes up a surety reduction for one development.",
+      "evidence": "Surety Reduction"
     },
     {
       "line": "4 Administrative Actions Report",
@@ -58,6 +60,17 @@
       "evidence": "6 Adjournment"
     }
   ],
-  "terms": {},
-  "tags": []
+  "terms": {
+    "development plan review": "In a development plan review, a planning board checks a proposed project's site layout and design against local standards.",
+    "pre-application review": "A pre-application review is an early, informal look by a planning board at a proposed project before a full application is considered.",
+    "comprehensive permit": "A comprehensive permit is a single local approval for a housing development that includes low- or moderate-income units, in place of separate permits from several boards.",
+    "groundwater wellhead protection overlay": "A groundwater wellhead protection overlay is a zoning district laid over existing zones that adds limits on land use to protect drinking water wells.",
+    "advisory opinion": "An advisory opinion is a nonbinding recommendation that one public body gives to another body that makes the final decision.",
+    "surety reduction": "A surety reduction lowers the bond or other financial guarantee a developer posts to ensure required improvements are completed."
+  },
+  "tags": [
+    "zoning",
+    "housing",
+    "utilities"
+  ]
 }
