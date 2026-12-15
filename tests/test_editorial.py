@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from sca import editorial
 from sca.editorial import BOARD_IDENTIFIER, SENSITIVE, WITHHELD, validate_preview
 
 SETTINGS = yaml.safe_load(Path("config/pilot.yaml").read_text())
@@ -326,6 +327,34 @@ def test_charlestown_first_reading_does_not_establish_a_ban_on_action():
     screened(
         explicit, "No final action will be taken.", "No final action will be taken"
     )
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "An at-large alternate seat on the technology advisory committee is open, with a term to March 1, 2029.",
+        "The technology advisory committee needs two alternate members.",
+        "There is a vacancy on the technology advisory committee.",
+    ],
+)
+def test_appointment_item_does_not_establish_an_open_seat(line):
+    title = "Appointment of two alternate members at large to the technology advisory committee, term to March 1, 2029"
+    with pytest.raises(ValueError, match="does not say a seat is open"):
+        editorial._stage_claims(line, title)
+    editorial._stage_claims(line, title + " (vacant)")
+    editorial._stage_claims(
+        "Councilors may make an appointment to the technology advisory committee.",
+        title,
+    )
+    editorial._stage_claims("Councilors receive an email about open space.", title)
+
+
+def test_one_motion_claim_needs_the_separate_discussion_exception():
+    title = "Consent agenda: tax abatements"
+    line = "Tax abatements are on the consent agenda, a group of items handled in one motion"
+    with pytest.raises(ValueError, match="separate discussion"):
+        editorial._stage_claims(line + ".", title)
+    editorial._stage_claims(line + " unless an item is pulled.", title)
 
 
 def test_north_kingstown_revised_notice_keeps_modifier_on_notice():
