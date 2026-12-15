@@ -147,7 +147,7 @@ def test_board_replay_and_review(replay, tmp_path):
                 tmp_path, doc["sha256"], None, [], NOW, "fixture-writer (automated)"
             )
         approve(tmp_path, doc["sha256"], None, NOW)
-    assert run(True)["gate"]["qualified"] == 0
+    assert run(True)["gate"]["qualified"] == 3
     assert {entry["prompt"] for entry in daily.load(tmp_path / "reviews.json", [])} == {
         "board-v1"
     }

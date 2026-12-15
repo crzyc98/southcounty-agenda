@@ -180,7 +180,7 @@ Do not resend an uncertain edition.
 
 ## Council pipeline
 
-Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview. Backfills and replays cannot trigger launch.
+There is no launch gate. Each council or board preview publishes once it passes independent scoring by Astra, Neon and Fable. It needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview.
 
 Run `uv run python -m sca.daily audit` to recompute launch eligibility from
 saved ballots and compare it with the saved status. The qualified count

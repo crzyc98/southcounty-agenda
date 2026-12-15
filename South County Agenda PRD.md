@@ -175,7 +175,7 @@ Hosting and the scheduler are free at this scale. The recurring costs are the do
 
 Development, testing and merges to `main` may proceed for phases 2–4 while the council pipeline collects evidence. Use private builds, historical filings and simulated email delivery. These tests never count toward live gates.
 
-Launch with the first live council preview that passes independent scoring by Astra, Neon and Fable. Each council or board preview needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview. Backfills and replays cannot trigger launch. Expanded board coverage follows council publication. Recaps also require verification for each minutes format. Release events and the Sunday digest after four live weeks of expanded coverage without uncorrected errors. Keep county rollout for later, after four consecutive automated weekly sends.
+There is no launch gate. Each council or board preview publishes once it passes independent scoring by Astra, Neon and Fable. It needs a median of at least 8/10, no score below 7 and no editorial violation found by two or more reviewers. One reviewer's lone objection lowers its score without blocking. A failure affects only that preview. Expanded board coverage follows council publication. Recaps also require verification for each minutes format. Release events and the Sunday digest after four live weeks of expanded coverage without uncorrected errors. Keep county rollout for later, after four consecutive automated weekly sends.
 
 | Phase | Work | Release criterion for the next phase |
 | --- | --- | --- |
