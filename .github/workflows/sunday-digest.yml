@@ -65,6 +65,22 @@ jobs:
           git add -- pilot/digest/sends.json
           bash scripts/publish-state.sh "Record Sunday digest delivery state"
 
+      - name: Verify scheduled delivery result
+        if: github.event_name == 'schedule'
+        env:
+          STATUS: ${{ steps.send.outputs.status }}
+        run: |
+          uv run python - <<'PYTHON'
+          import os
+          from pathlib import Path
+          import yaml
+
+          enabled = yaml.safe_load(Path("config/pilot.yaml").read_text())["content"]["digest"]
+          status = os.environ["STATUS"]
+          if enabled and status not in {"sent", "skipped_already_sent"}:
+              raise SystemExit(f"Scheduled delivery incomplete ({status}). Check the ledger before any retry.")
+          PYTHON
+
   alert:
     needs: deliver
     if: >-

@@ -269,3 +269,29 @@ def test_day_text(tmp_path):
         json.dumps({"week": folder.name, "meetings": {}, "worth_watching": []})
     )
     assert load_week(digest)["days"][4]["label"] == "Friday, January 1, 2027"
+
+
+def test_date_conflict_requires_matching_filing_and_document(tmp_path):
+    data = tmp_path / "data"
+    shutil.copytree(SITE_DATA, data)
+    folder = data / "2026-12-14"
+    saved = json.loads((folder / "summaries.json").read_text())["meetings"]
+    report = []
+    for key in ("1096441", "1096587"):
+        row = saved[key]
+        url = row["agenda_url"] if key == "1096441" else "old.pdf"
+        report.append(
+            {
+                "source": row["source"],
+                "date": row["date"],
+                "platform": None,
+                "errors": [{"url": url, "error": "First date in document differs"}],
+            }
+        )
+    (folder / "agendas.json").write_text(json.dumps(report))
+    output = tmp_path / "site"
+    build_site(data=data, output=output, base=BASE)
+    warning = "The agenda and state notice show different dates."
+    assert (output / "archive/2026-12-14/index.html").read_text().count(warning) == 1
+    assert warning in (output / "meetings/1096441/index.html").read_text()
+    assert warning not in (output / "meetings/1096587/index.html").read_text()

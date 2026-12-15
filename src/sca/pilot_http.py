@@ -8,6 +8,8 @@ from urllib.robotparser import RobotFileParser
 
 import httpx
 
+from sca.download import retry_delay
+
 BOT = "SouthCountyAgenda"
 AGENT = f"{BOT}/1.0 (independent meeting digest; https://southcountyagenda.org/)"
 HOSTS = {
@@ -125,10 +127,10 @@ class Fetcher:
                     raise
                 time.sleep(max(2 ** (attempt + 1), int(retry)))
                 continue
-            except httpx.TransportError:
+            except httpx.TransportError as exc:
                 if attempt == 2:
                     raise
-                time.sleep(2 ** (attempt + 1))
+                time.sleep(retry_delay(attempt, exc))
                 continue
             body.write_bytes(data)
             meta.write_text(
