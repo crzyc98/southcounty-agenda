@@ -97,3 +97,18 @@ test('a missed council slot is started once and a late or manual run covers it',
   assert.equal(dispatched.length, 1);
   assert.match(issues[0].body, /Noon council.*failure/);
 });
+
+test('an automatic Sunday run counts despite later runs that skipped delivery', async () => {
+  const {issues, runs, jobs, check} = scenario();
+  const sunday = slots.findIndex(s => s.label === 'Sunday delivery check');
+  // The refresh led to delivery at 7:30, before the 8:15 schedule.
+  const sent = runs.find(r => r.id === sunday);
+  Object.assign(sent, {event: 'workflow_run', created_at: '2026-12-13T12:30:00Z'});
+  jobs.push([{conclusion: 'skipped', steps: []}]);
+  runs.unshift({...sent, id: jobs.length - 1, created_at: '2026-12-14T02:00:00Z'});
+  await check();
+  assert.equal(issues.length, 0);
+  sent.event = 'workflow_dispatch';
+  await check();
+  assert.match(issues[0].body, /Sunday delivery check.*Incomplete steps/);
+});

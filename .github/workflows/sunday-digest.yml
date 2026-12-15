@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '15 8 * * 0'
       timezone: America/New_York
+  # GitHub can start scheduled jobs hours late. The Sunday refresh also leads here.
+  workflow_run:
+    workflows: [Weekly digest]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -21,8 +26,26 @@ concurrency:
 permissions: {}
 
 jobs:
+  window:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      open: ${{ steps.check.outputs.open }}
+    steps:
+      - name: Allow automatic sends on Sunday from 6 a.m. to 8 p.m. Eastern
+        id: check
+        run: |
+          now="$(TZ=America/New_York date +%u%H)"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$now" =~ ^7(0[6-9]|1[0-9])$ ]]; then
+            echo "open=true" >> "$GITHUB_OUTPUT"
+          fi
+
   deliver:
-    if: github.ref == 'refs/heads/main'
+    needs: window
+    if: github.ref == 'refs/heads/main' && needs.window.outputs.open == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -38,6 +61,7 @@ jobs:
       - name: Deliver or simulate Sunday edition
         id: send
         env:
+          GH_TOKEN: ${{ github.token }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           MODE: ${{ inputs.mode || 'send' }}
           EDITION_DATE: ${{ inputs.edition }}
@@ -66,7 +90,7 @@ jobs:
           bash scripts/publish-state.sh "Record Sunday digest delivery state"
 
       - name: Verify scheduled delivery result
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'workflow_dispatch'
         env:
           STATUS: ${{ steps.send.outputs.status }}
         run: |
@@ -82,10 +106,10 @@ jobs:
           PYTHON
 
   alert:
-    needs: deliver
+    needs: [window, deliver]
     if: >-
       always() && github.ref == 'refs/heads/main' &&
-      (needs.deliver.result != 'success' ||
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') ||
        needs.deliver.outputs.status == 'uncertain' ||
        needs.deliver.outputs.status == 'rejected' ||
        needs.deliver.outputs.status == 'skipped_over_budget')
@@ -101,5 +125,10 @@ jobs:
           STATUS: ${{ needs.deliver.outputs.status }}
         run: |
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          gh issue create --title "Sunday email digest needs review ($(date -u +%F))" \
+          title="Sunday email digest needs review ($(TZ=America/New_York date +%F))"
+          # Several runs can follow one Sunday. Open one issue.
+          if gh issue list --state open --limit 100 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            exit 0
+          fi
+          gh issue create --title "$title" \
             --body "Delivery job result: $RESULT. Status: ${STATUS:-unknown}. Never resend an uncertain delivery automatically without checking Buttondown first. Logs: $url"

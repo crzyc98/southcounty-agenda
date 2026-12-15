@@ -7,6 +7,7 @@ in this repository. Credentials live only in encrypted scheduler secrets.
 import argparse
 import json
 import os
+import subprocess
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -107,6 +108,33 @@ def save_ledger(path, ledger):
     temp.replace(path)
 
 
+def claim_send(edition_date):
+    """Create one Git tag per edition, which GitHub allows only once.
+
+    The ledger reaches main after the send, so a failed commit would otherwise
+    leave the next run free to send again.
+    """
+    result = subprocess.run(
+        [
+            "gh",
+            "api",
+            f"repos/{os.environ['GITHUB_REPOSITORY']}/git/refs",
+            "-f",
+            f"ref=refs/tags/sunday-digest-{edition_date}",
+            "-f",
+            f"sha={os.environ['GITHUB_SHA']}",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode == 0:
+        return True
+    if "Reference already exists" in result.stdout + result.stderr:
+        return False
+    raise RuntimeError("Could not claim the Sunday send")
+
+
 def _headers(api_key, *, idempotency_key=None):
     headers = {
         "Authorization": f"Token {api_key}",
@@ -168,10 +196,12 @@ def deliver(
     max_monthly_usd=MONTHLY_BUDGET_USD,
     enabled=False,
     simulate=False,
+    claim=None,
 ):
     """Send one Sunday edition via Buttondown with staleness, budget and resend guards.
 
     Never retries an edition marked attempting or uncertain in the ledger.
+    `claim` must return True before anything is sent. Nothing releases a claim.
     """
     current = (now or datetime.now(EASTERN)).astimezone(EASTERN)
     if not enabled and not simulate:
@@ -237,6 +267,9 @@ def deliver(
                 "estimated_monthly_usd": cost,
                 "max_monthly_usd": max_monthly_usd,
             }
+
+        if claim and not claim(edition_date):
+            return {"status": "skipped_uncertain", "date": edition_date}
 
         # Persist attempting state BEFORE issuing the send call so crashes never duplicate.
         ledger[edition_date] = {
@@ -356,6 +389,7 @@ def main():
         max_monthly_usd=float(email_cfg.get("max_monthly_usd", MONTHLY_BUDGET_USD)),
         enabled=bool(settings.get("content", {}).get("digest")),
         simulate=args.simulate,
+        claim=claim_send,
     )
     print(json.dumps(result))
 
