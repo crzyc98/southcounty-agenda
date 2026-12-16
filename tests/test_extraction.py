@@ -761,3 +761,36 @@ def test_exeter_council_rejects_an_agenda_with_an_unread_heading(lost):
     text = (FIXTURES / "councils/exeter-2026-10-05-ocr.txt").read_text()
     assert lost in text
     assert split_items(text.replace(lost, "")) == []
+
+
+def test_chariho_school_committee_reads_every_section_and_letter():
+    """Saved text. Students, teachers and lawsuit parties were replaced (#37)."""
+    text = (FIXTURES / "schools/chariho-2026-12-08.txt").read_text()
+    items = split_items(text)
+    assert len(items) == 31
+    business = [item for item in items if item.startswith("IX. Business — ")]
+    assert [item[15] for item in business] == list("ABCDEFGH")
+    assert business[4].endswith("E. Discussion and vote for increase in lunch prices")
+    assert items[5].endswith(
+        "1. Election of Chairperson\n2. Election of Vice Chairperson"
+    )
+    # Recognitions name students, and the calendar is not business.
+    assert "VII. Recognitions" in items
+    assert "XI. Reports — C. Coming Events" in items
+    assert not any("Student Gr." in item or "Lion King" in item for item in items)
+    assert all(SENSITIVE.search(item) for item in items if "Sample Parent" in item)
+    assert items[-1] == "XIII. Adjournment"
+
+
+@pytest.mark.parametrize(
+    "lost", ["IX. Business", "C. Discussion of School Committee", "XIII. Adjournment"]
+)
+def test_chariho_rejects_an_agenda_with_an_unread_label(lost):
+    text = (FIXTURES / "schools/chariho-2026-12-08.txt").read_text()
+    assert lost in text
+    assert split_items(text.replace(lost, lost.split(" ", 1)[1])) == []
+
+
+def test_teacher_contract_suspensions_are_sensitive():
+    assert SENSITIVE.search("Approval of suspension of teacher contracts due to budget")
+    assert not SENSITIVE.search("Approval of teacher make-up days for School Year 2026")

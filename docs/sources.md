@@ -70,7 +70,7 @@ Ratings come from comparing the split items with the agenda text. Ready still me
 
 | Town | Council | School | Planning | Zoning |
 |---|---|---|---|---|
-| Charlestown | Live (IQM2) | Chariho (455): not ready, items lost and merged | Not ready. Three of four state filings (486) were a cover line with no agenda. Check IQM2. | Not ready (499). One scan gave no items. |
+| Charlestown | Live (IQM2) | Chariho (455): ready. All 12 filings since April split correctly. | Not ready. Three of four state filings (486) were a cover line with no agenda. Check IQM2. | Not ready (499). One scan gave no items. |
 | Westerly | Live (ClerkBase) | Ready (3972) | Not ready (3967), items lost | Ready (3999) |
 | New Shoreham | Ready (2160) | Likely ready (2153) | Not ready (2150). Two of three gave no items. | Likely ready (2165). Read the meeting agenda, not the separate legal notice. |
 | Richmond | Ready (3138) | Chariho, as above | Partly (3127). Site-walk notices give no items. | Likely ready (3140) |
@@ -83,7 +83,7 @@ Ratings come from comparing the split items with the agenda text. Ready still me
 - Each town adds previews for its **town council only**. No board previews, recaps or notices. Charlestown and Westerly already have this.
 - Order: New Shoreham and Richmond first, with the state filing as the source. Then Hopkinton and Exeter.
 - Exeter sections are numbered. If a scan loses a heading, the numbers skip and the agenda is rejected, so no item appears under the wrong section.
-- Chariho is the best next step after councils, because one agenda serves three towns.
+- Chariho is the best next step after councils, because one agenda serves three towns. Its agendas can now be read, but previews are not proposed yet. Its “Recognition” section names students, so only that heading is kept as an item.
 - Each town has its own `enabled` switch in `config/pilot.yaml`. An unread agenda or failed source leaves the agenda link in the weekly list.
 
 This starts after four consecutive automated Sunday sends (#36).

@@ -28,7 +28,9 @@ SENSITIVE = re.compile(
     r"|(?:child|student|pupil)(?:[’']s)? "
     r"(?:appeal|hearing|record|expulsion|suspension)s?"
     r"|disciplin\w+|(?:job|employee) performance"
-    r"|(?:employee|staff) (?:suspension|dismissal|termination|evaluation)s?"
+    r"|(?:employee|staff|teacher) (?:suspension|dismissal|termination|evaluation)s?"
+    r"|(?:suspension|dismissal|termination|non-?renewal)s? of "
+    r"(?:employee|staff|teacher)s?"
     r"|candidates?|campaigns?)\b",
     re.IGNORECASE,
 )
