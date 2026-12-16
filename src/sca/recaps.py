@@ -54,10 +54,11 @@ ACTION_LABELS = {
     "no_objection": "No objection filed",
 }
 CONSENT_VOTE = "Voted on with the consent agenda"
+# Key, heading, and the actions it holds. The key names the anchor and colour.
 GROUPS = (
-    ("Decided", {"approval", "no_objection"}),
-    ("Postponed or not final yet", {"deferral", "first_reading"}),
-    ("Discussed, no vote", {"discussion"}),
+    ("decided", "Decided", {"approval", "no_objection"}),
+    ("later", "Postponed or not final yet", {"deferral", "first_reading"}),
+    ("talk", "Discussed, no vote", {"discussion"}),
 )
 # Register a body only with its own parser and three source-backed controls.
 FORMATS = {
@@ -405,20 +406,23 @@ def grouped(items):
     consent = [
         item
         for item in items
-        if item["action"] in GROUPS[0][1]
+        if item["action"] in GROUPS[0][2]
         and (item["vote"] or "").startswith(CONSENT_VOTE)
     ]
     groups = [
         {
+            "key": key,
             "title": title,
             "note": None,
+            # A heading that already says "discussed" needs no tag on each item.
+            "tags": key != "talk",
             "items": [
                 item
                 for item in items
                 if item["action"] in actions and item not in consent
             ],
         }
-        for title, actions in GROUPS
+        for key, title, actions in GROUPS
     ]
     shared = {item["vote"] for item in consent}
     note = None
@@ -429,8 +433,10 @@ def grouped(items):
     groups.insert(
         1,
         {
+            "key": "consent",
             "title": "Passed together on the consent agenda",
             "note": note,
+            "tags": len({item["action"] for item in consent}) > 1,
             "items": consent,
         },
     )

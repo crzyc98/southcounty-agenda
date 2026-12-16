@@ -116,10 +116,22 @@ summary.sum:hover .who{color:var(--accent)}
 .ai li{font-size:17px}
 .label,.recap-label{font-size:13px;font-style:italic;color:var(--soft);margin:0 0 12px}
 .recap-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:8px;padding:16px 20px 10px;max-width:70ch}
-.recap-summary{margin-left:6px}
 .recap-meta{font-size:14.5px;color:var(--soft);margin-top:4px}
-.recap-group{font-size:17px;margin:22px 0 6px}
-.recap-group+.recap-meta{margin:0 0 8px}
+.recap-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.recap-nav{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.recap-nav a{font-size:14.5px;line-height:1.3;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:6px;padding:6px 11px 6px 9px;background:var(--bg)}
+.recap-nav a:hover{border-color:var(--g)}
+.recap-nav b{font-variant-numeric:tabular-nums}
+.g-decided,.g-consent{--g:var(--accent)}.g-later{--g:var(--pickrule)}.g-talk{--g:var(--soft)}
+.recap-group{margin-top:30px;scroll-margin-top:12px}
+.recap-group h3{display:flex;align-items:baseline;gap:10px;font:700 clamp(20px,2.6vw,23px)/1.2 var(--serif);letter-spacing:-.01em;border-top:3px solid var(--g);padding-top:10px}
+.recap-group .count{flex:none;margin-left:auto;font:600 13px/1 var(--sans);letter-spacing:0;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-variant-numeric:tabular-nums}
+.recap-group h3+.recap-meta{margin:6px 0 0;padding:8px 12px;background:var(--well);border-radius:6px;color:var(--ink)}
+.recap-items li:first-child{border-top:0}
+.recap-items li{padding:13px 0}
+.recap-items .tag{display:block;width:fit-content;margin-bottom:5px;border:0;padding:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.recap-items .tag.a-deferral,.recap-items .tag.a-first_reading{color:var(--pick)}
+.recap-summary{display:block}
 .captions{margin-top:16px;border-left:3px solid var(--line);padding:10px 14px;background:var(--well);max-width:68ch}
 .captions h3{font-size:16px;margin-bottom:4px}
 .captions ul{margin:8px 0;padding-left:20px}
