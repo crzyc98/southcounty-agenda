@@ -1,4 +1,5 @@
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+from pathlib import Path
 
 import pytest
 from bs4 import BeautifulSoup
@@ -52,12 +53,18 @@ def review(meeting, hours, ok=True):
 def measure(monkeypatch):
     monkeypatch.setattr(quality, "approved", lambda r: r["ok"])
 
-    def run(documents, reviews, corrections=(), hours=100):
+    def run(documents, reviews, corrections=(), hours=100, costs=None):
         github = Evidence()
         github.log = list(corrections)
         now = START + timedelta(hours=hours)
         return quality.evaluate(
-            dict(enumerate(documents)), reviews, corrections, SETTINGS, github, now
+            dict(enumerate(documents)),
+            reviews,
+            corrections,
+            SETTINGS,
+            github,
+            now,
+            costs=costs,
         )
 
     return run
@@ -150,3 +157,89 @@ def test_first_posting_time_survives_revisions_and_falls_back_to_the_state():
     entry["posted_at"] = "2026-12-11T08:00"
     daily.note_posting(entry, get)
     assert entry["first_posted"] == "2026-12-09T08:00" and len(calls) == 1
+
+
+def test_operating_costs_report_unrecorded_met_and_over_budget(measure):
+    unrecorded = measure([], [], costs={"budget_usd": 30, "items": []})
+    assert unrecorded["monthly_cost_usd"] is None
+    assert (
+        "| Monthly operating cost | not recorded | under $30 | no data yet |"
+        in quality.report(unrecorded)
+    )
+    assert "config/costs.yaml" in quality.report(unrecorded)
+
+    under = measure(
+        [],
+        [],
+        costs={
+            "budget_usd": 30,
+            "items": [
+                {
+                    "name": "Domain registration",
+                    "annual_usd": 12.0,
+                    "since": "2026-12-13",
+                },
+                {
+                    "name": "Buttondown email",
+                    "monthly_usd": 9.0,
+                    "since": "2026-12-15",
+                },
+                {
+                    "name": "Future add-on",
+                    "monthly_usd": 25.0,
+                    "since": "2027-01-01",
+                },
+                {
+                    "name": "Expired service",
+                    "monthly_usd": 25.0,
+                    "until": "2026-12-15",
+                },
+            ],
+        },
+    )
+    assert under["monthly_cost_usd"] == 10.0
+    assert [i["name"] for i in under["cost_items"]] == [
+        "Domain registration",
+        "Buttondown email",
+    ]
+    text = quality.report(under)
+    assert "| Monthly operating cost | $10.00 | under $30 | met |" in text
+    assert "Domain registration ($1.00/mo), Buttondown email ($9.00/mo)" in text
+
+    at_limit = measure(
+        [],
+        [],
+        costs={"budget_usd": 30, "items": [{"name": "Email", "monthly_usd": 30.0}]},
+    )
+    assert at_limit["monthly_cost_usd"] == 30.0
+    assert (
+        "| Monthly operating cost | $30.00 | under $30 | not met |"
+        in quality.report(at_limit)
+    )
+
+
+@pytest.mark.parametrize(
+    "bad_costs",
+    [
+        {"budget_usd": 0, "items": []},
+        {"budget_usd": True, "items": []},
+        {"budget_usd": 30, "items": [{"name": "", "monthly_usd": 1}]},
+        {
+            "budget_usd": 30,
+            "items": [{"name": "Both", "monthly_usd": 1, "annual_usd": 12}],
+        },
+        {"budget_usd": 30, "items": [{"name": "Neither"}]},
+        {"budget_usd": 30, "items": [{"name": "Negative", "monthly_usd": -1}]},
+    ],
+)
+def test_invalid_operating_costs_are_rejected(bad_costs):
+    with pytest.raises(ValueError):
+        quality.summarize_costs(bad_costs, date(2026, 12, 16))
+
+
+def test_repo_costs_config_loads_cleanly():
+    loaded = quality.load_costs(Path("config/costs.yaml"))
+    summary = quality.summarize_costs(loaded, date(2026, 12, 16))
+    assert summary["budget_usd"] == 30.0
+    assert summary["monthly_cost_usd"] is None
+    assert summary["items"] == []

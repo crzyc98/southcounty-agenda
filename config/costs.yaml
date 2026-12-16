@@ -1,0 +1,7 @@
+# Monthly operating budget and recurring service charges reported on #38.
+# Drafting and review run on existing subscriptions with no paid model API calls.
+# Add recurring domain, hosting and email charges once billing is confirmed.
+# Annual charges use `annual_usd` and are prorated over 12 months.
+# Optional `since` and `until` ISO dates bound when a charge applies.
+budget_usd: 30
+items: []
