@@ -573,9 +573,8 @@ def test_organizational_meetings_are_read_for_all_three_councils():
         "seconder": None,
         "individual": ["T. Callahan: Nay"],
     }
-    lost_narr = (
-        split_narr.replace("M. Brady – Aye", "M. Brady – Nay")
-        .replace("R. Friday – Aye", "R. Friday – Nay")
+    lost_narr = split_narr.replace("M. Brady – Aye", "M. Brady – Nay").replace(
+        "R. Friday – Aye", "R. Friday – Nay"
     )
     assert narragansett.classify(lost_narr) is None
 
