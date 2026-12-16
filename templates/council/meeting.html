@@ -91,6 +91,21 @@
 {% endfor %}
 {% if m.recap.others %}<p class="note">{{ m.recap.others }} other item{{ ' is' if m.recap.others == 1 else 's are' }} not summarized here. See the minutes.</p>{% endif %}
 </div>
+{% elif m.recap.early is defined and m.recap.early %}
+<div class="recap-card">
+<p class="recap-label">Early recap · written by AI from the town’s own meeting overview, not the official minutes · may contain errors</p>
+<p class="note">This is the town’s account of the meeting. A fuller recap with votes and amounts replaces it once the minutes can be read and checked.</p>
+<p class="acts"><a class="btn main" href="{{ m.recap.early.url }}">Read the town’s overview <span aria-hidden="true">↗</span></a> <a class="btn" href="{{ m.recap.index_url }}">Minutes index <span aria-hidden="true">↗</span></a></p>
+{% for group in m.recap.early.groups %}
+<div class="recap-group g-{{ group.key }}" id="recap-{{ group.key }}">
+<h3>{{ group.title }} <span class="count">{{ group['items'] | length }} item{{ '' if group['items'] | length == 1 else 's' }}</span></h3>
+<ul class="items recap-items" role="list">
+{% for item in group['items'] %}<li>{% if item.action in ('deferral', 'first_reading') %}<span class="tag a-{{ item.action }}">{{ item.action_label }}</span>{% endif %}<span class="recap-summary">{{ item.summary }}</span></li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
 {% elif m.recap.status == 'pending' %}
 <p class="note">Minutes not yet posted for this meeting.</p>
 <p><a href="{{ m.recap.index_url }}">Minutes index <span aria-hidden="true">↗</span></a></p>

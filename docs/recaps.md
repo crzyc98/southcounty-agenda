@@ -47,3 +47,24 @@ The reviewer checks every claim: the action, each amount, the vote and whether e
 The coordinator saves the unchanged review outside the checkout and runs `uv run python -m sca.recaps publish <filing> --review <file>`. Every claim must be confirmed. Otherwise the page keeps only the minutes link. Correct the rejected item or drop it, then use a fresh review. Try at most three times.
 
 A disagreement withholds that meeting's recap only. A changed parser or an unfamiliar layout withholds every recap for that council until the format is qualified again.
+
+## Early recaps from a town's overview
+
+North Kingstown posts a written “Meeting Overview” for most council meetings on its [Town Council page](https://www.northkingstownri.gov/457/Town-Council). Minutes take weeks, so the overview supports a short early recap until then. It is the town's own account, not the official record. The page says so and links to it. The early recap leaves the page when the minutes recap is verified.
+
+`sca.minutes.collect` finds overviews by meeting date, saves them in `pilot/overviews.json` and adds rows with `"kind": "overview"` to `pilot/recap-queue.json`. A meeting whose minutes are already waiting for a recap gets no overview row. If the town changes or removes an overview, its early recap is withdrawn and queued again. Two sessions on one date are skipped.
+
+For each overview row, read the entry for that filing in `input` and write this to `output`:
+
+```json
+{"drafter": "<your exact model ID>", "items": [{"passage": 11, "action": "approval", "summary": "Wilson Park: the first phase of improvements was approved."}]}
+```
+
+The summary rules above apply, with these differences:
+
+- `action` is `approval`, `first_reading`, `deferral` or `discussion`. A first read that passed is `first_reading`, never `approval`.
+- A paragraph may support several items. Give no amounts or votes, because the overview is not the source for those.
+- Write 5 to 10 items. Leave out praise, condolences, farewells and event notices.
+- Say what was decided or discussed, not how well the meeting went. Claims about town progress are the town's: write “The town manager said”.
+
+Run `uv run python -m sca.overview packet <filing>` until it prints a packet. Use the same kind of independent reviewer and the same review format as for minutes. Ask the reviewer to check each claim against the cited paragraph only. Then run `uv run python -m sca.overview publish <filing> --review <file>`. Every claim must be confirmed, with at most three tries. The Sunday email uses minutes recaps only.

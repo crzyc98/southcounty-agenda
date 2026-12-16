@@ -16,7 +16,7 @@ import httpx
 import yaml
 from bs4 import BeautifulSoup
 
-from sca import recaps
+from sca import overview, recaps
 from sca.build.site import filing_id
 from sca.daily import EASTERN, load, save
 from sca.extraction import _parse_tesseract_tsv, _run_tesseract
@@ -258,6 +258,7 @@ def collect(settings, get, now, root=ROOT):
     state = load(root / "state.json", {"documents": {}, "towns": {}})
     records = load(root / "recaps.json", {})
     problems = []
+    early = {key: row["early"] for key, row in records.items() if "early" in row}
     for body, (_, parser) in recaps.FORMATS.items():
         town = settings["towns"].get(body.removesuffix(" Town Council"), {})
         if not hasattr(parser, "split") or not town.get("enabled"):
@@ -266,7 +267,17 @@ def collect(settings, get, now, root=ROOT):
             problems += collect_body(body, state["documents"], records, get, now, root)
         except (httpx.HTTPError, ValueError, KeyError) as exc:
             problems.append(f"{body} minutes: {exc or type(exc).__name__}")
+    for filing, entry in early.items():
+        records[filing].setdefault("early", entry)  # survives a fresh minutes check
+    enabled = {
+        key: doc
+        for key, doc in state["documents"].items()
+        if settings["towns"].get(doc.get("town"), {}).get("enabled")
+    }
+    problems += overview.collect(enabled, records, get, now, root)
     waiting = queue(records, root)
+    minutes = {row["filing"] for row in waiting}
+    waiting += [r for r in overview.queue(records, root) if r["filing"] not in minutes]
     save(root / "state.json", state)
     save(root / "recaps.json", records)
     save(root / "recap-queue.json", waiting)
@@ -284,7 +295,8 @@ def main():
             settings, Fetcher(client, ROOT / "raw", ttl=3 * 3600), now
         )
     for row in waiting:
-        print(f"Recap needed: {row['body']} {row['date']} ({row['filing']})")
+        kind = "Early recap" if row.get("kind") == "overview" else "Recap"
+        print(f"{kind} needed: {row['body']} {row['date']} ({row['filing']})")
     for problem in problems:
         print(f"::warning::{problem}")
 

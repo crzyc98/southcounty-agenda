@@ -565,6 +565,7 @@ def stage(state, filing, record):
     if len(matches) == 1:
         result = public_recap(matches[0], record, state, meeting_id=filing)
     status = result["status"] if result else "index_only"
+    early = records.get(filing, {}).get("early")
     # Never save rejected minutes, private evidence or third-party redirects.
     if status == "index_only":
         records[filing] = {"check": {"ok": False}}
@@ -577,6 +578,8 @@ def stage(state, filing, record):
                 status="posted", source=record["source"], draft=record["draft"]
             )
         records[filing] = saved
+    if early and status != "verified":
+        records[filing]["early"] = early
     save(STATE, state)
     save(path, records)
     return status
