@@ -1,10 +1,5 @@
 {
   "week": "2026-12-14",
-  "midweek": {
-    "1097265": "849375a7f60a666c07112221f5682cc5097a0c60097b1ebb76d82e4c94aa7ee7",
-    "1097257": "0c2c5ff8dfec811f70b953608cf83dff8465799337a04e0a671b8792c03b3c63",
-    "1097320": "0cf006b242131df6ba017142bfeecf1c705e24141b2c8b7784f10e16c7b2456b"
-  },
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
     "Exeter": "Exeter fire commissioners will revisit the firefighter incentive program.",
@@ -913,8 +908,23 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7339%5C2026%5C574067.pdf"
     },
     "1097265": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "Students and families at Kingston Hill Academy could see updated school policies on physical restraint, Chromebooks, technology use, complaints, bullying and diabetes, which the trustees may vote on.",
+        "The trustees will hear a presentation covering the school's five-year plan, an emergency plan and a Stage 2 application.",
+        "The board's finance committee will report on how spending compares with the budget, along with the school's audit and grants."
+      ],
+      "evidence": [
+        "Other Policies: Physical Restraint, Chromebook, Acceptable Use Policy, Complaint Policy, Bullying Policy,",
+        "a. 5 year plan Review",
+        "a. SY 26 Budget to Actual Review"
+      ],
+      "flags": [
+        "vote",
+        "budget"
+      ],
+      "fingerprint": "849375a7f60a666c07112221f5682cc5097a0c60097b1ebb76d82e4c94aa7ee7",
+      "status": "ready",
+      "score": 4,
       "town": "South Kingstown",
       "body": "Kingston Hill Academy - Board of Trustees",
       "date": "2026-12-16",
@@ -1144,8 +1154,23 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6540%5C2026%5C573823.pdf"
     },
     "1097257": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "Block Island electric customers could be affected as the utility board reviews and may approve power supply and transmission rates.",
+        "The board may raise the limit on a utility credit card from $25,000 to $40,000 and act on paperwork for two lines of credit.",
+        "The board may act on a letter committing matching funds for a state Office of Energy grant."
+      ],
+      "evidence": [
+        "Review and Approve Power Supply and Transmission Rates",
+        "Review and Act Upon CFC OneCard Credit Card Limit from $25,000 to",
+        "Review and Act Upon RI-Office of Energy Grant Matching Funds Commitment Letter"
+      ],
+      "flags": [
+        "vote",
+        "money"
+      ],
+      "fingerprint": "0c2c5ff8dfec811f70b953608cf83dff8465799337a04e0a671b8792c03b3c63",
+      "status": "ready",
+      "score": 2,
       "town": "New Shoreham",
       "body": "Block Island Utility District",
       "date": "2026-12-17",
@@ -1263,8 +1288,22 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4981%5C2026%5C574004.pdf"
     },
     "1097320": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "Commercial land west of East Beach Road and south of the Klondike Road intersection is up for discussion as the commission explores commercial zoning there and may take action.",
+        "The commission will discuss a membership application and upcoming coordination involving Main Street RI, and may take action.",
+        "Commission membership is on the agenda, including terms coming up in January 2027 and applications the Town Council is to hear."
+      ],
+      "evidence": [
+        "Explore Commercial Parcels west of East Beach Road & South of Klondike Road Intersection",
+        "6) REVIEW, DISCUSSION & POTENTIAL ACTION ON: Main Street RI",
+        "b. Upcoming Terms Jan. 2027"
+      ],
+      "flags": [
+        "zoning"
+      ],
+      "fingerprint": "0cf006b242131df6ba017142bfeecf1c705e24141b2c8b7784f10e16c7b2456b",
+      "status": "ready",
+      "score": 3,
       "town": "Charlestown",
       "body": "Charlestown Economic Improvement Commission",
       "date": "2026-12-18",
