@@ -72,12 +72,13 @@
 {% endif %}
 {% for group in m.recap.groups %}
 <div class="recap-group g-{{ group.key }}" id="recap-{{ group.key }}">
-<h3>{{ group.title }} <span class="count">{{ group['items'] | length }}<span class="vh"> item{{ '' if group['items'] | length == 1 else 's' }}</span></span></h3>
+<h3>{{ group.title }} <span class="count">{{ group['items'] | length }} item{{ '' if group['items'] | length == 1 else 's' }}</span></h3>
 {% if group.note %}<p class="recap-meta">One vote covered all of these: {{ group.note }}</p>{% endif %}
 <ul class="items recap-items" role="list">
 {% for item in group['items'] %}
 <li>
-{% if group.tags %}<span class="tag a-{{ item.action }}">{{ item.action_label }}</span>{% endif %}
+{# The heading covers plain approvals and discussion; tag only the exceptions. #}
+{% if item.action not in ('approval', 'discussion') %}<span class="tag a-{{ item.action }}">{{ item.action_label }}</span>{% endif %}
 {% if item.summary %}<span class="recap-summary">{{ item.summary }}</span>{% endif %}
 {% if item.proposed_amount %}<div class="recap-meta">Proposed cost: <b>{{ item.proposed_amount }}</b></div>{% endif %}
 {% if item.approved_amount %}<div class="recap-meta">Approved spending: <b>{{ item.approved_amount }}</b></div>{% endif %}

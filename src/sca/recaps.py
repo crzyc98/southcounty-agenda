@@ -414,8 +414,6 @@ def grouped(items):
             "key": key,
             "title": title,
             "note": None,
-            # A heading that already says "discussed" needs no tag on each item.
-            "tags": key != "talk",
             "items": [
                 item
                 for item in items
@@ -436,7 +434,6 @@ def grouped(items):
             "key": "consent",
             "title": "Passed together on the consent agenda",
             "note": note,
-            "tags": len({item["action"] for item in consent}) > 1,
             "items": consent,
         },
     )
