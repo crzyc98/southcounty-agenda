@@ -739,7 +739,7 @@ def test_council_page_renders_pending_mismatched_and_approved_without_rewriting_
     assert "Approved spending: $50,387.50" in recap_el.text
     assert "Vote: 5-0 · Motion: J. Durkin / Second: R. Torrealday" in recap_el.text
     assert recap_el.select_one("a.btn.main")["href"] == source["url"]
-    assert all(a["href"] == source["url"] for a in recap_el.select("a.notice-link"))
+    assert not recap_el.select("a.notice-link")
     assert not re.search(r"\bofficial\b", approved_page.text, re.IGNORECASE)
 
     # 4. Unqualified format or recap kill switch reverts cleanly without rewriting preview.
