@@ -9,7 +9,7 @@ counts against the result. This only reports. It never holds back a page.
 import argparse
 import json
 import os
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import yaml
@@ -31,6 +31,76 @@ DAYS = 28
 HOURS = 24
 TARGET = 95  # percent on time
 ERRORS = 2  # reported errors per 100 previews must stay below this
+BUDGET_USD = 30.0  # monthly operating cost must stay below this
+
+
+def load_costs(path):
+    """Read recurring operating charges from YAML, or None if no file exists."""
+    if not path or not path.exists():
+        return None
+    data = yaml.safe_load(path.read_text())
+    if data is None:
+        return None
+    if not isinstance(data, dict):
+        raise TypeError("Expected a mapping in operating costs config")
+    return data
+
+
+def summarize_costs(costs, today):
+    """Compute active monthly operating charges as of `today`.
+
+    Returns budget_usd, monthly_cost_usd (None when no active charges are
+    recorded so unrecorded costs never falsely pass) and active item breakdown.
+    """
+    if not costs:
+        return {"budget_usd": BUDGET_USD, "monthly_cost_usd": None, "items": []}
+    budget = costs.get("budget_usd", BUDGET_USD)
+    if isinstance(budget, bool) or not isinstance(budget, int | float) or budget <= 0:
+        raise ValueError("Operating cost budget_usd must be a positive number")
+    budget = round(float(budget), 2)
+    raw_items = costs.get("items", [])
+    if not isinstance(raw_items, list):
+        raise TypeError("Operating cost items must be a list")
+
+    active = []
+    total = 0.0
+    for entry in raw_items:
+        if not isinstance(entry, dict):
+            raise TypeError("Each operating cost item must be a mapping")
+        name = entry.get("name")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Each operating cost item needs a non-empty name")
+        has_monthly = "monthly_usd" in entry
+        has_annual = "annual_usd" in entry
+        if has_monthly == has_annual:
+            raise ValueError(
+                f"Cost item {name!r} must set exactly one of monthly_usd or annual_usd"
+            )
+        raw_amount = entry["monthly_usd"] if has_monthly else entry["annual_usd"]
+        if (
+            isinstance(raw_amount, bool)
+            or not isinstance(raw_amount, int | float)
+            or raw_amount < 0
+        ):
+            raise ValueError(f"Cost item {name!r} amount must be non-negative")
+        since = entry.get("since")
+        until = entry.get("until")
+        if since is not None and today < date.fromisoformat(str(since)):
+            continue
+        if until is not None and today > date.fromisoformat(str(until)):
+            continue
+        monthly = float(raw_amount) if has_monthly else float(raw_amount) / 12.0
+        total += monthly
+        item = {"name": name.strip(), "monthly_usd": round(monthly, 2)}
+        if has_annual:
+            item["annual_usd"] = round(float(raw_amount), 2)
+        active.append(item)
+
+    return {
+        "budget_usd": budget,
+        "monthly_cost_usd": round(total, 2) if active else None,
+        "items": active,
+    }
 
 
 def posted(doc):
@@ -42,7 +112,7 @@ def posted(doc):
     return stamp.astimezone(EASTERN) if stamp.tzinfo else stamp.replace(tzinfo=EASTERN)
 
 
-def evaluate(documents, reviews, corrections, settings, github, now):
+def evaluate(documents, reviews, corrections, settings, github, now, *, costs=None):
     now = now.astimezone(EASTERN)
     start = max(
         datetime.combine(FIRST_WEEK, time.min, EASTERN), now - timedelta(days=DAYS)
@@ -110,6 +180,7 @@ def evaluate(documents, reviews, corrections, settings, github, now):
     previews = sum(stamp >= start for stamp in first.values())
     recent = [c for c in corrections if instant(c["reported_at"]) >= start]
     fixes = settle(recent, github, runs, check)
+    cost_summary = summarize_costs(costs, now.date())
     return {
         "checked": now.isoformat(),
         "since": start.date().isoformat(),
@@ -122,6 +193,9 @@ def evaluate(documents, reviews, corrections, settings, github, now):
         "errors": len(recent),
         "errors_per_100": round(100 * len(recent) / previews, 1) if previews else None,
         "late_corrections": sum(not f["on_time"] for f in fixes),
+        "budget_usd": cost_summary["budget_usd"],
+        "monthly_cost_usd": cost_summary["monthly_cost_usd"],
+        "cost_items": cost_summary["items"],
         "agendas": agendas,
     }
 
@@ -132,6 +206,10 @@ def report(result):
 
     percent, rate = result["percent"], result["errors_per_100"]
     late = result["late_corrections"]
+    budget = result.get("budget_usd", BUDGET_USD)
+    cost = result.get("monthly_cost_usd")
+    cost_items = result.get("cost_items", [])
+    budget_label = f"${int(budget)}" if float(budget).is_integer() else f"${budget:.2f}"
     lines = [
         "### Preview timeliness and quality",
         "",
@@ -161,12 +239,23 @@ def report(result):
             f"{result['errors']} | 0 | "
             f"{verdict(result['errors'] or None, not late)} |"
         ),
+        (
+            "| Monthly operating cost | "
+            + ("not recorded" if cost is None else f"${cost:.2f}")
+            + f" | under {budget_label} | "
+            + f"{verdict(cost, (cost if cost is not None else budget) < budget)} |"
+        ),
         "",
         (
             f"Missing posting times: {result['missing_times']}, counted as not on time. "
             f"Still inside {HOURS} hours: {result['pending']}."
         ),
     ]
+    if cost_items:
+        breakdown = ", ".join(
+            f"{item['name']} (${item['monthly_usd']:.2f}/mo)" for item in cost_items
+        )
+        lines += ["", f"Recorded monthly costs: {breakdown}."]
     if result["agendas"]:
         lines += [
             "",
@@ -178,12 +267,17 @@ def report(result):
                 f"| {a['body']}, {a['date']} | {(a['posted'] or 'unknown')[:16]} | "
                 f"{'' if a['hours'] is None else a['hours']} | {a['result']} |"
             )
+    cost_note = (
+        "Drafting and review make no paid model calls. Owner time is not recorded here."
+        if cost is not None
+        else (
+            "Drafting and review make no paid model calls. Record domain and email "
+            "charges in config/costs.yaml; owner time is not recorded here."
+        )
+    )
     lines += [
         "",
-        (
-            "Drafting and review make no paid model calls. Domain and email charges "
-            "and owner time are not recorded here."
-        ),
+        cost_note,
         "",
         f"Updated automatically. Last checked {instant(result['checked']):%Y-%m-%d %H:%M %Z}.",
     ]
@@ -193,6 +287,7 @@ def report(result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--costs", type=Path, default=Path("config/costs.yaml"))
     args = parser.parse_args()
     root = Path("pilot")
     result = evaluate(
@@ -202,6 +297,7 @@ def main():
         yaml.safe_load(Path("config/pilot.yaml").read_text()),
         GitHub(os.environ["GITHUB_REPOSITORY"]),
         datetime.now(EASTERN).replace(microsecond=0),
+        costs=load_costs(args.costs),
     )
     (root / "quality.json").write_text(json.dumps(result, indent=2) + "\n")
     args.report.write_text(report(result))
