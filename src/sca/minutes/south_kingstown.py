@@ -26,16 +26,24 @@ ITEM = re.compile(r"^(?:\(CA\) )?(\d{1,2})?([A-Z])\. \S")
 MOVED = re.compile(r"\bis brought forward\.$")
 # Procedure, and letters or remarks from residents speaking as private people.
 SKIP = re.compile(
-    r"SESSION|ROLL CALL|MINUTES OF|SWEARING|INTERVIEW|PUBLIC COMMENT|COMMUNICATIONS"
-    r"|ADJOURN",
+    r"SESSION|ROLL CALL|PLEDGE|MINUTES OF|SWEARING|INTERVIEW|PUBLIC COMMENT"
+    r"|COMMUNICATIONS|ADJOURN",
     re.IGNORECASE,
+)
+ELECTION_SUBSECTION = re.compile(
+    r"^[A-Z]\.\s+Nomination and Election of Officers\b", re.IGNORECASE
 )
 DEFERRAL = re.compile(
     r"\b(?:UNANIMOUSLY\s+)?VOTED:\s+to\s+(?:continue|table|defer|postpone|refer)\b"
 )
+ELECTED = re.compile(r"\b(?:UNANIMOUSLY\s+)?VOTED:\s+to\s+elect\b")
+FAILED_NOMINATION = re.compile(
+    r"nomination\s+of\b.{0,220}?\bthe\s+motion\s+fails\b",
+    re.IGNORECASE | re.DOTALL,
+)
 APPROVAL = re.compile(
     r"\b(?:UNANIMOUSLY\s+)?VOTED:\s+(?:to\s+"
-    r"(?:approve|award|authorize|adopt|accept|grant|affirm|amend|appoint|reappoint|execute|ratify)\b"
+    r"(?:approve|award|authorize|adopt|accept|grant|affirm|amend|appoint|reappoint|execute|ratify|elect)\b"
     r"|that\b[^.]*\b(?:accepted|approved|adopted)\b)"
 )
 DISCUSSION = re.compile(
@@ -46,7 +54,11 @@ UNANIMOUS = re.compile(r"\bUNANIMOUSLY\s+VOTED:")
 TALLY = re.compile(r"\bVote:\s*(\d+-\d+)\b", re.IGNORECASE)
 INDIVIDUAL = re.compile(
     r"((?:Council\s+(?:President|Vice\s+President|Member))\s+[A-Za-z.'’-]+)\s+"
-    r"(votes?\s+(?:no|nay|yes|aye)|abstains?|recuses?)\b",
+    r"(votes?\s+(?:no|nay|yes|aye|against|in\s+favor)|abstains?|recuses?)\b",
+    re.IGNORECASE,
+)
+ROLL_CALL_PAIR = re.compile(
+    r"\b([A-Z][A-Za-z.'’-]+)\s*[–-]\s*(aye|nay|abstain(?:ed)?|recuse[d]?)\b",
     re.IGNORECASE,
 )
 
@@ -56,11 +68,27 @@ def extract_vote(text):
     if not isinstance(text, str) or not text.strip():
         return None
     text = PROCEDURAL.sub("", text)
+    # In contested officer elections, extract only the winning vote.
+    if elected := ELECTED.search(text):
+        text = text[elected.start() :]
     votes = len(ANY_VOTE.findall(text))
     tally = "Unanimous" if votes and votes == len(UNANIMOUS.findall(text)) else None
     if not tally and ANY_VOTE.search(text) and (match := TALLY.search(text)):
         tally = match.group(1)
     individual = [f"{who}: {stance}" for who, stance in INDIVIDUAL.findall(text)]
+    if elected:
+        for line in text.splitlines():
+            pairs = ROLL_CALL_PAIR.findall(line)
+            if len(pairs) >= 3:
+                yes = sum(1 for _, stance in pairs if stance.lower() == "aye")
+                no = sum(1 for _, stance in pairs if stance.lower() == "nay")
+                if not tally and (yes or no):
+                    tally = f"{yes}-{no}"
+                individual.extend(
+                    f"{who}: {stance.lower()}"
+                    for who, stance in pairs
+                    if stance.lower() != "aye"
+                )
     if not tally and not individual:
         return None
     return {
@@ -86,6 +114,9 @@ def split(text):
             section, current = int(heading[1]), None
             skipping = bool(SKIP.search(heading[2]))
             continue
+        if skipping and ELECTION_SUBSECTION.match(line):
+            skipping, current = False, None
+            continue
         match = ITEM.match(line)
         # "12A." names its own section when the council takes it early.
         key = (int(match[1] or section), match[2]) if match else None
@@ -103,7 +134,13 @@ def classify(text):
     if not isinstance(text, str) or not text.strip():
         return None
     stripped = PROCEDURAL.sub("", text.strip())
-    if FAILED.search(stripped):
+    elected = ELECTED.search(stripped)
+    check = (
+        FAILED_NOMINATION.sub("", stripped[: elected.start()]) + stripped[elected.start() :]
+        if elected
+        else stripped
+    )
+    if FAILED.search(check):
         return None
     deferred = bool(DEFERRAL.search(stripped))
     approved = bool(APPROVAL.search(stripped))

@@ -22,8 +22,17 @@ NO_VOTE = re.compile(
     r"\bDUE TO THE CONTINUATION OF [^.]+ NO VOTES WERE\s+TAKEN ON THIS ITEM\."
 )
 ITEM = re.compile(r"^([A-Z])\.(\d+)\s+\S")
+ORG_ITEM = re.compile(r"^(?:ELECTION|SWEARING IN) OF [A-Z][A-Z &/,'’-]+$")
+ELECTION_ITEM = re.compile(r"^ELECTION OF [A-Z][A-Z &/,'’-]+$", re.MULTILINE)
+ROLL_CALL_BLOCK = re.compile(r"^Roll Call Vote:\s*\n(.+)$", re.MULTILINE)
+ROLL_CALL_ENTRY = re.compile(
+    r"([A-Z]\.\s*[A-Za-z.'’-]+(?:-[A-Za-z.'’-]+)?)\s*[–-]\s*"
+    r"(Aye|Nay|No|Yes|Abstain(?:ed)?|Recuse[d]?)\b",
+    re.IGNORECASE,
+)
 SECTION = re.compile(
-    r"^(?:[A-Z]\. [A-Z][A-Z &/,'’-]+|(?:NEW|OLD|UNFINISHED) BUSINESS|ADJOURNMENT"
+    r"^(?:[A-Z]\. [A-Z][A-Z &/,'’-]+|(?:NEW|OLD|UNFINISHED) BUSINESS"
+    r"|ORGANIZATIONAL ACTIONS|ADJOURNMENT"
     r"|DISCLOSURE OF EXECUTIVE SESSION VOTES.*|O ?PEN FORUM/PUBLIC COMMENT)$"
 )
 PAGE = re.compile(
@@ -33,7 +42,9 @@ PAGE = re.compile(
 SKIP = re.compile(r"\bMINUTES\b|\bPUBLIC COMMENT\b|\bADJOURNMENT\b|\bEXECUTIVE\b")
 # Ceremonies, and headings with nothing recorded under them.
 EMPTY = re.compile(
-    r"^[A-Z]\.\d+\s+(?:Proclamation\b.*|.*[–-]\s*n/a|[^\n.–-]{1,40})$", re.DOTALL
+    r"^(?:[A-Z]\.\d+\s+(?:Proclamation\b.*|.*[–-]\s*n/a|[^\n.–-]{1,40})"
+    r"|SWEARING IN OF [A-Z][A-Z &/,'’-]+\b.*)$",
+    re.DOTALL,
 )
 CONSENT = re.compile(r"\((\d+) ITEMS?\)")
 DISCUSSION = re.compile(
@@ -56,9 +67,49 @@ def results(text):
     return [row for row in found if row[0] != "AMENDED"] if len(found) > 1 else found
 
 
+def _election_roll_call(text):
+    """Winning roll-call election vote as (yes, no, individual), or None."""
+    if not ELECTION_ITEM.match(text) or MOTION.search(text):
+        return None
+    blocks = ROLL_CALL_BLOCK.findall(text)
+    if not blocks:
+        return None
+    winners = []
+    for block in blocks:
+        parts = [part.strip() for part in block.split(",") if part.strip()]
+        entries = []
+        for part in parts:
+            match = ROLL_CALL_ENTRY.fullmatch(part)
+            if not match:
+                return None
+            entries.append((match.group(1), match.group(2)))
+        if len(entries) < 3:
+            return None
+        yes = sum(1 for _, stance in entries if stance.lower() in {"aye", "yes"})
+        no = sum(1 for _, stance in entries if stance.lower() in {"nay", "no"})
+        other = [
+            f"{who}: {stance}"
+            for who, stance in entries
+            if stance.lower() not in {"aye", "yes"}
+        ]
+        if yes > no:
+            winners.append((yes, no, other))
+    return winners[0] if len(winners) == 1 else None
+
+
 def extract_vote(text):
     """Extract roll-call tally directly from Narragansett Town Council minutes."""
-    if not isinstance(text, str) or not (found := results(text)):
+    if not isinstance(text, str):
+        return None
+    if election := _election_roll_call(text.strip()):
+        yes, no, individual = election
+        return {
+            "tally": f"{yes}-{no}",
+            "mover": None,
+            "seconder": None,
+            "individual": individual,
+        }
+    if not (found := results(text)):
         return None
     votes = {(int(yes), int(no), " ".join(note.split())) for *_, yes, no, note in found}
     if len(votes) > 1:
@@ -86,7 +137,7 @@ def split(text):
             skipping = bool(SKIP.search(line))
             sections.append([[]])
         elif not skipping:
-            if ITEM.match(line):
+            if ITEM.match(line) or ORG_ITEM.match(line):
                 sections[-1].append([line])
             else:
                 sections[-1][-1].append(line)
@@ -127,6 +178,8 @@ def classify(text):
         return "approval" if words <= APPROVED else None
     if NO_VOTE.search(stripped):
         return "deferral"
+    if _election_roll_call(stripped):
+        return "approval"
     if MOTION.search(stripped) or "NO VOTES WERE" in stripped or "MOTION" in stripped:
         return None
     if ITEM.match(stripped) and DISCUSSION.search(stripped):
