@@ -32,6 +32,19 @@ CASES = {"discussion", "deferral", "approval"}
 ACTIONS = CASES | {"first_reading", "no_objection"}
 PUBLIC_COMMENT = re.compile(r"^\d+\.\W*public comment", re.IGNORECASE)
 TITLES = {"President", "Councilor", "Councilwoman", "Councilman", "Mr", "Mrs", "Ms"}
+# Recap lines are scanned on a phone, so they are shorter than preview lines.
+RECAP_LIMIT = 160
+# The heading already says the council acted, so a line leads with its subject.
+OPENING = re.compile(
+    r"^\s*(?:Councilors|Council members|The council(?! (?:president|vice president)))\b",
+    re.IGNORECASE,
+)
+# Clerk's terms with a plain equivalent a resident would use.
+JARGON = re.compile(
+    r"\b(?:victual+ing|revetment|sole[- ]source|construction manager at risk|"
+    r"lease[- ]purchase|outfall)\b",
+    re.IGNORECASE,
+)
 FIXTURES = Path("tests/fixtures/minutes")
 STATE = Path("pilot/recap-gate.json")
 CAPTION_VOTE = re.compile(
@@ -187,7 +200,7 @@ def claims(body, passages, draft):
             if (
                 not isinstance(summary, str)
                 or not summary.strip()
-                or len(" ".join(summary.split())) > LIMIT
+                or len(" ".join(summary.split())) > RECAP_LIMIT
                 or MARKUP.search(summary)
                 or CAPTION_VOTE.search(summary)
                 or (item["action"] != "approval" and OUTCOME.search(summary))
@@ -198,6 +211,10 @@ def claims(body, passages, draft):
                 )
             ):
                 raise ValueError("Invalid recap summary")
+            if OPENING.search(summary):
+                raise ValueError("Start a summary with its subject, not the council")
+            if term := JARGON.search(summary):
+                raise ValueError(f"Use a plain word instead of: {term.group()}")
             if PUBLIC_COMMENT.match(text) and BOARD_IDENTIFIER.search(summary):
                 raise ValueError("A public comment summary gives no addresses")
             if word := named(body, text, summary):

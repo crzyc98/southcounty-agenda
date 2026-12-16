@@ -1,81 +1,17 @@
-{
- "drafter": "claude-mythos-5-2",
- "items": [
-  {
-   "passage": 4,
-   "action": "approval",
-   "summary": "After a long public hearing, councilors adopted an amended animal ordinance adding rules on retail sales of dogs, cats and rabbits, effective January 1, 2027."
-  },
-  {
-   "passage": 21,
-   "action": "first_reading",
-   "summary": "Councilors gave first reading to zoning amendments to the definitions and land use table relating to data centers, with a second reading set for December 14."
-  },
-  {
-   "passage": 17,
-   "action": "approval",
-   "summary": "Councilors approved hiring a construction manager at risk for the Davisville Middle School capital improvement project."
-  },
-  {
-   "passage": 16,
-   "action": "approval",
-   "summary": "Councilors extended the project management contract for the Davisville Middle School and elementary school capital projects through March 31, 2027."
-  },
-  {
-   "passage": 22,
-   "action": "approval",
-   "summary": "Councilors adopted the Debt Policy and Management/Fiscal Practices Policy after the council president asked whether bonds that went before voters would add to town debt and was told the debt is not expected to increase."
-  },
-  {
-   "passage": 23,
-   "action": "approval",
-   "summary": "Councilors set rules for next year's budget, including zero-based budgeting and required justification for department requests rising more than 4 percent."
-  },
-  {
-   "passage": 18,
-   "action": "deferral",
-   "summary": "Councilors postponed the award for third-party quality and materials testing on the Wickford Middle School project to the November 23 meeting."
-  },
-  {
-   "passage": 2,
-   "action": "discussion",
-   "summary": "Planning staff briefed councilors on proposed amendments to the Quonset business park development rules, and a councilor raised concerns about review time and unrecorded meetings."
-  },
-  {
-   "passage": 5,
-   "action": "discussion",
-   "summary": "At public comment, speakers raised odors and noise from Bitumar, questioned the legal basis for Flock cameras in town, and supported the Natural Forest Protection Act."
-  },
-  {
-   "passage": 0,
-   "action": "discussion",
-   "summary": "The council president said Bitumar is trying three different things to address the West Davisville odor, and that he would like to ask DEM to add blue smoke recapture requirements to its proposed air pollution rules."
-  },
-  {
-   "passage": 19,
-   "action": "first_reading",
-   "summary": "Councilors gave first reading to a stop sign ordinance change for Park Place, with a second reading set for December 14."
-  },
-  {
-   "passage": 20,
-   "action": "first_reading",
-   "summary": "Councilors gave first reading to a stop sign ordinance change for Esker Lane, Kettle Court and Pine Tree Circle, with a second reading set for December 14."
-  },
-  {
-   "passage": 9,
-   "action": "approval",
-   "summary": "Councilors approved a sole-source purchase of an inflatable decontamination tent for the Fire Department.",
-   "approved_amount": "$13,398.30"
-  },
-  {
-   "passage": 14,
-   "action": "approval",
-   "summary": "Councilors licensed the Wickford Art Festival at Wilson Park on July 10 and 11, 2027, with up to 250 vendors, subject to conditions."
-  },
-  {
-   "passage": 3,
-   "action": "approval",
-   "summary": "Councilors approved changing a Tower Hill Road club's alcohol license to a limited class, and approved its limited alcohol, victualling and dance licenses through December 1, 2027, subject to conditions."
-  }
- ]
-}
+{"drafter": "claude-mythos-5-2", "items": [
+{"passage": 4, "action": "approval", "summary": "Pet sales: after a long public hearing, an amended animal ordinance adds rules on retail sales of dogs, cats and rabbits, effective January 1, 2027."},
+{"passage": 21, "action": "first_reading", "summary": "Data centers: zoning changes to the definitions and land use table had a first reading, with a second reading set for December 14."},
+{"passage": 17, "action": "approval", "summary": "Davisville Middle School: hiring a firm to manage construction of the capital improvement project was approved."},
+{"passage": 16, "action": "approval", "summary": "School projects: the project management contract for the Davisville Middle School and elementary school capital projects was extended through March 31, 2027."},
+{"passage": 22, "action": "approval", "summary": "Debt policy: the Debt Policy and Management/Fiscal Practices Policy was adopted after the council president was told town debt is not expected to increase."},
+{"passage": 23, "action": "approval", "summary": "Next year's budget: rules include building budgets from zero and justifying department requests that rise more than 4 percent."},
+{"passage": 18, "action": "deferral", "summary": "Wickford Middle School: the award for third-party quality and materials testing was postponed to the November 23 meeting."},
+{"passage": 2, "action": "discussion", "summary": "Quonset business park: planning staff described proposed changes to development rules; a councilor raised concerns about review time and unrecorded meetings."},
+{"passage": 5, "action": "discussion", "summary": "Public comment: speakers raised odors and noise from Bitumar, questioned the legal basis for Flock cameras and supported the Natural Forest Protection Act."},
+{"passage": 0, "action": "discussion", "summary": "West Davisville asphalt smell: the council president said Bitumar is trying three things and he would like DEM to add blue smoke recapture to its air rules."},
+{"passage": 19, "action": "first_reading", "summary": "Park Place stop signs: an ordinance change had a first reading, with a second reading set for December 14."},
+{"passage": 20, "action": "first_reading", "summary": "Esker Lane, Kettle Court and Pine Tree Circle stop signs: an ordinance change had a first reading, with a second reading set for December 14."},
+{"passage": 9, "action": "approval", "summary": "Fire Department: buying an inflatable decontamination tent without competitive bidding was approved.", "approved_amount": "$13,398.30"},
+{"passage": 14, "action": "approval", "summary": "Wickford Art Festival: licensed at Wilson Park for July 10 and 11, 2027, with up to 250 vendors, subject to conditions."},
+{"passage": 3, "action": "approval", "summary": "Tower Hill Road club: its alcohol license was changed to a limited class, and its alcohol, food service and dance licenses run through December 1, 2027."}
+]}

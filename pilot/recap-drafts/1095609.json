@@ -1,16 +1,16 @@
-{"drafter": "claude-opus-5-5", "items": [
-{"passage": 23, "action": "approval", "summary": "Councilors authorized the town manager to award contracts to multiple vendors for technology equipment and infrastructure at the new South Kingstown High School, backed by the voter-approved bond."},
-{"passage": 19, "action": "approval", "summary": "Councilors approved the 60-name roster and inscription for a memorial to Revolutionary War patriots of African, Indigenous and multiracial heritage, allowing engraving proofs but not installation."},
-{"passage": 0, "action": "approval", "summary": "Councilors affirmed the town manager's appointment of a new police chief, effective November 9, after a review of the outgoing chief's retirement."},
-{"passage": 20, "action": "approval", "summary": "Councilors set up a public hearing on proposed changes to who qualifies for the sidewalk snow shoveling penalty exemption, which would limit age or disability exemptions to owners living at the property."},
-{"passage": 21, "action": "approval", "summary": "Councilors approved a larger engineering and design contract for the Saugatucket Road culvert, with the town's added matching share paid from its grant matching fund."},
-{"passage": 22, "action": "approval", "summary": "Councilors awarded a contract to supply, install and license security cameras at the Peace Dale and Kingston libraries, paid from library and technology capital reserves."},
-{"passage": 3, "action": "approval", "summary": "Councilors awarded a fiscal 2027 service and maintenance contract for the town's UHF radio system, with the Union and Kingston fire districts sharing the cost and a three-year renewal option."},
-{"passage": 2, "action": "approval", "summary": "Councilors awarded a bid to furnish and install audiovisual equipment in the Town Hall conference room, funded from the technology department's federal relief money with the balance from the town's contingency fund."},
-{"passage": 24, "action": "discussion", "summary": "Project representatives updated councilors on construction at the new high school, the Curtis Corner schedule, demolition tracking and progress on the Athletic Complex."},
-{"passage": 26, "action": "discussion", "summary": "The town manager compared statistics from the 2022, 2024 and 2026 general elections, and councilors discussed expanding early voting and reducing the number of Election Day precinct locations."},
-{"passage": 18, "action": "approval", "summary": "After a public hearing, councilors renewed the license of the indoor shooting range on Rose Hill Road for the year beginning December 1, 2026."},
-{"passage": 14, "action": "approval", "summary": "Councilors set up a public hearing on transferring the Class B liquor license of a restaurant on Old Tower Hill Road to a new operator."},
-{"passage": 15, "action": "approval", "summary": "Councilors licensed a charity 5K road race on November 22, with a November 29 rain date, benefiting a local health system and subject to an agreement holding the town harmless."},
-{"passage": 25, "action": "discussion", "summary": "The finance director reviewed the town's general fund results for the first quarter, through September 30, 2026."}
+{"drafter": "claude-mythos-5-2", "items": [
+{"passage": 23, "action": "approval", "summary": "New high school: the town manager may award contracts to multiple vendors for technology equipment and infrastructure, backed by the voter-approved bond."},
+{"passage": 19, "action": "approval", "summary": "Patriots memorial: the 60-name roster and inscription honoring Revolutionary War patriots were approved for engraving proofs, but not installation."},
+{"passage": 0, "action": "approval", "summary": "Police chief: the town manager's appointment of a new chief was affirmed, effective November 9."},
+{"passage": 20, "action": "approval", "summary": "Snow shoveling: a public hearing was set on limiting age or disability exemptions from the sidewalk penalty to owners living at the property."},
+{"passage": 21, "action": "approval", "summary": "Saugatucket Road culvert: a larger engineering and design contract was approved, with the town's added share paid from its grant matching fund."},
+{"passage": 22, "action": "approval", "summary": "Library security cameras: a contract to supply and install them at the Peace Dale and Kingston libraries was awarded, paid from capital reserves."},
+{"passage": 3, "action": "approval", "summary": "Town radio system: a fiscal 2027 service and maintenance contract was awarded, with the Union and Kingston fire districts sharing the cost."},
+{"passage": 2, "action": "approval", "summary": "Town Hall conference room: a bid for audiovisual equipment was awarded, paid from federal relief money and the town's contingency fund."},
+{"passage": 24, "action": "discussion", "summary": "New high school: project representatives gave an update on construction, the Curtis Corner schedule, demolition tracking and the Athletic Complex."},
+{"passage": 26, "action": "discussion", "summary": "Elections: the town manager compared the 2022, 2024 and 2026 general elections; councilors discussed more early voting and fewer Election Day precincts."},
+{"passage": 18, "action": "approval", "summary": "Rose Hill Road shooting range: after a public hearing, the indoor range's license was renewed for the year beginning December 1, 2026."},
+{"passage": 14, "action": "approval", "summary": "Old Tower Hill Road restaurant: a public hearing was set on transferring its Class B liquor license to a new operator."},
+{"passage": 15, "action": "approval", "summary": "Charity 5K: a road race on November 22, with a November 29 rain date, was licensed, subject to an agreement holding the town harmless."},
+{"passage": 25, "action": "discussion", "summary": "Town finances: the finance director reviewed general fund results for the first quarter, through September 30, 2026."}
 ]}

@@ -1,80 +1,17 @@
-{
-  "drafter": "claude-fable-5-2",
-  "items": [
-    {
-      "passage": 17,
-      "action": "approval",
-      "summary": "After a public hearing, councilors adopted the July 2026 update to the harbor management plan, which covers shoreline access, water quality, moorings, boating and storm readiness."
-    },
-    {
-      "passage": 16,
-      "action": "deferral",
-      "summary": "At the applicant's request, councilors continued to February 8, 2027 a public hearing on a proposed zoning district for Peace Dale Preserve that would allow uses such as guest rentals and a restaurant."
-    },
-    {
-      "passage": 21,
-      "action": "approval",
-      "summary": "Councilors awarded a contract for emergency medical billing services running from January 1, 2027 through December 31, 2030, with the cost set as a share of collections."
-    },
-    {
-      "passage": 23,
-      "action": "approval",
-      "summary": "Councilors awarded a contract to replace the Town Hall bell tower roof, paid from the facilities department's capital reserve."
-    },
-    {
-      "passage": 22,
-      "action": "approval",
-      "summary": "Councilors approved a larger contract for electrical conduit installation in the Neighborhood Guild parking lot, paid from the town's grant matching fund."
-    },
-    {
-      "passage": 25,
-      "action": "deferral",
-      "summary": "Councilors referred a request for traffic-calming measures on Middlebridge Road to the town manager's office for further review and discussion at a future meeting."
-    },
-    {
-      "passage": 24,
-      "action": "approval",
-      "summary": "Councilors authorized a letter to the state coastal agency objecting to a proposal to replace and improve a timber pier serving a state commercial fisheries laboratory."
-    },
-    {
-      "passage": 19,
-      "action": "approval",
-      "summary": "After a public hearing, councilors renewed liquor licenses for the year beginning December 1, 2026, subject to conditions such as tax good standing, insurance and correction of fire code violations."
-    },
-    {
-      "passage": 20,
-      "action": "approval",
-      "summary": "Councilors amended the town's rules on how many liquor licenses are authorized in each class."
-    },
-    {
-      "passage": 18,
-      "action": "deferral",
-      "summary": "Councilors continued to December 14, 2026 a public hearing on transferring the Class B liquor license of a restaurant on Old Tower Hill Road, because no one was there to represent the proposed new operator."
-    },
-    {
-      "passage": 4,
-      "action": "approval",
-      "summary": "Councilors awarded a contract to remove sidewalk trip hazards, paid from the highway division's operating budget for fiscal 2027."
-    },
-    {
-      "passage": 3,
-      "action": "approval",
-      "summary": "Councilors authorized the purchase and installation of audiovisual equipment for the multipurpose room at the Peace Dale Library Community Learning Center, paid from a grant fund."
-    },
-    {
-      "passage": 1,
-      "action": "approval",
-      "summary": "Councilors filled two places on the Bicycle-Pedestrian Advisory Committee and set a December 10, 2026 deadline for applications for current board vacancies."
-    },
-    {
-      "passage": 27,
-      "action": "discussion",
-      "summary": "The town manager reviewed the demolition of the South Road and Wakefield elementary schools, with completion estimated for early spring."
-    },
-    {
-      "passage": 28,
-      "action": "discussion",
-      "summary": "The town solicitor reviewed short-term rental regulations statewide, and councilors discussed placing the subject on a future agenda."
-    }
-  ]
-}
+{"drafter": "claude-mythos-5-2", "items": [
+{"passage": 17, "action": "approval", "summary": "Harbor plan: after a public hearing, the July 2026 update was adopted, covering shoreline access, water quality, moorings, boating and storm readiness."},
+{"passage": 16, "action": "deferral", "summary": "Peace Dale Preserve: at the applicant's request, a hearing on a zoning district allowing guest rentals and a restaurant was continued to February 8, 2027."},
+{"passage": 21, "action": "approval", "summary": "Emergency medical billing: a contract was awarded for January 1, 2027 through December 31, 2030, with the cost set as a share of collections."},
+{"passage": 23, "action": "approval", "summary": "Town Hall bell tower: a contract to replace its roof was awarded, paid from the facilities department's capital reserve."},
+{"passage": 22, "action": "approval", "summary": "Neighborhood Guild parking lot: an increase to the existing contract for electrical conduit installation was approved, paid from the grant match reserve fund."},
+{"passage": 25, "action": "deferral", "summary": "Middlebridge Road: a request for traffic-calming measures was referred to the town manager's office for review and discussion at a future meeting."},
+{"passage": 24, "action": "approval", "summary": "State fisheries laboratory pier: a letter to the state coastal agency objecting to a plan to replace and improve the timber pier was authorized."},
+{"passage": 19, "action": "approval", "summary": "Liquor licenses: after a public hearing, they were renewed for the year beginning December 1, 2026, subject to conditions such as insurance."},
+{"passage": 20, "action": "approval", "summary": "Liquor licenses: the town's rules on how many are authorized in each class were amended."},
+{"passage": 18, "action": "deferral", "summary": "Old Tower Hill Road restaurant: a hearing on transferring its Class B liquor license was continued to December 14, 2026; no one represented the new operator."},
+{"passage": 4, "action": "approval", "summary": "Sidewalks: a contract to remove trip hazards was awarded, paid from the highway division's operating budget for fiscal 2027."},
+{"passage": 3, "action": "approval", "summary": "Peace Dale Library: audiovisual equipment for the Community Learning Center's multipurpose room was authorized, paid from a grant fund."},
+{"passage": 1, "action": "approval", "summary": "Bicycle-Pedestrian Advisory Committee: two places were filled, and applications for current board vacancies are due December 10, 2026."},
+{"passage": 27, "action": "discussion", "summary": "School demolition: the town manager reviewed work at the South Road and Wakefield elementary schools, with completion estimated for early spring."},
+{"passage": 28, "action": "discussion", "summary": "Short-term rentals: the town solicitor reviewed regulations statewide, and councilors discussed placing the subject on a future agenda."}
+]}

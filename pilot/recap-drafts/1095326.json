@@ -1,15 +1,15 @@
-{"drafter": "claude-opus-5-5", "items": [
-{"passage": 14, "action": "approval", "summary": "Councilors accepted a foundation's gift for the design, improvement and renovation of LeRoy Thompson Memorial playground and authorized the town manager to sign the application."},
-{"passage": 8, "action": "approval", "summary": "Councilors adopted a resolution supporting full funding of the skate park at Christofaro Park."},
-{"passage": 1, "action": "deferral", "summary": "Councilors continued the hearing on renewing the alcohol license of a market on Boon Street to November 16 after its attorney asked for more time."},
-{"passage": 15, "action": "approval", "summary": "Councilors approved the one-year extension in the Public Works contract for seasonal trash barrel rubbish removal, at its second-year pricing and under the original terms.", "approved_amount": "$50,387.50"},
-{"passage": 5, "action": "approval", "summary": "Councilors awarded a one-year contract for trash, grit and other waste dumpster service at the Scarborough wastewater treatment facility to the lowest bidder."},
-{"passage": 0, "action": "discussion", "summary": "The town manager reported early voting turnout and said the town solicitor has asked the state environmental agency to rename the Scarborough Wastewater Treatment Facility the South End Treatment Facility."},
-{"passage": 12, "action": "approval", "summary": "Councilors approved filling a newly created part-time assistant zoning official position in the Building Inspector's office, which the town manager said is budgeted."},
-{"passage": 13, "action": "approval", "summary": "Councilors confirmed the appointment of a new Parks and Recreation Director."},
-{"passage": 9, "action": "approval", "summary": "Councilors accepted the Planning Board's updated rules of procedure after a councilor asked why a reference to Robert's Rules of Order was removed from the public hearing section."},
-{"passage": 20, "action": "deferral", "summary": "Councilors continued an appointment to the Affordable Housing Trust Collaborative to the next meeting so one more applicant can be considered alongside the others."},
-{"passage": 4, "action": "approval", "summary": "Councilors allowed the electric and telephone utilities to install a new pole with wires on Congdon Street."},
-{"passage": 16, "action": "approval", "summary": "Councilors appointed a full member to the Zoning Board of Review for a term expiring July 1, 2031."},
-{"passage": 19, "action": "approval", "summary": "Councilors appointed five members to the Historical Cemetery Commission for terms ending between 2027 and 2029."}
+{"drafter": "claude-mythos-5-2", "items": [
+{"passage": 14, "action": "approval", "summary": "LeRoy Thompson Memorial playground: a foundation's gift for its design and renovation was accepted, and the town manager may sign the application."},
+{"passage": 8, "action": "approval", "summary": "Christofaro Park skate park: a resolution supporting its full funding was adopted."},
+{"passage": 1, "action": "deferral", "summary": "Boon Street market: the hearing on renewing its alcohol license was continued to November 16 after its attorney asked for more time."},
+{"passage": 15, "action": "approval", "summary": "Seasonal trash barrels: the Public Works removal contract was extended one year at its second-year pricing and under the original terms.", "approved_amount": "$50,387.50"},
+{"passage": 5, "action": "approval", "summary": "Scarborough wastewater plant: a one-year dumpster service contract for trash, grit and other waste went to the lowest bidder."},
+{"passage": 0, "action": "discussion", "summary": "The town manager reported early voting turnout and said the state was asked to rename the Scarborough plant the South End Treatment Facility."},
+{"passage": 12, "action": "approval", "summary": "Building Inspector's office: filling a new part-time assistant zoning official position was approved; the town manager said it is budgeted."},
+{"passage": 13, "action": "approval", "summary": "Parks and Recreation: the appointment of a new director was confirmed."},
+{"passage": 9, "action": "approval", "summary": "Planning Board: its updated rules of procedure were accepted after a councilor asked why a reference to Robert's Rules of Order was removed."},
+{"passage": 20, "action": "deferral", "summary": "Affordable Housing Trust Collaborative: an appointment was continued to the next meeting so one more applicant can be considered."},
+{"passage": 4, "action": "approval", "summary": "Congdon Street: the electric and telephone utilities may install a new pole with wires."},
+{"passage": 16, "action": "approval", "summary": "Zoning Board of Review: a full member was appointed for a term expiring July 1, 2031."},
+{"passage": 19, "action": "approval", "summary": "Historical Cemetery Commission: five members were appointed for terms ending between 2027 and 2029."}
 ]}
