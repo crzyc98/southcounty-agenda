@@ -68,7 +68,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Verify that the monitor starts a missed council run on the live repository. On December 15 a CI run on main led the [monitor](https://github.com/crzyc98/southcounty-agenda/actions/workflows/schedule-monitor.yml) to start the missed morning run at 11:36 a.m.
 - [x] Start a missed Saturday build or daily refresh from the monitor too. By 10 p.m. on December 15, GitHub had not started that morning's refresh, and the Saturday summaries and Sunday edition both wait for these runs.
 - [ ] Verify that the monitor starts a missed weekly run on the live repository.
-- [ ] Verify a scheduled midweek draft and publication without a manual trigger.
+- [x] Verify a scheduled midweek draft and publication without a manual trigger. On December 16, 2026 the scheduled midweek task drafted previews for Kingston Hill Academy, Block Island Utility District and a Charlestown commission and published them through [PR #153](https://github.com/crzyc98/southcounty-agenda/pull/153).
 - [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 
 ### Discovery and citations ([#64](https://github.com/crzyc98/southcounty-agenda/issues/64))
@@ -82,6 +82,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] [Recap gate](docs/sources.md#minutes-recap-gate-30), owner decision, December 13, 2026: each minutes format passes automated tests for discussion, deferral and approval, and an independent model checks every action, amount and vote against the cited passage. Links only on disagreement.
 - [x] After the recap gate, show recaps below original previews. Cite minutes for actions, distinguish proposed from approved spending and extract votes directly from minutes. Use verified captions for discussion only. Revert to links on format changes until checks pass again.
 - [x] Find posted minutes and publish [recaps](docs/recaps.md) automatically (#110). On December 15 four November recaps were live: two for North Kingstown and one each for Narragansett and South Kingstown.
+- [x] Read post-election organizational meeting minutes and officer elections across North Kingstown (December 7), Narragansett (November 30) and South Kingstown (November 30), bringing verified council recaps to nine ([PR #162](https://github.com/crzyc98/southcounty-agenda/pull/162)).
 - [x] Publish a short [early recap](docs/recaps.md#early-recaps-from-a-towns-overview) for North Kingstown from the town’s written meeting overview until minutes are ready.
 - [ ] Record how long after a meeting North Kingstown posts its overview. On December 15 none was linked for December 7 or 14.
 - [x] Look for similar official meeting summaries from Narragansett and South Kingstown. Checked December 16, 2026 ([audit](docs/sources.md#meeting-video-and-transcript-audit--december-16-2026-156)): neither town publishes written meeting overviews, and no robots- and terms-compliant automated transcript path exists for YouTube or Granicus (#156).
