@@ -484,7 +484,7 @@ def test_ocr_fallback_renders_pdf_and_splits_items(monkeypatch):
 
     def fake_run(cmd, *, input, capture_output, timeout, check):
         calls.append((cmd, input, capture_output, timeout, check))
-        assert cmd == ["tesseract", "stdin", "stdout", "-l", "eng", "--psm", "3", "tsv"]
+        assert cmd == ["tesseract", "stdin", "stdout", "-l", "eng", "--psm", "4", "tsv"]
         assert input.startswith(b"\x89PNG\r\n\x1a\n")
         assert capture_output is True and check is False
         return subprocess.CompletedProcess(cmd, 0, stdout=next(payloads), stderr=b"")
@@ -711,3 +711,53 @@ def test_short_roman_agenda_with_bare_letters():
     assert items[3].startswith("IV. Special Business — A. Joint meeting")
     assert items[-1] == "VI. Adjournment"
     assert split_items("I. One\nA. Two\nsome prose\nII. Three") == []
+
+
+def test_hopkinton_council_reads_both_agendas_in_one_filing():
+    """The outgoing council meets first, then the new one is sworn in (#37)."""
+    text = (FIXTURES / "councils/hopkinton-2026-12-07.txt").read_text()
+    items = split_items(text)
+    assert len(items) == 17
+    assert items[2].startswith("CONSENT AGENDA — Approve Town Council Meeting Minutes")
+    assert items[3].startswith("VACANCIES AND APPOINTMENTS — 1. Discuss")
+    assert items[8] == "Nomination and election of Council Vice President."
+    assert [item[:17] for item in items[12:15]] == [
+        f"NEW BUSINESS — {number}." for number in (1, 2, 3)
+    ]
+    assert items[-1] == "ADJOURNMENT"
+    assert not any("MOTION TO" in item or "Posting" in item for item in items)
+    # A special meeting wraps its title after "SPECIAL".
+    special = text.replace("COUNCIL MEETING –", "COUNCIL SPECIAL\nMEETING –")
+    assert split_items(special) == items
+
+
+def test_exeter_council_scan_keeps_numbered_sections_and_letters():
+    """Saved scan text. Lawsuits and aid applicants were removed from it (#37)."""
+    text = (FIXTURES / "councils/exeter-2026-10-05-ocr.txt").read_text()
+    items = split_items(text)
+    assert len(items) == 28
+    new_business = [item for item in items if item.startswith("No. 9: NEW BUSINESS")]
+    assert [item.split(" — ")[1][:2] for item in new_business] == [
+        "A.",
+        "B.",
+        "C.",
+        "D.",
+        "E.",
+        "F.",
+    ]
+    # The scan reads these two labels as "KE," and "BE."
+    assert new_business[4].endswith(
+        "E. 742 TEN ROD ROAD: AWARDING OF BID; TOWN HALL RENOVATIONS"
+    )
+    assert new_business[5].endswith("F. CHRISTMAS TREE LIGHTING: RELOCATION")
+    assert "No. 8: PUBLIC COMMENT" in items
+    assert any(item.startswith("No. 11: COMMUNICATIONS") for item in items)
+    assert items[-1] == "No. 13: ADJOURNMENT"
+    assert not any("Page " in item or "Gun Club" in item for item in items)
+
+
+@pytest.mark.parametrize("lost", ["No, 9: NEW BUSINESS:\n", "Noe. 13: ADJOURNMENT\n"])
+def test_exeter_council_rejects_an_agenda_with_an_unread_heading(lost):
+    text = (FIXTURES / "councils/exeter-2026-10-05-ocr.txt").read_text()
+    assert lost in text
+    assert split_items(text.replace(lost, "")) == []

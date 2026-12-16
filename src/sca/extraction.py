@@ -88,6 +88,19 @@ _ATTACHMENTS = re.compile(r"^attachments:$", re.IGNORECASE)
 _FILE_NAME = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?)$", re.IGNORECASE)
 _END_MARKER = re.compile(r"^end of consent(?: agenda)?$", re.IGNORECASE)
 
+_EXETER_SECTION = re.compile(
+    r"^\W{0,2}No\w?\W{0,3}_?\s*([\dIJilf]{1,2})\s?[:;.,]{0,2}\s+([A-Z]{3,}.*)$"
+)
+_EXETER_LETTER = re.compile(r"^_?([A-Z]|[A-Z]E)[.,]\s+(\S.*)$")
+_EXETER_FOOTER = re.compile(r"^Exeter Town Council .*Agenda, .*Page \d+ of \d+$")
+_HOPKINTON_START = re.compile(r"^(?:\d{1,2}:\d{2} [AP]\.M\. )?Call to Order\b")
+# Capitals only, and never the wrapped end of an address such as "RI 02804."
+_HOPKINTON_HEADING = re.compile(r"^(?=.*[A-Z]{4})[A-Z\d][A-Z\d &’'/,()-]+:?$")
+_HOPKINTON_MOTION = re.compile(
+    r"\bMOTION TO (?:APPROVE CONSENT AGENDA|SIT AS|ADJOURN AS).*$"
+)
+_HOPKINTON_PARENT = re.compile(r"^(?:PUBLIC )?HEARINGS?$")
+
 _KNOWN_SECTIONS = (
     "CALL TO ORDER",
     "ROLL CALL",
@@ -187,7 +200,9 @@ def _validate_text(text: str, row: dict) -> str:
 def _run_tesseract(png_bytes: bytes, *, timeout: int = OCR_TIMEOUT) -> str:
     try:
         proc = subprocess.run(
-            ["tesseract", "stdin", "stdout", "-l", "eng", "--psm", "3", "tsv"],
+            # Mode 4 reads one column of lines. The default splits hanging item
+            # labels, such as "A.", into a column of their own.
+            ["tesseract", "stdin", "stdout", "-l", "eng", "--psm", "4", "tsv"],
             input=png_bytes,
             capture_output=True,
             timeout=timeout,
@@ -864,6 +879,114 @@ def _split_roman_lettered(lines: list[str], *, short: bool = False) -> list[str]
     return items
 
 
+def _split_exeter(lines: list[str]) -> list[str]:
+    """ "No. 8: NEW BUSINESS" sections with lettered items. Scans blur some marks."""
+    items: list[str] = []
+    number, section, letter = 0, None, None
+    body: list[str] = []
+
+    def close():
+        if section and (body or letter is None):
+            items.append(_format_item(body, section) if body else section)
+
+    for line in lines:
+        if _EXETER_FOOTER.match(line):
+            continue
+        heading = _EXETER_SECTION.match(line)
+        if heading and (number or heading[1] == "1"):
+            close()
+            # Counting corrects a misread number. A skipped one means a heading
+            # was not read, and its business would fall under the wrong section.
+            number += 1
+            if heading[1] == str(number + 1):
+                return []
+            section = f"No. {number}: {heading[2].rstrip(' :;.,')}"
+            letter, body = None, []
+            if "ADJOURNMENT" in heading[2]:
+                items.append(f"No. {number}: ADJOURNMENT")
+                return items
+            if heading[2].startswith("PUBLIC COMMENT"):
+                # The rules for speakers follow. They are not business.
+                section = f"No. {number}: PUBLIC COMMENT"
+            continue
+        if not section or section.endswith(": PUBLIC COMMENT"):
+            continue
+        sub = _EXETER_LETTER.match(line)
+        expected = chr(ord(letter) + 1) if letter else "A"
+        # Scans often read "E." or "F." as two letters, such as "KE." or "BE."
+        if sub and (sub[1] == expected or (len(sub[1]) == 2 and expected in "EF")):
+            if letter:
+                close()
+            elif body:
+                # Text before the first letter belongs to the heading.
+                section = " ".join([section, *body])
+            letter, body = expected, [f"{expected}. {sub[2]}"]
+        else:
+            body.append(line)
+    return []  # Without an adjournment, the end of the agenda is unknown.
+
+
+def _split_hopkinton(lines: list[str]) -> list[str]:
+    """Capital headings, each with numbered, bulleted or plain business."""
+    items: list[str] = []
+    heading: str | None = None
+    used = active = False
+    body: list[str] = []
+
+    def close():
+        nonlocal body, used
+        if body:
+            items.append(_format_item(body, heading))
+            used = True
+        body = []
+
+    def finish():
+        close()
+        if heading and not used and not _HOPKINTON_PARENT.match(heading):
+            items.append(heading)
+
+    for line in lines:
+        if _HOPKINTON_START.search(line):
+            # One filing can hold two agendas, such as before and after an oath.
+            finish()
+            heading, used, active = None, False, True
+            body = [line]
+            continue
+        if not active:
+            continue
+        if line.startswith("If communication assistance"):
+            finish()
+            heading, used, active = None, False, False
+            continue
+        if line == "COUNCIL":  # the wrapped end of a procedural motion
+            continue
+        title = _HOPKINTON_MOTION.sub("", line).strip().rstrip(":")
+        if line.startswith("Recess to Executive Session"):
+            finish()
+            heading, used = "Recess to Executive Session", False
+        elif line.startswith("Reconvene in Open Session"):
+            finish()
+            heading, used, body = None, False, [line]
+        elif _HOPKINTON_HEADING.match(line):
+            if title:
+                finish()
+                heading, used = title, False
+            else:
+                close()
+        elif re.match(r"(?:\d{1,2}\.|•)\s+\S", line) or (
+            heading is None
+            and body
+            and body[-1].endswith((".", ")"))
+            and not body[0].startswith("Reconvene")
+        ):
+            close()
+            body = [line]
+        else:
+            body.append(line)
+    finish()
+    return items
+
+
 def split_items(text: str, row: dict | None = None) -> list[str]:
     """Deterministically split agenda text into individual items where format allows."""
     del row  # Format detection is driven purely by document structure.
@@ -874,6 +997,10 @@ def split_items(text: str, row: dict | None = None) -> list[str]:
         return []
     if _BOARDDOCS_STAMP.match(text):
         return _split_boarddocs(lines)
+    if any(line.startswith("HOPKINTON TOWN COUNCIL") for line in lines[:8]):
+        return _split_hopkinton(lines)
+    if sum(bool(_EXETER_SECTION.match(line)) for line in lines) >= 3:
+        return _split_exeter(lines)
     for strategy in (
         _split_dotted_lettered,
         _split_roman_restarting,
