@@ -21,12 +21,12 @@ test('distinct schedules match Eastern deadlines and actual step names', () => {
 function scenario() {
   const issues = [];
   const runs = slots.map((slot, id) => ({id, file: slot.file, event: 'schedule',
-    head_branch: 'main', conclusion: 'success', html_url: 'https://example.org/' + id,
+    head_branch: 'main', conclusion: 'success', display_title: `Weekly digest (${slot.mode})`, html_url: 'https://example.org/' + id,
     created_at: new Date(slot.start + 5 * 3600000).toISOString()}));
   const jobs = slots.map(slot => [{conclusion: 'success',
     steps: slot.steps.map(name => ({name, conclusion: 'success'}))}]);
   const dispatched = [];
-  const actions = {createWorkflowDispatch: async data => dispatched.push(data.workflow_id), getWorkflow: async () => ({data: {created_at: '2026-12-01T00:00Z'}}),
+  const actions = {createWorkflowDispatch: async data => dispatched.push([data.workflow_id, data.inputs?.mode].filter(Boolean).join(' ')), getWorkflow: async () => ({data: {created_at: '2026-12-01T00:00Z'}}),
     listWorkflowRuns: 'runs', listJobsForWorkflowRun: 'jobs'};
   const github = {rest: {actions, issues: {
     listForRepo: 'issues',
@@ -37,23 +37,24 @@ function scenario() {
     if (method === 'jobs') return jobs[args.run_id];
     return issues;
   }};
-  const check = () => monitor({github, now, context: {repo: {owner: 'a', repo: 'b'}}, core: {info() {}}});
+  const check = (at = now) => monitor({github, now: at, context: {repo: {owner: 'a', repo: 'b'}}, core: {info() {}}});
   return {issues, runs, jobs, check, actions, dispatched};
 }
 
-test('manual runs cannot hide misses, skipped steps and stalled jobs are reported until recovery', async () => {
+test('test and publish runs cannot hide misses, skipped steps and stalled jobs are reported until recovery', async () => {
   const {issues, runs, jobs, check} = scenario();
   await check();
   assert.equal(issues.length, 0);
-  runs[2].event = 'workflow_dispatch';
+  const refresh = runs[2].display_title;
+  runs[2].display_title = 'Weekly digest (publish_saved)';
   jobs[4][0].steps.at(-1).conclusion = 'skipped';
   runs[1].conclusion = null;
   runs[1].status = 'in_progress';
   await check();
-  assert.match(issues[0].body, /Weekly refresh.*No scheduled run/);
+  assert.match(issues[0].body, /Weekly refresh.*No run found/);
   assert.match(issues[0].body, /Noon council.*in_progress/);
   assert.match(issues[0].body, /Incomplete steps: Check the live site/);
-  runs[2].event = 'schedule';
+  runs[2].display_title = refresh;
   runs[1].conclusion = 'cancelled';
   await check();
   assert.equal(issues.length, 1);
@@ -111,4 +112,35 @@ test('an automatic Sunday run counts despite later runs that skipped delivery', 
   sent.event = 'workflow_dispatch';
   await check();
   assert.match(issues[0].body, /Sunday delivery check.*Incomplete steps/);
+});
+
+test('a missed Saturday build or refresh is started once in its own mode', async () => {
+  const start = async (time, ...titles) => {
+    const {runs, check, dispatched} = scenario();
+    const at = Date.parse(time);
+    // Council runs are covered. Only the weekly runs given here exist.
+    runs.splice(0, runs.length, {id: 0, file: 'pilot.yml', event: 'schedule', head_branch: 'main',
+      conclusion: 'success', created_at: new Date(at).toISOString()},
+    ...titles.map(([mode, created]) => ({id: 0, file: 'weekly.yml', event: 'workflow_dispatch',
+      head_branch: 'main', conclusion: 'failure', display_title: `Weekly digest (${mode})`, created_at: created})));
+    await check(at);
+    return dispatched;
+  };
+  // Saturday December 19 at 8:46, then 8:47 Eastern.
+  assert.deepEqual(await start('2026-12-19T13:46Z'), []);
+  assert.deepEqual(await start('2026-12-19T13:47Z'), ['weekly.yml weekly']);
+  // A late Friday refresh is not the Saturday build. A failed build is not retried.
+  assert.deepEqual(await start('2026-12-19T14:00Z', ['refresh', '2026-12-19T13:30Z']), ['weekly.yml weekly']);
+  assert.deepEqual(await start('2026-12-19T14:00Z', ['weekly', '2026-12-19T13:30Z']), []);
+  // On Sunday a missed build runs before the refresh that uses it.
+  assert.deepEqual(await start('2026-12-20T13:00Z'), ['weekly.yml weekly', 'weekly.yml refresh']);
+  assert.deepEqual(await start('2026-12-20T13:00Z', ['weekly', '2026-12-19T14:00Z']), ['weekly.yml refresh']);
+  // By Monday the build would collect the wrong week.
+  assert.deepEqual(await start('2026-12-21T13:00Z'), ['weekly.yml refresh']);
+});
+
+test('weekly run names carry the mode the job uses', () => {
+  const workflow = readFileSync('.github/workflows/weekly.yml', 'utf8');
+  const mode = workflow.match(/^ +MODE: \$\{\{ (.+) \}\}$/m)[1];
+  assert.ok(workflow.includes('run-name: Weekly digest (${{ ' + mode + ' }})'));
 });

@@ -1,4 +1,6 @@
 name: Weekly digest
+# The schedule monitor reads the mode from this name. Keep it in step with MODE.
+run-name: Weekly digest (${{ inputs.mode || (github.event_name == 'push' && 'publish_saved') || (github.event.schedule == '17 8 * * 6' && 'weekly' || 'refresh') }})
 on:
   push:
     branches: [main]

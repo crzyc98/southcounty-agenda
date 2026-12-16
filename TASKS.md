@@ -66,6 +66,8 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Verify live midweek drafting through the protected branch and deployment. The December 14 manual trigger used the subscription task, [PR #96](https://github.com/crzyc98/southcounty-agenda/pull/96) and [verified publication](https://github.com/crzyc98/southcounty-agenda/actions/runs/49337281453). Richmond and Narragansett published. Exeter stayed link-only in that run.
 - [x] Start a missed council run from the [schedule monitor](README.md#scheduled-run-monitoring). By 11:30 a.m. on December 15, GitHub had started two scheduled council runs for five slots, at least ten hours late, and none of the monitor's hourly runs.
 - [x] Verify that the monitor starts a missed council run on the live repository. On December 15 a CI run on main led the [monitor](https://github.com/crzyc98/southcounty-agenda/actions/workflows/schedule-monitor.yml) to start the missed morning run at 11:36 a.m.
+- [x] Start a missed Saturday build or daily refresh from the monitor too. By 10 p.m. on December 15, GitHub had not started that morning's refresh, and the Saturday summaries and Sunday edition both wait for these runs.
+- [ ] Verify that the monitor starts a missed weekly run on the live repository.
 - [ ] Verify a scheduled midweek draft and publication without a manual trigger.
 - [x] Index published text at build time for archive search. Show coverage dates and preserve past-week browsing if indexing fails.
 

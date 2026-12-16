@@ -132,22 +132,25 @@ address. This only writes files. Publishing and email signup are separate steps.
 
 GitHub can start scheduled jobs many hours late or skip them. The Scheduled
 pipeline monitor runs hourly and after each CI, weekly or council run on main,
-so it does not depend on the schedule alone. If no council run has appeared
-30 minutes after 7:13 or 12:13 Eastern, the next check starts one. It never
-retries a failed run. Between events, a check can still be late.
+so it does not depend on the schedule alone. If no council run, Saturday build
+or daily refresh has appeared 30 minutes after its Eastern start time, the next
+check starts one. A missed Saturday build can start until Sunday night, and a
+missed refresh only that day. It never retries a failed run. Between events, a
+check can still be late.
 
 The monitor checks GitHub Actions history on main.
 It allows three hours from each Eastern start time for a scheduled run to
 finish. It checks the latest due morning and noon council runs, Saturday
 build, Sunday–Friday refresh and Sunday email check separately. A late or
 manual council run counts because every council run does the same work.
-Manual weekly and email dispatches do not count. Any automatic email run that
+A weekly run counts when its name shows the same mode, however it started.
+Manual email dispatches do not count. Any automatic email run that
 Sunday counts. The Sunday check permits disabled delivery. When
 enabled, it requires a send or an existing send recorded for the edition.
 
 One bot issue tracks missed, stalled, failed or incomplete runs and closes
 when all five schedules are healthy. Source warnings remain separate.
-The monitor never sends mail or starts a weekly or email job. It cannot detect an outage
+The monitor never sends mail or starts an email job. It cannot detect an outage
 of GitHub Actions itself or monitor external subscription tasks. Update
 scripts/schedule-monitor.cjs when changing cron times or required step names.
 
