@@ -388,8 +388,22 @@ def test_public_comment_and_image_text_limits():
         draft_for(
             passages, 0, "discussion", "The manager reported.", amount="$737,7097"
         )
-    facts = draft_for(passages, 2, "approval", "Councilors awarded the park project.")
+    facts = draft_for(passages, 2, "approval", "The park project was awarded.")
     assert facts[-1]["value"].startswith("Voted on with the consent agenda")
+
+
+def test_recap_lines_are_short_plain_and_lead_with_the_subject():
+    passages, _ = collect.decisions(BODY, CONSENT_MINUTES)
+    assert draft_for(passages, 2, "approval", "The council president opened bids.")
+    for bad, reason in (
+        ("Councilors awarded the park project.", "subject"),
+        ("The council awarded the park project.", "subject"),
+        ("The park project was a sole-source award.", "plain word"),
+        ("Victualling licenses were renewed.", "plain word"),
+        ("The park project was awarded. " + "x" * 140, "Invalid recap summary"),
+    ):
+        with pytest.raises(ValueError, match=reason):
+            draft_for(passages, 2, "approval", bad)
 
 
 def test_a_ceiling_is_shown_only_as_a_capped_amount():
@@ -398,7 +412,11 @@ def test_a_ceiling_is_shown_only_as_a_capped_amount():
         "the total amount financed shall not exceed\n$203,550.60 without further action."
         " A fee of $500.00 applies."
     )
-    draft = {"passage": 0, "action": "approval", "summary": "Councilors approved it."}
+    draft = {
+        "passage": 0,
+        "action": "approval",
+        "summary": "The lease financing was approved.",
+    }
     facts = recaps.claims(
         BODY,
         [passage],

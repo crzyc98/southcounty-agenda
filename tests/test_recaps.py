@@ -432,13 +432,13 @@ def test_proposed_and_approved_amounts_are_distinguished_and_enforced():
                 "action": "deferral",
                 "proposed_amount": "$20,137.79",
                 "vote": "unanimously",
-                "summary": "Councilors continued the testing award to Dec. 14, 2026.",
+                "summary": "The testing award was continued to Dec. 14, 2026.",
             },
             {
                 "passage": 2,
                 "action": "approval",
                 "approved_amount": "$251,340.85",
-                "summary": "Councilors awarded Phase 1 of the Wilson Park grant project.",
+                "summary": "Phase 1 of the Wilson Park grant project was awarded.",
             },
         ],
     }
@@ -687,7 +687,7 @@ def test_council_page_renders_pending_mismatched_and_approved_without_rewriting_
                 "action": "approval",
                 "approved_amount": "$50,387.50",
                 "vote": "5-0",
-                "summary": "The council extended the seasonal trash removal contract for one year.",
+                "summary": "The seasonal trash removal contract was extended for one year.",
             },
         ],
     }
@@ -765,7 +765,7 @@ def test_rendered_vote_and_summary_must_both_be_reviewed():
     item = {
         "passage": 2,
         "action": "approval",
-        "summary": "The council extended the contract.",
+        "summary": "The contract was extended.",
     }
     draft = {"drafter": "writer", "items": [item]}
     packet, _ = recaps.evaluate(state, source, draft)

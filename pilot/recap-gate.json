@@ -242,6 +242,246 @@
             "confirmed": true
           }
         ]
+      },
+      "3e880fd3281ddf3ba559d044f98725e09b1b7fccb7cc574988daef5711d7f385": {
+        "id": "3e880fd3281ddf3ba559d044f98725e09b1b7fccb7cc574988daef5711d7f385",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 14,
+            "field": "summary",
+            "value": "LeRoy Thompson Memorial playground: a foundation's gift for its design and renovation was accepted, and the town manager may sign the application.",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "summary",
+            "value": "Christofaro Park skate park: a resolution supporting its full funding was adopted.",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "summary",
+            "value": "Boon Street market: the hearing on renewing its alcohol license was continued to November 16 after its attorney asked for more time.",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "summary",
+            "value": "Seasonal trash barrels: the Public Works removal contract was extended one year at its second-year pricing and under the original terms.",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "approved_amount",
+            "value": "$50,387.50",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: R. Torrealday",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "summary",
+            "value": "Scarborough wastewater plant: a one-year dumpster service contract for trash, grit and other waste went to the lowest bidder.",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "The town manager reported early voting turnout and said the state was asked to rename the Scarborough plant the South End Treatment Facility.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "summary",
+            "value": "Building Inspector's office: filling a new part-time assistant zoning official position was approved; the town manager said it is budgeted.",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: R. Torrealday / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "summary",
+            "value": "Parks and Recreation: the appointment of a new director was confirmed.",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "summary",
+            "value": "Planning Board: its updated rules of procedure were accepted after a councilor asked why a reference to Robert's Rules of Order was removed.",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Affordable Housing Trust Collaborative: an appointment was continued to the next meeting so one more applicant can be considered.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: D. Vignali / Second: J. Durkin",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Congdon Street: the electric and telephone utilities may install a new pole with wires.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "summary",
+            "value": "Zoning Board of Review: a full member was appointed for a term expiring July 1, 2031.",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: D. Vignali / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "Historical Cemetery Commission: five members were appointed for terms ending between 2027 and 2029.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "5-0",
+            "confirmed": true
+          }
+        ]
       }
     }
   },
@@ -743,6 +983,510 @@
             "passage": 28,
             "field": "summary",
             "value": "The town solicitor reviewed short-term rental regulations statewide, and councilors discussed placing the subject on a future agenda.",
+            "confirmed": true
+          },
+          {
+            "passage": 28,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          }
+        ]
+      },
+      "0d4133dd1fac8bd6f5a3febfa616f096f84f3a72624f22cbb6a9341f7a41688b": {
+        "id": "0d4133dd1fac8bd6f5a3febfa616f096f84f3a72624f22cbb6a9341f7a41688b",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 23,
+            "field": "summary",
+            "value": "New high school: the town manager may award contracts to multiple vendors for technology equipment and infrastructure, backed by the voter-approved bond.",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "Patriots memorial: the 60-name roster and inscription honoring Revolutionary War patriots were approved for engraving proofs, but not installation.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "Police chief: the town manager's appointment of a new chief was affirmed, effective November 9.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Snow shoveling: a public hearing was set on limiting age or disability exemptions from the sidewalk penalty to owners living at the property.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "summary",
+            "value": "Saugatucket Road culvert: a larger engineering and design contract was approved, with the town's added share paid from its grant matching fund.",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "summary",
+            "value": "Library security cameras: a contract to supply and install them at the Peace Dale and Kingston libraries was awarded, paid from capital reserves.",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Town radio system: a fiscal 2027 service and maintenance contract was awarded, with the Union and Kingston fire districts sharing the cost.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "summary",
+            "value": "Town Hall conference room: a bid for audiovisual equipment was awarded, paid from federal relief money and the town's contingency fund.",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "summary",
+            "value": "New high school: project representatives gave an update on construction, the Curtis Corner schedule, demolition tracking and the Athletic Complex.",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 26,
+            "field": "summary",
+            "value": "Elections: the town manager compared the 2022, 2024 and 2026 general elections; councilors discussed more early voting and fewer Election Day precincts.",
+            "confirmed": true
+          },
+          {
+            "passage": 26,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "Rose Hill Road shooting range: after a public hearing, the indoor range's license was renewed for the year beginning December 1, 2026.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "summary",
+            "value": "Old Tower Hill Road restaurant: a public hearing was set on transferring its Class B liquor license to a new operator.",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "summary",
+            "value": "Charity 5K: a road race on November 22, with a November 29 rain date, was licensed, subject to an agreement holding the town harmless.",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 15,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "summary",
+            "value": "Town finances: the finance director reviewed general fund results for the first quarter, through September 30, 2026.",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          }
+        ]
+      },
+      "d36c12cf3ac814f3f863085e997b2584552af7e18ac58ced25fac6600c09a1a2": {
+        "id": "d36c12cf3ac814f3f863085e997b2584552af7e18ac58ced25fac6600c09a1a2",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 17,
+            "field": "summary",
+            "value": "Harbor plan: after a public hearing, the July 2026 update was adopted, covering shoreline access, water quality, moorings, boating and storm readiness.",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "summary",
+            "value": "Peace Dale Preserve: at the applicant's request, a hearing on a zoning district allowing guest rentals and a restaurant was continued to February 8, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "summary",
+            "value": "Emergency medical billing: a contract was awarded for January 1, 2027 through December 31, 2030, with the cost set as a share of collections.",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "summary",
+            "value": "Town Hall bell tower: a contract to replace its roof was awarded, paid from the facilities department's capital reserve.",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "summary",
+            "value": "Neighborhood Guild parking lot: an increase to the existing contract for electrical conduit installation was approved, paid from the grant match reserve fund.",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "summary",
+            "value": "Middlebridge Road: a request for traffic-calming measures was referred to the town manager's office for review and discussion at a future meeting.",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 25,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "summary",
+            "value": "State fisheries laboratory pier: a letter to the state coastal agency objecting to a plan to replace and improve the timber pier was authorized.",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 24,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "Liquor licenses: after a public hearing, they were renewed for the year beginning December 1, 2026, subject to conditions such as insurance.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Liquor licenses: the town's rules on how many are authorized in each class were amended.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "Old Tower Hill Road restaurant: a hearing on transferring its Class B liquor license was continued to December 14, 2026; no one represented the new operator.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Sidewalks: a contract to remove trip hazards was awarded, paid from the highway division's operating budget for fiscal 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Peace Dale Library: audiovisual equipment for the Community Learning Center's multipurpose room was authorized, paid from a grant fund.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "summary",
+            "value": "Bicycle-Pedestrian Advisory Committee: two places were filled, and applications for current board vacancies are due December 10, 2026.",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "parsed_vote",
+            "value": "Unanimous",
+            "confirmed": true
+          },
+          {
+            "passage": 27,
+            "field": "summary",
+            "value": "School demolition: the town manager reviewed work at the South Road and Wakefield elementary schools, with completion estimated for early spring.",
+            "confirmed": true
+          },
+          {
+            "passage": 27,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 28,
+            "field": "summary",
+            "value": "Short-term rentals: the town solicitor reviewed regulations statewide, and councilors discussed placing the subject on a future agenda.",
             "confirmed": true
           },
           {
@@ -1601,6 +2345,564 @@
             "passage": 5,
             "field": "parsed_vote",
             "value": "Motion: Drew / Second: McCoy · President Mancini: recused himself from the vote",
+            "confirmed": true
+          }
+        ]
+      },
+      "d8031cf37c8bff218770de4522e6a16fc812ec06590aba89f5fd1da2edf835b3": {
+        "id": "d8031cf37c8bff218770de4522e6a16fc812ec06590aba89f5fd1da2edf835b3",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 22,
+            "field": "summary",
+            "value": "Immigration enforcement: town police and staff are limited in helping federal civil enforcement, and detainers generally need a judicial warrant.",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "summary",
+            "value": "Town employee rules: among other changes, staff may live outside town without permission and political activity is barred during work hours.",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "School budget: extra state aid received by the School Department was added to this year's school operating budget.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "approved_amount",
+            "value": "$51,275.00",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "summary",
+            "value": "Wilson Park: the first phase of a grant project was awarded, covering fitness area improvements, surfacing, a shade structure and installation.",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "approved_amount",
+            "value": "$251,340.85",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "summary",
+            "value": "Public works equipment: financing paid over time was authorized for a woodchipper and dump truck covered by a bid awarded in October.",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "capped_amount",
+            "value": "$203,550.60",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "Wickford Middle School: the award for third-party quality and materials testing was postponed to the December 14 meeting.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "summary",
+            "value": "Whitecap Drive seawall: no objection to a state water quality permit to remove it and build a new shore barrier with an extended storm drain.",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "action",
+            "value": "no_objection",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "The town manager said Flock cameras are covered and offline awaiting removal, and that work on the new middle school is about to start.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 7,
+            "field": "summary",
+            "value": "Public comment: residents raised a proposed no turn on red sign at Beach Street and Boston Neck Road, a resolution on the agenda and nomination papers.",
+            "confirmed": true
+          },
+          {
+            "passage": 7,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Reynolds Farm sewer: town staff described an out-of-district agreement allowing 78 residential connections, and how construction is overseen.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "summary",
+            "value": "West Davisville asphalt smell: the council president said Bitumar told him it is installing devices to help with the ongoing complaints.",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "summary",
+            "value": "Quonset: a town representative to its board reported on odor complaints and an air quality test; a councilor raised concerns about data centers.",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Town finances: the finance director said vacancies in other departments offset expected environmental legal costs, for a forecast balanced budget.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 11,
+            "field": "summary",
+            "value": "Fuel contract: the public works supply of gasoline, diesel and heating oil was extended through December 1, 2028.",
+            "confirmed": true
+          },
+          {
+            "passage": 11,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 11,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "summary",
+            "value": "New Year's Eve: places with certain liquor licenses may serve food until 2 a.m. and must stop liquor sales at 1 a.m.; licensed dancing may run until 2 a.m.",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 13,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "summary",
+            "value": "Business licenses: a list of alcohol, food service, entertainment and other licenses was renewed through December 1, 2027, subject to conditions.",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "summary",
+            "value": "Post Road pizza restaurant: its alcohol and food service licenses were transferred to a new operator and renewed, subject to conditions.",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "parsed_vote",
+            "value": "Motion: Drew / Second: McCoy · President Mancini: recused himself from the vote",
+            "confirmed": true
+          }
+        ]
+      },
+      "0406eb68ad0f95f14bbc5b482a736de76aa39f593678f29d1b25ba7417e71721": {
+        "id": "0406eb68ad0f95f14bbc5b482a736de76aa39f593678f29d1b25ba7417e71721",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Pet sales: after a long public hearing, an amended animal ordinance adds rules on retail sales of dogs, cats and rabbits, effective January 1, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: McCoy / Second: Hill Ross",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "summary",
+            "value": "Data centers: zoning changes to the definitions and land use table had a first reading, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "summary",
+            "value": "Davisville Middle School: hiring a firm to manage construction of the capital improvement project was approved.",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "parsed_vote",
+            "value": "Motion: Drew / Second: McCoy · President Mancini: recused himself from the vote",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "summary",
+            "value": "School projects: the project management contract for the Davisville Middle School and elementary school capital projects was extended through March 31, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "summary",
+            "value": "Debt policy: the Debt Policy and Management/Fiscal Practices Policy was adopted after the council president was told town debt is not expected to increase.",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: McCoy",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "summary",
+            "value": "Next year's budget: rules include building budgets from zero and justifying department requests that rise more than 4 percent.",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "Wickford Middle School: the award for third-party quality and materials testing was postponed to the November 23 meeting.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "summary",
+            "value": "Quonset business park: planning staff described proposed changes to development rules; a councilor raised concerns about review time and unrecorded meetings.",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "summary",
+            "value": "Public comment: speakers raised odors and noise from Bitumar, questioned the legal basis for Flock cameras and supported the Natural Forest Protection Act.",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "West Davisville asphalt smell: the council president said Bitumar is trying three things and he would like DEM to add blue smoke recapture to its air rules.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "Park Place stop signs: an ordinance change had a first reading, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Esker Lane, Kettle Court and Pine Tree Circle stop signs: an ordinance change had a first reading, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "summary",
+            "value": "Fire Department: buying an inflatable decontamination tent without competitive bidding was approved.",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "approved_amount",
+            "value": "$13,398.30",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "summary",
+            "value": "Wickford Art Festival: licensed at Wilson Park for July 10 and 11, 2027, with up to 250 vendors, subject to conditions.",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Tower Hill Road club: its alcohol license was changed to a limited class, and its alcohol, food service and dance licenses run through December 1, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
             "confirmed": true
           }
         ]
