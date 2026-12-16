@@ -44,15 +44,26 @@
 <h2>Verified outcomes</h2>
 <ul class="pastlist" role="list">
 {% for item in edition.outcomes %}
+{# One block per meeting: its heading once, then each outcome under it. #}
+{% if loop.changed(item.url) %}
 <li class="digest-entry">
-<span class="meta">{{ item.date|long_date }} · {{ item.town }} · <span class="tag">{{ item.action }}</span></span>
+<span class="meta">{{ item.date|long_date }} · {{ item.town }}</span>
 <h3><a href="{{ item.url }}">{{ item.body }}</a></h3>
-<p>{{ item.summary }}</p>
-{% if item.proposed_amount %}<p class="note">Proposed cost: {{ item.proposed_amount }}</p>{% endif %}
-{% if item.approved_amount %}<p class="note">Approved spending: {{ item.approved_amount }}</p>{% endif %}
-{% if item.vote %}<p class="note">Vote from minutes: {{ item.vote }}</p>{% endif %}
-<p><a href="{{ item.minutes_url }}">Cited in minutes <span aria-hidden="true">↗</span></a></p>
+<ul class="items recap-items" role="list">
+{% endif %}
+<li>
+<span class="tag">{{ item.action }}</span>
+<span class="recap-summary">{{ item.summary }}</span>
+{% if item.proposed_amount %}<div class="recap-meta">Proposed cost: <b>{{ item.proposed_amount }}</b></div>{% endif %}
+{% if item.approved_amount %}<div class="recap-meta">Approved spending: <b>{{ item.approved_amount }}</b></div>{% endif %}
+{% if item.capped_amount %}<div class="recap-meta">Approved up to: <b>{{ item.capped_amount }}</b></div>{% endif %}
+{% if item.vote %}<div class="recap-meta">Vote: {{ item.vote }}</div>{% endif %}
 </li>
+{% if loop.last or loop.nextitem.url != item.url %}
+</ul>
+<p class="note"><a href="{{ item.url }}">Full recap</a> · <a href="{{ item.minutes_url }}">Minutes <span aria-hidden="true">↗</span></a></p>
+</li>
+{% endif %}
 {% endfor %}
 </ul>
 </section>

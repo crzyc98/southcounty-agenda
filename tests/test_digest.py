@@ -408,3 +408,36 @@ def test_sunday_problem_is_reported_without_stopping_the_site(tmp_path):
     assert line == "Not built."
     assert "coming week is not saved" in problems[0]
     assert not (store / "2026-12-20").exists()
+
+
+def test_outcomes_from_one_meeting_share_a_heading_and_one_minutes_link(tmp_path):
+    site_root = tmp_path / "site"
+    seed_site(site_root)
+    published = sample_published()
+    first = published["outcomes"][0]
+    second = {
+        **first,
+        "action": "Deferred",
+        "summary": "Boon Street market: the license hearing was continued.",
+        "approved_amount": None,
+        "capped_amount": "$1,200.00",
+    }
+    published["outcomes"] = [first, second]
+    edition = digest.build_edition(
+        published,
+        edition_date="2026-12-13",
+        base_url=BASE,
+        now=NOW,
+        site_root=site_root,
+    )
+    web_html, email_html, email_text = digest.render_edition(edition)
+    for html in (web_html, email_html):
+        page = BeautifulSoup(html, "html.parser")
+        assert len(page.find_all("a", string="Narragansett Town Council")) == 1
+        assert len(page.find_all("a", href=first["minutes_url"])) == 1
+        assert "Approved up to: $1,200.00" in page.text
+        assert "Vote from minutes" not in page.text
+        assert "Cited in minutes" not in page.text
+    assert email_text.count("Narragansett Town Council (") == 1
+    assert email_text.count("Minutes: ") == 1
+    assert "Approved up to: $1,200.00" in email_text
