@@ -94,6 +94,7 @@ def test_only_the_newest_final_minutes_are_used(tmp_path, monkeypatch):
         "MeetingID=1": detail(
             "DRAFT, Minutes filed on Nov 23", "Minutes filed on Nov 12"
         ),
+        "/457/Town-Council": b"<html></html>",
         "Minutes": b"pdf",
     }
     monkeypatch.setattr(collect.pdf, "extract", lambda data, meeting, **_: MINUTES)

@@ -68,7 +68,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- pilot/notices.json pilot/events.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text pilot/minutes pilot/recaps.json pilot/recap-queue.json
+          git add -- pilot/notices.json pilot/events.json pilot/state.json pilot/status.json pilot/queue.json pilot/REVIEW.md pilot/text pilot/minutes pilot/overviews.json pilot/recaps.json pilot/recap-queue.json
           if [ -f pilot/accuracy.json ]; then git add -- pilot/accuracy.json; fi
           if [ -f pilot/quality.json ]; then git add -- pilot/quality.json; fi
           bash scripts/publish-state.sh "Update council pipeline state"

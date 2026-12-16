@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca import accuracy, events, notices, panel, recaps
+from sca import accuracy, events, notices, overview, panel, recaps
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
@@ -265,6 +265,11 @@ def build(
         for m in meetings:
             if m["recap"] and m["body"] not in gate_state:
                 m["recap"] = recaps.index_only(m["town"])
+        for m in meetings:
+            record = recap_records.get(m["id"]) if m["id"] else None
+            if m["recap"] and m["recap"]["status"] != "verified" and record:
+                doc = {**m, "time": m["clock"], "state": {"source": m["state_url"]}}
+                m["recap"]["early"] = overview.public(doc, record, m["id"])
     env = Environment(
         loader=FileSystemLoader("templates"),
         autoescape=True,
