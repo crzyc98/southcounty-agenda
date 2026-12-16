@@ -25,14 +25,16 @@ OPEN DEADLINES
 VERIFIED OUTCOMES
 -----------------
 {% for item in edition.outcomes %}
-- [{{ item.action }}] {{ item.body }} ({{ item.town }} · {{ item.date|long_date }})
-  {{ item.summary }}
+{% if loop.changed(item.url) %}{{ item.body }} ({{ item.town }} · {{ item.date|long_date }})
+{% endif %}- [{{ item.action }}] {{ item.summary }}
 {% if item.proposed_amount %}  Proposed cost: {{ item.proposed_amount }}
 {% endif %}{% if item.approved_amount %}  Approved spending: {{ item.approved_amount }}
-{% endif %}{% if item.vote %}  Vote from minutes: {{ item.vote }}
-{% endif %}  Page: {{ item.url }}
+{% endif %}{% if item.capped_amount %}  Approved up to: {{ item.capped_amount }}
+{% endif %}{% if item.vote %}  Vote: {{ item.vote }}
+{% endif %}{% if loop.last or loop.nextitem.url != item.url %}  Full recap: {{ item.url }}
   Minutes: {{ item.minutes_url }}
-{% endfor %}{% endif %}{% if edition.events %}
+
+{% endif %}{% endfor %}{% endif %}{% if edition.events %}
 
 COMMUNITY EVENTS
 ----------------
