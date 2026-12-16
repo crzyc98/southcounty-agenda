@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      actions: write # starts a missed council run
+      actions: write # starts a missed council or weekly run
       issues: write
     steps:
       - uses: actions/checkout@v4

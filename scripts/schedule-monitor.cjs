@@ -17,11 +17,11 @@ function due(now, grace = 3 * hour) {
   const local = wallTime(now);
   const today = Math.floor(local / day) * day;
   const slots = new Map();
-  function add(date, time, label, file, steps) {
+  function add(date, time, label, file, steps, mode) {
     const [h, m] = time.split(':').map(Number);
     const start = date + h * hour + m * 60000;
     if (start + grace <= local && !slots.has(label)) {
-      slots.set(label, {label, file, steps, start,
+      slots.set(label, {label, file, steps, mode, start,
         when: new Date(date).toISOString().slice(0, 10) + ' ' + time + ' ET'});
     }
   }
@@ -31,16 +31,13 @@ function due(now, grace = 3 * hour) {
     add(date, '07:13', 'Morning council', 'pilot.yml', council);
     add(date, '12:13', 'Noon council', 'pilot.yml', council);
     add(date, weekday === 6 ? '08:17' : '06:41', weekday === 6 ? 'Saturday build' : 'Weekly refresh', 'weekly.yml',
-      ['Build weekly digest', 'Commit weekly data', 'Check the live site serves this build']);
+      ['Build weekly digest', 'Commit weekly data', 'Check the live site serves this build'],
+      weekday === 6 ? 'weekly' : 'refresh');
     if (weekday === 0) add(date, '08:15', 'Sunday delivery check', 'sunday-digest.yml',
       ['Deliver or simulate Sunday edition', 'Verify scheduled delivery result']);
   }
   return [...slots.values()];
 }
-
-// The council pipeline only collects and screens, so any full run covers a slot
-// and repeating one is safe. Weekly modes differ and mail must never repeat.
-const repeatable = file => file === 'pilot.yml';
 
 // Can this run have done the slot's work?
 function covers(slot, run) {
@@ -50,21 +47,42 @@ function covers(slot, run) {
   if (slot.file === 'sunday-digest.yml') return run.event !== 'workflow_dispatch' &&
     Math.floor(created / day) === Math.floor(slot.start / day);
   if (created < slot.start) return false;
-  return repeatable(slot.file) || (run.event === 'schedule' && created - slot.start < 3 * hour);
+  if (slot.file === 'pilot.yml') return true;
+  // The run name in weekly.yml carries the mode. Test and publish runs collect nothing.
+  return run.display_title === 'Weekly digest (' + slot.mode + ')' &&
+    (slot.mode !== 'weekly' || created < weekendEnd(slot));
+}
+
+// A Saturday build started on Monday would collect the wrong week.
+const weekendEnd = slot => Math.floor(slot.start / day) * day + 2 * day;
+
+// Council runs and both weekly collections are safe to repeat: saved reviews and
+// summaries survive. Mail must never repeat, so this never starts an email job.
+function startable(now) {
+  const local = wallTime(now);
+  const slots = due(now, hour / 2);
+  return [
+    slots.filter(s => s.file === 'pilot.yml').sort((a, b) => b.start - a.start)[0],
+    slots.find(s => s.mode === 'weekly' && local < weekendEnd(s)),
+    slots.find(s => s.mode === 'refresh' && Math.floor(s.start / day) === Math.floor(local / day))
+  ].filter(Boolean);
 }
 
 // GitHub can start scheduled runs many hours late or not at all.
 async function catchUp({github, context, core, now, installed}) {
-  const slot = due(now, hour / 2).filter(s => repeatable(s.file)).sort((a, b) => b.start - a.start)[0];
-  if (!slot || slot.start < installed) return;
-  const target = {...context.repo, workflow_id: slot.file};
-  const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
-    ...target, branch: 'main', created: '>=' + new Date(now - 2 * day).toISOString(), per_page: 100
-  });
-  // A failed run is reported, never retried here.
-  if (runs.some(r => wallTime(r.created_at) >= slot.start)) return;
-  await github.rest.actions.createWorkflowDispatch({...target, ref: 'main'});
-  core.info('Started ' + slot.label + ' (' + slot.when + ') because no run had appeared');
+  for (const slot of startable(now)) {
+    if (slot.start < installed) continue;
+    const target = {...context.repo, workflow_id: slot.file};
+    const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+      ...target, branch: 'main', created: '>=' + new Date(now - 2 * day).toISOString(), per_page: 100
+    });
+    // A failed run is reported, never retried here.
+    if (runs.some(r => covers(slot, r))) continue;
+    await github.rest.actions.createWorkflowDispatch({
+      ...target, ref: 'main', ...(slot.mode && {inputs: {mode: slot.mode}})
+    });
+    core.info('Started ' + slot.label + ' (' + slot.when + ') because no run had appeared');
+  }
 }
 
 async function monitor({github, context, core, now = Date.now()}) {
@@ -84,7 +102,7 @@ async function monitor({github, context, core, now = Date.now()}) {
     }
     const runs = history.get(slot.file).filter(r => covers(slot, r));
     let run = runs[0];
-    let reason = slot.file === 'weekly.yml' ? 'No scheduled run found within three hours' : 'No run found';
+    let reason = 'No run found';
     if (run) reason = run.conclusion || run.status;
     // A successful run can still have skipped the work, so check each one.
     for (const candidate of runs.filter(r => r.conclusion === 'success')) {
