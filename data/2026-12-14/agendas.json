@@ -411,6 +411,16 @@
     "errors": []
   },
   {
+    "town": "South Kingstown",
+    "body": "Kingston Hill Academy - Board of Trustees",
+    "date": "2026-12-16",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1711&MeetingID=1097265",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5939%5C2026%5C574046.pdf",
+    "errors": []
+  },
+  {
     "town": "Westerly",
     "body": "Westerly Concerts On The Beach Committee",
     "date": "2026-12-16",
@@ -516,6 +526,16 @@
     "errors": []
   },
   {
+    "town": "New Shoreham",
+    "body": "Block Island Utility District",
+    "date": "2026-12-17",
+    "time": "16:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=281&MeetingID=1097257",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6698%5C2026%5C574041.pdf",
+    "errors": []
+  },
+  {
     "town": "Narragansett",
     "body": "Narragansett Land Conservancy Trust",
     "date": "2026-12-17",
@@ -563,6 +583,16 @@
     "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1167&MeetingID=1097244",
     "platform": "state",
     "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4981%5C2026%5C574004.pdf",
+    "errors": []
+  },
+  {
+    "town": "Charlestown",
+    "body": "Charlestown Economic Improvement Commission",
+    "date": "2026-12-18",
+    "time": "09:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=476&MeetingID=1097320",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3971%5C2026%5C574151.pdf",
     "errors": []
   },
   {

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15T08:43:11.524793-05:00",
+  "checked": "2026-12-16T00:15:38.752936-05:00",
   "state": [
     {
       "town": "Exeter",
@@ -31,6 +31,22 @@
       "start": "2026-12-22T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3938&MeetingID=1092020",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4555%5C2026%5C574085.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "Charlestown",
+      "body": "Fire District",
+      "start": "2027-01-01T07:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=477&MeetingID=1097354",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4572%5C2026%5C574223.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "Westerly",
+      "body": "Misquamicut Fire Department",
+      "start": "2027-01-05T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2004&MeetingID=1095352",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4642%5C2026%5C570314.pdf",
       "cancelled": false
     }
   ],
