@@ -5,9 +5,15 @@ Charlestown:
 Exeter:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Exeter-RI
+  council:
+    platform: State
+    entity: 1182
 Hopkinton:
   platform: PDF
   agenda_url: https://www.hopkintonri.gov/AgendaCenter
+  council:
+    platform: State
+    entity: 1479
   entities: [148, 152] # Ashaway Fire District and Free Library
 Narragansett:
   exclude_entities: [2060] # Narragansett Bay Commission
@@ -28,6 +34,9 @@ Narragansett:
 New Shoreham:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/NewShoreham-RI
+  council:
+    platform: State
+    entity: 2160
   entities: [280, 281] # Block Island Recreation Board and Utility District
 North Kingstown:
   platform: CivicPlus
@@ -46,6 +55,9 @@ North Kingstown:
 Richmond:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Richmond-RI
+  council:
+    platform: State
+    entity: 3138
   # Clark Memorial Library, then the Chariho school district: audit, building,
   # finance, health and regional school committees and the learning academy.
   # Chariho also serves Charlestown and Hopkinton. It is listed once, here,

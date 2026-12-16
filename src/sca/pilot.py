@@ -93,7 +93,11 @@ def replay(folder, output, settings, get):
     records = {}
     for row in rows:
         town = row["town"]
-        if town not in settings["towns"] or row["body"] != town + " Town Council":
+        if (
+            town not in settings["towns"]
+            or row["body"] != town + " Town Council"
+            or config[town]["platform"] not in PROVIDERS
+        ):
             continue
         key = meeting_id(row["source"])
         record = {

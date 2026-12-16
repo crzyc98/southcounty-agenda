@@ -160,3 +160,50 @@ towns:
       - Affordable Housing Collaborative Committee
       - Municipal Court
       - Veolia Water
+  # Remaining county towns stay off until Phase 5 rollout (#37). Each gets
+  # town-council-only coverage from its state filing when switched on.
+  New Shoreham:
+    enabled: false
+    places: [Block Island, Town Hall]
+    boards: [Town Council, School Committee, Planning Board, Zoning Board of Review]
+    staff: []
+    officials: []
+    streets: [Old Town Road]
+    organizations:
+      - Block Island Utility District
+      - Block Island Land Trust
+  Richmond:
+    enabled: false
+    places: [Town Council Chambers, Wyoming]
+    boards: [Town Council, Planning Board, Zoning Board of Review]
+    staff: []
+    officials: []
+    streets: [Richmond Townhouse Road]
+    organizations:
+      - Chariho
+      - Clark Memorial Library
+  Hopkinton:
+    enabled: false
+    places: [Town Hall, Ashaway]
+    boards: [Town Council, Planning Board, Zoning Board of Review]
+    staff: [Marita D. Murray]
+    officials: []
+    streets: [Town House Road]
+    organizations:
+      - Chariho
+      - Chariho Building Committee
+      - Hopkinton Land Trust
+      - Ashaway Free Library
+      - Ashaway Fire District
+  Exeter:
+    enabled: false
+    places: [Council Chambers, Exeter Clerk's Office, Town Hall]
+    boards: [Town Council, Planning Board, Zoning Board of Review, Library Board of Trustees, Personnel Board]
+    staff: []
+    officials: []
+    streets: [Ten Rod Road, Nooseneck Hill Road, New Road]
+    organizations:
+      - Department of Public Works
+      - Exeter Rural Land Preservation Trust
+      - Rhode Island General Assembly
+      - Rhode Island State Police

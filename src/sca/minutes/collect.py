@@ -143,9 +143,8 @@ def decisions(body, text):
     known = [item for item in items if parser.classify(item) in recaps.ACTIONS]
     # A few unusual motions are normal. Many mean that the layout changed.
     # Short organizational or special meetings may have only two decisions.
-    short_decision = (
-        len(items) == len(known) == 2
-        and any(parser.classify(item) != "discussion" for item in known)
+    short_decision = len(items) == len(known) == 2 and any(
+        parser.classify(item) != "discussion" for item in known
     )
     if not short_decision and (len(known) < 3 or len(known) < 0.7 * len(items)):
         raise ValueError(f"Recognized {len(known)} of {len(items)} items")
