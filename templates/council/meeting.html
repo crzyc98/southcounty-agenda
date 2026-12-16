@@ -5,7 +5,7 @@
 <p class="kicker"><a href="{{ root }}{{ m.town_slug }}/index.html">{{ m.town }}</a></p>
 <div class="headline"><span class="tile" aria-hidden="true"><span>{{ m.month }}</span><b>{{ m.dom }}</b></span><h1>{{ m.body }}</h1></div>
 <p class="lede">{{ m.when }}</p>
-<p class="btns"><a class="btn main" href="{{ m.url }}">Read the agenda <span aria-hidden="true">↗</span></a>{% if m.state_url %}<a href="{{ m.state_url }}">State meeting notice <span aria-hidden="true">↗</span></a>{% endif %}</p>
+<p class="btns"><a class="btn{{ '' if m.recap and m.recap.status == 'verified' else ' main' }}" href="{{ m.url }}">Read the agenda <span aria-hidden="true">↗</span></a>{% if m.state_url %}<a href="{{ m.state_url }}">State meeting notice <span aria-hidden="true">↗</span></a>{% endif %}</p>
 {% endblock %}
 {% block main %}
 {% if m.preview or not (m.recap and m.recap.status == 'verified') %}
@@ -65,21 +65,29 @@
 <div class="recap-card">
 <p class="recap-label">{{ m.recap.label }}</p>
 <p class="acts"><a class="btn main" href="{{ m.recap.minutes_url }}">Read the minutes <span aria-hidden="true">↗</span></a></p>
+{% if m.recap.groups | length > 1 %}
+<nav class="recap-nav" aria-label="Sections of this recap">
+{% for group in m.recap.groups %}<a class="g-{{ group.key }}" href="#recap-{{ group.key }}"><b>{{ group['items'] | length }}</b> {{ {'decided': 'decided', 'consent': 'passed together', 'later': 'postponed or not final', 'talk': 'discussed'}[group.key] }}</a>{% endfor %}
+</nav>
+{% endif %}
 {% for group in m.recap.groups %}
-<h3 class="recap-group">{{ group.title }}</h3>
+<div class="recap-group g-{{ group.key }}" id="recap-{{ group.key }}">
+<h3>{{ group.title }} <span class="count">{{ group['items'] | length }} item{{ '' if group['items'] | length == 1 else 's' }}</span></h3>
 {% if group.note %}<p class="recap-meta">One vote covered all of these: {{ group.note }}</p>{% endif %}
 <ul class="items recap-items" role="list">
 {% for item in group['items'] %}
 <li>
-<span class="tag">{{ item.action_label }}</span>
+{# The heading covers plain approvals and discussion; tag only the exceptions. #}
+{% if item.action not in ('approval', 'discussion') %}<span class="tag a-{{ item.action }}">{{ item.action_label }}</span>{% endif %}
 {% if item.summary %}<span class="recap-summary">{{ item.summary }}</span>{% endif %}
-{% if item.proposed_amount %}<div class="recap-meta">Proposed cost: {{ item.proposed_amount }}</div>{% endif %}
-{% if item.approved_amount %}<div class="recap-meta">Approved spending: {{ item.approved_amount }}</div>{% endif %}
-{% if item.capped_amount %}<div class="recap-meta">Approved up to: {{ item.capped_amount }}</div>{% endif %}
+{% if item.proposed_amount %}<div class="recap-meta">Proposed cost: <b>{{ item.proposed_amount }}</b></div>{% endif %}
+{% if item.approved_amount %}<div class="recap-meta">Approved spending: <b>{{ item.approved_amount }}</b></div>{% endif %}
+{% if item.capped_amount %}<div class="recap-meta">Approved up to: <b>{{ item.capped_amount }}</b></div>{% endif %}
 {% if item.vote %}<div class="recap-meta">Vote: {{ item.vote }}</div>{% endif %}
 </li>
 {% endfor %}
 </ul>
+</div>
 {% endfor %}
 {% if m.recap.others %}<p class="note">{{ m.recap.others }} other item{{ ' is' if m.recap.others == 1 else 's are' }} not summarized here. See the minutes.</p>{% endif %}
 </div>

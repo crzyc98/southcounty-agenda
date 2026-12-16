@@ -821,6 +821,7 @@ def test_recap_groups_state_a_shared_consent_vote_once():
         ("Postponed or not final yet", 1),
         ("Discussed, no vote", 1),
     ]
+    assert [g["key"] for g in groups] == ["decided", "consent", "later", "talk"]
     assert groups[1]["note"] == "Unanimous · Motion: Page / Second: Drew"
     assert all(i["vote"] is None for i in groups[1]["items"])
     # A deferral keeps its own vote line and the saved items are untouched.
