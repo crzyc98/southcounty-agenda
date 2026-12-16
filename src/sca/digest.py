@@ -423,7 +423,12 @@ def published_records(week, collected, *, carried=()):
                 )
         url = f"council/{m['path']}#recap"
         recap = m["recap"] or {}
-        if recap.get("status") != "verified" or url in carried:
+        # The email carries outcomes from approved minutes only.
+        if (
+            recap.get("status") != "verified"
+            or recap.get("draft_minutes")
+            or url in carried
+        ):
             continue
         # Recaps lead with what residents would care about most.
         for item in [i for i in recap["items"] if i["summary"]][:MAX_OUTCOMES]:

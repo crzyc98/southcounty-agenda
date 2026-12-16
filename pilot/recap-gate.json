@@ -482,6 +482,240 @@
             "confirmed": true
           }
         ]
+      },
+      "7149db2c15c6c9b2c7449e6c60266a0bb5ffedc89b7ad487177554b96252d3f4": {
+        "id": "7149db2c15c6c9b2c7449e6c60266a0bb5ffedc89b7ad487177554b96252d3f4",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 7,
+            "field": "summary",
+            "value": "Scarborough wastewater plant: a bid to replace the standby generator was awarded to the low bidder.",
+            "confirmed": true
+          },
+          {
+            "passage": 7,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 7,
+            "field": "approved_amount",
+            "value": "$567,740.00",
+            "confirmed": true
+          },
+          {
+            "passage": 7,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Colonies / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "summary",
+            "value": "Police Department: its request to hire one probationary patrol officer was approved.",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "summary",
+            "value": "Town website: renewal of hosting, support and a site refresh was approved.",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "approved_amount",
+            "value": "$20,865.87",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "summary",
+            "value": "Propane: buying liquid propane through the state's master price agreement was approved for November 1, 2026 through October 31, 2029.",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: D. Vignali / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "summary",
+            "value": "Sunset Farm: an addendum to the town's lease of the farm on Point Judith Road was approved.",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "summary",
+            "value": "Affordable Housing Trust Collaborative: one member was appointed for the rest of a term expiring July 1, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 11,
+            "field": "summary",
+            "value": "Economic Development Committee: two members were appointed for the rest of a term expiring April 1, 2029.",
+            "confirmed": true
+          },
+          {
+            "passage": 11,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 11,
+            "field": "parsed_vote",
+            "value": "5-0",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "summary",
+            "value": "Narragansett Housing Authority: one member was appointed for the rest of a term expiring April 30, 2030.",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 12,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: J. Colonies",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Overdue tax and utility bills: a waiver of interest for taxpayers under the town's waiver ordinance was approved.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: R. Torrealday",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "summary",
+            "value": "Cabaret fundraiser: an alcohol license was approved for a theater company's event on Ocean Road on December 18, 2026.",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: R. Torrealday",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "Great Island Road: an alcohol license renewal for a business there was approved, subject to state and local regulations.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: D. Vignali",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Walcott Avenue: permission was granted to move a modular home through town streets on or around February 16, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "5-0 · Motion: J. Durkin / Second: R. Torrealday",
+            "confirmed": true
+          }
+        ]
       }
     }
   },

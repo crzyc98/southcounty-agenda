@@ -75,7 +75,7 @@ def test_a_passage_with_an_unfamiliar_motion_is_never_a_discussion():
         collect.decisions(BODY, f"1. Call to Order\nx\n2. Forest Act\n{text}")
 
 
-def test_only_the_newest_final_minutes_are_used(tmp_path, monkeypatch):
+def test_final_minutes_win_and_a_lone_draft_is_marked(tmp_path, monkeypatch):
     save(
         tmp_path / "state.json",
         {"documents": {"a": {"body": BODY, "state": {"source": SOURCE}}}, "towns": {}},
@@ -92,7 +92,7 @@ def test_only_the_newest_final_minutes_are_used(tmp_path, monkeypatch):
             "Minutes filed on Dec 8", "draft , Minutes filed on Dec 3"
         ),
         "MeetingID=1": detail(
-            "DRAFT, Minutes filed on Nov 23", "Minutes filed on Nov 12"
+            "DRAFT, Minutes filed on Nov 23", "draft, Minutes filed on Nov 12"
         ),
         "/457/Town-Council": b"<html></html>",
         "Minutes": b"pdf",
@@ -104,22 +104,26 @@ def test_only_the_newest_final_minutes_are_used(tmp_path, monkeypatch):
 
     waiting, problems = collect.collect(SETTINGS, get, NOW, tmp_path)
     assert problems == []
-    assert [row["filing"] for row in waiting] == ["2"]
+    assert [row["filing"] for row in waiting] == ["1", "2"]
     records = load(tmp_path / "recaps.json", {})
     assert records["3"]["status"] == "pending"
-    assert records["1"] == {"check": {"ok": False}}
+    # Only drafts are filed for meeting 1, so the newest one is used and marked.
+    early = load(tmp_path / "minutes/1.json", {})["source"]
+    assert early["draft"] is True and "Minutes%5C0.pdf" in early["url"]
     assert "9" not in records
     documents = load(tmp_path / "state.json", {})["documents"]
     assert len(documents) == 4
     source = load(tmp_path / "minutes/2.json", {})["source"]
     assert source["time"] == "19:00" and "Minutes%5C0.pdf" in source["url"]
+    assert "draft" not in source
 
     # A published recap leaves the queue. Revised minutes withdraw it.
     records["2"] = {"status": "posted", "source": source}
     save(tmp_path / "recaps.json", records)
-    assert collect.collect(SETTINGS, get, NOW, tmp_path)[0] == []
+    left = collect.collect(SETTINGS, get, NOW, tmp_path)[0]
+    assert [row["filing"] for row in left] == ["1"]
     pages["Minutes"] = b"revised"
-    assert len(collect.collect(SETTINGS, get, NOW, tmp_path)[0]) == 1
+    assert len(collect.collect(SETTINGS, get, NOW, tmp_path)[0]) == 2
     assert load(tmp_path / "recaps.json", {})["2"] == {"check": {"ok": False}}
 
     # An outage keeps what was saved and reports the problem.

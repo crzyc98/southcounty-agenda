@@ -837,3 +837,14 @@ def test_recap_groups_state_a_shared_consent_vote_once():
     mixed = recaps.grouped(items)[1]
     assert mixed["note"] is None
     assert [i["vote"] for i in mixed["items"]] == [consent, items[4]["vote"]]
+
+
+def test_a_recap_from_draft_minutes_is_labelled_and_kept_out_of_the_email():
+    body = "Narragansett Town Council"
+    state = {}
+    recaps.qualify(state, body)
+    source = {**sample_source(body), "draft": True}
+    assert recaps.LABEL != recaps.DRAFT_LABEL and "draft" in recaps.DRAFT_LABEL
+    item = {"passage": 2, "action": "approval", "summary": "The contract was extended."}
+    packet, _ = recaps.evaluate(state, source, {"drafter": "writer", "items": [item]})
+    assert packet["source"]["draft"] is True

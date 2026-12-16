@@ -66,6 +66,11 @@ ACTION_LABELS = {
     "first_reading": "First reading",
     "no_objection": "No objection filed",
 }
+LABEL = "AI recap · verified against posted minutes · may contain errors"
+DRAFT_LABEL = (
+    "AI recap · checked against draft minutes the council has not yet approved"
+    " · may change · may contain errors"
+)
 CONSENT_VOTE = "Voted on with the consent agenda"
 # Key, heading, and the actions it holds. The key names the anchor and colour.
 GROUPS = (
@@ -544,7 +549,8 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
         "groups": grouped(items),
         "others": len(source["passages"]) - len(items) + source.get("others", 0),
         "captions": captions,
-        "label": "AI recap · verified against posted minutes · may contain errors",
+        "draft_minutes": source.get("draft") is True,
+        "label": DRAFT_LABEL if source.get("draft") is True else LABEL,
     }
 
 
