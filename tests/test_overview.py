@@ -224,6 +224,7 @@ def test_page_shows_the_early_recap_until_the_minutes_recap(tmp_path, monkeypatc
         page = render({**record, "early": early()})
         assert "Wilson Park: phase 1 improvements were approved." in page.text
         assert "not the official minutes" in page.text
+        assert "Discussed" in page.text and "no vote" not in page.text
         assert page.select_one(f'a[href="{URL}"]')
         assert page.select_one(f'a[href="{recaps.MINUTES_INDEX[TOWN]}"]')
     page = render({"status": "pending", "check": check, "early": early(id="other")})

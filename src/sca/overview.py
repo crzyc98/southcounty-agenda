@@ -283,7 +283,11 @@ def public(doc, record, meeting_id):
         }
         for item in early["draft"]["items"]
     ]
-    return {"url": source["url"], "items": items, "groups": recaps.grouped(items)}
+    groups = recaps.grouped(items)
+    for group in groups:
+        if group["key"] == "talk":
+            group["title"] = "Discussed"  # An overview can leave out a vote.
+    return {"url": source["url"], "items": items, "groups": groups}
 
 
 def main():
