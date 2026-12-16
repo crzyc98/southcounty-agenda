@@ -737,10 +737,7 @@ def test_council_page_renders_pending_mismatched_and_approved_without_rewriting_
     assert sections.index("What happened") > sections.index("Item by item")
     recap_el = approved_page.select_one("#recap")
     assert "Approved spending: $50,387.50" in recap_el.text
-    assert (
-        "Vote from minutes: 5-0 · Motion: J. Durkin / Second: R. Torrealday"
-        in recap_el.text
-    )
+    assert "Vote: 5-0 · Motion: J. Durkin / Second: R. Torrealday" in recap_el.text
     assert recap_el.select_one("a.btn.main")["href"] == source["url"]
     assert all(a["href"] == source["url"] for a in recap_el.select("a.notice-link"))
     assert not re.search(r"\bofficial\b", approved_page.text, re.IGNORECASE)
@@ -803,3 +800,34 @@ def test_caption_cannot_supply_decisions_or_money(subject):
         }
     }
     assert recaps.verified_captions(record, "North Kingstown Town Council") is None
+
+
+def test_recap_groups_state_a_shared_consent_vote_once():
+    def item(action, vote):
+        return {"action": action, "vote": vote}
+
+    consent = f"{recaps.CONSENT_VOTE} · Unanimous · Motion: Page / Second: Drew"
+    items = [
+        item("approval", "Unanimous"),
+        item("approval", consent),
+        item("discussion", None),
+        item("deferral", consent),
+        item("no_objection", consent),
+    ]
+    groups = recaps.grouped(items)
+    assert [(g["title"], len(g["items"])) for g in groups] == [
+        ("Decided", 1),
+        ("Passed together on the consent agenda", 2),
+        ("Postponed or not final yet", 1),
+        ("Discussed, no vote", 1),
+    ]
+    assert groups[1]["note"] == "Unanimous · Motion: Page / Second: Drew"
+    assert all(i["vote"] is None for i in groups[1]["items"])
+    # A deferral keeps its own vote line and the saved items are untouched.
+    assert groups[2]["items"][0]["vote"] == consent
+    assert items[1]["vote"] == consent
+
+    items[4]["vote"] = f"{recaps.CONSENT_VOTE} · 4-1"
+    mixed = recaps.grouped(items)[1]
+    assert mixed["note"] is None
+    assert [i["vote"] for i in mixed["items"]] == [consent, items[4]["vote"]]

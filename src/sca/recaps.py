@@ -53,6 +53,12 @@ ACTION_LABELS = {
     "first_reading": "First reading",
     "no_objection": "No objection filed",
 }
+CONSENT_VOTE = "Voted on with the consent agenda"
+GROUPS = (
+    ("Decided", {"approval", "no_objection"}),
+    ("Postponed or not final yet", {"deferral", "first_reading"}),
+    ("Discussed, no vote", {"discussion"}),
+)
 # Register a body only with its own parser and three source-backed controls.
 FORMATS = {
     "North Kingstown Town Council": ("north_kingstown_council", north_kingstown),
@@ -384,7 +390,7 @@ def format_vote(parsed):
         return None
     parts = []
     if parsed.get("consent"):
-        parts.append("Voted on with the consent agenda")
+        parts.append(CONSENT_VOTE)
     if parsed.get("tally"):
         parts.append(parsed["tally"])
     if parsed.get("mover") and parsed.get("seconder"):
@@ -392,6 +398,43 @@ def format_vote(parsed):
     if parsed.get("individual"):
         parts.append("; ".join(parsed["individual"]))
     return " · ".join(parts) or None
+
+
+def grouped(items):
+    """Sort recap items under plain headings, keeping the drafted order in each."""
+    consent = [
+        item
+        for item in items
+        if item["action"] in GROUPS[0][1]
+        and (item["vote"] or "").startswith(CONSENT_VOTE)
+    ]
+    groups = [
+        {
+            "title": title,
+            "note": None,
+            "items": [
+                item
+                for item in items
+                if item["action"] in actions and item not in consent
+            ],
+        }
+        for title, actions in GROUPS
+    ]
+    shared = {item["vote"] for item in consent}
+    note = None
+    if len(shared) == 1:
+        # One motion carried them all, so say it once instead of under each item.
+        note = shared.pop().removeprefix(CONSENT_VOTE).removeprefix(" · ") or None
+        consent = [{**item, "vote": None} for item in consent]
+    groups.insert(
+        1,
+        {
+            "title": "Passed together on the consent agenda",
+            "note": note,
+            "items": consent,
+        },
+    )
+    return [group for group in groups if group["items"]]
 
 
 def index_only(town):
@@ -478,6 +521,7 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
         "index_url": index_url,
         "minutes_url": minutes_url,
         "items": items,
+        "groups": grouped(items),
         "others": len(source["passages"]) - len(items) + source.get("others", 0),
         "captions": captions,
         "label": "AI recap · verified against posted minutes · may contain errors",

@@ -8,6 +8,7 @@
 <p class="btns"><a class="btn main" href="{{ m.url }}">Read the agenda <span aria-hidden="true">↗</span></a>{% if m.state_url %}<a href="{{ m.state_url }}">State meeting notice <span aria-hidden="true">↗</span></a>{% endif %}</p>
 {% endblock %}
 {% block main %}
+{% if m.preview or not (m.recap and m.recap.status == 'verified') %}
 <section>
 <h2>What’s on the agenda</h2>
 {% if m.revised %}<p class="note">The town has changed this agenda since it was first posted.{% if m.preview %} This preview was written from the current version.{% endif %}</p>{% endif %}
@@ -20,6 +21,7 @@
 <p class="note">{% if m.recap %}No preview was published for this meeting.{% else %}No preview yet. Read the agenda for what is scheduled.{% endif %}</p>
 {% endif %}
 </section>
+{% endif %}
 {% if m.preview %}
 <section>
 <h2>Item by item</h2>
@@ -63,19 +65,23 @@
 <div class="recap-card">
 <p class="recap-label">{{ m.recap.label }}</p>
 <p class="acts"><a class="btn main" href="{{ m.recap.minutes_url }}">Read the minutes <span aria-hidden="true">↗</span></a></p>
+{% for group in m.recap.groups %}
+<h3 class="recap-group">{{ group.title }}</h3>
+{% if group.note %}<p class="recap-meta">One vote covered all of these: {{ group.note }}</p>{% endif %}
 <ul class="items recap-items" role="list">
-{% for item in m.recap['items'] %}
+{% for item in group['items'] %}
 <li>
 <span class="tag">{{ item.action_label }}</span>
 {% if item.summary %}<span class="recap-summary">{{ item.summary }}</span>{% endif %}
 {% if item.proposed_amount %}<div class="recap-meta">Proposed cost: {{ item.proposed_amount }}</div>{% endif %}
 {% if item.approved_amount %}<div class="recap-meta">Approved spending: {{ item.approved_amount }}</div>{% endif %}
 {% if item.capped_amount %}<div class="recap-meta">Approved up to: {{ item.capped_amount }}</div>{% endif %}
-{% if item.vote %}<div class="recap-meta">Vote from minutes: {{ item.vote }}</div>{% endif %}
+{% if item.vote %}<div class="recap-meta">Vote: {{ item.vote }}</div>{% endif %}
 <a class="notice-link" href="{{ item.minutes_url }}">Cited in minutes <span aria-hidden="true">↗</span></a>
 </li>
 {% endfor %}
 </ul>
+{% endfor %}
 {% if m.recap.others %}<p class="note">{{ m.recap.others }} other item{{ ' is' if m.recap.others == 1 else 's are' }} not summarized here. See the minutes.</p>{% endif %}
 </div>
 {% elif m.recap.status == 'pending' %}
