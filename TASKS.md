@@ -84,7 +84,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Find posted minutes and publish [recaps](docs/recaps.md) automatically (#110). On December 15 four November recaps were live: two for North Kingstown and one each for Narragansett and South Kingstown.
 - [x] Publish a short [early recap](docs/recaps.md#early-recaps-from-a-towns-overview) for North Kingstown from the town’s written meeting overview until minutes are ready.
 - [ ] Record how long after a meeting North Kingstown posts its overview. On December 15 none was linked for December 7 or 14.
-- [ ] Look for similar official meeting summaries from Narragansett and South Kingstown.
+- [x] Look for similar official meeting summaries from Narragansett and South Kingstown. Checked December 16, 2026 ([audit](docs/sources.md#meeting-video-and-transcript-audit--december-16-2026-156)): neither town publishes written meeting overviews, and no robots- and terms-compliant automated transcript path exists for YouTube or Granicus (#156).
 - [x] Verify board and session before saying minutes are pending. Link to the minutes index when verification fails.
 - [x] Count clean live weeks automatically (#32). The council pipeline saves `pilot/accuracy.json` and updates the table on the issue. `content.events` and `content.digest` are on but have no effect until it passes, so both start without an owner step.
 - [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours. The first week is December 14–20, 2026, so the earliest pass is January 11, 2027.
