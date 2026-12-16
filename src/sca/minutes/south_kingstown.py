@@ -136,7 +136,8 @@ def classify(text):
     stripped = PROCEDURAL.sub("", text.strip())
     elected = ELECTED.search(stripped)
     check = (
-        FAILED_NOMINATION.sub("", stripped[: elected.start()]) + stripped[elected.start() :]
+        FAILED_NOMINATION.sub("", stripped[: elected.start()])
+        + stripped[elected.start() :]
         if elected
         else stripped
     )
