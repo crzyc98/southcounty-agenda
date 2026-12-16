@@ -64,6 +64,7 @@
 {% if m.recap.status == 'verified' %}
 <div class="recap-card">
 <p class="recap-label">{{ m.recap.label }}</p>
+{% if m.recap.draft_minutes %}<p class="recap-draft">These are draft minutes. The council has not approved them yet, and this recap will be redone when the final minutes are filed.</p>{% endif %}
 <p class="acts"><a class="btn main" href="{{ m.recap.minutes_url }}">Read the minutes <span aria-hidden="true">↗</span></a></p>
 {% if m.recap.groups | length > 1 %}
 <nav class="recap-nav" aria-label="Sections of this recap">

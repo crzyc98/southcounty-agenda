@@ -2,7 +2,8 @@
 
 Reads each council's list of recently filed minutes, keeps the newest final
 version and splits it into decisions. Makes no model calls and publishes nothing
-beyond a "minutes not yet posted" note. A draft filing is never used.
+beyond a "minutes not yet posted" note. Until final minutes are filed, a draft
+is used and marked as one, so its recap is labelled and redone when they are.
 """
 
 import re
@@ -102,8 +103,20 @@ def rows(page, table, day):
             )
 
 
+DRAFT = re.compile(r"\bdraft\b", re.IGNORECASE)
+
+
 def minutes_link(page):
-    """The newest minutes filing as (label, url). Filings are listed newest first."""
+    """The newest final minutes as (label, url), or else the newest draft.
+
+    Filings are listed newest first.
+    """
+    found = list(minutes_links(page))
+    final = [link for link in found if not DRAFT.search(link[0])]
+    return (final or found or [None])[0]
+
+
+def minutes_links(page):
     for link in page.select("a[onclick]"):
         label = " ".join(link.get_text(" ").split())
         path = re.fullmatch(r"DownloadMeetingFiles\('([^']+)'\)", link["onclick"])
@@ -118,8 +131,7 @@ def minutes_link(page):
             )
         ):
             query = urlencode({"FilePath": path[1].replace("\\\\", "\\")})
-            return label, f"{ri.BASE}/Common/DownloadMeetingFiles?{query}"
-    return None
+            yield label, f"{ri.BASE}/Common/DownloadMeetingFiles?{query}"
 
 
 def decisions(body, text):
@@ -196,11 +208,6 @@ def collect_body(body, documents, records, get, now, root):
             records[filing] = {"status": "pending", "check": {"ok": True, **session}}
             continue
         label, url = link
-        if re.search(r"\bdraft\b", label, re.IGNORECASE):
-            # Posted, but not final. Show only the link to the minutes index.
-            records[filing] = {"check": {"ok": False}}
-            saved.unlink(missing_ok=True)
-            continue
         data = get(url)
         parser = recaps.FORMATS[body][1]
         version = version_of(parser, data)
@@ -230,6 +237,8 @@ def collect_body(body, documents, records, get, now, root):
                         "url": url,
                         "passages": passages,
                         "others": others,
+                        # Not yet approved by the council. Final minutes replace it.
+                        **({"draft": True} if DRAFT.search(label) else {}),
                     },
                 },
             )

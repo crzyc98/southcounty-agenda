@@ -116,6 +116,7 @@ summary.sum:hover .who{color:var(--accent)}
 .ai li{font-size:17px}
 .label,.recap-label{font-size:13px;font-style:italic;color:var(--soft);margin:0 0 12px}
 .recap-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:8px;padding:16px 20px 10px;max-width:70ch}
+.recap-draft{font-size:15px;margin:0 0 12px;padding:8px 12px;background:var(--well);border:1px solid var(--line);border-left:3px solid var(--pickrule);border-radius:6px}
 .recap-meta{font-size:14.5px;color:var(--soft);margin-top:4px}
 .recap-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
 .recap-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
