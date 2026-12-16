@@ -5,8 +5,13 @@
 <div>
 <p class="when">{{ m.when }}</p>
 <h3><a href="{{ root }}{{ m.path }}index.html">{{ m.body }}</a></h3>
-{% if m.preview %}<p>{{ m.preview.overview[0] }}</p>
+{# A held meeting leads with what happened; an upcoming one with its preview. #}
+{% set happened = m.recap and m.recap.status == 'verified' and m.recap['items'] %}
+{% if happened %}<p>{{ m.recap['items'][0].summary }}</p>
+<p class="label">What happened · {{ m.recap.label }}</p>
+{% elif m.preview %}<p>{{ m.preview.overview[0] }}</p>
 <p class="label">{{ m.preview.label }}</p>
+{% elif held is defined and held %}<p class="note">No preview was published for this meeting. The agenda is linked on the meeting page.</p>
 {% else %}<p class="note">No preview yet. The agenda is linked on the meeting page.</p>{% endif %}
 </div>
 </li>
