@@ -926,6 +926,46 @@ def _split_exeter(lines: list[str]) -> list[str]:
     return []  # Without an adjournment, the end of the agenda is unknown.
 
 
+def _split_chariho(lines: list[str]) -> list[str]:
+    """ "IX. Business" sections with lettered items, ending at adjournment."""
+    items: list[str] = []
+    count, section, letter = 0, None, ""
+    body: list[str] = []
+
+    def close():
+        if section:
+            items.append(_format_item(body, section if letter else None))
+
+    for line in lines:
+        roman = _ROMAN_ANY.match(line)
+        if roman and count < len(_ROMANS) and roman[1] == _ROMANS[count]:
+            close()
+            count += 1
+            section, letter, body = line, "", [line]
+            if roman[2].startswith("Adjournment"):
+                return [*items, f"{roman[1]}. Adjournment"]
+            if roman[2].startswith("Recognition"):
+                # These notices name students. They are not business.
+                section = re.match(r"[IVX]+\. \w+", line)[0]
+                body = [section]
+            continue
+        if not section or re.search(r"\. Recognitions?$", section):
+            continue
+        sub = _TOP_UPPER.match(line)
+        expected = chr(ord(letter) + 1) if letter else "A"
+        if sub and sub[1] == expected:
+            if letter:
+                close()
+            else:
+                section = " ".join(body)
+            letter, body = expected, [line]
+        elif sub and ord(sub[1]) == ord(expected) + 1:
+            return []  # A label was not read, so its item would merge.
+        elif not body[0].lower().startswith(f"{letter.lower()}. coming events"):
+            body.append(line)
+    return []  # A lost section number or adjournment ends here.
+
+
 def _split_hopkinton(lines: list[str]) -> list[str]:
     """Capital headings, each with numbered, bulleted or plain business."""
     items: list[str] = []
@@ -999,6 +1039,10 @@ def split_items(text: str, row: dict | None = None) -> list[str]:
         return _split_boarddocs(lines)
     if any(line.startswith("HOPKINTON TOWN COUNCIL") for line in lines[:8]):
         return _split_hopkinton(lines)
+    if any(
+        re.match(r"CHARIHO .*SCHOOL COMMITTEE", x, re.IGNORECASE) for x in lines[:8]
+    ):
+        return _split_chariho(lines)
     if sum(bool(_EXETER_SECTION.match(line)) for line in lines) >= 3:
         return _split_exeter(lines)
     for strategy in (
