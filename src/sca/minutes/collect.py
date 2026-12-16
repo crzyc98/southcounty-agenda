@@ -30,9 +30,11 @@ WINDOW = 45  # days back
 # Procedure and public comment. Residents speak there as private people.
 SKIP = re.compile(
     r"^\d+\.\W*(?:call to order|notice of meeting|salute to|public comment"
-    r"|approval of minutes|correspondence|letters? of resignation|adjournment)",
+    r"|approval of minutes|correspondence|letters? of resignation"
+    r"|administration of oath of office|adjournment)",
     re.IGNORECASE,
 )
+EMPTY_PUBLIC_COMMENT = re.compile(r"\bno\s+public\s+comment\b", re.IGNORECASE)
 MIN_IMAGE_CONFIDENCE = 80.0
 
 
@@ -65,7 +67,7 @@ def read_images(page, text):
 
 def kept(parser, item):
     if parser_public(parser) and recaps.PUBLIC_COMMENT.match(item):
-        return True
+        return not EMPTY_PUBLIC_COMMENT.search(item)
     return not SKIP.match(item)
 
 
@@ -140,7 +142,12 @@ def decisions(body, text):
     items = [item for item in parser.split(text) if kept(parser, item)]
     known = [item for item in items if parser.classify(item) in recaps.ACTIONS]
     # A few unusual motions are normal. Many mean that the layout changed.
-    if len(known) < 3 or len(known) < 0.7 * len(items):
+    # Short organizational or special meetings may have only two decisions.
+    short_decision = (
+        len(items) == len(known) == 2
+        and any(parser.classify(item) != "discussion" for item in known)
+    )
+    if not short_decision and (len(known) < 3 or len(known) < 0.7 * len(items)):
         raise ValueError(f"Recognized {len(known)} of {len(items)} items")
     public = [item for item in known if not recaps.sensitive_passage(body, item)]
     return public, len(items) - len(public)

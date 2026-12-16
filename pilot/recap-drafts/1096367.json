@@ -1,0 +1,15 @@
+{
+  "drafter": "gemini-4-neon",
+  "items": [
+    {
+      "passage": 0,
+      "action": "approval",
+      "summary": "Council president: Rory H. McEntee was elected Town Council president for a two-year term until November 2028, after a rival nomination failed."
+    },
+    {
+      "passage": 1,
+      "action": "approval",
+      "summary": "Council vice president: Michael K. Marran was elected Town Council vice president for a two-year term until November 2028, after a rival nomination failed."
+    }
+  ]
+}

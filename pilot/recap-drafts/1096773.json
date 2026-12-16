@@ -1,0 +1,55 @@
+{
+  "drafter": "gemini-4-neon",
+  "items": [
+    {
+      "passage": 1,
+      "action": "approval",
+      "summary": "Council president: Gregory A. Mancini was elected president of the North Kingstown Town Council."
+    },
+    {
+      "passage": 2,
+      "action": "approval",
+      "summary": "President pro-tem: Kimberly Ann Page was elected president pro-tem of the North Kingstown Town Council."
+    },
+    {
+      "passage": 3,
+      "action": "discussion",
+      "summary": "Council priorities: the council president outlined three focus areas — town finances, ties with Quonset and neighboring towns, and climate initiatives."
+    },
+    {
+      "passage": 10,
+      "action": "approval",
+      "summary": "2027 meeting schedule: the Town Council adopted its meeting schedule for 2027."
+    },
+    {
+      "passage": 7,
+      "action": "approval",
+      "summary": "Town Solicitor: Callaghan & Callaghan and James Callaghan were reappointed to represent North Kingstown."
+    },
+    {
+      "passage": 4,
+      "action": "approval",
+      "summary": "Municipal Court: Town Clerk Kerry Rollinson was appointed court clerk and magistrate through December 1, 2028."
+    },
+    {
+      "passage": 5,
+      "action": "approval",
+      "summary": "Municipal Court: a judge was appointed to serve through December 1, 2028."
+    },
+    {
+      "passage": 6,
+      "action": "approval",
+      "summary": "Town Sergeant: the town sergeant was reappointed through December 1, 2028."
+    },
+    {
+      "passage": 8,
+      "action": "approval",
+      "summary": "Labor counsel: Adler Pollock & Sheehan, P.C. was reappointed as Town Solicitor for Labor Relations."
+    },
+    {
+      "passage": 9,
+      "action": "approval",
+      "summary": "Bond counsel: Taft & McSally LLP was reappointed as Bond Counsel for North Kingstown."
+    }
+  ]
+}

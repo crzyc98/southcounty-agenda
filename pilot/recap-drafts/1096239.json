@@ -1,0 +1,15 @@
+{
+  "drafter": "gemini-4-neon",
+  "items": [
+    {
+      "passage": 0,
+      "action": "approval",
+      "summary": "Council president: Jesse Pugh was elected president of the Town Council for a term ending November 2028."
+    },
+    {
+      "passage": 1,
+      "action": "approval",
+      "summary": "President pro tempore: Thomas Q. Callahan was elected Town Council president pro tempore for a term ending November 2028."
+    }
+  ]
+}

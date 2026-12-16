@@ -433,3 +433,188 @@ def test_a_ceiling_is_shown_only_as_a_capped_amount():
             recaps.claims(
                 BODY, [passage], {"drafter": "x", "items": [{**draft, **wrong}]}
             )
+
+
+NK_ORG_MINUTES = """DECEMBER 7, 2026 BOOK 112 PAGE
+1
+1. Call to Order
+The Regular Meeting was called to order by President Mancini.
+4. Public Comment
+There was no Public Comment.
+I. NEW BUSINESS
+5. Approval of Minutes
+Motion by Councilor Drew, seconded by Councilor Page and unanimously
+VOTED: To approve the minutes of November 23, 2026.
+7. Administration of Oath of Office to the Town Council Elect
+Senator Valverde administered the Oath of Office to the newly certified Town Council.
+10. Election of Town Council President
+Motion by Councilor Page, seconded by Councilor Drew and unanimously
+VOTED: To elect Councilor Gregory A. Mancini as President of the North Kingstown Town Council
+by the following Roll Call Vote:
+Councilor Drew - Aye
+Councilor Page - Aye
+Councilor Plavicki - Aye
+Councilor Weinstein - Aye
+Councilor Mancini - Aye
+12. Election of Town Council President Pro-Tem
+Motion by Councilor Drew, seconded by Councilor Weinstein and unanimously
+VOTED: To elect Councilor Kimberly Ann Page as President Pro-Tem of the North Kingstown Town Council
+by the following Roll Call Vote:
+Councilor Drew - Aye
+Councilor Page - Aye
+Councilor Plavicki - Aye
+Councilor Weinstein - Aye
+President Mancini - Aye
+18. Appointment of Bond Counsel
+Motion by Councilor Page, seconded by Councilor Drew and unanimously
+VOTED: That the law firm of Taft & McSally LLP is hereby reappointed as Bond Counsel for the Town of North Kingstown.
+II. ADJOURNMENT
+The meeting adjourned at 6:24 p.m.
+"""
+
+NARRAGANSETT_ORG_MINUTES = """Town Council Meeting Minutes
+November 30, 2026
+Book 64, Page 73
+ORGANIZATIONAL ACTIONS
+SWEARING IN OF TOWN COUNCIL MEMBERS
+Clerk S. Masson administered the oath of office.
+ELECTION OF TOWN COUNCIL PRESIDENT
+Councilor R. Friday nominated Councilor J. Pugh.
+COUNCILOR R. FRIDAY NOMINATED COUNCILOR J. PUGH
+Roll Call Vote:
+M. Brady – Aye, T. Callahan – Aye, R. Friday – Aye, J. Pugh – Aye, L. Weisz-Nesshoever – Aye
+ELECTION OF TOWN COUNCIL PRESIDENT TEMPORE
+Councilor R. Friday nominated Councilor T. Callahan.
+COUNCILOR R. FRIDAY NOMINATED COUNCILOR T. CALLAHAN
+Roll Call Vote:
+M. Brady – Aye, T. Callahan – Aye, R. Friday – Aye, J. Pugh – Aye, L. Weisz-Nesshoever – Aye
+OPEN FORUM/PUBLIC COMMENT
+A resident addressed the Council.
+ADJOURNMENT
+TIME: 6:12PM (Motion – T. Callahan/Second – M. Brady; Vote: 5-0)
+"""
+
+SK_ORG_MINUTES = """REGULAR SESSION
+NOVEMBER 30, 2026
+1. A. PLEDGE OF ALLEGIANCE TO THE FLAG
+The Pledge of Allegiance is given.
+B. LAND ACKNOWLEDGEMENT STATEMENT
+The Land Acknowledgement Statement is read.
+2. SWEARING IN CEREMONY
+A. Town Council
+The newly-elected members of the Town Council are sworn in.
+B. School Committee
+The newly elected members of the School Committee are sworn in.
+C. Nomination and Election of Officers of the Town Council for the 2026-2028 Term
+A. Nomination and Election of President
+A vote is taken on the nomination of Deborah D. Bergner for the office of President of the Town Council, and the motion fails by a vote of 4 to 1.
+Council Member Bergner votes in favor.
+A vote is taken on the nomination of Rory H. McEntee for the office of President of the Town Council, and it is
+VOTED: to elect Rory H. McEntee as President of the Town Council for the ensuing term of two years, until November 2028.
+Council Member Bergner votes against.
+B. Nomination and Election of Vice-President
+A roll call vote is taken on the nomination of Council Member Deborah D. Bergner for the office of Vice President of the Town Council, and the motion fails by a vote of 4 to 1.
+Alley – nay Bergner – aye Marran – nay McEntee – nay Wegimont - nay
+A roll call vote is taken on the nomination of Council Member Michael K. Marran for the office of Vice President of the Town Council, and it is
+VOTED: to elect Michael K. Marran as Vice President of the Town Council for the ensuing term of two years, until November 2028.
+Alley – aye Bergner – nay Marran – aye McEntee – aye Wegimont - aye
+UNANIMOUSLY VOTED: to adjourn at 8:13 PM.
+"""
+
+
+def test_organizational_meetings_are_read_for_all_three_councils():
+    nk_passages, nk_others = collect.decisions(BODY, NK_ORG_MINUTES)
+    assert nk_others == 0
+    assert [p.split(".")[0] for p in nk_passages] == ["10", "12", "18"]
+    assert [north_kingstown.classify(p) for p in nk_passages] == ["approval"] * 3
+    assert (
+        recaps.format_vote(north_kingstown.extract_vote(nk_passages[0]))
+        == "Unanimous · Motion: Page / Second: Drew"
+    )
+    split_nk = (
+        "10. Election of Town Council President\n"
+        "Motion by Councilor Page, seconded by Councilor Drew and was VOTED: To elect "
+        "Councilor Mancini as President by the following Roll Call Vote:\n"
+        "Councilor Drew - Aye\nCouncilor Page - Aye\nCouncilor Plavicki - Aye\n"
+        "Councilor Weinstein - Nay\nCouncilor Mancini - Aye"
+    )
+    assert north_kingstown.classify(split_nk) == "approval"
+    assert north_kingstown.extract_vote(split_nk) == {
+        "tally": "4-1",
+        "mover": "Page",
+        "seconder": "Drew",
+        "individual": ["Councilor Weinstein: Nay"],
+    }
+    lost_nk = split_nk.replace("Councilor Drew - Aye", "Councilor Drew - Nay").replace(
+        "Councilor Page - Aye", "Councilor Page - Nay"
+    )
+    assert north_kingstown.classify(lost_nk) is None
+
+    narr_passages, narr_others = collect.decisions(
+        "Narragansett Town Council", NARRAGANSETT_ORG_MINUTES
+    )
+    assert narr_others == 0
+    assert [p.splitlines()[0] for p in narr_passages] == [
+        "ELECTION OF TOWN COUNCIL PRESIDENT",
+        "ELECTION OF TOWN COUNCIL PRESIDENT TEMPORE",
+    ]
+    assert [narragansett.classify(p) for p in narr_passages] == ["approval", "approval"]
+    assert narragansett.extract_vote(narr_passages[0]) == {
+        "tally": "5-0",
+        "mover": None,
+        "seconder": None,
+        "individual": [],
+    }
+    split_narr = narr_passages[0].replace("T. Callahan – Aye", "T. Callahan – Nay")
+    assert narragansett.classify(split_narr) == "approval"
+    assert narragansett.extract_vote(split_narr) == {
+        "tally": "4-1",
+        "mover": None,
+        "seconder": None,
+        "individual": ["T. Callahan: Nay"],
+    }
+    lost_narr = (
+        split_narr.replace("M. Brady – Aye", "M. Brady – Nay")
+        .replace("R. Friday – Aye", "R. Friday – Nay")
+    )
+    assert narragansett.classify(lost_narr) is None
+
+    sk_passages, sk_others = collect.decisions(
+        "South Kingstown Town Council", SK_ORG_MINUTES
+    )
+    assert sk_others == 0
+    assert [p.splitlines()[0] for p in sk_passages] == [
+        "A. Nomination and Election of President",
+        "B. Nomination and Election of Vice-President",
+    ]
+    assert [south_kingstown.classify(p) for p in sk_passages] == [
+        "approval",
+        "approval",
+    ]
+    assert south_kingstown.extract_vote(sk_passages[0]) == {
+        "tally": None,
+        "mover": None,
+        "seconder": None,
+        "individual": ["Council Member Bergner: votes against"],
+    }
+    assert south_kingstown.extract_vote(sk_passages[1]) == {
+        "tally": "4-1",
+        "mover": None,
+        "seconder": None,
+        "individual": ["Bergner: nay"],
+    }
+    # A failed nomination without a winning election vote is never an approval.
+    assert (
+        south_kingstown.classify(
+            "A. Nomination and Election of President\n"
+            "A vote is taken on the nomination of Deborah D. Bergner, and the motion fails by a vote of 4 to 1."
+        )
+        is None
+    )
+    # Two discussion-only items do not satisfy the short-meeting exception.
+    two_discussions = (
+        "1. Call to Order\nx\n2. Report A\nMr. Mollis stated updates.\n"
+        "3. Report B\nMr. Mollis explained updates.\n"
+    )
+    with pytest.raises(ValueError, match="Recognized"):
+        collect.decisions(BODY, two_discussions)

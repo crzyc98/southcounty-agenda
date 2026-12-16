@@ -22,7 +22,8 @@ DEFERRAL = re.compile(
 )
 APPROVAL = re.compile(
     r"\b(?:FURTHER\s+)?VOTED:\s+To\s+"
-    r"(?:approve|award|adopt|accept|grant|authorize|amend|execute|confirm|appoint|reappoint|extend)\b"
+    r"(?:approve|award|adopt|accept|grant|authorize|amend|execute|confirm|appoint|reappoint|extend|elect)\b"
+    r"|\b(?:FURTHER\s+)?VOTED:\s+That\b[^.]*\bis\s+hereby\s+(?:re)?appointed\b"
     r"|\bA resolution was passed as follows:"
     r"|\bvoted\s+to\s+adopt\s+the\s+following\s+resolution:"
 )
@@ -75,6 +76,11 @@ INDIVIDUAL = re.compile(
     r"|voted\s+(?:no|nay|aye|yes|to\s+abstain)|abstained)\.",
     re.IGNORECASE,
 )
+ROLL_CALL = re.compile(
+    r"^((?:President|Councilor)\s+[A-Za-z.'’-]+)\s*[-–]\s*"
+    r"(Aye|Nay|No|Yes|Abstain(?:ed)?|Recused?)$",
+    re.IGNORECASE | re.MULTILINE,
+)
 
 
 def extract_vote(text):
@@ -103,6 +109,20 @@ def _vote(text):
     if match := TALLY.search(cleaned):
         tally = match.group(1) or match.group(2)
     individual = [f"{who}: {stance}" for who, stance in INDIVIDUAL.findall(cleaned)]
+    if roll := ROLL_CALL.findall(cleaned):
+        yes = sum(1 for _, stance in roll if stance.lower() in {"aye", "yes"})
+        no = sum(1 for _, stance in roll if stance.lower() in {"nay", "no"})
+        other = [
+            f"{who}: {stance}"
+            for who, stance in roll
+            if stance.lower() not in {"aye", "yes"}
+        ]
+        if other:
+            individual.extend(other)
+            if tally == "Unanimous":
+                tally = None
+        if tally is None and (yes or no):
+            tally = f"{yes}-{no}"
     if not any((tally, mover, seconder, individual)):
         return None
     return {
@@ -197,6 +217,11 @@ def classify(text):
     if deferred:
         return "deferral"
     if approved:
+        if roll := ROLL_CALL.findall(cleaned):
+            yes = sum(1 for _, stance in roll if stance.lower() in {"aye", "yes"})
+            no = sum(1 for _, stance in roll if stance.lower() in {"nay", "no"})
+            if yes <= no:
+                return None
         return "approval"
     if ANY_VOTE.search(cleaned) or DECISION.search(cleaned):
         return None
