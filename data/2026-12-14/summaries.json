@@ -1,5 +1,10 @@
 {
   "week": "2026-12-14",
+  "midweek": {
+    "1097265": "849375a7f60a666c07112221f5682cc5097a0c60097b1ebb76d82e4c94aa7ee7",
+    "1097257": "0c2c5ff8dfec811f70b953608cf83dff8465799337a04e0a671b8792c03b3c63",
+    "1097320": "0cf006b242131df6ba017142bfeecf1c705e24141b2c8b7784f10e16c7b2456b"
+  },
   "towns": {
     "Charlestown": "A property owner wants to build a replacement home on Nordic Trail closer to the property lines than zoning allows; the board holds a public hearing and may vote.",
     "Exeter": "Exeter fire commissioners will revisit the firefighter incentive program.",
@@ -907,6 +912,16 @@
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7339&MeetingID=1097281",
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7339%5C2026%5C574067.pdf"
     },
+    "1097265": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "South Kingstown",
+      "body": "Kingston Hill Academy - Board of Trustees",
+      "date": "2026-12-16",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1711&MeetingID=1097265",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5939%5C2026%5C574046.pdf"
+    },
     "1097277": {
       "bullets": [
         "The committee will review pledges and sponsorship levels for the 2027 fundraising campaign.",
@@ -1128,6 +1143,16 @@
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2098&MeetingID=1097140",
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6540%5C2026%5C573823.pdf"
     },
+    "1097257": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "New Shoreham",
+      "body": "Block Island Utility District",
+      "date": "2026-12-17",
+      "time": "16:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=281&MeetingID=1097257",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6698%5C2026%5C574041.pdf"
+    },
     "1096946": {
       "bullets": [
         "The trust may decide whether to join a project to restore salt marsh on the Narrow River at the Middlebridge Property.",
@@ -1236,6 +1261,16 @@
       "time": "19:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1167&MeetingID=1097244",
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4981%5C2026%5C574004.pdf"
+    },
+    "1097320": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Charlestown",
+      "body": "Charlestown Economic Improvement Commission",
+      "date": "2026-12-18",
+      "time": "09:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=476&MeetingID=1097320",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3971%5C2026%5C574151.pdf"
     },
     "1097052": {
       "bullets": [
