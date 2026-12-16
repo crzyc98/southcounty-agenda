@@ -62,6 +62,35 @@ saved OCR text for the scan. Production uses Tesseract with the existing
 confidence checks. Missing, canceled or unreadable filings earn no preview.
 Use [the board instructions](../pilot/board-v1.md) for drafting and review.
 
+## The other six towns · December 15, 2026
+
+Every council, school committee, planning board and zoning board in these towns files agendas with the state as PDFs. The existing `State` connector reads them, so no new town connector is needed. The audit opened up to four recent filings for each body and ran them through `sca.extraction`. Regular agendas were first filed at least 48 hours before the meeting, usually four days or more. That leaves room for a preview within 24 hours of posting.
+
+Ratings come from comparing the split items with the agenda text. Ready still means a first live draft has to pass the panel.
+
+| Town | Council | School | Planning | Zoning |
+|---|---|---|---|---|
+| Charlestown | Live (IQM2) | Chariho (455): not ready, items lost and merged | Not ready. Three of four state filings (486) were a cover line with no agenda. Check IQM2. | Not ready (499). One scan gave no items. |
+| Westerly | Live (ClerkBase) | Ready (3972) | Not ready (3967), items lost | Ready (3999) |
+| New Shoreham | Ready (2160) | Likely ready (2153) | Not ready (2150). Two of three gave no items. | Likely ready (2165). Read the meeting agenda, not the separate legal notice. |
+| Richmond | Ready (3138) | Chariho, as above | Partly (3127). Site-walk notices give no items. | Likely ready (3140) |
+| Hopkinton | Not ready (1479). Two of four gave no items and the others lost some. | Chariho, as above | Not ready (1476) | Not ready (1480), no items |
+| Exeter | Not ready (1182). Scans with “No. 5:” headings merge into a few items. | Exeter-West Greenwich (1188): not ready, items merged | Partly (1175), lettered items only | Not ready (1186). New business is lost. |
+
+### Proposed lighter coverage
+
+- Every town keeps the weekly list, agenda links, feeds and calendars.
+- Each town adds previews for its **town council only**. No board previews, recaps or notices. Charlestown and Westerly already have this.
+- Order: New Shoreham and Richmond first, with the state filing as the source. Then Hopkinton and Exeter, once their layouts are read correctly and saved as fixtures.
+- Chariho is the best next step after councils, because one agenda serves three towns.
+- Each town has its own `enabled` switch in `config/pilot.yaml`. An unread agenda or failed source leaves the agenda link in the weekly list.
+
+This starts after four consecutive automated Sunday sends (#36).
+
+### Bodies without a town in their name
+
+The weekly list matches town names, so these local bodies were missing until December 15, 2026. They are now listed by state entity in `config/towns.yaml`: Chariho’s regional school committee and active committees (Richmond), Block Island Utility District (New Shoreham), Misquamicut Fire Department (Westerly), Willett Free Library (North Kingstown) and Kingston Hill Academy (South Kingstown). Each was placed by the address on its state filings. Chariho also serves Charlestown and Hopkinton, but appears once, under Richmond, where its campus is. The check covered the state’s upcoming list that day, so a body with no meeting on file then could still be missing.
+
 ## Pilot choice
 
 Charlestown, North Kingstown and Westerly each supplied current council documents in the December 14 issue. They exercise IQM2, CivicPlus and ClerkBase respectively. Westerly had two sessions on one date, a useful check against attaching the wrong document. All three have minutes indexes and video leads. Confirm captions and permissions separately before recap work.
