@@ -740,6 +740,11 @@ def test_council_page_renders_pending_mismatched_and_approved_without_rewriting_
     assert "Vote: 5-0 · Motion: J. Durkin / Second: R. Torrealday" in recap_el.text
     assert recap_el.select_one("a.btn.main")["href"] == source["url"]
     assert not recap_el.select("a.notice-link")
+    # The council lists lead a held meeting with its recap, never "No preview yet".
+    for listing in ("out/index.html", "out/narragansett/index.html"):
+        text = BeautifulSoup((approved_dir / listing).read_text(), "html.parser").text
+        assert "What happened · AI recap" in text
+        assert "No preview yet" not in text
     assert not re.search(r"\bofficial\b", approved_page.text, re.IGNORECASE)
 
     # 4. Unqualified format or recap kill switch reverts cleanly without rewriting preview.

@@ -40,7 +40,7 @@
 {% if past %}
 <section>
 <h2>Past meetings</h2>
-{% set meetings = past %}{% include 'council/list.html' %}
+{% set meetings = past %}{% set held = true %}{% include 'council/list.html' %}
 </section>
 {% endif %}
 {% endblock %}
