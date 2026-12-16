@@ -74,14 +74,15 @@ Ratings come from comparing the split items with the agenda text. Ready still me
 | Westerly | Live (ClerkBase) | Ready (3972) | Not ready (3967), items lost | Ready (3999) |
 | New Shoreham | Ready (2160) | Likely ready (2153) | Not ready (2150). Two of three gave no items. | Likely ready (2165). Read the meeting agenda, not the separate legal notice. |
 | Richmond | Ready (3138) | Chariho, as above | Partly (3127). Site-walk notices give no items. | Likely ready (3140) |
-| Hopkinton | Not ready (1479). Two of four gave no items and the others lost some. | Chariho, as above | Not ready (1476) | Not ready (1480), no items |
-| Exeter | Not ready (1182). Scans with “No. 5:” headings merge into a few items. | Exeter-West Greenwich (1188): not ready, items merged | Partly (1175), lettered items only | Not ready (1186). New business is lost. |
+| Hopkinton | Ready (1479). All nine filings from August 17 to December 7 split correctly. | Chariho, as above | Not ready (1476) | Not ready (1480), no items |
+| Exeter | Ready (1182). Eleven of 12 filings since June split correctly, including five scans. The August 24 scan has 29 pages, over the 25-page limit, so it is not read. | Exeter-West Greenwich (1188): not ready, items merged | Partly (1175), lettered items only | Not ready (1186). New business is lost. |
 
 ### Proposed lighter coverage
 
 - Every town keeps the weekly list, agenda links, feeds and calendars.
 - Each town adds previews for its **town council only**. No board previews, recaps or notices. Charlestown and Westerly already have this.
-- Order: New Shoreham and Richmond first, with the state filing as the source. Then Hopkinton and Exeter, once their layouts are read correctly and saved as fixtures.
+- Order: New Shoreham and Richmond first, with the state filing as the source. Then Hopkinton and Exeter.
+- Exeter sections are numbered. If a scan loses a heading, the numbers skip and the agenda is rejected, so no item appears under the wrong section.
 - Chariho is the best next step after councils, because one agenda serves three towns.
 - Each town has its own `enabled` switch in `config/pilot.yaml`. An unread agenda or failed source leaves the agenda link in the weekly list.
 
