@@ -28,11 +28,12 @@ Narragansett:
 New Shoreham:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/NewShoreham-RI
-  entities: [280] # Block Island Recreation Board
+  entities: [280, 281] # Block Island Recreation Board and Utility District
 North Kingstown:
   platform: CivicPlus
   rss: https://www.northkingstownri.gov/RSSFeed.aspx?ModID=65&CID=All-0
   agenda_url: https://www.northkingstownri.gov/AgendaCenter
+  entities: [8472] # Willett Free Library
   # Boards beyond the council, named as filed with the state. Each entry may
   # override the town source. config/pilot.yaml switches their previews on.
   boards:
@@ -45,9 +46,13 @@ North Kingstown:
 Richmond:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Richmond-RI
-  entities: [547] # Clark Memorial Library
+  # Clark Memorial Library, then the Chariho school district: audit, building,
+  # finance, health and regional school committees and the learning academy.
+  # Chariho also serves Charlestown and Hopkinton. It is listed once, here,
+  # because its campus is in Richmond.
+  entities: [547, 448, 449, 451, 454, 455, 7110]
 South Kingstown:
-  entities: [1710] # Kingston Fire District
+  entities: [1710, 1711] # Kingston Fire District and Kingston Hill Academy
   platform: ClerkBase
   agenda_url: https://clerkshq.com/SouthKingstown-RI
   council:
@@ -60,3 +65,4 @@ South Kingstown:
 Westerly:
   platform: ClerkBase
   agenda_url: https://clerkshq.com/Westerly-RI
+  entities: [2004] # Misquamicut Fire Department
