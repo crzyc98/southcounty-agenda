@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-16T12:55:34-05:00",
+    "checked": "2026-12-16T16:08:46-05:00",
     "failed": false,
     "items": [
       {
@@ -45,7 +45,7 @@
         "town": "South Kingstown",
         "category": "library",
         "organizer": "South Kingstown Public Library",
-        "starts": "2026-12-17T15:00:00-05:00",
+        "starts": "2026-12-17T15:15:00-05:00",
         "ends": "2026-12-17T17:00:00-05:00",
         "all_day": false,
         "location": "Reading Room Conference Room, Peace Dale Library",
@@ -302,11 +302,23 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18120148"
+      },
+      {
+        "id": "LibCal-18616-18015293",
+        "title": "January Film: \"Project Hail Mary\"",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-15T13:00:00-05:00",
+        "ends": "2027-01-15T15:15:00-05:00",
+        "all_day": false,
+        "location": "Peace Dale Meeting Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18015293"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-16T12:55:35-05:00",
+    "checked": "2026-12-16T16:08:46-05:00",
     "failed": false,
     "items": [
       {
@@ -324,22 +336,22 @@
     ]
   },
   "nk-recreation": {
-    "checked": "2026-12-16T12:55:45-05:00",
+    "checked": "2026-12-16T16:08:56-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-16T12:55:45-05:00",
+    "checked": "2026-12-16T16:08:56-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-16T12:55:46-05:00",
+    "checked": "2026-12-16T16:08:57-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-16T12:56:03-05:00",
+    "checked": "2026-12-16T16:08:59-05:00",
     "failed": false,
     "items": [
       {
