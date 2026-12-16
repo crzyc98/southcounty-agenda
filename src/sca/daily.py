@@ -311,7 +311,9 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
             filings = state_filings(get, towns, today, today + timedelta(days=WINDOW))
         except (httpx.HTTPError, ValueError) as exc:
             alerts.append(f"State listing failed: {exc}")
-        for town in settings["towns"]:
+        for town, town_settings in settings["towns"].items():
+            if not town_settings.get("enabled"):
+                continue
             entry = health[town] = {"ok": True, "documents": 0, "new": 0, "revised": 0}
             seen = state["towns"].setdefault(town, {"last_new": today.isoformat()})
             # A town may use a different source for council agendas, and for

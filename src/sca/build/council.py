@@ -215,7 +215,9 @@ def build(
             meeting(
                 doc,
                 root,
-                previews and panel.matches(doc, reviews),
+                previews
+                and settings["towns"].get(doc["town"], {}).get("enabled")
+                and panel.matches(doc, reviews),
                 now,
                 settings["towns"].get(doc["town"], {}).get("coverage"),
             )
@@ -278,10 +280,17 @@ def build(
         lstrip_blocks=True,
     )
     env.filters["listing"] = listing
+    active_towns = [
+        town
+        for town, cfg in settings["towns"].items()
+        if cfg.get("enabled") or any(m["town"] == town for m in meetings)
+    ]
     env.globals.update(
-        town_links=[(town, slug(town)) for town in settings["towns"]],
+        town_links=[(town, slug(town)) for town in active_towns],
         digest=digest,  # link back to the weekly digest when published beside it
-        expanded=any(t.get("coverage") for t in settings["towns"].values()),
+        expanded=any(
+            t.get("enabled") and t.get("coverage") for t in settings["towns"].values()
+        ),
         events_enabled=events_enabled,
     )
 
@@ -314,7 +323,7 @@ def build(
             ],
         )
     town_notices = {}
-    for town in settings["towns"]:
+    for town in active_towns:
         local = [m for m in meetings if m["town"] == town]
         boards = settings["towns"][town].get("coverage", [])
         town_notices[town] = (
