@@ -1,20 +1,8 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-15T13:00:30-05:00",
+    "checked": "2026-12-16T01:01:43-05:00",
     "failed": false,
     "items": [
-      {
-        "id": "LibCal-18616-17986154",
-        "title": "Community Art Board: Snowmen",
-        "town": "South Kingstown",
-        "category": "library",
-        "organizer": "South Kingstown Public Library",
-        "starts": "2026-12-15T09:00:00-05:00",
-        "ends": "2026-12-15T17:00:00-05:00",
-        "all_day": false,
-        "location": "Peace Dale Children's Room, Peace Dale Library",
-        "url": "https://skpl.libcal.com/event/17986154"
-      },
       {
         "id": "LibCal-18616-17596212",
         "title": "Learn & Play: Letters, Shapes & Numbers",
@@ -290,11 +278,35 @@
         "all_day": false,
         "location": "Reading Room Conference Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18202832"
+      },
+      {
+        "id": "LibCal-18616-18203323",
+        "title": "Literacy Volunteers of Washington County: English Conversation Class",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-14T14:00:00-05:00",
+        "ends": "2027-01-14T15:00:00-05:00",
+        "all_day": false,
+        "location": "Reading Room Conference Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18203323"
+      },
+      {
+        "id": "LibCal-18616-18120148",
+        "title": "Exeter Job Corps Tabling",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-14T14:30:00-05:00",
+        "ends": "2027-01-14T16:30:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18120148"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-15T13:00:31-05:00",
+    "checked": "2026-12-16T01:01:44-05:00",
     "failed": false,
     "items": [
       {
@@ -312,22 +324,22 @@
     ]
   },
   "nk-recreation": {
-    "checked": "2026-12-15T13:00:41-05:00",
+    "checked": "2026-12-16T01:01:54-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-15T13:00:41-05:00",
+    "checked": "2026-12-16T01:01:55-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-15T13:00:43-05:00",
+    "checked": "2026-12-16T01:01:56-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-15T13:00:45-05:00",
+    "checked": "2026-12-16T01:01:58-05:00",
     "failed": false,
     "items": [
       {

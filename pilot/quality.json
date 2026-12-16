@@ -1,0 +1,14 @@
+{
+  "checked": "2026-12-16T01:02:27-05:00",
+  "since": "2026-12-14",
+  "due": 0,
+  "pending": 0,
+  "missing_times": 0,
+  "on_time": 0,
+  "percent": null,
+  "previews": 9,
+  "errors": 0,
+  "errors_per_100": 0.0,
+  "late_corrections": 0,
+  "agendas": []
+}

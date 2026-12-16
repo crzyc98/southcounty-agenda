@@ -941,7 +941,8 @@
       },
       "drafter": "claude-mythos-5-2",
       "draft": "6aa0263d59bbdf743b7089beea9418d8ebb6792894d87ded919aa6ab30b582e6",
-      "review": "reviewed"
+      "review": "reviewed",
+      "first_posted": "2026-12-10T10:03"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2097&MeetingID=1096956": {
       "town": "Narragansett",
@@ -1251,7 +1252,8 @@
       },
       "drafter": "claude-mythos-5-2",
       "draft": "96f486b1e0d136f352756f4aeb783a376814c30239e55665ec7b9a4cd0700110",
-      "review": "reviewed"
+      "review": "reviewed",
+      "first_posted": "2026-12-08T14:43"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3356&MeetingID=1096915": {
       "town": "South Kingstown",
@@ -1343,7 +1345,8 @@
       },
       "drafter": "claude-mythos-5-2",
       "draft": "bf096396cbe50b7272ef69101130715412948bf1ffd96e0eb10cbf0cb8279e74",
-      "review": "reviewed"
+      "review": "reviewed",
+      "first_posted": "2026-12-08T10:13"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2296&MeetingID=1096773": {
       "town": "North Kingstown",
