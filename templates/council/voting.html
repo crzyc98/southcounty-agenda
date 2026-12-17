@@ -1,0 +1,55 @@
+{% extends 'council/base.html' %}
+{% block title %}Voting histories{% endblock %}
+{% block description %}Council member roll-call voting records extracted directly from final minutes and matched to dated rosters across South County, Rhode Island.{% endblock %}
+{% block header %}
+<p class="kicker">Voting histories</p>
+<h1>Member voting histories</h1>
+<p class="lede">Roll-call votes extracted directly from final minutes and matched to dated rosters. Ambiguous names, absent seats without roll-call names and incomplete tallies are left explicitly unknown.</p>
+{% endblock %}
+{% block main %}
+{% if voting_data.bodies %}
+{% for group in voting_data.bodies %}
+<section class="plain">
+<h2>{{ group.body }}</h2>
+<p class="note">{{ group.meetings_count }} final-minutes {{ 'meeting' if group.meetings_count == 1 else 'meetings' }} counted.</p>
+<ul class="list" role="list">
+{% for member in group.members %}
+<li>
+<h3>{{ member.name }}</h3>
+<p class="note">Aye: {{ member.aye }} · Nay: {{ member.nay }} · Abstain: {{ member.abstain }} · Absent: {{ member.absent }} · Unknown: {{ member.unknown }}</p>
+{% if member.votes %}
+<ul class="archive" role="list">
+{% for v in member.votes %}
+<li>{{ v.date }} · <strong>{{ v.vote }}</strong> ({{ v.tally }}) — {{ v.summary }} · <a href="{{ v.minutes_url }}">Minutes (passage {{ v.passage }}) <span aria-hidden="true">↗</span></a></li>
+{% endfor %}
+</ul>
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+{% else %}
+<section class="plain">
+<p class="note">No verified final-minutes roll calls matched a dated roster yet.</p>
+</section>
+{% endif %}
+<section>
+<h2>Coverage and unknowns</h2>
+{% if voting_data.gaps.unknown_votes %}
+<p class="note">{{ voting_data.gaps.unknown_votes }} individual member {{ 'vote is' if voting_data.gaps.unknown_votes == 1 else 'votes are' }} explicitly marked unknown due to incomplete tallies or unverified seats.</p>
+{% endif %}
+{% if voting_data.gaps.ambiguous_names %}
+<p class="note">Ambiguous roll-call names left unassigned: {{ voting_data.gaps.ambiguous_names|join(', ') }}.</p>
+{% endif %}
+{% if voting_data.gaps.unmatched_names %}
+<p class="note">Unmatched roll-call names not on the dated roster: {{ voting_data.gaps.unmatched_names|join(', ') }}.</p>
+{% endif %}
+{% if voting_data.gaps.draft_minutes_skipped %}
+<p class="note">{{ voting_data.gaps.draft_minutes_skipped }} draft-minutes {{ 'filing was' if voting_data.gaps.draft_minutes_skipped == 1 else 'filings were' }} excluded until final minutes are posted.</p>
+{% endif %}
+{% if voting_data.gaps.missing_roster %}
+<p class="note">{{ voting_data.gaps.missing_roster }} {{ 'meeting had' if voting_data.gaps.missing_roster == 1 else 'meetings had' }} no unique dated roster and {{ 'was' if voting_data.gaps.missing_roster == 1 else 'were' }} skipped.</p>
+{% endif %}
+</section>
+{% endblock %}

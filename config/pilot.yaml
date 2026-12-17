@@ -11,6 +11,7 @@ content:
   topics: false
   developments: false
   budgets: false
+  voting: false
 # Subscription delivery uses Buttondown. Reader addresses live with the provider
 # and BUTTONDOWN_API_KEY lives only in encrypted GitHub Actions secrets.
 email:
