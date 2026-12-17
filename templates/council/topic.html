@@ -14,7 +14,10 @@
 <li>
 <div class="meta">{{ entry.date }} · {{ entry.town }} · {{ entry.body }}</div>
 <h3>{% if entry.path %}<a href="{{ root }}{{ entry.path }}index.html">{{ entry.body }} · {{ entry.date }}</a>{% else %}{{ entry.body }} · {{ entry.date }}{% endif %}</h3>
-{% if entry.overview %}<p>{{ entry.overview }}</p>{% endif %}
+{% if entry.overview %}
+<p>{{ entry.overview }}</p>
+<p class="label">AI preview{% if entry.generated_on %} · written {{ entry.generated_on }}{% endif %} · version {{ entry.version }} · may contain errors</p>
+{% endif %}
 <p class="note"><a href="{{ entry.url }}">Dated agenda ({{ entry.date }}, version {{ entry.version }}) <span aria-hidden="true">↗</span></a>{% if entry.state_url %} · <a href="{{ entry.state_url }}">State filing <span aria-hidden="true">↗</span></a>{% endif %}</p>
 </li>
 {% endfor %}

@@ -10,6 +10,7 @@ from datetime import date
 
 from sca import panel
 from sca.build.site import web_url
+from sca.editorial import BOARD_IDENTIFIER, sensitive_item
 
 MIN_MONTHS = 3
 
@@ -47,6 +48,29 @@ def _month_range(first_ym, last_ym):
             m = 1
             y += 1
     return months
+
+
+def _safe_url(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        return web_url(value.strip())
+    except ValueError:
+        return None
+
+
+def _safe_overview(body, preview):
+    lines = preview.get("overview") or []
+    if not lines or not isinstance(lines[0], str):
+        return ""
+    line = lines[0].strip()
+    if not line:
+        return ""
+    if sensitive_item(body, line) or (
+        not body.endswith(" Town Council") and BOARD_IDENTIFIER.search(line)
+    ):
+        return ""
+    return line
 
 
 def _valid_date(value):
@@ -97,18 +121,21 @@ def collect(
         if not settings.get("towns", {}).get(town, {}).get("enabled"):
             continue
         preview = doc.get("preview")
+        versions = doc.get("versions")
         if (
             doc.get("status") != "reviewed"
             or not preview
+            or not versions
             or not doc.get("sha256")
             or preview.get("source_version") != doc["sha256"]
+            or versions[-1].get("sha256") != doc["sha256"]
             or not panel.matches(doc, reviews)
         ):
             continue
 
         day = _valid_date(doc.get("date"))
-        source_url = web_url(doc.get("url"))
-        state_url = web_url((doc.get("state") or {}).get("source"))
+        source_url = _safe_url(doc.get("url"))
+        state_url = _safe_url((doc.get("state") or {}).get("source"))
         if not day or not source_url:
             skipped_unverified += 1
             continue
@@ -132,14 +159,16 @@ def collect(
         months.add(day[:7])
         dates.append(day)
         covered_towns.add(town)
+        body = doc["body"]
         entry = {
             "town": town,
-            "body": doc["body"],
+            "body": body,
             "date": day,
             "url": source_url,
             "state_url": state_url,
             "path": meeting_paths.get(doc.get("url")),
-            "overview": (preview.get("overview") or [""])[0],
+            "overview": _safe_overview(body, preview),
+            "generated_on": _valid_date(preview.get("generated_on")),
             "version": doc["sha256"][:8],
         }
         for tag in valid_tags:
