@@ -1,0 +1,58 @@
+{% extends 'council/base.html' %}
+{% block title %}Seasonal beach passes and parking{% endblock %}
+{% block description %}Active seasonal beach pass and parking details from a structured town source in South County, Rhode Island, retired automatically at season end.{% endblock %}
+{% block header %}
+<p class="kicker">Seasonal pilot{% if beach_data.pilot_town %} · {{ beach_data.pilot_town }}{% endif %}</p>
+<h1>Beach passes and parking</h1>
+<p class="lede">Published eligibility, fees, season dates and purchase links from a structured town source. Entries without an end date are excluded, and ended seasons retire automatically.</p>
+{% endblock %}
+{% block main %}
+<section class="plain">
+{% if beach_data.passes %}
+<p id="beach-status" role="status" class="note">{{ beach_data.passes|length }} active seasonal {{ 'listing' if beach_data.passes|length == 1 else 'listings' }}.</p>
+<ul id="beach-list" class="list" role="list">
+{% for item in beach_data.passes %}
+<li class="beach-card" data-expires="{{ item.expires }}">
+<div class="meta">{{ item.town }} · {{ item.facility }} · {{ item.start_date }} to {{ item.end_date }}</div>
+<h3>{{ item.name }} — {{ item.fee_display }}</h3>
+<p>Eligibility: {{ item.eligibility }}{% if item.notes %}. {{ item.notes }}{% endif %}</p>
+<p class="note"><a href="{{ item.purchase_url }}">Purchase or apply <span aria-hidden="true">↗</span></a>{% if item.source_url != item.purchase_url %} · <a href="{{ item.source_url }}">Town fee schedule <span aria-hidden="true">↗</span></a>{% endif %}</p>
+</li>
+{% endfor %}
+</ul>
+<script>
+(() => {
+  const now = Date.now();
+  const cards = [...document.querySelectorAll("#beach-list .beach-card")];
+  let shown = 0;
+  for (const card of cards) {
+    const expires = Date.parse(card.dataset.expires || "");
+    const expired = !Number.isFinite(expires) || expires <= now;
+    card.hidden = expired;
+    if (!expired) shown += 1;
+  }
+  const status = document.getElementById("beach-status");
+  if (status) {
+    status.textContent = shown
+      ? `${shown} active seasonal ${shown === 1 ? "listing" : "listings"}.`
+      : "No active seasonal beach passes right now.";
+  }
+})();
+</script>
+{% else %}
+<p class="note">No active seasonal beach passes or parking listings right now.</p>
+{% endif %}
+</section>
+<section>
+<h2>Season status and gaps</h2>
+{% if beach_data.retired %}
+<p class="note">{{ beach_data.retired }} ended seasonal {{ 'listing was' if beach_data.retired == 1 else 'listings were' }} retired automatically.</p>
+{% endif %}
+{% if beach_data.gaps.rejected_missing_end_date %}
+<p class="note">{{ beach_data.gaps.rejected_missing_end_date }} {{ 'entry was' if beach_data.gaps.rejected_missing_end_date == 1 else 'entries were' }} rejected because no end date was published.</p>
+{% endif %}
+{% if beach_data.gaps.rejected_invalid %}
+<p class="note">{{ beach_data.gaps.rejected_invalid }} incomplete {{ 'entry was' if beach_data.gaps.rejected_invalid == 1 else 'entries were' }} skipped.</p>
+{% endif %}
+</section>
+{% endblock %}
