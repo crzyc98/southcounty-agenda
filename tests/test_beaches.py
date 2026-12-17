@@ -149,6 +149,9 @@ def test_council_build_renders_beach_passes_only_when_enabled(tmp_path):
     assert page.select_one(".beach-card")["data-expires"].startswith(
         "2027-09-07T00:00:00"
     )
+    assert page.select_one(".beach-card").has_attr("hidden")
+    assert page.select_one("#beach-status").has_attr("data-expiry-status")
+    assert "visibilitychange" in raw and "pageshow" in raw
     assert not re.search(
         r"github|crzyc|pages\.dev|author|generator", raw, re.IGNORECASE
     )
