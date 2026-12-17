@@ -13,6 +13,7 @@ content:
   budgets: false
   voting: false
   beach_passes: false
+  closures: false
 # Subscription delivery uses Buttondown. Reader addresses live with the provider
 # and BUTTONDOWN_API_KEY lives only in encrypted GitHub Actions secrets.
 email:

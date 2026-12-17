@@ -1,0 +1,43 @@
+{% extends 'council/base.html' %}
+{% block title %}Beach and shellfishing closures{% endblock %}
+{% block description %}Live state agency status links for beach water quality and shellfishing closures in South County, Rhode Island. Missing or silent notices never mean an area is open.{% endblock %}
+{% block header %}
+<p class="kicker">Water quality and closures</p>
+<h1>Beach and shellfishing status</h1>
+<p class="lede">Linked directly to live state agency status pages. An unavailable, silent or stale feed never means a beach or shellfishing area is open — always verify at the agency link before swimming or harvesting.</p>
+{% endblock %}
+{% block main %}
+<section class="plain">
+{% if closure_data.feeds %}
+<ul class="list" role="list">
+{% for feed in closure_data.feeds %}
+<li>
+<div class="meta">{{ feed.category_label }} · {{ feed.agency }}{% if feed.checked %} · Checked {{ feed.checked }}{% endif %}</div>
+<h3><a href="{{ feed.status_url }}">{{ feed.agency }} — {{ feed.category_label }} <span aria-hidden="true">↗</span></a></h3>
+{% if feed.notice %}
+<p class="note">{{ feed.notice }}</p>
+{% endif %}
+{% if feed.areas %}
+<ul class="archive" role="list">
+{% for area in feed.areas %}
+<li>{{ area.name }} · <strong>{{ area.status }}</strong>{% if area.note %} — {{ area.note }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="note">No live state agency status feeds are configured right now. Check Rhode Island Department of Health and Department of Environmental Management pages directly.</p>
+{% endif %}
+</section>
+<section>
+<h2>Feed health</h2>
+{% if closure_data.gaps.unavailable_or_silent %}
+<p class="note">{{ closure_data.gaps.unavailable_or_silent }} agency {{ 'feed is' if closure_data.gaps.unavailable_or_silent == 1 else 'feeds are' }} unavailable, stale or silent and shown as unknown.</p>
+{% endif %}
+{% if closure_data.gaps.rejected_non_agency %}
+<p class="note">{{ closure_data.gaps.rejected_non_agency }} non-government or invalid status {{ 'link was' if closure_data.gaps.rejected_non_agency == 1 else 'links were' }} rejected.</p>
+{% endif %}
+</section>
+{% endblock %}
