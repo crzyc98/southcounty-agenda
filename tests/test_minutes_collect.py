@@ -617,3 +617,68 @@ def test_organizational_meetings_are_read_for_all_three_councils():
     )
     with pytest.raises(ValueError, match="Recognized"):
         collect.decisions(BODY, two_discussions)
+
+
+def test_parser_only_change_keeps_verified_recap_when_extracted_source_is_identical(
+    tmp_path, monkeypatch
+):
+    save(
+        tmp_path / "state.json",
+        {"documents": {"a": {"body": BODY, "state": {"source": SOURCE}}}, "towns": {}},
+    )
+    listed = (
+        '<tr><td><span onclick="ViewMeetingDetails(2)">'
+        '<div id="hdnDateSeq">20261123000000</div></span></td><td>07:00PM</td></tr>'
+    )
+    pages = {
+        "EntityID=2296": f'<table id="YesterDayEntitiesSummary"><tbody>{listed}</tbody></table>'.encode(),
+        "MeetingID=2": detail("Minutes filed on Dec 8"),
+        "/457/Town-Council": b"<html></html>",
+        "Minutes": b"pdf-bytes-v1",
+    }
+    extracted = MINUTES
+    monkeypatch.setattr(collect.pdf, "extract", lambda data, meeting, **_: extracted)
+
+    def get(url):
+        return next(v for k, v in pages.items() if k in url)
+
+    waiting, problems = collect.collect(SETTINGS, get, NOW, tmp_path)
+    assert problems == []
+    assert [row["filing"] for row in waiting] == ["2"]
+
+    source = load(tmp_path / "minutes/2.json", {})["source"]
+    posted = {"status": "posted", "source": source, "draft": {"drafter": "x"}}
+    save(tmp_path / "recaps.json", {"2": posted})
+
+    # Parser hash changes (e.g. ruff format), PDF bytes and extracted source stay identical.
+    monkeypatch.setattr(collect, "version_of", lambda parser, data: "parser-v2-hash")
+    waiting, problems = collect.collect(SETTINGS, get, NOW, tmp_path)
+    assert problems == []
+    assert waiting == []
+    assert load(tmp_path / "recaps.json", {})["2"] == posted
+    saved = load(tmp_path / "minutes/2.json", {})
+    assert saved["sha256"] == "parser-v2-hash"
+    assert saved["pdf_sha256"]
+
+    # Parser hash changes again AND extracted source actually changes -> recap withdrawn.
+    extracted = MINUTES.replace("$251,340.85", "$260,000.00")
+    monkeypatch.setattr(collect, "version_of", lambda parser, data: "parser-v3-hash")
+    waiting, problems = collect.collect(SETTINGS, get, NOW, tmp_path)
+    assert problems == []
+    assert [row["filing"] for row in waiting] == ["2"]
+    assert load(tmp_path / "recaps.json", {})["2"] == {"check": {"ok": False}}
+
+    # Re-publish, then parser change causes extraction failure -> recap withdrawn.
+    source_v3 = load(tmp_path / "minutes/2.json", {})["source"]
+    save(tmp_path / "recaps.json", {"2": {"status": "posted", "source": source_v3}})
+
+    def fail_extract(data, meeting, **_):
+        raise ValueError("Unfamiliar layout")
+
+    monkeypatch.setattr(collect.pdf, "extract", fail_extract)
+    monkeypatch.setattr(collect, "version_of", lambda parser, data: "parser-v4-hash")
+    waiting, problems = collect.collect(SETTINGS, get, NOW, tmp_path)
+    assert waiting == []
+    assert len(problems) == 1
+    assert load(tmp_path / "recaps.json", {})["2"] == {"check": {"ok": False}}
+    assert not (tmp_path / "minutes/2.json").exists()

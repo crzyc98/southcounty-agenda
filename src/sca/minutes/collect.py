@@ -216,38 +216,48 @@ def collect_body(body, documents, records, get, now, root):
         label, url = link
         data = get(url)
         parser = recaps.FORMATS[body][1]
+        pdf_hash = sha256(data).hexdigest()
         version = version_of(parser, data)
-        if load(saved, {}).get("sha256") != version:
+        prior = load(saved, {})
+        if prior.get("sha256") == version:
+            if prior.get("pdf_sha256") != pdf_hash:
+                save(saved, {**prior, "pdf_sha256": pdf_hash})
+            continue
+        pdf_changed = prior.get("pdf_sha256") != pdf_hash
+        try:
+            text = pdf.extract(
+                data,
+                session,
+                tables=True,
+                read_images=read_images
+                if getattr(parser, "OCR_IMAGES", False)
+                else None,
+            )
+            passages, others = decisions(body, text)
+        except ValueError as exc:
+            # Keep the minutes link. Older meetings can still be read.
             records[filing] = {"check": {"ok": False}}
             saved.unlink(missing_ok=True)
-            try:
-                text = pdf.extract(
-                    data,
-                    session,
-                    tables=True,
-                    read_images=read_images
-                    if getattr(parser, "OCR_IMAGES", False)
-                    else None,
-                )
-                passages, others = decisions(body, text)
-            except ValueError as exc:
-                # Keep the minutes link. Older meetings can still be read.
-                problems.append(f"{body} minutes {day}: {exc}")
-                continue
-            save(
-                saved,
-                {
-                    "sha256": version,
-                    "source": {
-                        **session,
-                        "url": url,
-                        "passages": passages,
-                        "others": others,
-                        # Not yet approved by the council. Final minutes replace it.
-                        **({"draft": True} if DRAFT.search(label) else {}),
-                    },
-                },
-            )
+            problems.append(f"{body} minutes {day}: {exc}")
+            continue
+        source = {
+            **session,
+            "url": url,
+            "passages": passages,
+            "others": others,
+            # Not yet approved by the council. Final minutes replace it.
+            **({"draft": True} if DRAFT.search(label) else {}),
+        }
+        save(
+            saved,
+            {
+                "sha256": version,
+                "pdf_sha256": pdf_hash,
+                "source": source,
+            },
+        )
+        if pdf_changed or records.get(filing, {}).get("source") != source:
+            records[filing] = {"check": {"ok": False}}
     return problems
 
 
