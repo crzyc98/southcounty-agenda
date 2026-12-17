@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17T07:26:45.401883-05:00",
+  "checked": "2026-12-17T12:21:41.216963-05:00",
   "state": [
     {
       "town": "Exeter",
@@ -7,6 +7,22 @@
       "start": "2026-12-21T14:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7006&MeetingID=1097087",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7006%5C2026%5C573728.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "School Committee - Policy Sub-Committee",
+      "start": "2026-12-21T17:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7415&MeetingID=1097408",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7415%5C2026%5C574431.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "Hopkinton",
+      "body": "Land Trust",
+      "start": "2026-12-21T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1475&MeetingID=1097409",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4516%5C2026%5C574413.pdf",
       "cancelled": false
     },
     {
