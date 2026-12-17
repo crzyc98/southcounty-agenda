@@ -25,6 +25,7 @@ from sca import (
     panel,
     recaps,
     topics,
+    voting,
 )
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
@@ -323,6 +324,14 @@ def build(
         path = root / "budgets.json"
         raw_budgets = json.loads(path.read_text()) if path.exists() else []
         budget_data = budgets.collect(raw_budgets, settings)
+    voting_enabled = bool(previews and settings.get("content", {}).get("voting"))
+    voting_data = None
+    if voting_enabled:
+        roster_path = root / "rosters.json"
+        rosters = json.loads(roster_path.read_text()) if roster_path.exists() else []
+        voting_data = voting.collect(
+            recap_records, rosters, settings, gate_state=gate_state
+        )
     env.globals.update(
         town_links=[(town, slug(town)) for town in active_towns],
         digest=digest,  # link back to the weekly digest when published beside it
@@ -333,6 +342,7 @@ def build(
         topics_enabled=topics_enabled,
         developments_enabled=developments_enabled,
         budgets_enabled=budgets_enabled,
+        voting_enabled=voting_enabled,
     )
 
     def write(target, template, root_path, **context):
@@ -377,6 +387,8 @@ def build(
         write("developments", "developments", "../", dev_data=dev_data)
     if budgets_enabled:
         write("budgets", "budgets", "../", budget_data=budget_data)
+    if voting_enabled:
+        write("voting", "voting", "../", voting_data=voting_data)
     town_notices = {}
     for town in active_towns:
         local = [m for m in meetings if m["town"] == town]
