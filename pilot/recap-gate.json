@@ -1272,11 +1272,11 @@
     }
   },
   "South Kingstown Town Council": {
-    "signature": "8aa254d4ed04233e735e8b59e1da4a019df1a511a88eb002b1234b9f54fdb206",
-    "generation": "70adcec182604b2f87009344531a7948",
+    "signature": "8ede659e04756cfd5b9e7a05df7f55a8030b7c3838ed81a08cc5a4812c16ca11",
+    "generation": "5bb17961feb644d5b7593d676680cd10",
     "reviews": {
-      "dc9bcebca27c2525d560749ca99e79c433d3e161768989328709cd5add1b13ee": {
-        "id": "dc9bcebca27c2525d560749ca99e79c433d3e161768989328709cd5add1b13ee",
+      "384a61a3b732653bb5a6a54fc87c73058b814c95885b5e9f5048f308965e0d79": {
+        "id": "384a61a3b732653bb5a6a54fc87c73058b814c95885b5e9f5048f308965e0d79",
         "reviewer": "claude-sonnet-5-5 (automated)",
         "checks": [
           {
@@ -1317,8 +1317,8 @@
           }
         ]
       },
-      "91d324766878afd41fb35308d04f74340e5ccfb09b671eb7e338eebcbd47ab3e": {
-        "id": "91d324766878afd41fb35308d04f74340e5ccfb09b671eb7e338eebcbd47ab3e",
+      "9d2056486353ff4a58b094f10cff0d0c34033b98d30b6a1fa14d2134e9db4298": {
+        "id": "9d2056486353ff4a58b094f10cff0d0c34033b98d30b6a1fa14d2134e9db4298",
         "reviewer": "gemini-4-neon (automated)",
         "checks": [
           {
@@ -1557,8 +1557,8 @@
           }
         ]
       },
-      "55b84d876db68016fdda623d9a6f9a767c4d26f5eda741d10a7b523fdb19846d": {
-        "id": "55b84d876db68016fdda623d9a6f9a767c4d26f5eda741d10a7b523fdb19846d",
+      "0e6c1cc1cd323323969a41e774834efaec92851311d82033685e08d60e1aa067": {
+        "id": "0e6c1cc1cd323323969a41e774834efaec92851311d82033685e08d60e1aa067",
         "reviewer": "gemini-4-neon (automated)",
         "checks": [
           {

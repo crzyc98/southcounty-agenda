@@ -848,3 +848,12 @@ def test_a_recap_from_draft_minutes_is_labelled_and_kept_out_of_the_email():
     item = {"passage": 2, "action": "approval", "summary": "The contract was extended."}
     packet, _ = recaps.evaluate(state, source, {"drafter": "writer", "items": [item]})
     assert packet["source"]["draft"] is True
+
+
+def test_saved_recap_gate_signatures_match_current_parsers():
+    gate = json.loads(recaps.STATE.read_text())
+    for body, entry in gate.items():
+        assert body in recaps.FORMATS
+        assert entry["signature"] == recaps.signature(body), (
+            f"{body} recap gate is stale after a parser change; requalify before merging"
+        )
