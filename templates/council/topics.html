@@ -1,0 +1,33 @@
+{% extends 'council/base.html' %}
+{% block title %}Topics{% endblock %}
+{% block description %}Reviewed public meetings grouped by agenda topic across South County, Rhode Island, with dated source links and coverage gaps.{% endblock %}
+{% block header %}
+<p class="kicker">Topics</p>
+<h1>Meetings by topic</h1>
+<p class="lede">Reviewed council and board meetings grouped from consistent agenda tags{% if topic_data.coverage_start %} from {{ topic_data.coverage_start }} through {{ topic_data.coverage_end }}{% endif %}. Every entry links to its dated agenda record.</p>
+{% endblock %}
+{% block main %}
+<section class="plain">
+<ul class="archive" role="list">
+{% for topic in topic_data.topics %}
+<li><a href="{{ topic.slug }}/index.html">{{ topic.label }}</a> · {{ topic.count }} {{ 'meeting' if topic.count == 1 else 'meetings' }}{% if topic.latest %} · latest {{ topic.latest }}{% else %} · no reviewed meetings yet{% endif %}</li>
+{% endfor %}
+</ul>
+</section>
+<section>
+<h2>Coverage and gaps</h2>
+<p class="note">Months covered: {{ topic_data.months_covered|length }} ({{ topic_data.months_covered|join(', ') if topic_data.months_covered else 'none' }}).</p>
+{% if topic_data.gaps.missing_months %}
+<p class="note">Months with no tagged reviewed meetings: {{ topic_data.gaps.missing_months|join(', ') }}.</p>
+{% endif %}
+{% if topic_data.gaps.untagged_reviewed %}
+<p class="note">{{ topic_data.gaps.untagged_reviewed }} reviewed {{ 'meeting has' if topic_data.gaps.untagged_reviewed == 1 else 'meetings have' }} no topic tags and {{ 'is' if topic_data.gaps.untagged_reviewed == 1 else 'are' }} not listed above.</p>
+{% endif %}
+{% if topic_data.gaps.uncovered_enabled_towns %}
+<p class="note">No tagged reviewed meetings yet for: {{ topic_data.gaps.uncovered_enabled_towns|join(', ') }}.</p>
+{% endif %}
+{% if topic_data.gaps.disabled_towns %}
+<p class="note">Towns without council preview coverage yet: {{ topic_data.gaps.disabled_towns|join(', ') }}.</p>
+{% endif %}
+</section>
+{% endblock %}

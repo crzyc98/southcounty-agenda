@@ -1,0 +1,39 @@
+{% extends 'council/base.html' %}
+{% block title %}{{ topic.label }} · Topics{% endblock %}
+{% block description %}Reviewed public meetings tagged {{ topic.label|lower }} across South County, Rhode Island, linked to dated agendas.{% endblock %}
+{% block header %}
+<p class="kicker"><a href="../index.html">Topics</a></p>
+<h1>{{ topic.label }}</h1>
+<p class="lede">{{ topic.count }} reviewed {{ 'meeting' if topic.count == 1 else 'meetings' }}{% if topic.earliest %} between {{ topic.earliest }} and {{ topic.latest }}{% endif %}. Coverage spans {{ topic_data.coverage_start }} through {{ topic_data.coverage_end }}.</p>
+{% endblock %}
+{% block main %}
+<section class="plain">
+{% if topic.entries %}
+<ul class="list" role="list">
+{% for entry in topic.entries %}
+<li>
+<div class="meta">{{ entry.date }} · {{ entry.town }} · {{ entry.body }}</div>
+<h3>{% if entry.path %}<a href="{{ root }}{{ entry.path }}index.html">{{ entry.body }} · {{ entry.date }}</a>{% else %}{{ entry.body }} · {{ entry.date }}{% endif %}</h3>
+{% if entry.overview %}<p>{{ entry.overview }}</p>{% endif %}
+<p class="note"><a href="{{ entry.url }}">Dated agenda ({{ entry.date }}, version {{ entry.version }}) <span aria-hidden="true">↗</span></a>{% if entry.state_url %} · <a href="{{ entry.state_url }}">State filing <span aria-hidden="true">↗</span></a>{% endif %}</p>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="note">No reviewed meetings have been tagged {{ topic.label|lower }} during {{ topic_data.coverage_start }} through {{ topic_data.coverage_end }}.</p>
+{% endif %}
+</section>
+<section>
+<h2>Coverage gaps</h2>
+{% if topic_data.gaps.missing_months %}
+<p class="note">Months with no tagged reviewed meetings: {{ topic_data.gaps.missing_months|join(', ') }}.</p>
+{% endif %}
+{% if topic_data.gaps.uncovered_enabled_towns %}
+<p class="note">No tagged reviewed meetings yet for: {{ topic_data.gaps.uncovered_enabled_towns|join(', ') }}.</p>
+{% endif %}
+{% if topic_data.gaps.disabled_towns %}
+<p class="note">Towns without council preview coverage yet: {{ topic_data.gaps.disabled_towns|join(', ') }}.</p>
+{% endif %}
+<p class="note"><a href="../index.html">All topics</a></p>
+</section>
+{% endblock %}
