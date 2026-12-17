@@ -1,0 +1,42 @@
+{% extends 'council/base.html' %}
+{% block title %}Budgets{% endblock %}
+{% block description %}Town budgets tracked by dated public version across South County, Rhode Island, separating proposed from adopted figures.{% endblock %}
+{% block header %}
+<p class="kicker">Budgets</p>
+<h1>Budgets by dated version</h1>
+<p class="lede">Each budget version links directly to its dated town document. Proposals are kept separate from adopted figures, and missing versions are listed explicitly.</p>
+{% endblock %}
+{% block main %}
+<section class="plain">
+{% if budget_data.cycles %}
+<ul class="list" role="list">
+{% for cycle in budget_data.cycles %}
+<li>
+<div class="meta">{{ cycle.town }} · {{ cycle.fiscal_year }} · {{ cycle.versions|length }} {{ 'version' if cycle.versions|length == 1 else 'versions' }}</div>
+<h3>{{ cycle.town }} · {{ cycle.fiscal_year }}</h3>
+<p class="note">Latest proposal: {% if cycle.latest_proposal and cycle.latest_proposal.total_display %}{{ cycle.latest_proposal.total_display }} (proposed {{ cycle.latest_proposal.dated }}){% else %}not recorded{% endif %} · Adopted figure: {% if cycle.adopted and cycle.adopted.total_display %}{{ cycle.adopted.total_display }} (adopted {{ cycle.adopted.dated }}){% else %}not recorded{% endif %}</p>
+<ul class="archive" role="list">
+{% for v in cycle.versions %}
+<li>{{ v.dated }} · <strong>{{ v.stage_label }}</strong> — {{ v.label }}{% if v.total_display %} · {{ v.total_display }} ({{ v.figure_status }}){% endif %} · <a href="{{ v.source_url }}">Dated source ({{ v.dated }}) <span aria-hidden="true">↗</span></a>{% if v.notes %} · {{ v.notes }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% if cycle.missing_versions %}
+<p class="note">Missing versions: {{ cycle.missing_versions|join('; ') }}.</p>
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="note">No dated budget versions have been recorded yet.</p>
+{% endif %}
+</section>
+<section>
+<h2>Coverage and gaps</h2>
+{% if budget_data.gaps.rejected %}
+<p class="note">{{ budget_data.gaps.rejected }} undated, unlinked or invalid budget {{ 'entry was' if budget_data.gaps.rejected == 1 else 'entries were' }} excluded.</p>
+{% endif %}
+{% if budget_data.gaps.uncovered_enabled_towns %}
+<p class="note">No budget versions recorded yet for: {{ budget_data.gaps.uncovered_enabled_towns|join(', ') }}.</p>
+{% endif %}
+</section>
+{% endblock %}
