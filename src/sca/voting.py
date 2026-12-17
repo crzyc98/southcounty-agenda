@@ -12,7 +12,9 @@ from sca import recaps
 from sca.build.site import web_url
 
 TITLE_PREFIX = re.compile(
-    r"^(?:(?:town\s+)?council(?:or|member|man|woman|person)|"
+    r"^(?:(?:town\s+)?council\s+(?:vice\s+)?president(?:\s+pro[- ]?tem)?|"
+    r"(?:town\s+)?council\s+member|"
+    r"(?:town\s+)?council(?:or|member|man|woman|person)|"
     r"(?:vice\s+)?president(?:\s+pro[- ]?tem)?|chair(?:man|woman|person)?|"
     r"member|mr\.?|ms\.?|mrs\.?|dr\.?)\s+",
     re.IGNORECASE,
@@ -27,6 +29,10 @@ VOTE_MAP = {
     "in favor": "aye",
     "voted aye": "aye",
     "voted yes": "aye",
+    "voted in favor": "aye",
+    "votes aye": "aye",
+    "votes yes": "aye",
+    "votes in favor": "aye",
     "nay": "nay",
     "nays": "nay",
     "no": "nay",
@@ -34,18 +40,39 @@ VOTE_MAP = {
     "against": "nay",
     "voted no": "nay",
     "voted nay": "nay",
+    "voted against": "nay",
+    "votes no": "nay",
+    "votes nay": "nay",
+    "votes against": "nay",
     "abstain": "abstain",
+    "abstains": "abstain",
     "abstained": "abstain",
     "abstention": "abstain",
+    "voted to abstain": "abstain",
     "recuse": "abstain",
+    "recuses": "abstain",
     "recused": "abstain",
+    "recused himself from the vote": "abstain",
+    "recused herself from the vote": "abstain",
+    "recused themselves from the vote": "abstain",
     "absent": "absent",
     "excused": "absent",
     "not present": "absent",
 }
 
 NOTE_VOTE = re.compile(
-    r"^(?P<name>.+?)\s+(?P<stance>voted\s+(?:no|nay|aye|yes)|abstained|recused|absent|excused)$",
+    r"^(?P<name>.+?)\s+(?P<stance>"
+    r"votes?\s+(?:no|nay|aye|yes|against|in\s+favor)|"
+    r"voted\s+(?:no|nay|aye|yes|against|in\s+favor|to\s+abstain)|"
+    r"opposed|abstain(?:s|ed)?|"
+    r"recus(?:es|ed)(?:\s+(?:himself|herself|themselves)\s+from\s+the\s+vote)?|"
+    r"absent|excused"
+    r")$",
+    re.IGNORECASE,
+)
+
+NAME_SEP = re.compile(
+    r"(?:,\s*and\s+|\s+and\s+|,\s+(?!(?:Jr\.?|Sr\.?|II|III|IV)\b))",
     re.IGNORECASE,
 )
 
@@ -174,19 +201,23 @@ def _parse_individual(items):
         text = " ".join(entry.strip().split())
         if not text:
             continue
+        pairs = []
         if ":" in text:
             name, _, raw_vote = text.partition(":")
             vote = VOTE_MAP.get(raw_vote.strip().lower(), "unknown")
-            pair = (name.strip(), vote)
+            pairs.append((name.strip(), vote))
         elif match := NOTE_VOTE.fullmatch(text):
             vote = VOTE_MAP.get(match.group("stance").strip().lower(), "unknown")
-            pair = (match.group("name").strip(), vote)
+            for part in NAME_SEP.split(match.group("name").strip()):
+                if part.strip():
+                    pairs.append((part.strip(), vote))
         else:
             continue
-        key = (_clean_name(pair[0]).lower(), pair[1])
-        if key not in seen:
-            seen.add(key)
-            parsed.append(pair)
+        for pair in pairs:
+            key = (_clean_name(pair[0]).lower(), pair[1])
+            if key not in seen:
+                seen.add(key)
+                parsed.append(pair)
     return parsed
 
 
@@ -324,7 +355,7 @@ def collect(recap_records, rosters, settings, *, gate_state=None):
                 },
             )
 
-        for idx, passage in enumerate(passages, 1):
+        for idx, passage in enumerate(passages):
             parsed = extractor.extract_vote(passage)
             if not parsed or (not parsed.get("tally") and not parsed.get("individual")):
                 continue
@@ -332,7 +363,9 @@ def collect(recap_records, rosters, settings, *, gate_state=None):
             ambiguous_names.extend(amb)
             unmatched_names.extend(unm)
             body_entry["meetings"].add(day)
-            summary = (draft_items.get(idx) or {}).get("summary") or f"Passage {idx}"
+            summary = (draft_items.get(idx) or {}).get(
+                "summary"
+            ) or f"Passage {idx + 1}"
             tally = parsed.get("tally") or "roll call"
 
             for member, vote in resolved.items():
@@ -343,7 +376,7 @@ def collect(recap_records, rosters, settings, *, gate_state=None):
                 row["votes"].append(
                     {
                         "date": day,
-                        "passage": idx,
+                        "passage": idx + 1,
                         "summary": summary,
                         "tally": tally,
                         "vote": vote,
