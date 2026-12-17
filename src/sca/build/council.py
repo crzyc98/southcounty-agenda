@@ -19,6 +19,7 @@ from sca import (
     accuracy,
     beaches,
     budgets,
+    closures,
     developments,
     events,
     notices,
@@ -343,6 +344,12 @@ def build(
         beach_data = beaches.collect(
             raw_passes, settings, today=date.fromisoformat(today)
         )
+    closures_enabled = bool(previews and settings.get("content", {}).get("closures"))
+    closure_data = None
+    if closures_enabled:
+        path = root / "closures.json"
+        raw_closures = json.loads(path.read_text()) if path.exists() else []
+        closure_data = closures.evaluate(raw_closures, now=now)
     env.globals.update(
         town_links=[(town, slug(town)) for town in active_towns],
         digest=digest,  # link back to the weekly digest when published beside it
@@ -355,6 +362,7 @@ def build(
         budgets_enabled=budgets_enabled,
         voting_enabled=voting_enabled,
         beach_passes_enabled=beach_passes_enabled,
+        closures_enabled=closures_enabled,
     )
 
     def write(target, template, root_path, **context):
@@ -403,6 +411,8 @@ def build(
         write("voting", "voting", "../", voting_data=voting_data)
     if beach_passes_enabled:
         write("beaches", "beaches", "../", beach_data=beach_data)
+    if closures_enabled:
+        write("closures", "closures", "../", closure_data=closure_data)
     town_notices = {}
     for town in active_towns:
         local = [m for m in meetings if m["town"] == town]
