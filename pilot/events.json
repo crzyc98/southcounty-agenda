@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-16T16:08:46-05:00",
+    "checked": "2026-12-17T10:23:18-05:00",
     "failed": false,
     "items": [
       {
@@ -48,7 +48,7 @@
         "starts": "2026-12-17T15:15:00-05:00",
         "ends": "2026-12-17T17:00:00-05:00",
         "all_day": false,
-        "location": "Reading Room Conference Room, Peace Dale Library",
+        "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18162102"
       },
       {
@@ -318,40 +318,27 @@
     ]
   },
   "nk-events": {
-    "checked": "2026-12-16T16:08:46-05:00",
+    "checked": "2026-12-17T10:23:20-05:00",
     "failed": false,
-    "items": [
-      {
-        "id": "https://www.northkingstownri.gov/Calendar.aspx?EID=2239/639319693100000000",
-        "title": "Learn to Compost FREE COURSE",
-        "town": "North Kingstown",
-        "category": "recreation",
-        "organizer": "Town of North Kingstown",
-        "starts": "2026-12-16T17:00:00-05:00",
-        "ends": "2026-12-16T18:00:00-05:00",
-        "all_day": false,
-        "location": "80 Boston Neck Road, North Kingstown, RI 02852",
-        "url": "https://www.northkingstownri.gov/Calendar.aspx?EID=2239"
-      }
-    ]
+    "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-16T16:08:56-05:00",
+    "checked": "2026-12-17T10:23:29-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-16T16:08:56-05:00",
+    "checked": "2026-12-17T10:23:29-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-16T16:08:57-05:00",
+    "checked": "2026-12-17T10:23:31-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-16T16:08:59-05:00",
+    "checked": "2026-12-17T10:23:34-05:00",
     "failed": false,
     "items": [
       {

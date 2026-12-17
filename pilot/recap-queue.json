@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "filing": "1095609",
+    "body": "South Kingstown Town Council",
+    "date": "2026-11-09",
+    "input": "pilot/minutes/1095609.json",
+    "output": "pilot/recap-drafts/1095609.json"
+  },
+  {
+    "filing": "1096217",
+    "body": "South Kingstown Town Council",
+    "date": "2026-11-23",
+    "input": "pilot/minutes/1096217.json",
+    "output": "pilot/recap-drafts/1096217.json"
+  },
+  {
+    "filing": "1096367",
+    "body": "South Kingstown Town Council",
+    "date": "2026-11-30",
+    "input": "pilot/minutes/1096367.json",
+    "output": "pilot/recap-drafts/1096367.json"
+  }
+]
