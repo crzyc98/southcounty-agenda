@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca import accuracy, events, notices, overview, panel, recaps
+from sca import accuracy, events, notices, overview, panel, recaps, topics
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
@@ -285,6 +285,14 @@ def build(
         for town, cfg in settings["towns"].items()
         if cfg.get("enabled") or any(m["town"] == town for m in meetings)
     ]
+    topics_requested = bool(previews and settings.get("content", {}).get("topics"))
+    meeting_paths = {m["url"]: m["path"] for m in meetings if m.get("url")}
+    topic_data = (
+        topics.collect(documents, reviews, settings, meeting_paths)
+        if topics_requested
+        else None
+    )
+    topics_enabled = bool(topic_data and topic_data["ready"])
     env.globals.update(
         town_links=[(town, slug(town)) for town in active_towns],
         digest=digest,  # link back to the weekly digest when published beside it
@@ -292,6 +300,7 @@ def build(
             t.get("enabled") and t.get("coverage") for t in settings["towns"].values()
         ),
         events_enabled=events_enabled,
+        topics_enabled=topics_enabled,
     )
 
     def write(target, template, root_path, **context):
@@ -322,6 +331,16 @@ def build(
                 for slug_name in events.CATEGORIES
             ],
         )
+    if topics_enabled:
+        write("topics", "topics", "../", topic_data=topic_data)
+        for topic in topic_data["topics"]:
+            write(
+                f"topics/{topic['slug']}",
+                "topic",
+                "../../",
+                topic=topic,
+                topic_data=topic_data,
+            )
     town_notices = {}
     for town in active_towns:
         local = [m for m in meetings if m["town"] == town]
