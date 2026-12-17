@@ -9,6 +9,7 @@ content:
   # Phase 6 candidates stay off until Phase 5 meets its coverage target and
   # reader demand is documented.
   topics: false
+  developments: false
 # Subscription delivery uses Buttondown. Reader addresses live with the provider
 # and BUTTONDOWN_API_KEY lives only in encrypted GitHub Actions secrets.
 email:

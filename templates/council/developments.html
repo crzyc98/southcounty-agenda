@@ -1,0 +1,45 @@
+{% extends 'council/base.html' %}
+{% block title %}Developments{% endblock %}
+{% block description %}Development proposals tracked across South County public meetings strictly by stable application ID, with explicit record gaps.{% endblock %}
+{% block header %}
+<p class="kicker">Developments</p>
+<h1>Tracked developments by application ID</h1>
+<p class="lede">Proposals matched across meetings only when an agenda prints a stable application identifier. Items without a printed identifier or with similar project names are never merged automatically.</p>
+{% endblock %}
+{% block main %}
+<section class="plain">
+{% if dev_data.developments %}
+<ul class="list" role="list">
+{% for item in dev_data.developments %}
+<li>
+<div class="meta">{{ item.town }} · {{ item.application_id }} · {{ item.appearances|length }} {{ 'meeting' if item.appearances|length == 1 else 'meetings' }}</div>
+<h3>{{ item.town }} · {{ item.application_id }}</h3>
+<p class="note">Seen {{ item.first_seen }} through {{ item.latest_seen }} · latest stage: {{ item.latest_stage }}</p>
+<ul class="archive" role="list">
+{% for step in item.appearances %}
+<li>{{ step.date }} · {{ step.body }} ({{ step.stage }}){% if step.summary %} — {{ step.summary }}{% endif %} · <a href="{{ step.url }}">Agenda <span aria-hidden="true">↗</span></a>{% if step.recap_url %} · <a href="{{ step.recap_url }}">Outcome <span aria-hidden="true">↗</span></a>{% endif %}{% if step.meeting_path %} · <a href="{{ root }}{{ step.meeting_path }}index.html">Meeting page</a>{% endif %}</li>
+{% endfor %}
+</ul>
+{% if item.gaps %}
+<p class="note">Record gaps: {{ item.gaps|join('; ') }}.</p>
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="note">No development applications with stable printed identifiers are recorded yet.</p>
+{% endif %}
+</section>
+<section>
+<h2>Coverage and gaps</h2>
+{% if dev_data.gaps.missing_id %}
+<p class="note">{{ dev_data.gaps.missing_id }} development {{ 'item' if dev_data.gaps.missing_id == 1 else 'items' }} had no printed application identifier and {{ 'was' if dev_data.gaps.missing_id == 1 else 'were' }} left unmatched.</p>
+{% endif %}
+{% if dev_data.gaps.skipped_sensitive %}
+<p class="note">{{ dev_data.gaps.skipped_sensitive }} enforcement or restricted {{ 'item was' if dev_data.gaps.skipped_sensitive == 1 else 'items were' }} omitted.</p>
+{% endif %}
+{% if dev_data.gaps.skipped_unverified %}
+<p class="note">{{ dev_data.gaps.skipped_unverified }} undated or unlinked {{ 'record was' if dev_data.gaps.skipped_unverified == 1 else 'records were' }} skipped.</p>
+{% endif %}
+</section>
+{% endblock %}
