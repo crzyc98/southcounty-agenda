@@ -15,7 +15,17 @@ from zoneinfo import ZoneInfo
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca import accuracy, developments, events, notices, overview, panel, recaps, topics
+from sca import (
+    accuracy,
+    budgets,
+    developments,
+    events,
+    notices,
+    overview,
+    panel,
+    recaps,
+    topics,
+)
 from sca.build.site import filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
@@ -307,6 +317,12 @@ def build(
         dev_data = developments.collect(
             raw_devs, settings, today=date.fromisoformat(today)
         )
+    budgets_enabled = bool(previews and settings.get("content", {}).get("budgets"))
+    budget_data = None
+    if budgets_enabled:
+        path = root / "budgets.json"
+        raw_budgets = json.loads(path.read_text()) if path.exists() else []
+        budget_data = budgets.collect(raw_budgets, settings)
     env.globals.update(
         town_links=[(town, slug(town)) for town in active_towns],
         digest=digest,  # link back to the weekly digest when published beside it
@@ -316,6 +332,7 @@ def build(
         events_enabled=events_enabled,
         topics_enabled=topics_enabled,
         developments_enabled=developments_enabled,
+        budgets_enabled=budgets_enabled,
     )
 
     def write(target, template, root_path, **context):
@@ -358,6 +375,8 @@ def build(
             )
     if developments_enabled:
         write("developments", "developments", "../", dev_data=dev_data)
+    if budgets_enabled:
+        write("budgets", "budgets", "../", budget_data=budget_data)
     town_notices = {}
     for town in active_towns:
         local = [m for m in meetings if m["town"] == town]
