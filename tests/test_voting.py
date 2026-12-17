@@ -107,8 +107,8 @@ def test_extracts_from_final_minutes_skips_drafts_and_requires_dated_roster():
             },
             "draft": {
                 "items": [
-                    {"passage": 1, "summary": "Coastal lease approval"},
-                    {"passage": 2, "summary": "Dock permit approval"},
+                    {"passage": 0, "summary": "Coastal lease approval"},
+                    {"passage": 1, "summary": "Dock permit approval"},
                 ]
             },
         },
@@ -151,6 +151,9 @@ def test_extracts_from_final_minutes_skips_drafts_and_requires_dated_roster():
     assert by_name["Thomas Q. Callahan"]["unknown"] == 1
     assert by_name["Jesse Pugh"]["aye"] == 1
     assert by_name["Jesse Pugh"]["unknown"] == 1
+    callahan_votes = {v["passage"]: v for v in by_name["Thomas Q. Callahan"]["votes"]}
+    assert callahan_votes[1]["summary"] == "Coastal lease approval"
+    assert callahan_votes[2]["summary"] == "Dock permit approval"
 
 
 def test_council_build_renders_voting_page_only_when_enabled(tmp_path):
@@ -176,7 +179,7 @@ def test_council_build_renders_voting_page_only_when_enabled(tmp_path):
                             )
                         ],
                     },
-                    "draft": {"items": [{"passage": 1, "summary": "Budget transfer"}]},
+                    "draft": {"items": [{"passage": 0, "summary": "Budget transfer"}]},
                 }
             }
         )
@@ -198,3 +201,149 @@ def test_council_build_renders_voting_page_only_when_enabled(tmp_path):
     )
     assert not re.search(r"\bofficial\b", page.text, re.IGNORECASE)
     assert "Unofficial" in page.footer.text
+
+
+def test_real_parser_phrasings_across_all_three_priority_councils():
+    settings = _settings()
+    rosters = [
+        *ROSTER,
+        {
+            "town": "North Kingstown",
+            "body": "North Kingstown Town Council",
+            "start": "2024-11-01",
+            "end": "2026-12-06",
+            "members": [
+                "Gregory A. Mancini",
+                "Linnea M. Drew",
+                "Kimberly Ann Page",
+                "Katherine Anderson McCoy",
+                "Lawrence Hill Ross",
+            ],
+        },
+        {
+            "town": "South Kingstown",
+            "body": "South Kingstown Town Council",
+            "start": "2026-11-30",
+            "end": None,
+            "members": [
+                "Rory H. McEntee",
+                "Michael K. Marran",
+                "Deborah D. Bergner",
+                "Patricia A. Alley",
+                "Jay G. Wegimont",
+            ],
+        },
+    ]
+    records = {
+        "narr": {
+            "status": "posted",
+            "source": {
+                "body": "Narragansett Town Council",
+                "date": "2026-11-02",
+                "url": "https://example.org/narr.pdf",
+                "passages": [
+                    (
+                        "B.2 License.\nAPPROVED (Motion – J. Pugh/Second – R. Friday; "
+                        "Vote: 3-2, M. Brady and T. Callahan opposed)"
+                    )
+                ],
+            },
+            "draft": {"items": [{"passage": 0, "summary": "License terms"}]},
+        },
+        "nk": {
+            "status": "posted",
+            "source": {
+                "body": "North Kingstown Town Council",
+                "date": "2026-11-09",
+                "url": "https://example.org/nk.pdf",
+                "passages": [
+                    (
+                        "16. Grant award.\nMotion by Councilor Drew, seconded by Councilor Hill Ross "
+                        "and was VOTED: To award the grant.\nCouncilor Page recused herself from the vote."
+                    ),
+                    (
+                        "18. Contract.\nMotion by Councilor Drew, seconded by Councilor McCoy "
+                        "and was VOTED: To approve the contract.\nPresident Mancini recused himself from the vote."
+                    ),
+                    (
+                        "19. Routine item.\nMotion by Councilor Page, seconded by Councilor Drew "
+                        "and unanimously VOTED: To approve the item."
+                    ),
+                ],
+            },
+            "draft": {
+                "items": [
+                    {"passage": 0, "summary": "Grant award"},
+                    {"passage": 1, "summary": "Contract"},
+                    {"passage": 2, "summary": "Routine item"},
+                ]
+            },
+        },
+        "sk": {
+            "status": "posted",
+            "source": {
+                "body": "South Kingstown Town Council",
+                "date": "2026-11-30",
+                "url": "https://example.org/sk.pdf",
+                "passages": [
+                    (
+                        "A. Nomination and Election of President\n"
+                        "VOTED: to elect Rory H. McEntee as President of the Town Council.\n"
+                        "Council Member Bergner votes against."
+                    ),
+                    (
+                        "B. Ordinance.\nVOTED: to adopt the ordinance.\n"
+                        "Council Member Wegimont votes no."
+                    ),
+                ],
+            },
+            "draft": {
+                "items": [
+                    {"passage": 0, "summary": "Council president election"},
+                    {"passage": 1, "summary": "Ordinance adoption"},
+                ]
+            },
+        },
+    }
+    gate_state = {
+        body: {"qualified": True}
+        for body in (
+            "Narragansett Town Council",
+            "North Kingstown Town Council",
+            "South Kingstown Town Council",
+        )
+    }
+    result = voting.collect(records, rosters, settings, gate_state=gate_state)
+    assert result["gaps"]["ambiguous_names"] == []
+    assert result["gaps"]["unmatched_names"] == []
+    by_body = {
+        b["body"]: {m["name"]: m for m in b["members"]} for b in result["bodies"]
+    }
+
+    # Narragansett 3-2 multi-name dissent resolves all 5 members cleanly.
+    narr = by_body["Narragansett Town Council"]
+    assert narr["Mark A. Brady"]["nay"] == 1
+    assert narr["Thomas Q. Callahan"]["nay"] == 1
+    assert narr["Jesse Pugh"]["aye"] == 1
+    assert narr["Rupert Friday"]["aye"] == 1
+    assert narr["Lilly Weisz-Nesshoever"]["aye"] == 1
+    assert narr["Mark A. Brady"]["votes"][0]["summary"] == "License terms"
+
+    # North Kingstown recusals map to abstain; bare "Unanimous" without count stays unknown.
+    nk = by_body["North Kingstown Town Council"]
+    assert nk["Kimberly Ann Page"]["abstain"] == 1
+    assert nk["Kimberly Ann Page"]["unknown"] == 2
+    assert nk["Gregory A. Mancini"]["abstain"] == 1
+    assert nk["Gregory A. Mancini"]["unknown"] == 2
+    assert nk["Linnea M. Drew"]["unknown"] == 3
+
+    # South Kingstown "Council Member X votes against / votes no" matches cleanly.
+    sk = by_body["South Kingstown Town Council"]
+    assert sk["Deborah D. Bergner"]["nay"] == 1
+    assert sk["Deborah D. Bergner"]["unknown"] == 1
+    assert (
+        sk["Deborah D. Bergner"]["votes"][1]["summary"] == "Council president election"
+    )
+    assert sk["Jay G. Wegimont"]["nay"] == 1
+    assert sk["Jay G. Wegimont"]["unknown"] == 1
+    assert sk["Rory H. McEntee"]["unknown"] == 2
