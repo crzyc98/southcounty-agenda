@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-16T16:03:47-05:00",
-  "seconds": 226.9,
+  "run_at": "2026-12-17T10:18:26-05:00",
+  "seconds": 218.7,
   "towns": {
     "Charlestown": {
       "ok": true,
@@ -25,14 +25,14 @@
     },
     "Narragansett": {
       "ok": true,
-      "documents": 2,
+      "documents": 1,
       "new": 0,
       "revised": 0,
       "last_new": "2026-12-14"
     },
     "South Kingstown": {
       "ok": true,
-      "documents": 1,
+      "documents": 0,
       "new": 0,
       "revised": 0,
       "last_new": "2026-12-14"
@@ -43,7 +43,7 @@
   "counts": {
     "awaiting_draft": 0,
     "awaiting_manual_review": 0,
-    "reviewed": 3,
+    "reviewed": 1,
     "source_only": 0
   },
   "metrics": {
