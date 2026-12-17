@@ -17,6 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from sca import (
     accuracy,
+    beaches,
     budgets,
     developments,
     events,
@@ -332,6 +333,16 @@ def build(
         voting_data = voting.collect(
             recap_records, rosters, settings, gate_state=gate_state
         )
+    beach_passes_enabled = bool(
+        previews and settings.get("content", {}).get("beach_passes")
+    )
+    beach_data = None
+    if beach_passes_enabled:
+        path = root / "beach-passes.json"
+        raw_passes = json.loads(path.read_text()) if path.exists() else []
+        beach_data = beaches.collect(
+            raw_passes, settings, today=date.fromisoformat(today)
+        )
     env.globals.update(
         town_links=[(town, slug(town)) for town in active_towns],
         digest=digest,  # link back to the weekly digest when published beside it
@@ -343,6 +354,7 @@ def build(
         developments_enabled=developments_enabled,
         budgets_enabled=budgets_enabled,
         voting_enabled=voting_enabled,
+        beach_passes_enabled=beach_passes_enabled,
     )
 
     def write(target, template, root_path, **context):
@@ -389,6 +401,8 @@ def build(
         write("budgets", "budgets", "../", budget_data=budget_data)
     if voting_enabled:
         write("voting", "voting", "../", voting_data=voting_data)
+    if beach_passes_enabled:
+        write("beaches", "beaches", "../", beach_data=beach_data)
     town_notices = {}
     for town in active_towns:
         local = [m for m in meetings if m["town"] == town]
