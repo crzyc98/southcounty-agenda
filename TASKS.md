@@ -102,20 +102,22 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 
 ## 5. County rollout
 - [x] Measure preview timeliness and errors for the covered towns on each pipeline run (#38). Westerly posting times come from the state filing. Agendas posted before December 14, 2026 are left out.
-- [ ] Check the #38 numbers once new agendas arrive. Running cost and owner time are not recorded yet.
+- [x] Track recurring monthly operating costs against the under-$30/month budget in `config/costs.yaml` and the automated #38 report ([PR #166](https://github.com/crzyc98/southcounty-agenda/pull/166)).
+- [ ] Check the #38 numbers once new agendas arrive, and record confirmed domain and email charges in `config/costs.yaml` (owner time is not recorded yet).
 - [x] Audit agenda sources for the six other towns and propose a lighter level: town council previews only ([results](docs/sources.md), #37). All four councils without previews can now be read.
 - [x] List local bodies whose names carry no town, such as the Chariho Regional School Committee and Block Island Utility District.
 - [x] Read Hopkinton and Exeter council agendas correctly and save fixtures (#37).
 - [x] Read Chariho Regional School Committee agendas correctly and save a fixture (#37). No previews yet.
+- [x] Prepare disabled-by-default per-town rollout switches (`enabled: false`, council-only) and countywide source-failure fallback tests for New Shoreham, Richmond, Hopkinton and Exeter ([PR #165](https://github.com/crzyc98/southcounty-agenda/pull/165)).
 - [ ] Decide the lighter level of coverage for the six other towns, then roll it out once the three priority towns are stable. Keep weekly listings wherever deeper coverage fails. Measure 95% preview coverage within 24 hours, error rate, running cost under $30/month and no owner time beyond one-time setup.
 
 ## 6. Later features
 Choose by reader demand, subject to the [editorial boundaries](docs/content-roadmap.md#editorial-boundaries).
-- [ ] Build topic pages after several months of consistent tagging.
-- [ ] Track developments by stable application ID and budgets by dated official version. Show gaps in coverage.
-- [ ] Publish member histories only when roll calls match dated rosters reliably. Leave missing votes unknown.
-- [ ] Pilot beach passes and parking in one town with structured seasonal data. Show published eligibility, fees, dates and purchase link. Require an end date and retire entries automatically.
-- [ ] Link beach and shellfishing closures only to live agency status. Never infer that an area is open from a missing notice.
+- [ ] Build topic pages after several months of consistent tagging (#39). Module, templates, tests and `content.topics: false` switch are built ([PR #168](https://github.com/crzyc98/southcounty-agenda/pull/168)); awaiting Phase 5, multi-month tag history and reader demand.
+- [ ] Track developments by stable application ID (#40) and budgets by dated official version (#41). Show gaps in coverage. Modules, templates, tests and `content.developments: false` / `content.budgets: false` switches are built ([PR #169](https://github.com/crzyc98/southcounty-agenda/pull/169), [PR #170](https://github.com/crzyc98/southcounty-agenda/pull/170)); awaiting Phase 5 and reader demand.
+- [ ] Publish member histories only when roll calls match dated rosters reliably (#42). Leave missing votes unknown. Module, templates, tests and `content.voting: false` switch are built ([PR #171](https://github.com/crzyc98/southcounty-agenda/pull/171)); awaiting Phase 5, dated rosters and reader demand.
+- [ ] Pilot beach passes and parking in one town with structured seasonal data (#43). Show published eligibility, fees, dates and purchase link. Require an end date and retire entries automatically. Module, templates, tests and `content.beach_passes: false` switch are built ([PR #172](https://github.com/crzyc98/southcounty-agenda/pull/172)); awaiting Phase 5, town selection and reader demand.
+- [ ] Link beach and shellfishing closures only to live agency status (#44). Never infer that an area is open from a missing notice. Module, templates, tests and `content.closures: false` switch are built ([PR #173](https://github.com/crzyc98/southcounty-agenda/pull/173)); awaiting Phase 5, agency status pages and reader demand.
 
 - Excluded by the no-upkeep rule: accounts, personal alerts, chatbots, sentiment scores, comment sections and moderated submissions.
 
