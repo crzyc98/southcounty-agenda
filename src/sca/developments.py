@@ -11,15 +11,15 @@ import re
 from datetime import date
 
 from sca.build.site import web_url
-from sca.editorial import sensitive_item
+from sca.editorial import BOARD_IDENTIFIER, sensitive_item
 
 # Explicit, structured application/docket identifiers printed on town agendas.
 # Requires a board/application prefix and a numeric sequence so ordinary text,
 # street numbers and project names are never treated as identifiers.
 APP_ID = re.compile(
     r"\b(?:"
-    r"(?P<code_prefix>PB|ZBR|ZA|APP|APPL|SUB|DPR|DEV|SP|CUP|VAR)[-\s#]+(?P<code_num>\d{2,4}(?:[-./]\d{1,5})+)"
-    r"|(?P<label_kind>Application|Docket|Case|File|Permit)\s*(?:No\.?|Number|#)\s*(?P<label_num>[A-Z]{0,4}-?\d{2,4}(?:[-./]\d{1,5})*)"
+    r"(?P<code_prefix>PB|ZBR|ZA|APP|APPL|SUB|DPR|DEV|SP|CUP|VAR)[-\s#]+(?P<code_num>\d{2,4}(?:\s*[-./]\s*\d{1,5})+)"
+    r"|(?P<label_kind>Application|Docket|Case|File|Permit)\s*(?:No\.?|Number|#)\s*(?P<label_num>[A-Z]{0,4}(?:\s*-\s*)?\d{2,4}(?:\s*[-./]\s*\d{1,5})*)"
     r")\b",
     re.IGNORECASE,
 )
@@ -68,9 +68,9 @@ LONG_GAP_DAYS = 90
 def _format_match(match):
     if match.groupdict().get("code_prefix"):
         prefix = match.group("code_prefix").upper()
-        num = re.sub(r"[\s./]+", "-", match.group("code_num").upper())
+        num = re.sub(r"\s*[-./]\s*|\s+", "-", match.group("code_num").upper())
         return f"{prefix}-{num}"
-    num = re.sub(r"[\s./]+", "-", match.group("label_num").upper())
+    num = re.sub(r"\s*[-./]\s*|\s+", "-", match.group("label_num").upper())
     if re.match(r"^[A-Z]{2,5}-", num):
         return num
     prefix = LABEL_PREFIX[match.group("label_kind").lower()]
@@ -176,8 +176,11 @@ def collect(records, settings, *, today):
         body = entry.get("body") or ""
         if not settings.get("towns", {}).get(town, {}).get("enabled"):
             continue
-        item_text = entry.get("item_text") or entry.get("summary") or ""
-        if sensitive_item(body, item_text):
+        raw_item = entry.get("item_text")
+        raw_summary = entry.get("summary")
+        item_text = raw_item if isinstance(raw_item, str) else ""
+        summary_text = raw_summary if isinstance(raw_summary, str) else ""
+        if sensitive_item(body, item_text) or sensitive_item(body, summary_text):
             skipped_sensitive += 1
             continue
 
@@ -188,7 +191,11 @@ def collect(records, settings, *, today):
             continue
 
         raw_id = entry.get("application_id")
-        app_id = normalize_id(raw_id) if raw_id else extract_id(item_text)
+        app_id = (
+            normalize_id(raw_id)
+            if raw_id
+            else extract_id(item_text) or extract_id(summary_text)
+        )
         if not app_id:
             missing_id += 1
             continue
@@ -196,6 +203,14 @@ def collect(records, settings, *, today):
         stage = entry.get("stage", "unknown")
         if stage not in STAGES:
             stage = "unknown"
+
+        summary = summary_text.strip()
+        if (
+            summary
+            and not body.endswith(" Town Council")
+            and BOARD_IDENTIFIER.search(summary)
+        ):
+            summary = ""
 
         recap_url = _safe_url(entry.get("recap_url"))
         state_url = _safe_url(entry.get("state_url"))
@@ -210,7 +225,7 @@ def collect(records, settings, *, today):
                 "meeting_path": entry.get("meeting_path"),
                 "stage": stage,
                 "recap_url": recap_url,
-                "summary": (entry.get("summary") or "").strip(),
+                "summary": summary,
             }
         )
 

@@ -197,3 +197,73 @@ def test_council_build_renders_developments_page_only_when_enabled(tmp_path):
     )
     assert not re.search(r"\bofficial\b", page.text, re.IGNORECASE)
     assert "Unofficial" in page.footer.text
+
+
+def test_real_agenda_ids_with_pdf_hyphen_spaces_and_summary_privacy():
+    # Real PDF text from Narragansett Zoning Board includes a space after a hyphen.
+    assert (
+        developments.extract_id(
+            "appealing the issuance of Permit Number B-25- 1095 by the Building Official"
+        )
+        == "PERMIT-B-25-1095"
+    )
+    assert (
+        developments.extract_id(
+            "appealing the issuance of Permit Number B-25- 1096 by the Building Official"
+        )
+        == "PERMIT-B-25-1096"
+    )
+    assert (
+        developments.extract_id("Continuation of Petition ZBR-26-35: variance request")
+        == "ZBR-26-35"
+    )
+    assert (
+        developments.extract_id(
+            "Coastal Resources Management Council Application Number 2026-07-017"
+        )
+        == "APP-2026-07-017"
+    )
+    assert (
+        developments.extract_id("Energy Facility Siting Board Docket No. SB-2026-02")
+        == "SB-2026-02"
+    )
+
+    settings = _settings()
+    records = [
+        # Two different 2025 permits with hyphen spaces must never collide.
+        {
+            "town": "Narragansett",
+            "body": "Narragansett Zoning Board",
+            "date": "2026-12-17",
+            "url": "https://example.org/narr/zbr.pdf",
+            "item_text": "Appeal of Permit Number B-25- 1095",
+            "summary": "Appeal regarding 40 Newton Avenue (Plat G, Lot 2)",
+        },
+        {
+            "town": "Narragansett",
+            "body": "Narragansett Zoning Board",
+            "date": "2026-12-17",
+            "url": "https://example.org/narr/zbr.pdf",
+            "item_text": "Appeal of Permit Number B-25- 1096",
+            "summary": "Accessory structure permit appeal",
+        },
+        # Sensitive summary alongside non-sensitive item_text must still be excluded.
+        {
+            "town": "South Kingstown",
+            "body": "South Kingstown Zoning Board of Review",
+            "date": "2026-12-16",
+            "url": "https://example.org/sk/zbr.pdf",
+            "item_text": "Petition ZBR-26-99 review",
+            "summary": "Zoning enforcement notice of violation",
+        },
+    ]
+    result = developments.collect(records, settings, today=date(2026, 12, 20))
+    by_id = {d["application_id"]: d for d in result["developments"]}
+    assert set(by_id) == {"PERMIT-B-25-1095", "PERMIT-B-25-1096"}
+    assert result["gaps"]["skipped_sensitive"] == 1
+    # Board summary with private street address/plat-lot is stripped.
+    assert by_id["PERMIT-B-25-1095"]["appearances"][0]["summary"] == ""
+    assert (
+        by_id["PERMIT-B-25-1096"]["appearances"][0]["summary"]
+        == "Accessory structure permit appeal"
+    )
