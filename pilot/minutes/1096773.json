@@ -1,11 +1,12 @@
 {
-  "sha256": "875aefa80ed20ef0f9f213eb00862af2cbd56e1b9d954041ff73394dfad07be7",
+  "sha256": "1d7b136ff2c10ebc4ef3e93b025e8b7115c3bc637710dcf7b1cb3cef21b59e2a",
+  "pdf_sha256": "b8efd0e0879c30579733faac8b46fe1762805a8f851cede454064079a8ffdf16",
   "source": {
     "body": "North Kingstown Town Council",
     "date": "2026-12-07",
     "time": "18:00",
     "meeting_id": "1096773",
-    "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CMinutes%5C4122%5C2026%5C573883.pdf",
+    "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CMinutes%5C4122%5C2026%5C574489.pdf",
     "passages": [
       "6. Presentation to Outgoing Town Council Members\nPresident Mancini thanked Councilor Hill Ross for her service while on the North Kingstown\nTown Council. He noted her hard work and congratulated her. Senator Bridget Valverde then\npresented Councilor Hill Ross with a Senate Citation in honor of her service to North Kingstown.\nPresident Mancini then spoke about Councilor McCoy’s work while on the Council and thanked\nhim for his service. Councilor McCoy thanked the community for the opportunity to serve on\nthe Council. Senator Valverde then presented Mr. McCoy with a Senate Citation.",
       "10. Election of Town Council President\nCouncilor Drew spoke briefly about President Mancini’s service and why she supports him as\nTown Council President. Councilor Page then spoke about President Mancini and what he does\nfor the community. She stated that she thoroughly wants President Mancini to be leader again.\nMotion by Councilor Page, seconded by Councilor Drew and unanimously\nVOTED: To elect Councilor Gregory A. Mancini, 61 Main Street, as President of the North\nKingstown Town Council\nby the following Roll Call Vote:\nCouncilor Drew - Aye\nCouncilor Page - Aye\nCouncilor Plavicki - Aye\nCouncilor Weinstein - Aye\nCouncilor Mancini - Aye\nThe Council took Agenda Item Number 12 next.",
@@ -19,7 +20,6 @@
       "18. Appointment of Bond Counsel\nMotion by Councilor Page, seconded by Councilor Drew and unanimously\nVOTED: That the law firm of Taft & McSally LLP, 21 Garden City Drive, Cranston, RI 02920,\nis hereby reappointed as Bond Counsel for the Town of North Kingstown with David H. Ferrara\nreappointed as Solicitor for Bond Counsel.",
       "19. Town Council Meeting Schedule for 2027\nVOTED: To adopt the Town Council Meeting Schedule for 2027."
     ],
-    "others": 1,
-    "draft": true
+    "others": 1
   }
 }

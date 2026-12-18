@@ -1571,6 +1571,56 @@
       },
       "status": "source_only",
       "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097441": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-18T08:13:48-05:00",
+      "versions": [
+        {
+          "sha256": "95403c071bec76f7533ffa7be7c7080e0ac33fd8f257e165f24ca7bccf8fac6d",
+          "seen": "2026-12-18T08:13:48-05:00"
+        }
+      ],
+      "date": "2026-12-21",
+      "time": "18:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574477.pdf",
+      "posted_at": "2026-12-17T13:01",
+      "sha256": "95403c071bec76f7533ffa7be7c7080e0ac33fd8f257e165f24ca7bccf8fac6d",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097441",
+        "time": "18:00"
+      },
+      "method": "pdf_text",
+      "first_posted": "2026-12-17T13:01",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097461": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-18T08:13:48-05:00",
+      "versions": [
+        {
+          "sha256": "22a18dd7cd5e5c5d10a188985909627a385378a51a8af8429b3a1493fcf55e68",
+          "seen": "2026-12-18T08:13:48-05:00"
+        }
+      ],
+      "date": "2026-12-21",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574520.pdf",
+      "posted_at": "2026-12-17T18:52",
+      "sha256": "22a18dd7cd5e5c5d10a188985909627a385378a51a8af8429b3a1493fcf55e68",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097461",
+        "time": "19:00"
+      },
+      "method": "pdf_text",
+      "first_posted": "2026-12-17T18:52",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
     }
   },
   "towns": {
@@ -1584,7 +1634,7 @@
       "last_new": "2026-12-12"
     },
     "Narragansett": {
-      "last_new": "2026-12-14"
+      "last_new": "2026-12-18"
     },
     "South Kingstown": {
       "last_new": "2026-12-14"
