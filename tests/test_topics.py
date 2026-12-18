@@ -158,6 +158,8 @@ def test_topic_pages_link_dated_records_display_gaps_and_follow_editorial_rules(
     assert entries[0].select_one(
         'a[href="../../narragansett/2027-03-08-1800/index.html"]'
     )
+    assert "AI preview · written 2027-03-08" in entries[0].text
+    assert "may contain errors" in entries[0].text
 
     # Empty topic still renders cleanly with an explicit coverage statement.
     housing = BeautifulSoup(
@@ -179,3 +181,48 @@ def test_topic_pages_link_dated_records_display_gaps_and_follow_editorial_rules(
     off_out = tmp_path / "site-off"
     council.build(tmp_path, off_out, date(2027, 4, 15), _settings(enabled=False))
     assert not (off_out / "topics").exists()
+
+
+def test_topics_handles_bad_urls_stale_versions_and_unsafe_overviews(tmp_path):
+    settings = _settings(enabled=True)
+    docs = {}
+    for town, day, mid, tags in [
+        ("Westerly", "2026-12-14", 20, ["budget"]),
+        ("North Kingstown", "2027-01-11", 21, ["budget"]),
+        ("Narragansett", "2027-02-08", 22, ["budget"]),
+        ("South Kingstown", "2027-03-08", 23, ["budget"]),
+    ]:
+        url, doc = _make_doc(tmp_path, town, day, mid, tags)
+        docs[url] = doc
+
+    # 1. Non-web state filing link does not crash; state_url stays None.
+    docs["https://example.org/agendas/20.pdf"]["state"]["source"] = "?MeetingID=20"
+
+    # 2. Invalid/missing document URL increments skipped_unverified instead of raising.
+    docs["https://example.org/agendas/21.pdf"]["url"] = "javascript:alert(1)"
+
+    # 4. Non-council board overview with a private street address is suppressed.
+    board_doc = docs["https://example.org/agendas/23.pdf"]
+    board_doc["body"] = "South Kingstown Zoning Board of Review"
+    board_doc["preview"]["overview"] = ["Variance request for 44 Lafayette Avenue."]
+
+    (tmp_path / "state.json").write_text(json.dumps({"documents": docs}))
+    for mid in (20, 21, 22, 23):
+        approve(tmp_path, f"{mid:064x}", None, NOW)
+
+    state = json.loads((tmp_path / "state.json").read_text())
+    reviews = json.loads((tmp_path / "reviews.json").read_text())
+    docs = state["documents"]
+
+    # 3. Stale versions[-1] (after approval) excludes the outdated preview.
+    docs["https://example.org/agendas/22.pdf"]["versions"].append(
+        {"sha256": "f" * 64, "seen": "2027-02-09T09:00:00-05:00"}
+    )
+
+    result = topics.collect(docs, reviews, settings, min_months=2)
+    assert result["gaps"]["skipped_unverified"] == 1
+    budget = next(t for t in result["topics"] if t["slug"] == "budget")
+    assert len(budget["entries"]) == 2
+    by_town = {e["town"]: e for e in budget["entries"]}
+    assert by_town["Westerly"]["state_url"] is None
+    assert by_town["South Kingstown"]["overview"] == ""
