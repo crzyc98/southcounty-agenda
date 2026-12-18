@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18T07:26:31.630440-05:00",
+  "checked": "2026-12-18T11:56:51.572630-05:00",
   "state": [
     {
       "town": "Exeter",
@@ -146,5 +146,30 @@
       "cancelled": false
     }
   ],
-  "towns": []
+  "towns": [
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2027-01-04T19:00:00-05:00",
+      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=11201",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2026-12-21T19:00:00-05:00",
+      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=10781",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Town Council",
+      "start": "2027-01-11T19:00:00-05:00",
+      "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2241",
+      "agenda": null,
+      "cancelled": false
+    }
+  ]
 }
