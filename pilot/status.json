@@ -41,22 +41,22 @@
   "alerts": [],
   "warnings": [],
   "counts": {
-    "awaiting_draft": 2,
+    "awaiting_draft": 0,
     "awaiting_manual_review": 0,
-    "reviewed": 0,
+    "reviewed": 2,
     "source_only": 0
   },
   "metrics": {
     "documents": 28,
-    "previews_screened": 9,
-    "drafts_rejected": 15,
+    "previews_screened": 11,
+    "drafts_rejected": 16,
     "median_hours_posted_to_seen": 107.3,
     "median_hours_seen_to_preview": 6.0,
     "mean_review_minutes": 2.0,
     "paid_api_cost_usd": 0
   },
   "gate": {
-    "qualified": 9,
+    "qualified": 11,
     "threshold": 8,
     "floor": 7,
     "passed": true

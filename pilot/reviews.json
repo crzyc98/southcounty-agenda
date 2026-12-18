@@ -6454,5 +6454,573 @@
     "reviewer": "panel",
     "minutes": null,
     "violations": []
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Town Council",
+    "date": "2026-12-21",
+    "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574477.pdf",
+    "sha256": "95403c071bec76f7533ffa7be7c7080e0ac33fd8f257e165f24ca7bccf8fac6d",
+    "drafter": "claude-mythos-5-2",
+    "preview": {
+      "overview": [
+        "Councilors hold their annual work session with the School Committee on the fiscal year 2027-2028 budget, covering school and town revenues and expenditures."
+      ],
+      "evidence": [
+        "A.1 ANNUAL WORK SESSION with the School Committee on the Fiscal Year 2027-2028"
+      ],
+      "items": [
+        {
+          "line": "The council and the School Committee meet for an annual work session, required under state law, on the fiscal year 2027-2028 budget and on school and town revenues and expenditures.",
+          "evidence": "ANNUAL WORK SESSION with the School Committee on the Fiscal Year 2027-2028",
+          "kind": "summary"
+        },
+        {
+          "line": "ADJOURNMENT",
+          "evidence": "ADJOURNMENT",
+          "kind": "title_only"
+        }
+      ],
+      "terms": {
+        "work session": "A work session is a meeting held to discuss a subject in depth rather than to conduct regular business."
+      },
+      "tags": [
+        "budget",
+        "schools"
+      ],
+      "generated_on": "2026-12-18",
+      "source_version": "95403c071bec76f7533ffa7be7c7080e0ac33fd8f257e165f24ca7bccf8fac6d",
+      "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574477.pdf",
+      "label": "AI-generated preview. May contain errors.",
+      "prompt": "prompt-v3"
+    },
+    "clock": "18:00",
+    "meeting_id": "1097441",
+    "backfill": false,
+    "panel": {
+      "gpt-6.3-astra": {
+        "token": "8939edea6f1cf01b5176ca8ea72d7eebf8d9436d48ea4471ecfafc9196861f5d",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "violations": [],
+        "notes": []
+      },
+      "gemini-4-neon": {
+        "token": "8939edea6f1cf01b5176ca8ea72d7eebf8d9436d48ea4471ecfafc9196861f5d",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "violations": [],
+        "notes": []
+      },
+      "claude-fable-5-2": {
+        "token": "8939edea6f1cf01b5176ca8ea72d7eebf8d9436d48ea4471ecfafc9196861f5d",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "violations": [],
+        "notes": [
+          "No deductions. Board, date and 6:00 PM time match the work session agenda; AI label, generation date and source version are present.",
+          "The overview and item 1 match agenda item A.1 (annual work session with the School Committee on the FY 2027-2028 budget, school and town revenues and expenditures); 'required under state law' is supported by 'as required by RIGL 16-2-21'.",
+          "The work session term is generic and the budget and schools tags both rest on item A.1. The overview and item 1 repeat each other, which is unavoidable on a one-item agenda, so no clarity deduction."
+        ]
+      }
+    },
+    "totals": {
+      "gpt-6.3-astra": 10,
+      "gemini-4-neon": 10,
+      "claude-fable-5-2": 10
+    },
+    "prompt": "prompt-v3",
+    "reviewed_at": "2026-12-18T12:49:50-05:00",
+    "reviewer": "panel",
+    "minutes": null,
+    "violations": []
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Town Council",
+    "date": "2026-12-21",
+    "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574520.pdf",
+    "sha256": "22a18dd7cd5e5c5d10a188985909627a385378a51a8af8429b3a1493fcf55e68",
+    "drafter": "claude-mythos-5-2",
+    "preview": {
+      "overview": [
+        "Both responses to a request for proposals to develop affordable housing on town-owned property on Boston Neck Road could be turned away under a motion before councilors.",
+        "A possible short-term rental ordinance could get a work session with town staff, which councilors may schedule.",
+        "Councilors may schedule a Feb. 1, 2027 public hearing on a zoning text amendment for a special zoning district.",
+        "A public works request would cancel the Ocean Road beautification project and ask the state to move its funds to a new South Ferry Road reconstruction project."
+      ],
+      "evidence": [
+        "A MOTION TO REJECT both responses to the Request for Proposals (RFP) entitled",
+        "A MOTION TO SCHEDULE a work session with Town staff regarding the possible",
+        "SCHEDULE a Public Hearing on the",
+        "A MOTION TO APPROVE the Public Works Department's request to cancel the STIP"
+      ],
+      "items": [
+        {
+          "line": "The Town Manager gives an update.",
+          "evidence": "A.1 Town Manager's Update",
+          "kind": "summary"
+        },
+        {
+          "line": "No spotlight on schools is scheduled for this meeting.",
+          "evidence": "No spotlight for this meeting",
+          "kind": "summary"
+        },
+        {
+          "line": "The minutes of the Oct. 8, 2026 work session are up to be received and placed on file.",
+          "evidence": "A MOTION TO RECEIVE AND PLACE ON FILE the minutes of the October 8, 2026 Work",
+          "kind": "summary"
+        },
+        {
+          "line": "The minutes of the Dec. 7, 2026 regular meeting are up for approval.",
+          "evidence": "A MOTION TO APPROVE the minutes of the December 7, 2026 Regular Meeting.",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may receive a referral for a zoning text amendment for a special zoning district and schedule a public hearing on it for Feb. 1, 2027.",
+          "evidence": "SCHEDULE a Public Hearing on the",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may schedule a public hearing on a tavern alcohol license for a hotel and restaurant on Beach Street and refer the application to the Planning Board for review and a recommendation.",
+          "evidence": "A MOTION TO SCHEDULE a public hearing on a Class BV-Tavern Alcohol License for",
+          "kind": "summary"
+        },
+        {
+          "line": "A request to hold a cancer awareness walk on May 8, 2027, from 8:30 a.m. to 2:00 p.m., beginning and ending at the west lot on Anne Hoxsie Lane, is on the consent agenda.",
+          "evidence": "awareness walk on May 8th, 2027, from 8:30am - 2:00pm, beginning and ending at the West",
+          "kind": "summary"
+        },
+        {
+          "line": "A waiver of interest for taxpayers under the town ordinance on overdue quarterly property tax and utility payments is on the consent agenda.",
+          "evidence": "A MOTION TO APPROVE the waiver of interest for taxpayers in accordance with",
+          "kind": "summary"
+        },
+        {
+          "line": "On the consent agenda are real estate addendums of $255.84 and real estate abatements of $2,000.00.",
+          "evidence": "A MOTION TO APPROVE real estate addendums in the amount of $255.84 and real estate",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may schedule a work session with town staff on the possible enactment of a short-term rental ordinance.",
+          "evidence": "A MOTION TO SCHEDULE a work session with Town staff regarding the possible",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may schedule a work session with legislators for Jan. 4, 2027, from 5:30 p.m. to 6:30 p.m.",
+          "evidence": "A MOTION TO SCHEDULE a work session with Representative Teresa Tanzi,",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors discuss whether money appropriated to an affordable housing trust from the conveyance tax and hotel tax is based on the incremental income from both sources or on their entire revenue stream.",
+          "evidence": "A MOTION TO DISCUSS if the monies being appropriated to the Affordable Housing Trust",
+          "kind": "summary"
+        },
+        {
+          "line": "A motion would turn away both responses to a request for proposals for the development of affordable housing on town-owned property on Boston Neck Road.",
+          "evidence": "A MOTION TO REJECT both responses to the Request for Proposals (RFP) entitled",
+          "kind": "summary"
+        },
+        {
+          "line": "The annual renewal of the Fire Department's records management software subscription is up for approval at $15,000.00, after a one-time discount of $5,400.00.",
+          "evidence": "Fire Department's records management software system (RMS) subscription, in the amount",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may approve a public works request to cancel the Ocean Road beautification project, ask the state to set up a South Ferry Road reconstruction project and transfer the existing project's funds to it.",
+          "evidence": "A MOTION TO APPROVE the Public Works Department's request to cancel the STIP",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors take up a one-year bid for two wastewater chemicals, sodium hypochlorite at $2.035 per gallon and sodium bisulfite at $3.74 per gallon.",
+          "evidence": "A MOTION TO AWARD the bid for the Purchase of Wastewater Chemicals (2) for Sodium",
+          "kind": "summary"
+        },
+        {
+          "line": "A $60,000.00 contract amendment for construction phase services on a standby generator replacement project is up for approval.",
+          "evidence": "A MOTION TO APPROVE the contract amendment for construction phase services for the",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may approve, ratify and confirm a one-year contract for the purchase of electricity for all town accounts.",
+          "evidence": "A MOTION TO APPROVE, RATIFY, AND CONFIRM the one-year contract award with",
+          "kind": "summary"
+        },
+        {
+          "line": "I. BUILDING AND ZONING DEPARTMENT — I.1 A MOTION TO APPROVE the job description for the part-time Electrical Inspector in the Building Department.",
+          "evidence": "A MOTION TO APPROVE the job description for the part-time Electrical Inspector in the",
+          "kind": "title_only"
+        },
+        {
+          "line": "Councilors may make one appointment to the recreation advisory board for a term set to expire Nov. 1, 2029.",
+          "evidence": "J.1 A MOTION TO APPOINT one (1) individual to the Recreation Advisory Board for a term",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may make one appointment to the conservation commission and tree board for the remainder of a term set to expire April 30, 2027.",
+          "evidence": "J.2 A MOTION TO APPOINT one (1) individual to the Conservation Commission/Tree Board",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may make one appointment to the coastal access improvement committee for the remainder of a 3-year term set to expire March 1, 2029.",
+          "evidence": "J.3 A MOTION TO APPOINT one (1) individual to the Coastal Access Improvement",
+          "kind": "summary"
+        },
+        {
+          "line": "A hotel and motel license for a hotel on Beach Street is up for approval, subject to state and local regulations.",
+          "evidence": "J.4 A MOTION TO APPROVE a Hotel/Motel License for",
+          "kind": "summary"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        }
+      ],
+      "terms": {
+        "consent agenda": "A consent agenda is a group of items handled in one motion unless a member asks to pull an item for separate discussion.",
+        "request for proposals": "A request for proposals is a public invitation for outside parties to submit plans and terms for a project.",
+        "text amendment": "A text amendment is a change to the written wording of an ordinance.",
+        "conveyance tax": "A conveyance tax is a tax charged when real estate changes hands.",
+        "abatements": "An abatement is a reduction or cancellation of a tax bill.",
+        "work session": "A work session is a meeting held to discuss a subject in depth rather than to conduct regular business."
+      },
+      "tags": [
+        "housing",
+        "zoning",
+        "roads",
+        "licenses",
+        "utilities"
+      ],
+      "generated_on": "2026-12-18",
+      "source_version": "22a18dd7cd5e5c5d10a188985909627a385378a51a8af8429b3a1493fcf55e68",
+      "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574520.pdf",
+      "label": "AI-generated preview. May contain errors.",
+      "prompt": "prompt-v3"
+    },
+    "clock": "19:00",
+    "meeting_id": "1097461",
+    "backfill": false,
+    "panel": {
+      "gpt-6.3-astra": {
+        "token": "491137414f5dabf3176ab0f92bb9a8036e159a3db6793c52b47603f72bae1c42",
+        "scores": [
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "violations": [],
+        "notes": [
+          "Item 16 says councilors take up a bid, leaving the proposed award less explicit than agenda H.1.",
+          "Item 5 omits the Breakwater Village district name, and item 17 omits the Scarborough wastewater treatment facility location. Both are useful details for identifying affected areas.",
+          "Item 9 leaves real estate addendums unexplained, and item 12 retains technical wording about incremental income and revenue streams."
+        ]
+      },
+      "gemini-4-neon": {
+        "token": "491137414f5dabf3176ab0f92bb9a8036e159a3db6793c52b47603f72bae1c42",
+        "scores": [
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "violations": [],
+        "notes": [
+          "Meeting stage: Item 16 says councilors 'take up' a bid rather than stating the motion is to award it, and Overview bullet 4 says the public works request 'would cancel' the Ocean Road project rather than framing it as a council motion asking RIDOT to cancel the STIP project.",
+          "Completeness: Overview bullet 3 and Item 5 omit the public district name ('Breakwater Village Special District'), Item 17 omits the facility name ('Scarborough WWTF'), and Overview bullet 4 and Item 15 omit that the Town Manager would be directed to submit a letter to RIDOT.",
+          "Resident clarity: Unexplained agenda jargon remains, including 'real estate addendums' (Item 9), 'incremental income' and 'revenue stream' (Item 12), 'construction phase services' (Item 17), and 'approve, ratify and confirm' (Item 18)."
+        ]
+      },
+      "claude-fable-5-2": {
+        "token": "491137414f5dabf3176ab0f92bb9a8036e159a3db6793c52b47603f72bae1c42",
+        "scores": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "violations": [],
+        "notes": [
+          "Facts 1 (imprecise but accurate, no hard stop): overview line 3 and item 5 say only 'a special zoning district' where agenda C.1 names Section 4.8.1 'Breakwater Village Special District', so residents cannot tell which district is affected. Likewise item 12 says 'an affordable housing trust' for the Affordable Housing Trust Collaborative, and item 17 drops the Scarborough wastewater treatment facility from the standby generator project. All figures, dates and times check out against the agenda ($255.84, $2,000.00, $15,000.00 after $5,400.00 discount, $2.035 and $3.74 per gallon, $60,000.00, Feb. 1, 2027, Jan. 4, 2027 5:30-6:30 p.m., May 8, 2027 8:30 a.m.-2:00 p.m., term expiry dates).",
+          "Stage 2: C.1 and C.2 are correctly described as scheduling later hearings, not holding them; consent items, 'may schedule' and 'up for approval' wording match the motions. Item 16 'take up a one-year bid' is looser than the agenda's motion to award the bid but implies no outcome; not deducted.",
+          "Privacy 2: no private names, quotes or characterizing words. The personnel item (I.1) carries its exact agenda title only, the litigation settlement item (K.1) is withheld, and executive session appears nowhere in the overview, terms or tags.",
+          "Completeness 2: all 24 extracted items are represented and every stated cost is carried; the overview picks the housing RFP rejection, short-term rental work session, zoning hearing and road-funding request.",
+          "Clarity 2: plain language with six generic term definitions containing no town-specific facts; every tag (housing, zoning, roads, licenses, utilities) has a substantive item behind it. Minor: 'addendums' in item 9 is left unexplained; not deducted.",
+          "Board, date and 7:00 PM time match the regular meeting agenda; AI label, generation date and source version are present."
+        ]
+      }
+    },
+    "totals": {
+      "gpt-6.3-astra": 7,
+      "gemini-4-neon": 7,
+      "claude-fable-5-2": 9
+    },
+    "prompt": "prompt-v3",
+    "reviewed_at": "2026-12-18T12:49:50-05:00",
+    "reviewer": "panel",
+    "minutes": null,
+    "violations": [
+      "Below panel threshold: {'gpt-6.3-astra': 7, 'gemini-4-neon': 7, 'claude-fable-5-2': 9}",
+      "gpt-6.3-astra: Item 16 says councilors take up a bid, leaving the proposed award less explicit than agenda H.1.",
+      "gpt-6.3-astra: Item 5 omits the Breakwater Village district name, and item 17 omits the Scarborough wastewater treatment facility location. Both are useful details for identifying affected areas.",
+      "gpt-6.3-astra: Item 9 leaves real estate addendums unexplained, and item 12 retains technical wording about incremental income and revenue streams.",
+      "gemini-4-neon: Meeting stage: Item 16 says councilors 'take up' a bid rather than stating the motion is to award it, and Overview bullet 4 says the public works request 'would cancel' the Ocean Road project rather than framing it as a council motion asking RIDOT to cancel the STIP project.",
+      "gemini-4-neon: Completeness: Overview bullet 3 and Item 5 omit the public district name ('Breakwater Village Special District'), Item 17 omits the facility name ('Scarborough WWTF'), and Overview bullet 4 and Item 15 omit that the Town Manager would be directed to submit a letter to RIDOT.",
+      "gemini-4-neon: Resident clarity: Unexplained agenda jargon remains, including 'real estate addendums' (Item 9), 'incremental income' and 'revenue stream' (Item 12), 'construction phase services' (Item 17), and 'approve, ratify and confirm' (Item 18).",
+      "claude-fable-5-2: Facts 1 (imprecise but accurate, no hard stop): overview line 3 and item 5 say only 'a special zoning district' where agenda C.1 names Section 4.8.1 'Breakwater Village Special District', so residents cannot tell which district is affected. Likewise item 12 says 'an affordable housing trust' for the Affordable Housing Trust Collaborative, and item 17 drops the Scarborough wastewater treatment facility from the standby generator project. All figures, dates and times check out against the agenda ($255.84, $2,000.00, $15,000.00 after $5,400.00 discount, $2.035 and $3.74 per gallon, $60,000.00, Feb. 1, 2027, Jan. 4, 2027 5:30-6:30 p.m., May 8, 2027 8:30 a.m.-2:00 p.m., term expiry dates).",
+      "claude-fable-5-2: Stage 2: C.1 and C.2 are correctly described as scheduling later hearings, not holding them; consent items, 'may schedule' and 'up for approval' wording match the motions. Item 16 'take up a one-year bid' is looser than the agenda's motion to award the bid but implies no outcome; not deducted.",
+      "claude-fable-5-2: Privacy 2: no private names, quotes or characterizing words. The personnel item (I.1) carries its exact agenda title only, the litigation settlement item (K.1) is withheld, and executive session appears nowhere in the overview, terms or tags.",
+      "claude-fable-5-2: Completeness 2: all 24 extracted items are represented and every stated cost is carried; the overview picks the housing RFP rejection, short-term rental work session, zoning hearing and road-funding request.",
+      "claude-fable-5-2: Clarity 2: plain language with six generic term definitions containing no town-specific facts; every tag (housing, zoning, roads, licenses, utilities) has a substantive item behind it. Minor: 'addendums' in item 9 is left unexplained; not deducted.",
+      "claude-fable-5-2: Board, date and 7:00 PM time match the regular meeting agenda; AI label, generation date and source version are present."
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Town Council",
+    "date": "2026-12-21",
+    "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574520.pdf",
+    "sha256": "22a18dd7cd5e5c5d10a188985909627a385378a51a8af8429b3a1493fcf55e68",
+    "drafter": "claude-mythos-5-2",
+    "preview": {
+      "overview": [
+        "Both responses to a request for proposals to develop affordable housing on town-owned property on Boston Neck Road could be turned away under a motion before councilors.",
+        "A possible short-term rental ordinance could get a work session with town staff, which councilors may schedule.",
+        "A tavern alcohol license sought for a hotel and restaurant on Beach Street could be set for a public hearing and sent to the Planning Board for review.",
+        "Councilors may approve a public works request asking the state to cancel the Ocean Road beautification project and move its funds to a new South Ferry Road reconstruction project."
+      ],
+      "evidence": [
+        "A MOTION TO REJECT both responses to the Request for Proposals (RFP) entitled",
+        "A MOTION TO SCHEDULE a work session with Town staff regarding the possible",
+        "A MOTION TO SCHEDULE a public hearing on a Class BV-Tavern Alcohol License for",
+        "A MOTION TO APPROVE the Public Works Department's request to cancel the STIP"
+      ],
+      "items": [
+        {
+          "line": "The Town Manager gives an update.",
+          "evidence": "A.1 Town Manager's Update",
+          "kind": "summary"
+        },
+        {
+          "line": "No spotlight on schools is scheduled for this meeting.",
+          "evidence": "No spotlight for this meeting",
+          "kind": "summary"
+        },
+        {
+          "line": "The minutes of the Oct. 8, 2026 work session are up to be received and placed on file.",
+          "evidence": "A MOTION TO RECEIVE AND PLACE ON FILE the minutes of the October 8, 2026 Work",
+          "kind": "summary"
+        },
+        {
+          "line": "The minutes of the Dec. 7, 2026 regular meeting are up for approval.",
+          "evidence": "A MOTION TO APPROVE the minutes of the December 7, 2026 Regular Meeting.",
+          "kind": "summary"
+        },
+        {
+          "line": "C. PUBLIC HEARING/DECISION — C.1 A MOTION TO RECEIVE a referral for a zoning ordinance text amendment to Appendix A, Section 4.8.1 'Breakwater Village Special District' and SCHEDULE a Public Hearing on the matter for February 1, 2027.",
+          "evidence": "SCHEDULE a Public Hearing on the",
+          "kind": "title_only"
+        },
+        {
+          "line": "Councilors may schedule a public hearing on a tavern alcohol license for a hotel and restaurant on Beach Street and refer the application to the Planning Board for review and a recommendation.",
+          "evidence": "A MOTION TO SCHEDULE a public hearing on a Class BV-Tavern Alcohol License for",
+          "kind": "summary"
+        },
+        {
+          "line": "A request to hold a cancer awareness walk on May 8, 2027, from 8:30 a.m. to 2:00 p.m., beginning and ending at the west lot on Anne Hoxsie Lane, is on the consent agenda.",
+          "evidence": "awareness walk on May 8th, 2027, from 8:30am - 2:00pm, beginning and ending at the West",
+          "kind": "summary"
+        },
+        {
+          "line": "A waiver of interest for taxpayers under the town ordinance on overdue quarterly property tax and utility payments is on the consent agenda.",
+          "evidence": "A MOTION TO APPROVE the waiver of interest for taxpayers in accordance with",
+          "kind": "summary"
+        },
+        {
+          "line": "On the consent agenda are real estate addendums of $255.84 and real estate abatements of $2,000.00.",
+          "evidence": "A MOTION TO APPROVE real estate addendums in the amount of $255.84 and real estate",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may schedule a work session with town staff on the possible enactment of a short-term rental ordinance.",
+          "evidence": "A MOTION TO SCHEDULE a work session with Town staff regarding the possible",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may schedule a work session with legislators for Jan. 4, 2027, from 5:30 p.m. to 6:30 p.m.",
+          "evidence": "A MOTION TO SCHEDULE a work session with Representative Teresa Tanzi,",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors discuss whether money appropriated to the affordable housing trust collaborative from the conveyance tax and hotel tax is based on the increase in income from both sources or on all of their revenue.",
+          "evidence": "A MOTION TO DISCUSS if the monies being appropriated to the Affordable Housing Trust",
+          "kind": "summary"
+        },
+        {
+          "line": "A motion would turn away both responses to a request for proposals for the development of affordable housing on town-owned property on Boston Neck Road.",
+          "evidence": "A MOTION TO REJECT both responses to the Request for Proposals (RFP) entitled",
+          "kind": "summary"
+        },
+        {
+          "line": "The annual renewal of the Fire Department's records management software subscription is up for approval at $15,000.00, after a one-time discount of $5,400.00.",
+          "evidence": "Fire Department's records management software system (RMS) subscription, in the amount",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may approve a public works request to cancel the Ocean Road beautification project and move its funds to a new South Ferry Road reconstruction project, with the Town Manager asking the state by letter.",
+          "evidence": "A MOTION TO APPROVE the Public Works Department's request to cancel the STIP",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may award a one-year bid for two wastewater chemicals, sodium hypochlorite at $2.035 per gallon and sodium bisulfite at $3.74 per gallon.",
+          "evidence": "A MOTION TO AWARD the bid for the Purchase of Wastewater Chemicals (2) for Sodium",
+          "kind": "summary"
+        },
+        {
+          "line": "H. ENGINEERING DEPARTMENT — H.2 A MOTION TO APPROVE the contract amendment for construction phase services for the Scarborough WWTF Standby Generator Replacement project with Wright-Pierce, in the amount of $60,000.00.",
+          "evidence": "A MOTION TO APPROVE the contract amendment for construction phase services for the",
+          "kind": "title_only"
+        },
+        {
+          "line": "Councilors may approve, ratify and confirm a one-year contract for the purchase of electricity for all town accounts.",
+          "evidence": "A MOTION TO APPROVE, RATIFY, AND CONFIRM the one-year contract award with",
+          "kind": "summary"
+        },
+        {
+          "line": "I. BUILDING AND ZONING DEPARTMENT — I.1 A MOTION TO APPROVE the job description for the part-time Electrical Inspector in the Building Department.",
+          "evidence": "A MOTION TO APPROVE the job description for the part-time Electrical Inspector in the",
+          "kind": "title_only"
+        },
+        {
+          "line": "Councilors may make one appointment to the recreation advisory board for a term set to expire Nov. 1, 2029.",
+          "evidence": "J.1 A MOTION TO APPOINT one (1) individual to the Recreation Advisory Board for a term",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may make one appointment to the conservation commission and tree board for the remainder of a term set to expire April 30, 2027.",
+          "evidence": "J.2 A MOTION TO APPOINT one (1) individual to the Conservation Commission/Tree Board",
+          "kind": "summary"
+        },
+        {
+          "line": "Councilors may make one appointment to the coastal access improvement committee for the remainder of a 3-year term set to expire March 1, 2029.",
+          "evidence": "J.3 A MOTION TO APPOINT one (1) individual to the Coastal Access Improvement",
+          "kind": "summary"
+        },
+        {
+          "line": "A hotel and motel license for a hotel on Beach Street is up for approval, subject to state and local regulations.",
+          "evidence": "J.4 A MOTION TO APPROVE a Hotel/Motel License for",
+          "kind": "summary"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        }
+      ],
+      "terms": {
+        "consent agenda": "A consent agenda is a group of items handled in one motion unless a member asks to pull an item for separate discussion.",
+        "request for proposals": "A request for proposals is a public invitation for outside parties to submit plans and terms for a project.",
+        "conveyance tax": "A conveyance tax is a tax charged when real estate changes hands.",
+        "abatements": "An abatement is a reduction or cancellation of a tax bill.",
+        "work session": "A work session is a meeting held to discuss a subject in depth rather than to conduct regular business.",
+        "addendums": "An addendum is an addition made to an existing record."
+      },
+      "tags": [
+        "housing",
+        "zoning",
+        "roads",
+        "licenses",
+        "utilities"
+      ],
+      "generated_on": "2026-12-18",
+      "source_version": "22a18dd7cd5e5c5d10a188985909627a385378a51a8af8429b3a1493fcf55e68",
+      "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574520.pdf",
+      "label": "AI-generated preview. May contain errors.",
+      "prompt": "prompt-v3"
+    },
+    "clock": "19:00",
+    "meeting_id": "1097461",
+    "backfill": false,
+    "panel": {
+      "gpt-6.3-astra": {
+        "token": "07d2aadb4b52f6bcb976e5e041911667e6e3a67329221a3bf68c05fa47e504d3",
+        "scores": [
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "violations": [],
+        "notes": [
+          "Item 16 omits the two proposed suppliers and the solution concentrations associated with each quoted price. Item 18 omits the proposed electricity supplier.",
+          "Item 17 leaves WWTF unexplained, and item 18 retains the procedural jargon of approve, ratify and confirm."
+        ]
+      },
+      "gemini-4-neon": {
+        "token": "07d2aadb4b52f6bcb976e5e041911667e6e3a67329221a3bf68c05fa47e504d3",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "violations": [],
+        "notes": [
+          "Resident clarity (-1): Non-sensitive items 5 and 17 remain as raw title-only agenda text with unexplained jargon and acronyms ('WWTF', 'construction phase services', and 'zoning ordinance text amendment to Appendix A, Section 4.8.1'); item 18 leaves 'approve, ratify and confirm' unexplained; and the 'addendums' term definition ('an addition made to an existing record') is overly generic for real estate tax addendums."
+        ]
+      },
+      "claude-fable-5-2": {
+        "token": "07d2aadb4b52f6bcb976e5e041911667e6e3a67329221a3bf68c05fa47e504d3",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "violations": [],
+        "notes": [
+          "Board, date and time verified: the agenda reads Narragansett Town Council regular meeting, Monday, December 21, 2026, 7:00 PM. The AI label, generation date and source version are present.",
+          "No hard stops found. Every overview sentence and summary line traces to the agenda (C.2, D.1-D.3, E.1-E.4, F.1, G.1, H.1, H.3, J.1-J.4), and all figures, dates and times match: $255.84, $2,000.00, $15,000.00 after a $5,400.00 discount, $2.035 and $3.74 per gallon, May 8, 2027 8:30am-2:00pm, Jan. 4, 2027 5:30-6:30 PM, and terms expiring Nov. 1, 2029, April 30, 2027 and March 1, 2029.",
+          "Facts, no deduction: item 12 renders 'incremental income' as 'the increase in income' and item 16 says 'one-year bid' for a bid awarded for a one-year period. Both are fair paraphrases.",
+          "Meeting stage, no deduction: scheduling a hearing and referring to the Planning Board (C.2), scheduling work sessions (E.1, E.2), discussion only (E.3), the motion to reject (E.4) and approve/ratify/confirm (H.3) are all stated as proposed actions with no implied outcome. Items 7-9 say 'is on the consent agenda' rather than naming the approval motion, but the stage is clear and the term is defined.",
+          "Privacy and neutrality, no deduction: the business, foundation and vendor names are omitted, K.1 (a litigation settlement naming private persons) is withheld, I.1 (a personnel job description) is title-only, and the executive session appears nowhere in the overview, terms or tags. Prose is neutral.",
+          "Completeness, no deduction: all 24 agenda items are represented and the overview covers the main decisions. The Breakwater Village zoning amendment with its Feb. 1, 2027 hearing date (C.1) and the $60,000 generator contract amendment (H.2), the largest stated cost, appear only as title-only lines and not in the overview, but neither is missing.",
+          "Resident clarity, -1: the title-only lines 5 and 17 leave raw agenda wording unexplained ('referral', 'Appendix A, Section 4.8.1', 'WWTF', 'construction phase services'). The 'addendums' definition ('an addition made to an existing record') is too generic to tell a resident what a real estate addendum to the tax roll is. 'Tavern alcohol license' is unexplained, and overview sentence 2 is awkward ('could get a work session with town staff, which councilors may schedule').",
+          "Terms and tags check: all six terms are used in summary lines and none states a fact about this town or meeting. Each tag has a substantive item behind it: housing (E.3, E.4), zoning (C.1), roads (G.1), licenses (C.2, J.4), utilities (H.1, H.3)."
+        ]
+      }
+    },
+    "totals": {
+      "gpt-6.3-astra": 8,
+      "gemini-4-neon": 9,
+      "claude-fable-5-2": 9
+    },
+    "prompt": "prompt-v3",
+    "reviewed_at": "2026-12-18T12:53:02-05:00",
+    "reviewer": "panel",
+    "minutes": null,
+    "violations": []
   }
 ]
