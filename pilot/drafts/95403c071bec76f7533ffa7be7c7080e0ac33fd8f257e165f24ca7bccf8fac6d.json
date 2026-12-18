@@ -1,0 +1,28 @@
+{
+  "drafter": "claude-mythos-5-2",
+  "sha256": "95403c071bec76f7533ffa7be7c7080e0ac33fd8f257e165f24ca7bccf8fac6d",
+  "generated_on": "2026-12-18",
+  "overview": [
+    "Councilors hold their annual work session with the School Committee on the fiscal year 2027-2028 budget, covering school and town revenues and expenditures."
+  ],
+  "evidence": [
+    "A.1 ANNUAL WORK SESSION with the School Committee on the Fiscal Year 2027-2028"
+  ],
+  "items": [
+    {
+      "line": "The council and the School Committee meet for an annual work session, required under state law, on the fiscal year 2027-2028 budget and on school and town revenues and expenditures.",
+      "evidence": "ANNUAL WORK SESSION with the School Committee on the Fiscal Year 2027-2028"
+    },
+    {
+      "line": "ADJOURNMENT",
+      "evidence": "ADJOURNMENT"
+    }
+  ],
+  "terms": {
+    "work session": "A work session is a meeting held to discuss a subject in depth rather than to conduct regular business."
+  },
+  "tags": [
+    "budget",
+    "schools"
+  ]
+}
