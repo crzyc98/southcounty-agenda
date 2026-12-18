@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17T12:21:41.216963-05:00",
+  "checked": "2026-12-18T07:26:31.630440-05:00",
   "state": [
     {
       "town": "Exeter",
@@ -10,11 +10,27 @@
       "cancelled": false
     },
     {
+      "town": "New Shoreham",
+      "body": "Sewer District Commission",
+      "start": "2026-12-21T15:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2155&MeetingID=1097439",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4285%5C2026%5C574475.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Water District Commission",
+      "start": "2026-12-21T15:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2164&MeetingID=1097440",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4286%5C2026%5C574476.pdf",
+      "cancelled": false
+    },
+    {
       "town": "North Kingstown",
       "body": "School Committee - Policy Sub-Committee",
       "start": "2026-12-21T17:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7415&MeetingID=1097408",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7415%5C2026%5C574431.pdf",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7415%5C2026%5C574472.pdf",
       "cancelled": false
     },
     {
@@ -26,11 +42,59 @@
       "cancelled": false
     },
     {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2026-12-21T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097441",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574477.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "South Kingstown",
+      "body": "Union Fire District of South Kingstown",
+      "start": "2026-12-21T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3605&MeetingID=1097453",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C574509.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "Hopkinton",
+      "body": "Town Council",
+      "start": "2026-12-21T18:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1479&MeetingID=1097448",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4512%5C2026%5C574498.pdf",
+      "cancelled": false
+    },
+    {
       "town": "New Shoreham",
       "body": "Town Council",
       "start": "2026-12-21T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097197",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C573924.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "School Committee",
+      "start": "2026-12-21T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2153&MeetingID=1097446",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4274%5C2026%5C574490.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "South Kingstown",
+      "body": "Union Fire District of South Kingstown",
+      "start": "2026-12-21T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3605&MeetingID=1097454",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C574510.pdf",
+      "cancelled": false
+    },
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2026-12-21T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097461",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574520.pdf",
       "cancelled": false
     },
     {
@@ -72,32 +136,15 @@
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2004&MeetingID=1095352",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4642%5C2026%5C570314.pdf",
       "cancelled": false
+    },
+    {
+      "town": "Exeter",
+      "body": "Exeter-West Greenwich Regional School Committee",
+      "start": "2027-01-12T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1188&MeetingID=1097442",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4067%5C2026%5C574480.pdf",
+      "cancelled": false
     }
   ],
-  "towns": [
-    {
-      "town": "Narragansett",
-      "body": "Town Council",
-      "start": "2027-01-04T19:00:00-05:00",
-      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=11201",
-      "agenda": null,
-      "cancelled": false
-    },
-    {
-      "town": "Narragansett",
-      "body": "Town Council",
-      "start": "2026-12-21T19:00:00-05:00",
-      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=10781",
-      "agenda": null,
-      "cancelled": false
-    },
-    {
-      "town": "North Kingstown",
-      "body": "Town Council",
-      "start": "2027-01-11T19:00:00-05:00",
-      "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2241",
-      "agenda": null,
-      "cancelled": false
-    }
-  ]
+  "towns": []
 }
