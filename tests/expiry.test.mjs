@@ -67,3 +67,48 @@ test("a cached town page skips an expired notice and expires the others together
   assert.ok(page.items.every(item => item.hidden));
   assert.equal(page.timer, undefined);
 });
+
+test("seasonal beach pass status updates as cards retire on timer or tab resume", () => {
+  const items = [
+    { dataset: { expires: "2026-12-14T07:01:00-05:00" }, hidden: true },
+    { dataset: { expires: "2026-12-14T07:02:00-05:00" }, hidden: true },
+  ];
+  const status = {
+    dataset: {
+      singular: "active seasonal listing.",
+      plural: "active seasonal listings.",
+      empty: "No active seasonal beach passes right now.",
+    },
+    textContent: "",
+  };
+  const events = {};
+  const page = { now: start, events, items, status };
+  const addEventListener = (key, fn) => { events[key] = fn; };
+  runInNewContext(script, {
+    document: {
+      addEventListener,
+      querySelectorAll(selector) {
+        assert.equal(selector, "[data-expires]");
+        return items;
+      },
+      querySelector(selector) {
+        assert.equal(selector, "[data-expiry-status]");
+        return status;
+      },
+    },
+    window: { addEventListener },
+    Date: { now: () => page.now, parse: Date.parse },
+    clearTimeout: () => { delete page.timer; },
+    setTimeout: (fn, delay) => { page.timer = { fn, delay }; },
+  });
+  assert.equal(status.textContent, "2 active seasonal listings.");
+  page.now += 60000;
+  page.timer.fn();
+  assert.equal(status.textContent, "1 active seasonal listing.");
+  assert.deepEqual(items.map(i => i.hidden), [true, false]);
+  page.now += 60000;
+  page.events.visibilitychange();
+  assert.equal(status.textContent, "No active seasonal beach passes right now.");
+  assert.ok(items.every(i => i.hidden));
+  assert.equal(page.timer, undefined);
+});

@@ -9,10 +9,10 @@
 {% block main %}
 <section class="plain">
 {% if beach_data.passes %}
-<p id="beach-status" role="status" class="note">{{ beach_data.passes|length }} active seasonal {{ 'listing' if beach_data.passes|length == 1 else 'listings' }}.</p>
+<p id="beach-status" role="status" class="note" data-expiry-status data-singular="active seasonal listing." data-plural="active seasonal listings." data-empty="No active seasonal beach passes right now.">{{ beach_data.passes|length }} active seasonal {{ 'listing' if beach_data.passes|length == 1 else 'listings' }}.</p>
 <ul id="beach-list" class="list" role="list">
 {% for item in beach_data.passes %}
-<li class="beach-card" data-expires="{{ item.expires }}">
+<li class="beach-card" data-expires="{{ item.expires }}" hidden>
 <div class="meta">{{ item.town }} · {{ item.facility }} · {{ item.start_date }} to {{ item.end_date }}</div>
 <h3>{{ item.name }} — {{ item.fee_display }}</h3>
 <p>Eligibility: {{ item.eligibility }}{% if item.notes %}. {{ item.notes }}{% endif %}</p>
@@ -20,25 +20,7 @@
 </li>
 {% endfor %}
 </ul>
-<script>
-(() => {
-  const now = Date.now();
-  const cards = [...document.querySelectorAll("#beach-list .beach-card")];
-  let shown = 0;
-  for (const card of cards) {
-    const expires = Date.parse(card.dataset.expires || "");
-    const expired = !Number.isFinite(expires) || expires <= now;
-    card.hidden = expired;
-    if (!expired) shown += 1;
-  }
-  const status = document.getElementById("beach-status");
-  if (status) {
-    status.textContent = shown
-      ? `${shown} active seasonal ${shown === 1 ? "listing" : "listings"}.`
-      : "No active seasonal beach passes right now.";
-  }
-})();
-</script>
+<script>{% include 'council/expiry.js' %}</script>
 {% else %}
 <p class="note">No active seasonal beach passes or parking listings right now.</p>
 {% endif %}
