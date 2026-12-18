@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-18T08:13:48-05:00",
-  "seconds": 216.8,
+  "run_at": "2026-12-18T12:43:33-05:00",
+  "seconds": 218.9,
   "towns": {
     "Charlestown": {
       "ok": true,
@@ -26,7 +26,7 @@
     "Narragansett": {
       "ok": true,
       "documents": 2,
-      "new": 2,
+      "new": 0,
       "revised": 0,
       "last_new": "2026-12-18"
     },
