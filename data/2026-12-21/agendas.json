@@ -1,0 +1,172 @@
+[
+  {
+    "town": "New Shoreham",
+    "body": "New Shoreham Island Free Library Board of Trustees",
+    "date": "2026-12-21",
+    "time": "13:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2145&MeetingID=1097430",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5107%5C2026%5C574457.pdf",
+        "error": "First date in document 'January 26' differs from 2026-12-21"
+      }
+    ]
+  },
+  {
+    "town": "Exeter",
+    "body": "Exeter-West Greenwich Technology Sub-Committee",
+    "date": "2026-12-21",
+    "time": "14:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7006&MeetingID=1097087",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7006%5C2026%5C573728.pdf",
+    "errors": []
+  },
+  {
+    "town": "New Shoreham",
+    "body": "New Shoreham Sewer District Commission",
+    "date": "2026-12-21",
+    "time": "15:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2155&MeetingID=1097439",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4285%5C2026%5C574475.pdf",
+    "errors": []
+  },
+  {
+    "town": "New Shoreham",
+    "body": "New Shoreham Water District Commission",
+    "date": "2026-12-21",
+    "time": "15:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2164&MeetingID=1097440",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4286%5C2026%5C574476.pdf",
+    "errors": []
+  },
+  {
+    "town": "North Kingstown",
+    "body": "North Kingstown School Committee - Policy Sub-Committee",
+    "date": "2026-12-21",
+    "time": "17:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7415&MeetingID=1097408",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7415%5C2026%5C574472.pdf",
+    "errors": []
+  },
+  {
+    "town": "Hopkinton",
+    "body": "Hopkinton Land Trust",
+    "date": "2026-12-21",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1475&MeetingID=1097409",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4516%5C2026%5C574413.pdf",
+    "errors": [
+      {
+        "url": "https://www.hopkintonri.gov/AgendaCenter/ViewFile/Agenda/_12212026-247",
+        "error": "Expected a PDF"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Town Council",
+    "date": "2026-12-21",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097441",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574477.pdf",
+    "errors": []
+  },
+  {
+    "town": "South Kingstown",
+    "body": "Union Fire District of South Kingstown",
+    "date": "2026-12-21",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3605&MeetingID=1097453",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C574509.pdf",
+    "errors": []
+  },
+  {
+    "town": "Hopkinton",
+    "body": "Hopkinton Town Council",
+    "date": "2026-12-21",
+    "time": "18:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1479&MeetingID=1097448",
+    "platform": "PDF",
+    "text_url": "https://www.hopkintonri.gov/AgendaCenter/ViewFile/Agenda/_12212026-248",
+    "errors": []
+  },
+  {
+    "town": "New Shoreham",
+    "body": "New Shoreham Town Council",
+    "date": "2026-12-21",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097197",
+    "platform": "ClerkBase",
+    "text_url": "https://clerkshq.com/Content/NewShoreham-RI/council/2026/dec21_26ag.htm",
+    "errors": []
+  },
+  {
+    "town": "New Shoreham",
+    "body": "New Shoreham School Committee",
+    "date": "2026-12-21",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2153&MeetingID=1097446",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4274%5C2026%5C574490.pdf",
+    "errors": []
+  },
+  {
+    "town": "South Kingstown",
+    "body": "Union Fire District of South Kingstown",
+    "date": "2026-12-21",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3605&MeetingID=1097454",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C574510.pdf",
+    "errors": []
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Town Council",
+    "date": "2026-12-21",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097461",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574520.pdf",
+    "errors": []
+  },
+  {
+    "town": "Charlestown",
+    "body": "Charlestown Senior Citizens Commission",
+    "date": "2026-12-22",
+    "time": "10:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=492&MeetingID=1096275",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3978%5C2026%5C572115.pdf",
+    "errors": []
+  },
+  {
+    "town": "North Kingstown",
+    "body": "North Kingstown Asset Management Commission",
+    "date": "2026-12-22",
+    "time": "17:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2261&MeetingID=1097363",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4104%5C2026%5C574255.pdf",
+    "errors": []
+  },
+  {
+    "town": "Westerly",
+    "body": "Westerly Fire District Board of Engineers",
+    "date": "2026-12-22",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3938&MeetingID=1092020",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4555%5C2026%5C574085.pdf",
+    "errors": []
+  }
+]
