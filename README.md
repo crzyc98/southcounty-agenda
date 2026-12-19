@@ -290,11 +290,21 @@ See TASKS.md.
 and `meetings` in listing order. Each row includes the state filing `id`,
 `town`, `body`, Eastern ISO 8601 `start` with offset, `location`, `status`
 (scheduled or cancelled, as the state notice gives it), `date_conflict`,
-published `lead`, state `source`, `agenda`, public
-`url`, and `verified_at` (last successful notice check). Unknown values are
-null. Joint sessions list additional IDs, bodies and sources in `joint_filings`.
+`annual_calendar`, `caution`, published `lead`, state `source`, `agenda`,
+public `url`, and `verified_at` (last successful notice check). Unknown values
+are null. Joint sessions list additional IDs, bodies and sources in
+`joint_filings`.
+
 `date_conflict` is true when the posted document shows a different date than
-the state notice. The row keeps the notice's date and `status`, and `agenda`
-still links the posted document. Calendars mark such a meeting tentative and
-structured data gives it no event status.
+the state notice. `annual_calendar` repeats the state's own mark for a yearly
+list of regular meetings, which the state says is not a 48-hour meeting
+posting (R.I. Gen. Laws § 42-46-6(a)). `caution` is the sentence shown to
+readers, or null. It is set for a date conflict, and for an annual calendar
+whose document could not be read as an agenda for the listed date. A row with
+a caution keeps the notice's date and `status`, and `agenda` still links the
+posted document, whatever it is. Pages call that document a "posted schedule"
+or "posted document" instead of an agenda, calendars mark the meeting
+tentative and structured data gives it no event status. Filings in the 30-day
+list get the same date check. Annual calendars beyond the current week are
+left out of that list.
 Consult the state notice before attending.

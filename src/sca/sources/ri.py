@@ -52,6 +52,17 @@ def details(client, raw, mid):
     return fetch(client, raw / f"detail-{mid}.html", url)
 
 
+def annual_calendar(page):
+    """The state's own mark for a yearly list of regular meetings.
+
+    Its help text: "A list of regularly scheduled meetings filed at the
+    beginning of each calendar year. This is not a 48-hour public meeting
+    posting or a notice of an annual meeting." See R.I. Gen. Laws 42-46-6(a).
+    """
+    field = page.select_one("#trMeetingAnnualCalendar")
+    return bool(field and field.get_text(" ", strip=True).casefold().endswith("yes"))
+
+
 def agenda_url(page):
     # The portal displays revisions newest first. Ignore minutes and attachments.
     for link in page.select("a[onclick]"):

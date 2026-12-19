@@ -3,6 +3,7 @@ import shutil
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import httpx
 from bs4 import BeautifulSoup
 
 from sca import upcoming
@@ -120,3 +121,60 @@ def test_state_collection_beyond_week(tmp_path, monkeypatch):
     assert upcoming.annual_calendar(
         BeautifulSoup("Annual Calendar: No", "html.parser"), 1097058
     )
+
+
+def test_lookahead_document_date_check(tmp_path, monkeypatch):
+    """#204: a filing beyond the week gets the weekly list's date check."""
+    from sca.build.public import CONFLICT
+
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    page = BeautifulSoup(
+        Path("tests/fixtures/upcoming.html").read_text(), "html.parser"
+    )
+    for tr in page.select("tr")[1:]:
+        tr.decompose()
+    (tmp_path / "meetings.json").write_text("[]")
+    monkeypatch.setattr(
+        upcoming,
+        "Fetcher",
+        lambda *a, **kw: lambda url: b"BEGIN:VCALENDAR\nEND:VCALENDAR",
+    )
+    (raw / "detail-1096973.html").write_bytes(
+        Path("tests/fixtures/detail-1096973.html").read_bytes()
+    )
+    # A real agenda headed December 15, 2026, filed under two different dates.
+    document = Path("tests/fixtures/ashaway.pdf").read_bytes()
+    fetched = []
+
+    def download(client, folder, url):
+        fetched.append(url)
+        return document
+
+    monkeypatch.setattr(upcoming, "download", download)
+    for stamp, conflict in (("20261222100000", True), ("20261215100000", False)):
+        page.select_one("#hdnCompletedDateSeq").string = stamp
+        (raw / "upcoming.html").write_text(str(page))
+        now = NOW.replace(day=1)
+        assert not upcoming.save_upcoming(tmp_path, None, now)
+        [row], _ = upcoming.coming_up(tmp_path, [], now)
+        assert row["date_conflict"] is conflict
+        assert row["doc"] == ("posted document" if conflict else "agenda")
+        assert row["caution"] == (CONFLICT if conflict else None)
+        assert row["start"].startswith(f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}T10:00")
+        assert fetched[-1] == row["agenda"]
+
+    # A document that cannot be fetched or read is not flagged.
+    def broken(client, folder, url):
+        raise httpx.ConnectError("offline")
+
+    monkeypatch.setattr(upcoming, "download", broken)
+    assert not upcoming.save_upcoming(tmp_path, None, now)
+    [row], _ = upcoming.coming_up(tmp_path, [], now)
+    assert row["date_conflict"] is False and row["doc"] == "agenda"
+    # A snapshot saved before this check has no flag and reads as an agenda.
+    snapshot = json.loads((tmp_path / "upcoming.json").read_text())
+    del snapshot["state"][0]["date_conflict"]
+    (tmp_path / "upcoming.json").write_text(json.dumps(snapshot))
+    [row], _ = upcoming.coming_up(tmp_path, [], now)
+    assert row["doc"] == "agenda" and row["caution"] is None

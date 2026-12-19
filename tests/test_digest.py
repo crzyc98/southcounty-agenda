@@ -322,7 +322,7 @@ def test_sunday_edition_builds_from_saved_data(tmp_path):
     agendas = {d["agenda_url"] for d in edition["decisions"]}
     assert cancelled["url"] not in agendas
     for m in week["meetings"]:
-        if m["hearing"] and not m["cancelled"] and not m["date_conflict"]:
+        if m["hearing"] and not m["cancelled"] and not m["caution"]:
             assert m["url"] in agendas
     assert len(edition["decisions"]) < len(week["meetings"])
     notices = [d["title"] for d in edition["deadlines"] if d["title"].endswith("area")]

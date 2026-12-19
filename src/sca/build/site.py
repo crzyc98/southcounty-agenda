@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca.build.public import CONFLICT, event_graph, public_record
+from sca.build.public import ANNUAL, CONFLICT, event_graph, public_record
 from sca.summaries import fingerprint, meeting_id
 from sca.upcoming import coming_up
 
@@ -133,9 +133,9 @@ def calendar(events, base, name, single=False):
         if m["cancelled"]:
             title = "Canceled: " + title
             note = f"The state notice marks this meeting canceled. {m['source']}"
-        elif m["date_conflict"]:
+        elif m["caution"]:
             title = "Date unconfirmed: " + title
-            note = f"{CONFLICT} {m['source']}"
+            note = f"{m['caution']} {m['source']}"
             if single:
                 note += " This saved copy will not update."
         lines += [
@@ -146,7 +146,7 @@ def calendar(events, base, name, single=False):
             f"DTEND:{m['start'].astimezone(UTC) + timedelta(hours=1):%Y%m%dT%H%M%SZ}",
             f"SUMMARY:{escape_ics(title)}",
             *(["STATUS:CANCELLED"] if m["cancelled"] else []),
-            *(["STATUS:TENTATIVE"] if m["date_conflict"] else []),
+            *(["STATUS:TENTATIVE"] if m["caution"] else []),
             *([f"LOCATION:{escape_ics(m['location'])}"] if m["location"] else []),
             f"DESCRIPTION:{escape_ics(note)}",
             f"URL:{m['source']}",
@@ -247,6 +247,21 @@ def load_week(path):
         hearing = ready and "hearing" in entry["flags"] and about is not None
         # A hearing badge sits above the bullet about the hearing.
         lead = about or (bullets[0] if bullets else None)
+        conflict = (
+            not notice
+            and entry["status"] == "unavailable"
+            and (row["source"], row["date"], row["agenda_url"]) in conflicts
+        )
+        annual = bool(row.get("annual_calendar"))
+        # Call the document a schedule only on the state's mark, and only when
+        # no agenda for this date could be read from it.
+        schedule = annual and not notice and entry["status"] == "unavailable"
+        if notice:
+            doc = "meeting notice"
+        elif schedule:
+            doc = "posted schedule"
+        else:
+            doc = "posted document" if conflict else "agenda"
         meetings[key] = {
             "id": key,
             "town": town,
@@ -274,13 +289,14 @@ def load_week(path):
             ],
             "location": place(row["location"]),
             "url": web_url(notice and row["source"] or row["agenda_url"]),
-            "link": "View meeting notice" if notice else "View agenda",
+            "doc": doc,
+            "link": "View " + doc,
             "day": offset,
             "time": when.strftime("%-I:%M %p"),
             "when": when.strftime("%a, %b %-d · %-I:%M %p"),
-            "date_conflict": not notice
-            and entry["status"] == "unavailable"
-            and (row["source"], row["date"], row["agenda_url"]) in conflicts,
+            "date_conflict": conflict,
+            "annual_calendar": annual,
+            "caution": ANNUAL if schedule else CONFLICT if conflict else None,
             "pending": entry["status"] == "review",
             "cancelled": bool(row.get("cancelled")),
             "bullets": bullets,
@@ -368,7 +384,6 @@ def build_site(
     env.filters["slug"] = slug
     env.globals.update(
         event_graph=event_graph,
-        conflict_note=CONFLICT,
         base=base,
         webcal=re.sub(r"^https?:", "webcal:", base),
         portal=PORTAL,
@@ -393,7 +408,7 @@ def build_site(
             and filing_id(filing["source"]) == filing["id"]
         ]
         m["council_pages"] = [pages[key] for key in matched]
-        if not m["bullets"] and not m["cancelled"] and not m["date_conflict"]:
+        if not m["bullets"] and not m["cancelled"] and not m["caution"]:
             fallback = next(
                 (reviewed[key] for key in matched if reviewed.get(key)), None
             )
@@ -513,7 +528,7 @@ def build_site(
                     else f"{m['town']} {m['full']}",
                     "when": f"{m['date']} · {m['time']}",
                     # The warning is shown but is not searchable text.
-                    "text": CONFLICT if m["date_conflict"] else " ".join(m["bullets"]),
+                    "text": m["caution"] or " ".join(m["bullets"]),
                     "find": " ".join([m["town"], m["full"], *m["bullets"]]).lower(),
                 }
                 for m in everything

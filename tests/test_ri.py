@@ -138,3 +138,27 @@ def test_failed_detail_keeps_last_success(tmp_path, monkeypatch):
         fail = True
         collect(MONDAY, tmp_path, client)
         assert json.loads(path.read_text())[0]["verified_at"] == stamp
+
+
+def test_annual_calendar_mark_is_saved_only_when_set(tmp_path, monkeypatch):
+    monkeypatch.setattr("sca.download.time.sleep", lambda _: None)
+    mark = '<table><tr id="trMeetingAnnualCalendar"><td>Annual Calendar:</td><td> {} </td></tr></table>'
+
+    def respond(request):
+        mid = request.url.params.get("MeetingID")
+        file = FIXTURES / (f"detail-{mid}.html" if mid else "upcoming.html")
+        if not file.exists():
+            return httpx.Response(404)
+        answer = {"1096441": "Yes", "1096973": "No"}.get(mid)
+        extra = mark.format(answer).encode() if answer else b""
+        return httpx.Response(200, content=file.read_bytes() + extra)
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        collect(MONDAY, tmp_path, client)
+    rows = json.loads((tmp_path / "meetings.json").read_text())
+    marked = [r for r in rows if "annual_calendar" in r]
+    assert [r["source"].rsplit("=", 1)[1] for r in marked] == ["1096441"]
+    assert marked[0]["annual_calendar"] is True
+    # The mark changes nothing else about the filing.
+    assert marked[0]["date"] == "2026-12-14" and marked[0]["cancelled"] is False
+    assert marked[0]["agenda_url"] and marked[0]["verified_at"]

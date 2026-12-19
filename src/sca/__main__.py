@@ -9,7 +9,14 @@ import httpx
 import yaml
 
 from sca.models import Meeting
-from sca.sources.ri import BASE, agenda_url, details, fetch, listings
+from sca.sources.ri import (
+    BASE,
+    agenda_url,
+    annual_calendar,
+    details,
+    fetch,
+    listings,
+)
 
 
 def collect(monday, folder, client, now=None):
@@ -33,7 +40,7 @@ def collect(monday, folder, client, now=None):
     else:
         for town, body, start, source, mid in entries:
             location = agenda = None
-            cancelled = False
+            cancelled = annual = False
             verified = False
             stamp = path.stat().st_mtime
             try:
@@ -43,6 +50,7 @@ def collect(monday, folder, client, now=None):
                 cell = detail.select_one("#trMeetingAddress td:nth-of-type(2)")
                 location = cell.get_text(" ", strip=True) if cell else None
                 agenda = agenda_url(detail)
+                annual = annual_calendar(detail)
                 if not cancelled and (not agenda or not location):
                     missing = [
                         k
@@ -69,6 +77,9 @@ def collect(monday, folder, client, now=None):
                     )
                 )
             )
+            if annual:
+                # Saved only when set, so other rows stay as they were.
+                meetings[-1]["annual_calendar"] = True
             meetings[-1]["verified_at"] = (
                 meetings[-1]["fetched_at"] if verified else None
             )
