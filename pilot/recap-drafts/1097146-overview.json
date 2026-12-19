@@ -1,0 +1,55 @@
+{
+  "drafter": "gpt-6.3-astra",
+  "items": [
+    {
+      "passage": 4,
+      "action": "approval",
+      "summary": "A townwide ban on data centers was approved."
+    },
+    {
+      "passage": 6,
+      "action": "first_reading",
+      "summary": "The proposed immigration protection ordinance had its first reading, and council members raised concerns about the wording."
+    },
+    {
+      "passage": 5,
+      "action": "first_reading",
+      "summary": "A proposal to finance a local septic system replacement program had its first reading."
+    },
+    {
+      "passage": 3,
+      "action": "discussion",
+      "summary": "In West Davisville, residents continued to report asphalt odors as equipment to reduce them was being installed, the council president said."
+    },
+    {
+      "passage": 4,
+      "action": "approval",
+      "summary": "Stop signs were approved for Park Place, Esker Lane, Kettle Court and Pine Tree Circle."
+    },
+    {
+      "passage": 0,
+      "action": "discussion",
+      "summary": "School officials discussed enrollment and the budget outlook for fiscal year 2028 at a joint meeting of the Town Council and School Committee."
+    },
+    {
+      "passage": 5,
+      "action": "approval",
+      "summary": "The technology department received approval to buy upgraded equipment for the new public safety complex and town administration."
+    },
+    {
+      "passage": 5,
+      "action": "approval",
+      "summary": "Fiber optic lines were approved for fire department communications."
+    },
+    {
+      "passage": 5,
+      "action": "approval",
+      "summary": "The water department received approval to replace equipment."
+    },
+    {
+      "passage": 4,
+      "action": "approval",
+      "summary": "A local business received approval for alcohol and food service licenses."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -76,10 +76,10 @@ def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
         weekly.main()
         assert (public / "council/index.html").exists() == launched
         assert ("council/index.html" in (public / "index.html").read_text()) == launched
-        weekly_page = (public / "index.html").read_text()
+        archive_page = (public / "archive/2026-12-14/index.html").read_text()
         for clock in ("1730", "1800"):
             target = f"council/westerly/2026-12-14-{clock}/index.html"
-            assert (target in weekly_page) == launched
+            assert (f"../../{target}" in archive_page) == launched
             assert (public / target).is_file() == launched
             if launched:
                 page = (public / target).read_text()
@@ -121,13 +121,19 @@ def test_refresh_updates_the_current_week_only(tmp_path, monkeypatch):
             return cls.fromisoformat(moment).replace(tzinfo=tz)
 
     monkeypatch.setattr(weekly, "datetime", Clock)
-    moment = "2026-12-16T06:41"
+    latest = date.fromisoformat(
+        max(Path("data").glob("????-??-??/summaries.json")).parent.name
+    )
+    midweek = f"{(latest + timedelta(days=2)).isoformat()}T06:41"
+    moment = midweek
     weekly.main()
-    assert calls == ["2026-12-16T06:41"]
+    assert calls == [midweek]
     # Source problems still alert while queued drafts await the subscription task.
     assert "warnings=2\n" in (tmp_path / "outputs").read_text()
     assert "3 source or review warnings" in (tmp_path / "report").read_text()
-    moment = "2026-12-21T06:41"  # the saved week is over
+    moment = (
+        f"{(latest + timedelta(days=7)).isoformat()}T06:41"  # the saved week is over
+    )
     weekly.main()
     assert len(calls) == 1
 

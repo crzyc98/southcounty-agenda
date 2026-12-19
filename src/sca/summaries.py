@@ -213,7 +213,7 @@ def build(folder, generate=None, *, now=None, versions=None, drafts=None):
         return {
             k: (v.get("fingerprint"), v.get("status"), v.get("score"))
             for k, v in items.items()
-            if not town or v["town"] == town
+            if not town or v.get("town") == town
         }
 
     for town in intros:

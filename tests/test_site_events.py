@@ -7,21 +7,18 @@ from sca.build.site import build_site
 
 def test_events_match_visible_listings(tmp_path):
     build_site(output=tmp_path)
-    records = json.loads((tmp_path / "meetings.json").read_text())["meetings"]
-    for path in [
-        "index.html",
-        "archive/2026-12-14/index.html",
-        "towns/narragansett/index.html",
-    ]:
+    cases = [
+        ("index.html", "meetings.json", None),
+        ("archive/2026-12-14/index.html", "archive/2026-12-14/meetings.json", None),
+        ("towns/narragansett/index.html", "meetings.json", "Narragansett"),
+    ]
+    for path, source, town in cases:
+        records = json.loads((tmp_path / source).read_text())["meetings"]
         page = BeautifulSoup((tmp_path / path).read_text(), "html.parser")
         events = json.loads(
             page.select_one('script[type="application/ld+json"]').string
         )["@graph"]
-        expected = [
-            r
-            for r in records
-            if not path.startswith("towns") or r["town"] == "Narragansett"
-        ]
+        expected = [r for r in records if town is None or r["town"] == town]
         assert len(events) == len(page.select(".row")) == len(expected)
         assert len({e["@id"] for e in events}) == len(events)
         for e, r in zip(events, expected, strict=True):

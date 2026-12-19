@@ -211,6 +211,20 @@ No permitted, automated path exists to collect council meeting transcripts or vi
 
 Automated video-transcript recaps (#155) should stay closed unless a town grants written permission / API access or publishes recordings or transcripts on a robots-allowed host.
 
+### North Kingstown meeting overview timing · December 19, 2026
+
+Observed across five fall 2026 Town Council meetings on [`/457/Town-Council`](https://www.northkingstownri.gov/457/Town-Council):
+
+| Meeting | Overview file | PDF `CreationDate` (ET) | PDF lag | Linked on Town Council page |
+| --- | --- | --- | --- | --- |
+| Oct. 19, 2026 | `/DocumentCenter/View/14809` | Oct. 22, 2026 08:43 | ~2.5 days | Before Dec. 15 audit |
+| Nov. 9, 2026 | `/DocumentCenter/View/14857` | Nov. 10, 2026 11:31 | ~16.5 hours | Before Dec. 15 audit |
+| Nov. 23, 2026 | `/DocumentCenter/View/14904` | Nov. 24, 2026 12:03 | ~17 hours | Before Dec. 15 audit |
+| Dec. 7, 2026 | `/DocumentCenter/View/14942` | Dec. 8, 2026 13:44 | ~20 hours | Between Dec. 18 12:42 PM and Dec. 19 8:34 AM ET (11+ days; after final minutes) |
+| Dec. 14, 2026 | `/DocumentCenter/View/14960` | Dec. 16, 2026 14:50 | ~45 hours | Between Dec. 18 12:42 PM and Dec. 19 8:34 AM ET (4–5 days) |
+
+PDFs are typically exported within 1–3 days of the meeting, while the links on `/457/Town-Council` can lag several additional days when added in batches. The council pipeline collected the December 14 overview on December 19 (`pilot/overviews.json`, #192).
+
 ## Community event feeds (#33)
 
 `src/sca/events.py` ingests verified ICS and CivicPlus calendar RSS feeds audited against `robots.txt`. Every listing links directly to its organizer’s HTTPS domain.

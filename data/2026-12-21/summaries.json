@@ -1,17 +1,22 @@
 {
   "week": "2026-12-21",
   "towns": {
-    "Charlestown": "Meeting notices are available, but the agendas need review.",
-    "Exeter": "Meeting notices are available, but the agendas need review.",
-    "Hopkinton": "Meeting notices are available, but the agendas need review.",
-    "Narragansett": "Meeting notices are available, but the agendas need review.",
-    "New Shoreham": "Meeting notices are available, but the agendas need review.",
-    "North Kingstown": "Meeting notices are available, but the agendas need review.",
+    "Charlestown": "The commission agenda lists recommendations and public comment without specifying individual topics.",
+    "Exeter": "The technology subcommittee may recommend updates to school internet filtering and artificial intelligence policies for the full committee.",
+    "Hopkinton": "The Town Council may vote to award a Crandall Field stormwater design contract to BETA for up to $100,000 using grant funds.",
+    "Narragansett": "The Town Council may ask the Rhode Island Department of Transportation to cancel the Ocean Road Beautification Project and move its funding to a new South Ferry Road Reconstruction project.",
+    "New Shoreham": "The School Committee and Town Council will hold their annual pre-budget meeting on fiscal year 2028 school budget needs.",
+    "North Kingstown": "The commission will hear Capital Improvement Program (long-term construction and equipment spending) presentations for the senior center, public works, library and school departments.",
     "Richmond": "No meetings appeared in this week’s state listings.",
-    "South Kingstown": "Meeting notices are available, but the agendas need review.",
-    "Westerly": "Meeting notices are available, but the agendas need review."
+    "South Kingstown": "Fire district wardens may act on motions to buy a positive pressure fan from HSE Safety for $5,265, a raffle helmet from MES Northeast for $1,269 and gym equipment.",
+    "Westerly": "Fire district engineers will take up district bills, membership applications, officer reports and year-end member points."
   },
-  "worth_watching": [],
+  "worth_watching": [
+    "1097461",
+    "1097448",
+    "1097446",
+    "1097087"
+  ],
   "meetings": {
     "1097430": {
       "status": "unavailable",
@@ -24,8 +29,22 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5107%5C2026%5C574457.pdf"
     },
     "1097087": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The technology subcommittee may recommend updates to school internet filtering and artificial intelligence policies for the full committee.",
+        "Members will also look at fiscal year 2027 budget plans for replacing aging school technology.",
+        "The agenda includes a review of classroom technology and software data privacy agreements."
+      ],
+      "evidence": [
+        "Recommendation for internet filtering to the school committee",
+        "FY 2027 Budget i. Lifecycle replacements",
+        "Software & Data Privacy Agreements i. Review current agreements"
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "7dce79afdc1c28cbd589fb202ded9a3a3db8c42040d256348120b26cf006dda3",
+      "status": "ready",
+      "score": 3,
       "town": "Exeter",
       "body": "Exeter-West Greenwich Technology Sub-Committee",
       "date": "2026-12-21",
@@ -34,8 +53,22 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7006%5C2026%5C573728.pdf"
     },
     "1097439": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "At a joint sewer and water meeting, commissioners may act on a parking lot lease renewal request on Adrian House Lane.",
+        "Commissioners will also take up sewer and water financial reports and may act on employee vacation buyout and rollover requests.",
+        "The joint agenda includes an update on the 2023 Water Improvements Project and district operations reports."
+      ],
+      "evidence": [
+        "parking lot lease renewal request on Adrian House Lane.",
+        "Discussion and potential action regarding Sewer Financials and Aging.",
+        "Update on Water Improvements Project 2023."
+      ],
+      "flags": [
+        "money"
+      ],
+      "fingerprint": "8ccdded269f34a094ac040bf70f423991a019ad8992d14963c7919ac24d4eff0",
+      "status": "ready",
+      "score": 1,
       "town": "New Shoreham",
       "body": "New Shoreham Sewer District Commission",
       "date": "2026-12-21",
@@ -44,8 +77,22 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4285%5C2026%5C574475.pdf"
     },
     "1097440": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "At a joint water and sewer meeting, commissioners will hear an update on the 2023 Water Improvements Project.",
+        "Commissioners may act on a parking lot lease renewal request on Adrian House Lane and on water and sewer financial reports.",
+        "The joint agenda also includes possible action on employee vacation rollover and buyout requests."
+      ],
+      "evidence": [
+        "Update on Water Improvements Project 2023.",
+        "Discussion and potential action regarding Water Financials and Aging.",
+        "Water Commission employees’ request for additional vacation rollover."
+      ],
+      "flags": [
+        "money"
+      ],
+      "fingerprint": "4302d2c6b9360a720d4f227d2b40dad616fcfc0b6445ed4de15772291ffdc564",
+      "status": "ready",
+      "score": 1,
       "town": "New Shoreham",
       "body": "New Shoreham Water District Commission",
       "date": "2026-12-21",
@@ -54,8 +101,18 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4286%5C2026%5C574476.pdf"
     },
     "1097408": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The policy subcommittee will review school policies on student athletics, building and field use, coaches and staff administrative leave, with possible action.",
+        "As time allows, members plan to take up proposed new policies on artificial intelligence and student participation financial assistance, plus media selection rules."
+      ],
+      "evidence": [
+        "Existing and/or new policies for review / possible action",
+        "Financial Assistance for Student Participation (new)"
+      ],
+      "flags": [],
+      "fingerprint": "0cc73b7680715a770e446e89872abc1f26d8aebfcd49b5659e4747bce72a1fde",
+      "status": "ready",
+      "score": 0,
       "town": "North Kingstown",
       "body": "North Kingstown School Committee - Policy Sub-Committee",
       "date": "2026-12-21",
@@ -64,8 +121,20 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7415%5C2026%5C574472.pdf"
     },
     "1097409": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "Trustees will take up trail, bridge and parking lot plans at Long Meadow Preserve, along with the Tomaquag Brook bridge and the Amtrak bridge at Grills Preserve.",
+        "The land trust agenda also includes advocacy updates on the Brushy Brook development and ongoing solar projects.",
+        "Trustees plan to meet in closed session to discuss buying land for public purposes in three ongoing projects."
+      ],
+      "evidence": [
+        "Long Meadow (Trail Development, Bridge, and Parking Lots) Field loop",
+        "Advocacy: Brushy Brook Development/Ongoing Solar Projects",
+        "Discussion Related to the Acquisition of Real Property for Public Purposes in Three Ongoing Projects"
+      ],
+      "flags": [],
+      "fingerprint": "eb737833a982ba7fb6c70add6af01532764404a39153b388b28358612d648457",
+      "status": "ready",
+      "score": 0,
       "town": "Hopkinton",
       "body": "Hopkinton Land Trust",
       "date": "2026-12-21",
@@ -74,8 +143,18 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4516%5C2026%5C574413.pdf"
     },
     "1097441": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The Town Council and School Committee will hold their annual joint work session on fiscal year 2027-2028 town and school revenues and spending under state law."
+      ],
+      "evidence": [
+        "ANNUAL WORK SESSION with the School Committee on the Fiscal Year 2027-2028 Budget, School and Town Revenues and Expenditures as required by RIGL 16-2-21."
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "ca476ee12aa7b061447bb48001f9b9c4c9bee7080dddfebf7907ab61b492efd6",
+      "status": "ready",
+      "score": 3,
       "town": "Narragansett",
       "body": "Narragansett Town Council",
       "date": "2026-12-21",
@@ -84,8 +163,18 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574477.pdf"
     },
     "1097453": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "Fire district wardens plan to meet in closed session on open PFAS (per- and polyfluoroalkyl substances) class action litigation and a possible vote on district participation."
+      ],
+      "evidence": [
+        "Session pertaining to open PFAS class action litigation, discussion of and potential vote in districts participation."
+      ],
+      "flags": [
+        "vote"
+      ],
+      "fingerprint": "ef8a76332a8d7571323ae98519226aab519b265a4c7004e991f5f84b4ecfaa01",
+      "status": "ready",
+      "score": 1,
       "town": "South Kingstown",
       "body": "Union Fire District of South Kingstown",
       "date": "2026-12-21",
@@ -94,8 +183,26 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C574509.pdf"
     },
     "1097448": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The Town Council may vote to award a Crandall Field stormwater design contract to BETA for up to $100,000 using grant funds.",
+        "Councilors will consider appointments for town legal counsel, probate judge, deputy town clerk and several boards, along with advertising a probate judge vacancy.",
+        "The consent agenda, items handled in one motion unless pulled, includes tax abatements and setting January 2027 hearing dates for campground and commercial hauler license renewals.",
+        "The council also plans closed sessions for board interviews and pending or potential litigation."
+      ],
+      "evidence": [
+        "possibly vote to award the Crandall Field Stormwater Design RFQ (request for qualifications) to BETA in an amount not to exceed the agreed upon grant amount of $100,000.",
+        "Appointment of Town Solicitor Appointment of Zoning Solicitor Appointment of Planning Solicitor",
+        "Set January 4, 2027, as the hearing date for renewals of Campground Licenses",
+        "Recess to Executive Session under: 1. RIGL sec. 42-46-5(a)(2) – Litigation:"
+      ],
+      "flags": [
+        "vote",
+        "contract",
+        "money"
+      ],
+      "fingerprint": "0fd20c627f9cac7eee35861922e430472c29d60e0ffd28bb031e74ad93268577",
+      "status": "ready",
+      "score": 5,
       "town": "Hopkinton",
       "body": "Hopkinton Town Council",
       "date": "2026-12-21",
@@ -104,8 +211,18 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4512%5C2026%5C574498.pdf"
     },
     "1097197": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The Town Council and Block Island School Committee will hold their annual pre-budget meeting to discuss fiscal year 2028 school budget needs."
+      ],
+      "evidence": [
+        "Hold annual pre-budget meeting with the School Committee for discussions of the FY2028 budget needs"
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "4b60d2bc598e76b35f98d0ec35d6a04d4ec11e21e4e10b0d25ee2f39457872f0",
+      "status": "ready",
+      "score": 3,
       "town": "New Shoreham",
       "body": "New Shoreham Town Council",
       "date": "2026-12-21",
@@ -114,8 +231,26 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C573924.pdf"
     },
     "1097446": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The School Committee and Town Council will hold their annual pre-budget meeting on fiscal year 2028 school budget needs.",
+        "Committee members may vote to transfer fund balance money to replace the fire alarm panel and to send a Stage 2 school building submission to the Rhode Island Department of Education.",
+        "The committee will hear a proposal for an integrated prekindergarten program at Block Island School and may vote on bylaw changes covering vacancies and ethics.",
+        "Members will also take up first readings, an early step in adopting policy, on artificial intelligence, medication administration and student record release policies."
+      ],
+      "evidence": [
+        "Hold annual pre-budget meeting with the School Committee for discussions of the FY2028 budget needs",
+        "Fund Balance Transfer to fund Fire Alarm Panel Replacement b. Stage 2 submission by the District to the Rhode Island Department of Education School Building Authority",
+        "Block Island School Integrated PREK Program Proposal",
+        "Artificial Intelligence Policy First Read g. Student Record release first read,"
+      ],
+      "flags": [
+        "budget",
+        "vote",
+        "money"
+      ],
+      "fingerprint": "0088ff00cf341c3a12285a1f04d77688a1ec408fa29c0f2a33b747e0eb395f79",
+      "status": "ready",
+      "score": 5,
       "town": "New Shoreham",
       "body": "New Shoreham School Committee",
       "date": "2026-12-21",
@@ -124,8 +259,23 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4274%5C2026%5C574490.pdf"
     },
     "1097454": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "Fire district wardens may act on motions to buy a positive pressure fan from HSE Safety for $5,265, a raffle helmet from MES Northeast for $1,269 and gym equipment.",
+        "Wardens may also act on a Martone Service Company Inc. change order to wax floors at the Forestry station and two past land surveys.",
+        "The agenda includes a possible motion on an updated fiscal year 2027 warden and budget meeting schedule, plus monthly fire marshal, tax collection and treasurer reports."
+      ],
+      "evidence": [
+        "potential motion to approve purchase positive pressure fan from HSE Safety for $5,265.00",
+        "Martone Service Company Inc. change order request #19 for waxing all original floors at the Forestry station",
+        "potential motion to approve updated Warden and budget meeting schedule for FY27"
+      ],
+      "flags": [
+        "vote",
+        "money"
+      ],
+      "fingerprint": "a65d2a01930b5bb2f5b85b94b5263707db0250d9bcad999cec5db98349ced7c3",
+      "status": "ready",
+      "score": 2,
       "town": "South Kingstown",
       "body": "Union Fire District of South Kingstown",
       "date": "2026-12-21",
@@ -134,8 +284,28 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C574510.pdf"
     },
     "1097461": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The Town Council may ask the Rhode Island Department of Transportation to cancel the Ocean Road Beautification Project and move its funding to a new South Ferry Road Reconstruction project.",
+        "Councilors may vote to reject both proposals for affordable housing on town-owned Boston Neck Road lots and discuss how conveyance and hotel tax funds are calculated for affordable housing.",
+        "The council may approve a $60,000 Wright-Pierce wastewater generator amendment, a $15,000 fire software renewal, one-year wastewater chemical bids and a town electricity contract.",
+        "Councilors may also schedule a Feb. 1, 2027 zoning hearing for Breakwater Village, schedule a short-term rental work session and hold closed sessions on litigation and land purchases."
+      ],
+      "evidence": [
+        "request that the State establish a new project",
+        "MOTION TO REJECT both responses to the Request for Proposals",
+        "Scarborough WWTF Standby Generator Replacement project with Wright-Pierce, in the amount of $60,000.00.",
+        "SCHEDULE a Public Hearing on the matter for February 1, 2027."
+      ],
+      "flags": [
+        "vote",
+        "contract",
+        "money",
+        "zoning",
+        "major_project"
+      ],
+      "fingerprint": "bc0173028c0d6284871154a394900516ddc57bca3054ed99a9c69913138a3f4f",
+      "status": "ready",
+      "score": 13,
       "town": "Narragansett",
       "body": "Narragansett Town Council",
       "date": "2026-12-21",
@@ -144,8 +314,16 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C574520.pdf"
     },
     "1096275": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The commission agenda lists recommendations and public comment without specifying individual topics."
+      ],
+      "evidence": [
+        "3. Recommendations 4. Public Comment"
+      ],
+      "flags": [],
+      "fingerprint": "ab9fcdd4a367eca341a3a4d2522358e3f581f969c999124dffccf22f16a0fedf",
+      "status": "ready",
+      "score": 0,
       "town": "Charlestown",
       "body": "Charlestown Senior Citizens Commission",
       "date": "2026-12-22",
@@ -154,8 +332,18 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3978%5C2026%5C572115.pdf"
     },
     "1097363": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "The commission will hear Capital Improvement Program (long-term construction and equipment spending) presentations for the senior center, public works, library and school departments."
+      ],
+      "evidence": [
+        "3.1 Senior Center CIP Projects Presentation 3.2 Public Works Department CIP Projects Presentation 3.3 Library Department CIP Projects Presentation 3.4 School Department CIP Projects Presentation"
+      ],
+      "flags": [
+        "budget"
+      ],
+      "fingerprint": "d4328816ea7e28f07957dc0958ec37644345b34a4b26cae2359fb181f39e9fb1",
+      "status": "ready",
+      "score": 3,
       "town": "North Kingstown",
       "body": "North Kingstown Asset Management Commission",
       "date": "2026-12-22",
@@ -164,8 +352,18 @@
       "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4104%5C2026%5C574255.pdf"
     },
     "1092020": {
-      "status": "review",
-      "error": "Summary pending editorial review.",
+      "bullets": [
+        "Fire district engineers will take up district bills, membership applications, officer reports and year-end member points.",
+        "The board also lists a closed session under state open meetings exemptions."
+      ],
+      "evidence": [
+        "Discussion and approval of bills 3. Approval of applications for membership",
+        "Closed session, R.I.G.L. 42-46-5 [1,2,3,4]"
+      ],
+      "flags": [],
+      "fingerprint": "43f4d2357f1325e56dc7d8c5c8fdb3b4d1a90c1421c1aadf494968cdfc910a84",
+      "status": "ready",
+      "score": 0,
       "town": "Westerly",
       "body": "Westerly Fire District Board of Engineers",
       "date": "2026-12-22",
