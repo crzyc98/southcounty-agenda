@@ -8,10 +8,10 @@
 <language>en-us</language>
 {% for m in items %}
 <item>
-<title>{{ 'Canceled: ' if m.cancelled }}{{ m.body }} · {{ m.when }}</title>
+<title>{{ 'Canceled: ' if m.cancelled }}{{ 'Date unconfirmed: ' if m.date_conflict }}{{ m.body }} · {{ m.when }}</title>
 <link>{{ base }}archive/{{ m.week }}/#meeting-{{ m.id }}</link>
 <guid isPermaLink="false">meeting-{{ m.id }}</guid>
-<description>{% if m.cancelled %}The state notice marks this meeting canceled.{% elif m.bullets %}{{ m.bullets|join(' ') }}{% else %}No preview. See the posting.{% endif %} {{ m.source }}</description>
+<description>{% if m.cancelled %}The state notice marks this meeting canceled.{% elif m.date_conflict %}{{ conflict_note }}{% elif m.bullets %}{{ m.bullets|join(' ') }}{% else %}No preview. See the posting.{% endif %} {{ m.source }}</description>
 </item>
 {% endfor %}
 </channel></rss>

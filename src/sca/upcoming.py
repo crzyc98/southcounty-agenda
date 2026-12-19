@@ -150,6 +150,12 @@ def coming_up(folder, meetings, now):
         if not row["source"].startswith("https://"):
             continue
         found.setdefault(
-            row["source"], {**row, "when": start.strftime("%A, %B %-d, %Y · %-I:%M %p")}
+            row["source"],
+            {
+                # Only weekly listings have a posted document checked for its date.
+                "date_conflict": False,
+                **row,
+                "when": start.strftime("%A, %B %-d, %Y · %-I:%M %p"),
+            },
         )
     return sorted(found.values(), key=lambda r: r["start"]), checked if fresh else None

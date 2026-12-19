@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from sca.build.public import event_graph, public_record
+from sca.build.public import CONFLICT, event_graph, public_record
 from sca.summaries import fingerprint, meeting_id
 from sca.upcoming import coming_up
 
@@ -133,6 +133,11 @@ def calendar(events, base, name, single=False):
         if m["cancelled"]:
             title = "Canceled: " + title
             note = f"The state notice marks this meeting canceled. {m['source']}"
+        elif m["date_conflict"]:
+            title = "Date unconfirmed: " + title
+            note = f"{CONFLICT} {m['source']}"
+            if single:
+                note += " This saved copy will not update."
         lines += [
             "BEGIN:VEVENT",
             f"UID:meeting-{m['id']}@southcounty-agenda",
@@ -141,6 +146,7 @@ def calendar(events, base, name, single=False):
             f"DTEND:{m['start'].astimezone(UTC) + timedelta(hours=1):%Y%m%dT%H%M%SZ}",
             f"SUMMARY:{escape_ics(title)}",
             *(["STATUS:CANCELLED"] if m["cancelled"] else []),
+            *(["STATUS:TENTATIVE"] if m["date_conflict"] else []),
             *([f"LOCATION:{escape_ics(m['location'])}"] if m["location"] else []),
             f"DESCRIPTION:{escape_ics(note)}",
             f"URL:{m['source']}",
@@ -362,6 +368,7 @@ def build_site(
     env.filters["slug"] = slug
     env.globals.update(
         event_graph=event_graph,
+        conflict_note=CONFLICT,
         base=base,
         webcal=re.sub(r"^https?:", "webcal:", base),
         portal=PORTAL,
@@ -505,7 +512,8 @@ def build_site(
                     if m["names_town"]
                     else f"{m['town']} {m['full']}",
                     "when": f"{m['date']} · {m['time']}",
-                    "text": " ".join(m["bullets"]),
+                    # The warning is shown but is not searchable text.
+                    "text": CONFLICT if m["date_conflict"] else " ".join(m["bullets"]),
                     "find": " ".join([m["town"], m["full"], *m["bullets"]]).lower(),
                 }
                 for m in everything

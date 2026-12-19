@@ -134,7 +134,7 @@ def verify(client, public):
             graph = json.loads(
                 live.select_one('script[type="application/ld+json"]').string
             )["@graph"]
-            statuses = {event["url"]: event["eventStatus"] for event in graph}
+            statuses = {event["url"]: event.get("eventStatus") for event in graph}
             for row in cancellations:
                 detail = f"meetings/{row['id']}/"
                 if path.startswith("meetings/") and path != detail:

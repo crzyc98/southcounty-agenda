@@ -289,7 +289,12 @@ See TASKS.md.
 `/archive/YYYY-MM-DD/meetings.json`. The object contains `week` (Monday)
 and `meetings` in listing order. Each row includes the state filing `id`,
 `town`, `body`, Eastern ISO 8601 `start` with offset, `location`, `status`
-(scheduled or cancelled), published `lead`, state `source`, `agenda`, public
+(scheduled or cancelled, as the state notice gives it), `date_conflict`,
+published `lead`, state `source`, `agenda`, public
 `url`, and `verified_at` (last successful notice check). Unknown values are
 null. Joint sessions list additional IDs, bodies and sources in `joint_filings`.
+`date_conflict` is true when the posted document shows a different date than
+the state notice. The row keeps the notice's date and `status`, and `agenda`
+still links the posted document. Calendars mark such a meeting tentative and
+structured data gives it no event status.
 Consult the state notice before attending.
