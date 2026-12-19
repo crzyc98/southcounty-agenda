@@ -17,8 +17,8 @@
 {% elif m.lead %}
 <p>{{ m.lead }}</p>
 {% endif %}
-{% if m.date_conflict %}<p class="note">{{ rows.conflict() }}</p>{% endif %}
-{% if m.public.agenda %}<p><a href="{{ m.url }}">View agenda</a></p>{% endif %}
+{% if m.caution %}<p class="note">{{ m.caution }}</p>{% endif %}
+{% if m.public.agenda %}<p><a href="{{ m.url }}">{{ m.link }}</a></p>{% endif %}
 <p>{{ rows.verification(m) }}</p>
 {% for other in m.also %}<p>{{ other.body }} · {{ rows.verification(other) }}</p>{% endfor %}
 <p><a href="{{ root }}archive/{{ m.week }}/#meeting-{{ m.id }}">View the weekly listing</a></p>

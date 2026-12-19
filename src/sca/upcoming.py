@@ -8,8 +8,11 @@ import httpx
 import yaml
 from bs4 import BeautifulSoup
 
+from sca.build.public import CONFLICT
+from sca.download import download
 from sca.events import EASTERN, parse_ics
 from sca.pilot_http import Fetcher
+from sca.sources import pdf, ri
 from sca.sources.ri import BASE, agenda_url, details, listings
 
 CALENDARS = {
@@ -49,10 +52,20 @@ def council_dates(get, town, host, category):
 def annual_calendar(detail, mid):
     # Richmond Planning Board marked No, but its entire agenda reads
     # "Publishing the 2027 Annual Calendar." Do not suppress other Jan 1 dates.
-    field = detail.select_one("#trMeetingAnnualCalendar")
-    return mid == 1097058 or bool(
-        field and field.get_text(" ", strip=True).casefold().endswith("yes")
-    )
+    return mid == 1097058 or ri.annual_calendar(detail)
+
+
+def date_conflict(client, raw, url, day):
+    """Whether the posted document's first date differs from the notice's.
+
+    The same check the weekly list uses. A document that cannot be fetched or
+    read is left unflagged, since nothing is known about its date.
+    """
+    try:
+        pdf.extract(download(client, raw, url), {"date": day})
+    except Exception as exc:  # noqa: BLE001 - PDF parsers raise many types
+        return str(exc).startswith("First date in document")
+    return False
 
 
 def save_upcoming(folder, client, now):
@@ -82,16 +95,19 @@ def save_upcoming(folder, client, now):
                 continue
             if not detail.select_one("#trMeetingAddress, #HdnCancelMeetingFlag"):
                 raise ValueError("Unrecognized notice")
+            agenda = agenda_url(detail)
+            cancelled = bool(detail.select_one('#HdnCancelMeetingFlag[value="1"]'))
             rows.append(
                 {
                     "town": town,
                     "body": body.removeprefix(town + " "),
                     "start": start.replace(tzinfo=EASTERN).isoformat(),
                     "source": source,
-                    "agenda": agenda_url(detail),
-                    "cancelled": bool(
-                        detail.select_one('#HdnCancelMeetingFlag[value="1"]')
-                    ),
+                    "agenda": agenda,
+                    "cancelled": cancelled,
+                    "date_conflict": bool(agenda)
+                    and not cancelled
+                    and date_conflict(client, raw, agenda, start.date().isoformat()),
                 }
             )
         except (ValueError, httpx.HTTPError) as exc:
@@ -123,7 +139,9 @@ def coming_up(folder, meetings, now):
     snapshot = json.loads(path.read_text()) if path.exists() else None
     checked = datetime.fromisoformat(snapshot["checked"]) if snapshot else None
     fresh = checked and timedelta(0) <= now - checked <= timedelta(days=2)
-    rows = [{**m["public"], "cancelled": m["cancelled"]} for m in meetings]
+    rows = [
+        {**m["public"], "cancelled": m["cancelled"], "doc": m["doc"]} for m in meetings
+    ]
     if fresh:
         rows.extend(snapshot["state"])
     # A state cancellation or changed start time overrides a town calendar.
@@ -152,8 +170,9 @@ def coming_up(folder, meetings, now):
         found.setdefault(
             row["source"],
             {
-                # Only weekly listings have a posted document checked for its date.
-                "date_conflict": False,
+                # Rows from the 30-day listing carry only a date check.
+                "doc": "posted document" if row.get("date_conflict") else "agenda",
+                "caution": CONFLICT if row.get("date_conflict") else None,
                 **row,
                 "when": start.strftime("%A, %B %-d, %Y · %-I:%M %p"),
             },

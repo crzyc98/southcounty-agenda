@@ -291,7 +291,7 @@ def test_date_conflict_requires_matching_filing_and_document(tmp_path):
     (folder / "agendas.json").write_text(json.dumps(report))
     output = tmp_path / "site"
     build_site(data=data, output=output, base=BASE)
-    warning = "The agenda and state notice show different dates."
+    warning = "The posted document and state notice show different dates."
     archive = BeautifulSoup(
         (output / "archive/2026-12-14/index.html").read_text(), "html.parser"
     )
@@ -302,102 +302,147 @@ def test_date_conflict_requires_matching_filing_and_document(tmp_path):
     assert warning not in (output / "meetings/1096587/index.html").read_text()
 
 
-def test_date_conflict_reaches_every_public_format(tmp_path):
-    """#204: one conflicting filing and one ordinary unreadable filing."""
+def test_cautions_reach_every_public_format(tmp_path):
+    """#204: an annual calendar, a date conflict and two ordinary filings."""
     from datetime import datetime
     from zoneinfo import ZoneInfo
+
+    from sca.build.public import ANNUAL, CONFLICT
 
     data = tmp_path / "data"
     shutil.copytree(SITE_DATA, data)
     folder = data / "2026-12-14"
     saved = json.loads((folder / "summaries.json").read_text())["meetings"]
-    flagged, plain = saved["1096441"], saved["1096587"]
+    # 1097144: the state marks it an annual calendar and its document names
+    # another date. 1096441: another date only. 1096587: unreadable, no mark.
+    # 1097146: an agenda that was read.
+    yearly, flagged = saved["1097144"], saved["1096441"]
+    read = saved["1097146"]
     report = [
         {
-            "source": flagged["source"],
-            "date": flagged["date"],
+            "source": row["source"],
+            "date": row["date"],
             "platform": None,
             "errors": [
                 {
-                    "url": flagged["agenda_url"],
+                    "url": row["agenda_url"],
                     "error": "First date in document 'January 26' differs",
                 }
             ],
         }
+        for row in (yearly, flagged)
     ]
     (folder / "agendas.json").write_text(json.dumps(report))
+    path = folder / "meetings.json"
+    rows = json.loads(path.read_text())
+    for row in rows:
+        if row["source"] in (yearly["source"], read["source"]):
+            # On a read agenda the mark changes nothing a reader sees.
+            row["annual_calendar"] = True
+    path.write_text(json.dumps(rows))
     out = tmp_path / "site"
     now = datetime(2026, 12, 13, 9, 0, tzinfo=ZoneInfo("America/New_York"))
     build_site(data=data, output=out, base=BASE, now=now)
-    warning = "The agenda and state notice show different dates."
+    assert "agenda" not in CONFLICT and "posted document" in CONFLICT
+    assert "annual calendar" in ANNUAL and "agenda" not in ANNUAL
+    cautions = {"1097144": ANNUAL, "1096441": CONFLICT}
+    labels = {
+        "1097144": "posted schedule",
+        "1096441": "posted document",
+        "1096587": "agenda",
+        "1097146": "agenda",
+    }
 
     def unfold(path):
-        return (out / path).read_text().replace("\r\n ", "")
+        return (out / path).read_bytes().decode().replace("\r\n ", "")
 
-    # Coming up: the warning sits beside a link that is not called an agenda.
-    page = BeautifulSoup((out / "coming-up/index.html").read_text(), "html.parser")
-    row = page.find("a", href=flagged["source"]).parent
-    assert warning in row.text
-    assert row.find("a", href=flagged["agenda_url"]).text == "Posted document"
-    other = page.find("a", href=plain["source"]).parent
-    assert warning not in other.text
-    assert other.find("a", href=plain["agenda_url"]).text == "Agenda"
-    assert str(page).count(warning) == 1
+    def soup(path):
+        return BeautifulSoup((out / path).read_text(), "html.parser")
 
-    # Search shows the warning without making its words searchable.
+    # Weekly listing and meeting pages: the link names what the document is.
+    week = soup("archive/2026-12-14/index.html")
+    for key, label in labels.items():
+        row = week.select_one(f"#meeting-{key}")
+        assert row.select_one("a.src").text.strip(" ↗") == "View " + label
+        page = soup(f"meetings/{key}/index.html").select_one("article")
+        assert page.find("a", href=saved[key]["agenda_url"]).text == "View " + label
+        for text in (ANNUAL, CONFLICT):
+            assert (text in row.text) == (cautions.get(key) == text)
+            assert (text in page.text) == (cautions.get(key) == text)
+    assert "No preview." in week.select_one("#meeting-1096587").text
+    assert week.select_one("details#meeting-1097146")
+
+    # Coming up: the caution sits beside a link that is not called an agenda.
+    page = soup("coming-up/index.html")
+    for key, label in labels.items():
+        row = page.find("a", href=saved[key]["source"]).parent
+        link = row.find("a", href=saved[key]["agenda_url"])
+        assert link.text == label.capitalize()
+        assert (row.find("i").text if row.find("i") else None) == cautions.get(key)
+
+    # Search shows the caution without making its words searchable.
     index = {
         e["url"].split("meeting-")[1]: e
         for e in json.loads((out / "search.json").read_text())
     }
-    assert index["1096441"]["text"].startswith(warning)
-    assert "state notice" not in index["1096441"]["find"]
+    for key, text in cautions.items():
+        assert index[key]["text"] == text
+        assert "organizer" not in index[key]["find"]
     assert index["1096587"]["text"] == ""
-    assert sum(warning in e["text"] for e in index.values()) == 1
+    assert "organizer" not in index["1097146"]["text"] and index["1097146"]["text"]
 
-    # The export keeps the notice's date and status and adds a flag.
+    # The export keeps the notice's date and status and says why to take care.
     records = {
         r["id"]: r for r in json.loads((out / "meetings.json").read_text())["meetings"]
     }
-    assert records["1096441"]["date_conflict"] is True
-    assert records["1096441"]["status"] == "scheduled"
-    assert records["1096441"]["start"] == "2026-12-14T18:00:00-05:00"
-    assert records["1096441"]["agenda"] == flagged["agenda_url"]
-    assert [r["id"] for r in records.values() if r["date_conflict"]] == ["1096441"]
+    for key in labels:
+        r = records[key]
+        assert r["caution"] == cautions.get(key)
+        assert r["status"] == "scheduled"
+        assert r["start"] == f"{saved[key]['date']}T{saved[key]['time']}:00-05:00"
+        assert r["agenda"] == saved[key]["agenda_url"]
+        assert r["date_conflict"] == (key in cautions)
+        assert r["annual_calendar"] == (key in ("1097144", "1097146"))
+    assert {k for k, r in records.items() if r["caution"]} == set(cautions)
 
-    # Structured data states no status for the conflict and keeps the others.
-    for path in ("index.html", "meetings/1096441/index.html"):
-        html = BeautifulSoup((out / path).read_text(), "html.parser")
-        graph = json.loads(html.select_one('script[type="application/ld+json"]').string)
-        events = {e["url"].rstrip("/").rsplit("/", 1)[1]: e for e in graph["@graph"]}
-        assert "eventStatus" not in events["1096441"]
-        assert events["1096441"]["description"].startswith(warning)
-        assert events["1096441"]["startDate"] == "2026-12-14T18:00:00-05:00"
-    assert events.keys() == {"1096441"}
-    home = BeautifulSoup((out / "index.html").read_text(), "html.parser")
-    graph = json.loads(home.select_one('script[type="application/ld+json"]').string)
-    rest = [e for e in graph["@graph"] if not e["url"].endswith("/1096441/")]
-    assert rest and all(
-        e["eventStatus"].endswith("EventScheduled") and warning not in str(e)
-        for e in rest
-    )
+    # Structured data states no status for a caution and keeps the others.
+    graph = json.loads(
+        soup("index.html").select_one('script[type="application/ld+json"]').string
+    )["@graph"]
+    events = {e["url"].rstrip("/").rsplit("/", 1)[1]: e for e in graph}
+    for key, e in events.items():
+        if key in cautions:
+            assert "eventStatus" not in e and e["description"] == cautions[key]
+        else:
+            assert e["eventStatus"].endswith("EventScheduled")
+            assert "organizer" not in e.get("description", "")
+        assert e["startDate"] == records[key]["start"]
+    one = json.loads(
+        soup("meetings/1097144/index.html")
+        .select_one('script[type="application/ld+json"]')
+        .string
+    )["@graph"]
+    assert [e["description"] for e in one] == [ANNUAL]
 
-    # Calendars mark it tentative. Nothing is dropped and no date is changed.
-    for path in ("calendar.ics", "towns/hopkinton/calendar.ics"):
-        blocks = unfold(path).split("BEGIN:VEVENT")[1:]
-        [event] = [b for b in blocks if "UID:meeting-1096441@" in b]
-        assert "STATUS:TENTATIVE" in event
-        assert "SUMMARY:Date unconfirmed: " in event
-        assert warning in event and "DTSTART:20261214T230000Z" in event
+    # Calendars mark both tentative. Nothing is dropped and no date is changed.
     county = unfold("calendar.ics")
-    assert county.count("STATUS:TENTATIVE") == 1 and county.count(warning) == 1
-    assert county.count("BEGIN:VEVENT") == 48
+    blocks = county.split("BEGIN:VEVENT")[1:]
+    assert len(blocks) == 48
+    for key, text in cautions.items():
+        [event] = [b for b in blocks if f"UID:meeting-{key}@" in b]
+        assert "STATUS:TENTATIVE" in event and "SUMMARY:Date unconfirmed: " in event
+        assert text.replace(",", "\\,") in event  # commas are escaped
+    assert "DTSTART:20261214T230000Z" in next(b for b in blocks if "1096441@" in b)
+    assert county.count("STATUS:TENTATIVE") == 2
     assert "TENTATIVE" not in unfold("towns/richmond/calendar.ics")
+    assert "TENTATIVE" not in unfold("cal/1097146.ics")
 
-    # Town RSS names the conflict in the title and the description.
-    feed = ElementTree.fromstring((out / "towns/hopkinton/feed.xml").read_text())
-    item = feed.find("./channel/item[guid='meeting-1096441']")
-    assert item.findtext("title").startswith("Date unconfirmed: ")
-    assert warning in item.findtext("description")
+    # Town RSS names the caution in the title and the description.
+    for town, key in (("new-shoreham", "1097144"), ("hopkinton", "1096441")):
+        feed = ElementTree.fromstring((out / f"towns/{town}/feed.xml").read_text())
+        item = feed.find(f"./channel/item[guid='meeting-{key}']")
+        assert item.findtext("title").startswith("Date unconfirmed: ")
+        assert item.findtext("description").startswith(cautions[key])
     feed = ElementTree.fromstring((out / "towns/richmond/feed.xml").read_text())
     item = feed.find("./channel/item[guid='meeting-1096587']")
     assert not item.findtext("title").startswith("Date unconfirmed")

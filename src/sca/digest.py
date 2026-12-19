@@ -352,7 +352,7 @@ def published_records(week, collected, *, carried=()):
     pages = {m["id"]: m for m in councils if m["id"]}
     decisions = []
     for m in week["meetings"]:
-        if m["cancelled"] or m["date_conflict"]:
+        if m["cancelled"] or m["caution"]:
             continue
         reviewed = next(
             (

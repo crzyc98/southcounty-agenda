@@ -5,7 +5,6 @@
 {% macro verification(m) %}
 <span class="fine"><a href="{{ m.source }}">State notice</a> · {% if m.checked %}Last checked <time datetime="{{ m.verified_at }}">{{ m.checked }}</time>{% else %}Check time unavailable{% endif %}</span>
 {% endmacro %}
-{% macro conflict() %}{{ conflict_note }}{% endmacro %}
 {% macro row(m, root) %}
 {% if m.bullets %}
 <details class="row{{ ' hot' if m.hot }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}"{% if m.hearing %} data-hearing{% endif %}>
@@ -21,7 +20,7 @@
 </details>
 {% else %}
 <div class="row bare{{ ' off' if m.cancelled }}" id="meeting-{{ m.id }}" data-town="{{ m.town }}">
-<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who"{% if m.full != m.body %} title="{{ m.full }}"{% endif %}>{{ m.body }}</span><span class="gist">{% if m.cancelled %}<b class="badge">Canceled</b> <i>The state notice marks this meeting canceled.</i>{% elif m.date_conflict %}<i>{{ conflict() }}</i>{% else %}<i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i>{% endif %} <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{{ council_links(m, root) }} <a href="{{ m.public.url }}">Permalink</a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %} {{ verification(m) }}</span></div>
+<div class="sum"><span class="time">{{ m.time }}</span><span class="meta"><span class="town">{{ m.town }}</span></span><span class="who"{% if m.full != m.body %} title="{{ m.full }}"{% endif %}>{{ m.body }}</span><span class="gist">{% if m.cancelled %}<b class="badge">Canceled</b> <i>The state notice marks this meeting canceled.</i>{% elif m.caution %}<i>{{ m.caution }}</i>{% else %}<i>{{ 'No preview yet.' if m.pending else 'No preview. The posted agenda could not be read or did not match the meeting date.' }}</i>{% endif %} <a class="src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{{ council_links(m, root) }} <a href="{{ m.public.url }}">Permalink</a>{% if m.location %}<span class="where"> · {{ m.location }}</span>{% endif %} {{ verification(m) }}</span></div>
 </div>
 {% endif %}
 {% endmacro %}

@@ -1,10 +1,17 @@
 """Allowlisted fields from rendered listings, never raw collection records."""
 
 # Shown wherever a listing's posted document gives a different date than its
-# state notice. The site cannot tell which one is right.
+# state notice. The site cannot tell which one is right, or what the document is.
 CONFLICT = (
-    "The agenda and state notice show different dates."
+    "The posted document and state notice show different dates."
     " Confirm the meeting time with the organizer before attending."
+)
+# Shown when the state marks the filing an annual calendar and no agenda for
+# the listed date could be read from its document.
+ANNUAL = (
+    "The state marks this filing as an annual calendar, a yearly list of"
+    " regular meetings rather than a notice of this meeting."
+    " Confirm the date with the organizer before attending."
 )
 
 
@@ -17,9 +24,11 @@ def public_record(m, base):
         "location": m["location"],
         "status": "cancelled" if m["cancelled"] else "scheduled",
         "date_conflict": m["date_conflict"],
+        "annual_calendar": m["annual_calendar"],
+        "caution": m["caution"],
         "lead": m["lead"],
         "source": m["source"],
-        "agenda": m["url"] if m["link"] == "View agenda" else None,
+        "agenda": None if m["doc"] == "meeting notice" else m["url"],
         "url": f"{base}meetings/{m['id']}/",
         "verified_at": m.get("verified_at"),
         "joint_filings": [
@@ -47,13 +56,13 @@ def event(record):
         "startDate": record["start"],
         "sameAs": [record["source"], *(f["source"] for f in record["joint_filings"])],
     }
-    # Schema.org has no status for an unconfirmed date, so a conflict states none.
-    if not record["date_conflict"]:
+    # Schema.org has no status for an unconfirmed date, so a caution states none.
+    if not record["caution"]:
         item["eventStatus"] = "https://schema.org/" + status
     if record["location"]:
         item["location"] = {"@type": "Place", "name": record["location"]}
-    if record["date_conflict"]:
-        item["description"] = CONFLICT
+    if record["caution"]:
+        item["description"] = record["caution"]
     elif record["lead"]:
         item["description"] = record["lead"]
     return item

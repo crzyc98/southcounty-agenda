@@ -16,8 +16,8 @@
 <ul class="pastlist" role="list">
 {% for m in meetings %}
 <li><time class="meta" datetime="{{ m.start }}">{{ m.when }}</time> <strong>{{ m.body }}</strong>
-<a href="{{ m.source }}">Source</a> · {% if m.date_conflict %}<a href="{{ m.agenda }}">Posted document</a>
-<p><i>{{ conflict_note }}</i></p>{% elif m.agenda %}<a href="{{ m.agenda }}">Agenda</a>{% else %}Agenda pending confirmation{% endif %}</li>
+<a href="{{ m.source }}">Source</a> · {% if m.agenda %}<a href="{{ m.agenda }}">{{ m.doc|capitalize }}</a>{% else %}Agenda pending confirmation{% endif %}
+{% if m.caution %}<p><i>{{ m.caution }}</i></p>{% endif %}</li>
 {% endfor %}
 </ul>
 </section>
