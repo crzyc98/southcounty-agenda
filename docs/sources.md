@@ -121,6 +121,44 @@ synthetic draft and review records in a temporary directory. It earns no
 gate credit. Issue #20 still needs an upcoming agenda with a real draft and
 independent review.
 
+### Narragansett live run, December 17–19, 2026
+
+The first real council agendas were two filings for Monday, December 21.
+Both came from the state. No Granicus request was made, and the annual
+calendar stayed out of discovery.
+
+| | Work session | Regular meeting |
+| --- | --- | --- |
+| State filing | [1097441](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1097441) | [1097461](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1097461) |
+| Time on the notice and in saved state | 6 p.m. | 7 p.m. |
+| Filed (Eastern) | Dec 17, 1:01 p.m. | Dec 17, 6:52 p.m. |
+| PDF | 574477.pdf | 574520.pdf |
+| SHA-256 | `95403c071bec76f7533ffa7be7c7080e0ac33fd8f257e165f24ca7bccf8fac6d` | `22a18dd7cd5e5c5d10a188985909627a385378a51a8af8429b3a1493fcf55e68` |
+| Collected | Dec 18, 8:13 a.m. | Dec 18, 8:13 a.m. |
+| Extraction | PDF text, 2 items | PDF text, 24 items |
+| Panel (Astra, Neon, Fable) | 10, 10, 10 | 7, 7, 9 rejected; redraft 8, 9, 9 |
+| Review merged | Dec 18, 12:55 p.m. | Dec 18, 12:55 p.m. |
+| Live | Dec 19, 8:40 a.m. | Dec 19, 8:40 a.m. |
+
+On December 19 both PDFs were downloaded again from the state and matched
+the saved hashes. Each state notice still listed one agenda file, so no
+revision has been filed and the new-address check has no live evidence yet.
+The saved December 7 replay above remains the only proof of it.
+
+Two gaps showed up.
+
+- The work session has one item, `A.1`, under `A. WORK SESSION`. The splitter
+  for this format wanted three items, so another format read it as two items
+  with the wrong heading and counted the adjournment. The live preview's
+  summary line is correct, but the page reports one omitted item that is only
+  the adjournment. A section letter directly above its own item is now enough.
+  `tests/test_priority_towns.py -k single_item_work_session` replays the
+  actual PDF.
+- The reviews merged 42 minutes after the midday council run, and nothing
+  published them until the next morning. Posting to live took about 44 and 38
+  hours against a 24-hour target. A merge that changes `pilot/reviews.json` or
+  `pilot/recaps.json` now starts publication by itself.
+
 ## Dated public notices (#29)
 
 The twice-daily council run checks each town’s CivicPlus News Flash RSS feed and open bid listings separately. The links below are the reader-facing pages.

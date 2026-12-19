@@ -746,6 +746,8 @@ def _split_dotted_lettered(lines: list[str]) -> list[str]:
     items: list[str] = []
     heading: str | None = None
     current: list[str] | None = None
+    # True while every item sits under the section that carries its letter.
+    anchored = True
 
     def close() -> None:
         nonlocal current
@@ -757,6 +759,9 @@ def _split_dotted_lettered(lines: list[str]) -> list[str]:
         if match := _DOTTED_ITEM.match(line):
             close()
             current = [f"{match[1]}.{match[2]} {match[3]}"]
+            anchored = anchored and bool(
+                heading and heading.startswith(f"{match[1]}. ")
+            )
         elif match := _DOTTED_SECTION.match(line):
             close()
             heading = f"{match[1]}. {match[2]}"
@@ -771,7 +776,9 @@ def _split_dotted_lettered(lines: list[str]) -> list[str]:
         elif current:
             current.append(line)
     close()
-    return items if len(items) >= 3 else []
+    # A work session can hold a single item. "A. SECTION" directly above "A.1"
+    # is enough to recognise the format without the usual three items.
+    return items if len(items) >= 3 or anchored else []
 
 
 def _split_numbered_dotted(lines: list[str]) -> list[str]:
