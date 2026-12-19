@@ -734,6 +734,180 @@
             "confirmed": true
           }
         ]
+      },
+      "4fbdcf8058ab2f30a0f811f44c773baaf199a9030300a1ac6d14243570e8a4e5": {
+        "id": "4fbdcf8058ab2f30a0f811f44c773baaf199a9030300a1ac6d14243570e8a4e5",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 1,
+            "field": "summary",
+            "value": "Council president: Gregory A. Mancini was elected president of the Town Council.",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 1,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "summary",
+            "value": "President pro-tem: Kimberly Ann Page was elected the Town Council's president pro-tem.",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Drew / Second: Weinstein",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Council priorities: the new president named finances, ties with Quonset Business Park and neighboring towns, and climate change initiatives as focus areas.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "summary",
+            "value": "Meeting schedule: the Town Council's meeting schedule for 2027 was adopted.",
+            "confirmed": true
+          },
+          {
+            "passage": 10,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 7,
+            "field": "summary",
+            "value": "Town solicitor: the law office that represents the town and its town solicitor were reappointed.",
+            "confirmed": true
+          },
+          {
+            "passage": 7,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 7,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Municipal Court: Town Clerk Kerry Rollinson was appointed court clerk and magistrate, to December 1, 2028.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Drew / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "summary",
+            "value": "Municipal Court: a judge was appointed, to December 1, 2028.",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "summary",
+            "value": "Town sergeant: the town sergeant was reappointed, to December 1, 2028.",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 6,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "summary",
+            "value": "Labor relations: the law firm that represents the town on labor relations and its solicitor for that work were reappointed.",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 8,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "summary",
+            "value": "Bond counsel: the law firm serving as the town's bond counsel was reappointed.",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          }
+        ]
       }
     }
   },
