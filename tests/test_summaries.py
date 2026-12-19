@@ -95,3 +95,16 @@ def test_bullets_read_as_plain_sentences(bullet):
     assert (
         validate(one, "budget review and parking hearing")["bullets"] == one["bullets"]
     )
+
+
+def test_replace_draft_with_three_arrays_only(tmp_path):
+    (tmp_path / "meetings.json").write_text(json.dumps([meeting(1)]))
+    assert build(tmp_path) == (0, 1)
+    path = tmp_path / "summaries.json"
+    data = json.loads(path.read_text())
+    data["meetings"]["1"] = DRAFT
+    path.write_text(json.dumps(data))
+    assert build(tmp_path) == (1, 0)
+    rebuilt = json.loads(path.read_text())
+    assert rebuilt["meetings"]["1"]["status"] == "ready"
+    assert rebuilt["towns"]["Westerly"] == DRAFT["bullets"][0]

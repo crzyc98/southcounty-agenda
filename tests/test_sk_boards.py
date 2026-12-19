@@ -157,11 +157,16 @@ def test_board_replay_and_review(replay, tmp_path):
         page = (out / published[str(mid)]).read_text()
         assert SAMPLES[name][1] in page
         assert "Homeschool Requests" not in page and "ZBR-26" not in page
-    # Only the zoning filing is in the saved weekly edition.
+    # Only the zoning filing is in the saved December 14 weekly edition.
     build_site(output=out.parent, councils=True, published=published)
-    weekly = BeautifulSoup((out.parent / "index.html").read_text(), "html.parser")
+    weekly = BeautifulSoup(
+        (out.parent / "archive/2026-12-14/index.html").read_text(), "html.parser"
+    )
     zoning = weekly.select_one("#meeting-1096915")
-    assert zoning.select_one("a.council")["href"] == "council/" + published["1096915"]
+    assert (
+        zoning.select_one("a.council")["href"]
+        == "../../council/" + published["1096915"]
+    )
     assert zoning.select_one("a.src")["href"].endswith("573389.pdf")
     settings["towns"][TOWN]["enabled"] = False
     assert run(True)["counts"]["source_only"] == 3
