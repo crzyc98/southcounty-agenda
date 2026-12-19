@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19T12:40:39.998320-05:00",
+  "checked": "2026-12-19T18:35:11.779609-05:00",
   "state": [
     {
       "town": "Charlestown",
@@ -7,7 +7,8 @@
       "start": "2027-01-01T07:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=477&MeetingID=1097354",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4572%5C2026%5C574223.pdf",
-      "cancelled": false
+      "cancelled": false,
+      "date_conflict": true
     },
     {
       "town": "Westerly",
@@ -15,7 +16,8 @@
       "start": "2027-01-05T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2004&MeetingID=1095352",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4642%5C2026%5C570314.pdf",
-      "cancelled": false
+      "cancelled": false,
+      "date_conflict": false
     },
     {
       "town": "Exeter",
@@ -23,7 +25,8 @@
       "start": "2027-01-12T18:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1188&MeetingID=1097442",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4067%5C2026%5C574480.pdf",
-      "cancelled": false
+      "cancelled": false,
+      "date_conflict": false
     }
   ],
   "towns": [
