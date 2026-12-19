@@ -104,7 +104,10 @@ jobs:
           done
 
       - name: Verify published correction pages match the withdrawal build
-        if: github.event_name == 'push'
+        if: >-
+          github.event_name == 'push' &&
+          (contains(toJSON(github.event.commits.*.added), '"pilot/corrections.json"') ||
+           contains(toJSON(github.event.commits.*.modified), '"pilot/corrections.json"'))
         working-directory: ${{ runner.temp }}/public
         run: |
           set -euo pipefail

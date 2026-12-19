@@ -17,7 +17,7 @@
 </div>
 <div class="layout">
 <section id="week" aria-labelledby="week-h">
-<h2 id="week-h" class="vh">This week</h2>
+<h2 id="week-h" class="vh">{{ week_label }}</h2>
 {% for d in days %}
 {% set events = meetings|selectattr('day','equalto',d.offset)|list %}
 {% if events %}{{ rows.day(d, events, root) }}{% endif %}
@@ -26,7 +26,7 @@
 </div>
 {% if past %}
 <section>
-<h2>Past weeks</h2>
+<h2>Earlier weeks</h2>
 {% for issue in past %}
 <h3 class="pastweek">{{ issue.label }}</h3>
 <ul class="pastlist" role="list">

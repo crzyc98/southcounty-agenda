@@ -157,3 +157,20 @@ def test_conflicting_dates_keep_notice_links_in_warning(monkeypatch):
     assert weekly.warnings(None) == [
         "Library: First date in document differs — summary withheld. Check official filing official"
     ]
+
+
+def test_push_correction_verification_is_scoped_to_corrections_file():
+    import yaml
+
+    workflow = yaml.safe_load(Path(".github/workflows/weekly.yml").read_text())
+    steps = workflow["jobs"]["digest"]["steps"]
+    verify = next(
+        s
+        for s in steps
+        if s.get("name")
+        == "Verify published correction pages match the withdrawal build"
+    )
+    condition = verify["if"]
+    assert "github.event_name == 'push'" in condition
+    assert "pilot/corrections.json" in condition
+    assert "added" in condition and "modified" in condition

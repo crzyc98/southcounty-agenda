@@ -16,7 +16,7 @@
 {% if m.location %}<p class="where">{{ m.location }}</p>{% endif %}
 <p class="acts"><a class="btn src" href="{{ m.url }}">{{ m.link }} <span aria-hidden="true">↗</span></a>{% for other in m.also %}<a class="btn" href="{{ other.url }}">{{ other.body }}: {{ other.link|lower }} <span aria-hidden="true">↗</span></a>{% endfor %}{{ council_links(m, root) }} <a href="{{ m.public.url }}">Permalink</a>{% if m.ics %}<a href="{{ root }}cal/{{ m.id }}.ics">Add to calendar</a>{% endif %}</p>
 <p>{{ verification(m) }}{% for other in m.also %}<br>{{ other.body }} · {{ verification(other) }}{% endfor %}</p>
-<p class="fine">AI preview of the posted agenda. May contain errors.{% if m.ics %} A saved calendar entry will not update if the meeting changes.{% endif %}</p>
+<p class="fine">{{ m.ai_label or 'AI preview of the posted agenda. May contain errors.' }}{% if m.ics %} A saved calendar entry will not update if the meeting changes.{% endif %}</p>
 </div>
 </details>
 {% else %}

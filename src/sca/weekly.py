@@ -189,6 +189,11 @@ def main():
         base,
         councils,
         published=published,
+        council_previews={
+            m["id"]: m["preview"]
+            for m in collected.get("meetings", [])
+            if m.get("id") and m.get("preview")
+        },
         email_signup=settings["email"]["subscribe_url"] if enabled else None,
     )
     if enabled and not accuracy.enabled(settings, "events"):
