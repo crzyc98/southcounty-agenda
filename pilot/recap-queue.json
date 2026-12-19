@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "filing": "1097146",
+    "kind": "overview",
+    "body": "North Kingstown Town Council",
+    "date": "2026-12-14",
+    "input": "pilot/overviews.json",
+    "output": "pilot/recap-drafts/1097146-overview.json"
+  }
+]

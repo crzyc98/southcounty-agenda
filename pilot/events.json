@@ -1,20 +1,8 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-18T12:48:24-05:00",
+    "checked": "2026-12-19T08:40:13-05:00",
     "failed": false,
     "items": [
-      {
-        "id": "LibCal-18616-17862790",
-        "title": "Holiday Film Series & Trivia",
-        "town": "South Kingstown",
-        "category": "library",
-        "organizer": "South Kingstown Public Library",
-        "starts": "2026-12-18T13:00:00-05:00",
-        "ends": "2026-12-18T15:00:00-05:00",
-        "all_day": false,
-        "location": "Peace Dale Meeting Room, Peace Dale Library",
-        "url": "https://skpl.libcal.com/event/17862790"
-      },
       {
         "id": "LibCal-18616-17819434",
         "title": "Drop-In Draw Along",
@@ -270,27 +258,27 @@
     ]
   },
   "nk-events": {
-    "checked": "2026-12-18T12:48:25-05:00",
+    "checked": "2026-12-19T08:40:14-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-18T12:48:35-05:00",
+    "checked": "2026-12-19T08:40:24-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-18T12:48:35-05:00",
+    "checked": "2026-12-19T08:40:25-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-18T12:48:37-05:00",
+    "checked": "2026-12-19T08:40:26-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-18T12:48:39-05:00",
+    "checked": "2026-12-19T08:40:28-05:00",
     "failed": false,
     "items": [
       {
