@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-19T12:08:45-05:00",
+    "checked": "2026-12-19T14:16:36-05:00",
     "failed": false,
     "items": [
       {
@@ -258,28 +258,53 @@
     ]
   },
   "nk-events": {
-    "checked": "2026-12-19T12:08:46-05:00",
+    "checked": "2026-12-19T14:16:37-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-19T12:08:56-05:00",
+    "checked": "2026-12-19T14:16:47-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-19T12:08:57-05:00",
+    "checked": "2026-12-19T14:16:47-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-19T12:08:57-05:00",
+    "checked": "2026-12-19T14:16:48-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-19T08:40:28-05:00",
-    "failed": true,
-    "items": []
+    "checked": "2026-12-19T14:16:51-05:00",
+    "failed": false,
+    "items": [
+      {
+        "id": "10000379-1799172000-1799172000@rilandtrusts.org",
+        "title": "Land Protection Grant Program - Application Due",
+        "town": "Washington County",
+        "category": "land-trust",
+        "organizer": "Rhode Island Land Trust Council",
+        "starts": "2027-01-05T18:00:00-05:00",
+        "ends": "2027-01-05T18:00:00-05:00",
+        "all_day": false,
+        "location": null,
+        "url": "https://rilandtrusts.org/event/land-protection-microgrant-application-due/"
+      },
+      {
+        "id": "10000380-1799236800-1799240400@rilandtrusts.org",
+        "title": "RILTC Policy Pop Up",
+        "town": "Washington County",
+        "category": "land-trust",
+        "organizer": "Rhode Island Land Trust Council",
+        "starts": "2027-01-06T12:00:00-05:00",
+        "ends": "2027-01-06T13:00:00-05:00",
+        "all_day": false,
+        "location": "Online",
+        "url": "https://rilandtrusts.org/event/riltc-policy-lunch-learn/"
+      }
+    ]
   }
 }
