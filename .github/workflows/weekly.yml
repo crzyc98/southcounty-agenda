@@ -4,7 +4,8 @@ run-name: Weekly digest (${{ inputs.mode || (github.event_name == 'push' && 'pub
 on:
   push:
     branches: [main]
-    paths: ['pilot/corrections.json']
+    # Reviewed previews, recaps and corrections publish when they reach main.
+    paths: ['pilot/corrections.json', 'pilot/reviews.json', 'pilot/recaps.json']
   schedule:
     - cron: '17 8 * * 6'
       timezone: America/New_York

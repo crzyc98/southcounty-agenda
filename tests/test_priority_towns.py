@@ -98,6 +98,17 @@ def test_agendas_extract_and_split():
     assert south["items"][9].startswith("10. Public Hearings")
 
 
+def test_narragansett_single_item_work_session():
+    # The live December 21, 2026 work session, state filing 1097441.
+    pdf = (FIXTURES / "extraction_narragansett_1097441.pdf").read_bytes()
+    assert sha256(pdf).hexdigest().startswith("95403c071bec76f7")
+    session = extract(pdf, {"date": "2026-12-21", "time": "18:00"})
+    assert session["method"] == "pdf_text"
+    (item,) = session["items"]
+    assert item.startswith("A. WORK SESSION — A.1 ANNUAL WORK SESSION with the School")
+    assert item.endswith("as required by RIGL 16-2-21.")
+
+
 def test_narragansett_revision_through_review(tmp_path):
     """Replay the two state PDFs in isolation. No live gate credit."""
     settings = yaml.safe_load(Path("config/pilot.yaml").read_text())

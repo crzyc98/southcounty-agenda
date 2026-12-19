@@ -193,7 +193,10 @@ From Actions → Weekly digest → Run workflow on main, choose one mode.
 - `refresh` runs Sunday through Friday at 6:41 a.m. Eastern. It queues
   [midweek previews](docs/midweek.md) for new and revised upcoming filings.
 - `publish_saved` rebuilds the latest saved issue and archives without
-  fetching or committing data. Use this after pushing reviewed edits.
+  fetching or committing data. It also runs by itself when a merge to `main`
+  changes `pilot/reviews.json`, `pilot/recaps.json` or
+  `pilot/corrections.json`, so a reviewed preview or recap does not wait for
+  the next council run. Merges made by the workflows themselves do not start it.
 
 The council and weekly workflows each maintain separate bot issues for
 workflow failures and source or coverage problems. A repeat updates the open
