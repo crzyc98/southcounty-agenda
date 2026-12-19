@@ -280,6 +280,7 @@ def load_week(path):
             "bullets": bullets,
             "lead": lead,
             "rest": [b for b in bullets if b is not lead],
+            "ai_label": None,
             "names_town": town in body,
             "hot": ready and key in digest["worth_watching"],
             "date": when.strftime("%a, %b %-d, %Y"),
@@ -328,6 +329,7 @@ def build_site(
     councils=False,
     *,
     published=None,
+    council_previews=None,
     email_signup=None,
     now=None,
 ):
@@ -338,6 +340,17 @@ def build_site(
     ]
     if not weeks:
         raise ValueError("No saved weekly digests")
+    latest = weeks[0]
+    now = now or datetime.now(EASTERN)
+    today = now.date()
+    latest_start = date.fromisoformat(latest["week"])
+    latest_end = latest_start + timedelta(days=6)
+    if latest_start > today:
+        week_label, week_phrase = "Next week", "next week"
+    elif today > latest_end:
+        week_label, week_phrase = "Latest week", "that week"
+    else:
+        week_label, week_phrase = "This week", "this week"
     env = Environment(
         loader=FileSystemLoader("templates"),
         autoescape=True,
@@ -354,6 +367,8 @@ def build_site(
         portal=PORTAL,
         town_names=list(COLORS),
         weeks=weeks,
+        week_label=week_label,
+        week_phrase=week_phrase,
         councils=councils,
         email_signup=web_url(email_signup) if email_signup else None,
     )
@@ -361,14 +376,26 @@ def build_site(
     # Only this build's council pages qualify. A joint row can carry the
     # council filing under the other board's primary ID.
     pages = published if councils and published else {}
+    reviewed = council_previews if councils and council_previews else {}
     for m in everything:
-        m["council_pages"] = [
-            pages[filing["id"]]
+        matched = [
+            filing["id"]
             for filing in (m, *m["also"])
             if not m["cancelled"]
             and filing["id"] in pages
             and filing_id(filing["source"]) == filing["id"]
         ]
+        m["council_pages"] = [pages[key] for key in matched]
+        if not m["bullets"] and not m["cancelled"] and not m["date_conflict"]:
+            fallback = next(
+                (reviewed[key] for key in matched if reviewed.get(key)), None
+            )
+            if fallback and fallback.get("overview"):
+                m["bullets"] = list(fallback["overview"])
+                m["lead"] = m["bullets"][0]
+                m["rest"] = m["bullets"][1:]
+                m["ai_label"] = fallback.get("label")
+                m["pending"] = False
         m["public"] = public_record(m, base)
         m["ics"] = m["start"].time().isoformat() != "00:00:00"
 
@@ -425,8 +452,6 @@ def build_site(
         if m["ics"]:
             write(f"cal/{m['id']}.ics", calendar([m], base, "Meeting", single=True))
     write("calendar.ics", calendar(everything, base, "South County public meetings"))
-    latest = weeks[0]
-    now = now or datetime.now(EASTERN)
     upcoming, checked = coming_up(data / latest["week"], latest["meetings"], now)
     write(
         "coming-up/index.html",

@@ -295,3 +295,144 @@ def test_date_conflict_requires_matching_filing_and_document(tmp_path):
     assert (output / "archive/2026-12-14/index.html").read_text().count(warning) == 1
     assert warning in (output / "meetings/1096441/index.html").read_text()
     assert warning not in (output / "meetings/1096587/index.html").read_text()
+
+
+def test_week_labels_and_earlier_weeks_reflect_build_date(tmp_path):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    eastern = ZoneInfo("America/New_York")
+    for name, stamp, expected_kicker, expected_towns in [
+        (
+            "sat",
+            datetime(2026, 12, 19, 10, 45, tzinfo=eastern),
+            "Next week",
+            "next week",
+        ),
+        ("mon", datetime(2026, 12, 21, 9, 0, tzinfo=eastern), "This week", "this week"),
+        (
+            "later",
+            datetime(2026, 12, 29, 9, 0, tzinfo=eastern),
+            "Latest week",
+            "that week",
+        ),
+    ]:
+        out = tmp_path / name
+        build_site(output=out, base=BASE, now=stamp)
+        home = BeautifulSoup((out / "index.html").read_text(), "html.parser")
+        assert home.select_one(".kicker").text.startswith(
+            f"{expected_kicker} · South County town meetings"
+        )
+        assert f"{expected_towns}." in home.select_one(".quiet").text
+        towns_text = (out / "towns/index.html").read_text()
+        assert f"meetings {expected_towns}" in towns_text
+        if expected_towns != "this week":
+            assert "this week" not in towns_text.lower()
+        town_page = BeautifulSoup(
+            (out / "towns/narragansett/index.html").read_text(), "html.parser"
+        )
+        assert town_page.select_one("#week-h").text == expected_kicker
+        # Home footer lists only earlier weeks, never the latest week as past.
+        headings = [h.text for h in home.select("#about h3")]
+        assert "Earlier weeks" in headings and "Past weeks" not in headings
+        earlier_links = [
+            a["href"] for a in home.select("#about ul.archive")[-1].select("a")
+        ]
+        assert "archive/2026-12-14/index.html" in earlier_links
+        assert "archive/2026-12-21/index.html" not in earlier_links
+        # Archive page lists all weeks.
+        archive = BeautifulSoup(
+            (out / "archive/2026-12-14/index.html").read_text(), "html.parser"
+        )
+        assert "All weeks" in [h.text for h in archive.select("#about h3")]
+        # Search page covers all weeks without calling upcoming meetings past.
+        search = (out / "search/index.html").read_text()
+        assert "<h1>Search meetings</h1>" in search
+        assert "<h2>All weeks</h2>" in search
+        assert "Past weeks" not in search and "Search past" not in search
+
+
+def test_pending_weekly_row_uses_published_council_preview(tmp_path):
+    data = tmp_path / "data"
+    folder = data / "2026-12-21"
+    folder.mkdir(parents=True)
+    rows = [
+        {
+            "town": "Narragansett",
+            "body": "Narragansett Town Council",
+            "date": "2026-12-21",
+            "time": "18:00",
+            "location": "25 Fifth Avenue, Narragansett, RI, 02882",
+            "agenda_url": "https://example.org/a.pdf",
+            "agenda_text": "Annual work session on FY 2028 budget",
+            "source": "https://example.org/?MeetingID=1097441",
+            "cancelled": False,
+            "verified_at": "2026-12-19T13:46:03+00:00",
+        },
+        {
+            "town": "North Kingstown",
+            "body": "North Kingstown Town Council",
+            "date": "2026-12-21",
+            "time": "19:00",
+            "location": "80 Boston Neck Road, North Kingstown, RI, 02852",
+            "agenda_url": "https://example.org/b.pdf",
+            "agenda_text": "Regular council agenda",
+            "source": "https://example.org/?MeetingID=1097999",
+            "cancelled": False,
+            "verified_at": "2026-12-19T13:46:03+00:00",
+        },
+    ]
+    (folder / "meetings.json").write_text(json.dumps(rows))
+    build(folder)  # Both start at status="review" (pending weekly summary)
+
+    published = {
+        "1097441": "narragansett/2026-12-21-1800/index.html",
+        "1097999": "north-kingstown/2026-12-21-1900/index.html",
+    }
+    council_previews = {
+        "1097441": {
+            "overview": [
+                "Councilors hold their annual work session with the School Committee on the fiscal year 2027-2028 budget.",
+                "No final budget vote is scheduled at the work session.",
+            ],
+            "label": "AI preview · written Dec. 18, 2026 from the agenda retrieved Dec. 18, 2026 (version 95403c07) · may contain errors · not a record of what happened",
+        }
+    }
+
+    out = tmp_path / "live"
+    build_site(
+        data=data,
+        output=out,
+        base=BASE,
+        councils=True,
+        published=published,
+        council_previews=council_previews,
+    )
+    page = BeautifulSoup((out / "index.html").read_text(), "html.parser")
+    narr = page.select_one("#meeting-1097441")
+    assert narr.name == "details"
+    assert "No preview yet" not in narr.text
+    assert "annual work session with the School Committee" in narr.text
+    assert "version 95403c07" in narr.text
+    assert narr.select_one("a.council")["href"] == "council/" + published["1097441"]
+    # A council page without a reviewed preview still says "No preview yet."
+    nk = page.select_one("#meeting-1097999")
+    assert nk.name == "div" and "No preview yet." in nk.text
+    # Public JSON and JSON-LD agree on the fallback lead.
+    records = {
+        r["id"]: r for r in json.loads((out / "meetings.json").read_text())["meetings"]
+    }
+    assert records["1097441"]["lead"] == council_previews["1097441"]["overview"][0]
+    assert records["1097999"]["lead"] is None
+    # Before the council gate passes, no council preview appears.
+    gated = tmp_path / "gated"
+    build_site(
+        data=data,
+        output=gated,
+        base=BASE,
+        councils=False,
+        published=published,
+        council_previews=council_previews,
+    )
+    gated_page = BeautifulSoup((gated / "index.html").read_text(), "html.parser")
+    assert "No preview yet." in gated_page.select_one("#meeting-1097441").text

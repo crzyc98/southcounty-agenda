@@ -8,7 +8,7 @@
 </div>
 <section class="plain">
 <ul class="townlist" role="list">
-{% for town in town_names %}<li><a href="{{ town|slug }}/index.html">{{ town }}</a> <span class="meta">{{ counts[town] }} {{ 'meeting' if counts[town] == 1 else 'meetings' }} this week</span></li>
+{% for town in town_names %}<li><a href="{{ town|slug }}/index.html">{{ town }}</a> <span class="meta">{{ counts[town] }} {{ 'meeting' if counts[town] == 1 else 'meetings' }} {{ week_phrase }}</span></li>
 {% endfor %}
 </ul>
 </section>
