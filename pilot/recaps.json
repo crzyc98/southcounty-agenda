@@ -1,7 +1,88 @@
 {
   "1096773": {
+    "status": "posted",
     "check": {
-      "ok": false
+      "ok": true,
+      "body": "North Kingstown Town Council",
+      "date": "2026-12-07",
+      "time": "18:00",
+      "meeting_id": "1096773"
+    },
+    "source": {
+      "body": "North Kingstown Town Council",
+      "date": "2026-12-07",
+      "time": "18:00",
+      "meeting_id": "1096773",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CMinutes%5C4122%5C2026%5C574489.pdf",
+      "passages": [
+        "6. Presentation to Outgoing Town Council Members\nPresident Mancini thanked Councilor Hill Ross for her service while on the North Kingstown\nTown Council. He noted her hard work and congratulated her. Senator Bridget Valverde then\npresented Councilor Hill Ross with a Senate Citation in honor of her service to North Kingstown.\nPresident Mancini then spoke about Councilor McCoy’s work while on the Council and thanked\nhim for his service. Councilor McCoy thanked the community for the opportunity to serve on\nthe Council. Senator Valverde then presented Mr. McCoy with a Senate Citation.",
+        "10. Election of Town Council President\nCouncilor Drew spoke briefly about President Mancini’s service and why she supports him as\nTown Council President. Councilor Page then spoke about President Mancini and what he does\nfor the community. She stated that she thoroughly wants President Mancini to be leader again.\nMotion by Councilor Page, seconded by Councilor Drew and unanimously\nVOTED: To elect Councilor Gregory A. Mancini, 61 Main Street, as President of the North\nKingstown Town Council\nby the following Roll Call Vote:\nCouncilor Drew - Aye\nCouncilor Page - Aye\nCouncilor Plavicki - Aye\nCouncilor Weinstein - Aye\nCouncilor Mancini - Aye\nThe Council took Agenda Item Number 12 next.",
+        "12. Election of Town Council President Pro-Tem\nCouncilor Drew spoke about Councilor Page and her work both on and outside of the Council.\nShe also noted that Councilor Page serves very well when she is called upon to serve as the\nCouncil President. President Mancini added what positions Councilor Page serves on within the\ncommunity, he commended her on her work.\nMotion by Councilor Drew, seconded by Councilor Weinstein and unanimously\nVOTED: To elect Councilor Kimberly Ann Page, 24 Eden Court, as President Pro-Tem of the\nNorth Kingstown Town Council\nby the following Roll Call Vote:\nCouncilor Drew - Aye\nCouncilor Page - Aye\nCouncilor Plavicki - Aye\nCouncilor Weinstein - Aye\nPresident Mancini - Aye\nThe Council took Agenda Item Number 11 next.",
+        "11. Remarks by new Town Council President\nPresident Mancini thanked officials for their attendance and spoke about the late Town Clerk\nJeannette Alyward. He spoke about the three areas of focus where he sees the Town going\nwithin the next few years, including finances, relationships with the Quonset Business Park and\nneighboring communities, and lastly new initiatives with climate change. President Mancini\nthen invited East Greenwich Council Member Deepak Vishnu to speak. Mr. Vishnu spoke on\nbehalf of their Town Council President Michael Donegan, noting their best wishes and that they\nare looking forward to working together.",
+        "13. Appointment of Municipal Court Clerk/Magistrate\nMotion by Councilor Drew, seconded by Councilor Page and unanimously\nVOTED: To appoint Town Clerk Kerry Rollinson as Municipal Court Clerk/Magistrate to\nDecember 1, 2028.",
+        "14. Appointment of Municipal Court Judge\nMotion by Councilor Page, seconded by Councilor Drew and unanimously\nVOTED: To appoint Nicholas Solitro, 7405 Post Road, as Municipal Court Judge to December\n1, 2028.",
+        "15. Appointment of Town Sergeant\nMotion by Councilor Page, seconded by Councilor Drew and unanimously\nVOTED: To reappoint Joel Rocha, 1955 Boston Neck Road, Saunderstown 02874, Mailing\nAddress: PO Box 174, Saunderstown, as Town Sergeant to December 1, 2028.",
+        "16. Appointment of Town Solicitor\nMotion by Councilor Page, seconded by Councilor Drew and unanimously\nVOTED: To reappoint the law office of Callaghan & Callaghan, 3 Brown Street, North\nKingstown, RI 02852, to represent the Town of North Kingstown with James Callaghan\nreappointed as Town Solicitor.",
+        "17. Appointment of Town Solicitor for Labor Relations\nMotion by Councilor Page, seconded by Councilor Drew and unanimously\nVOTED: To reappoint the law firm of Adler Pollock & Sheehan, P.C., 100 Westminster Street,\nProvidence, RI 02903, to represent the Town of North Kingstown with Robert P. Brooks\nreappointed as Town Solicitor for Labor Relations.",
+        "18. Appointment of Bond Counsel\nMotion by Councilor Page, seconded by Councilor Drew and unanimously\nVOTED: That the law firm of Taft & McSally LLP, 21 Garden City Drive, Cranston, RI 02920,\nis hereby reappointed as Bond Counsel for the Town of North Kingstown with David H. Ferrara\nreappointed as Solicitor for Bond Counsel.",
+        "19. Town Council Meeting Schedule for 2027\nVOTED: To adopt the Town Council Meeting Schedule for 2027."
+      ],
+      "others": 1
+    },
+    "draft": {
+      "drafter": "claude-mythos-5-2",
+      "items": [
+        {
+          "passage": 1,
+          "action": "approval",
+          "summary": "Council president: Gregory A. Mancini was elected president of the Town Council."
+        },
+        {
+          "passage": 2,
+          "action": "approval",
+          "summary": "President pro-tem: Kimberly Ann Page was elected the Town Council's president pro-tem."
+        },
+        {
+          "passage": 3,
+          "action": "discussion",
+          "summary": "Council priorities: the new president named finances, ties with Quonset Business Park and neighboring towns, and climate change initiatives as focus areas."
+        },
+        {
+          "passage": 10,
+          "action": "approval",
+          "summary": "Meeting schedule: the Town Council's meeting schedule for 2027 was adopted."
+        },
+        {
+          "passage": 7,
+          "action": "approval",
+          "summary": "Town solicitor: the law office that represents the town and its town solicitor were reappointed."
+        },
+        {
+          "passage": 4,
+          "action": "approval",
+          "summary": "Municipal Court: Town Clerk Kerry Rollinson was appointed court clerk and magistrate, to December 1, 2028."
+        },
+        {
+          "passage": 5,
+          "action": "approval",
+          "summary": "Municipal Court: a judge was appointed, to December 1, 2028."
+        },
+        {
+          "passage": 6,
+          "action": "approval",
+          "summary": "Town sergeant: the town sergeant was reappointed, to December 1, 2028."
+        },
+        {
+          "passage": 8,
+          "action": "approval",
+          "summary": "Labor relations: the law firm that represents the town on labor relations and its solicitor for that work were reappointed."
+        },
+        {
+          "passage": 9,
+          "action": "approval",
+          "summary": "Bond counsel: the law firm serving as the town's bond counsel was reappointed."
+        }
+      ]
     }
   },
   "1096248": {
