@@ -292,9 +292,116 @@ def test_date_conflict_requires_matching_filing_and_document(tmp_path):
     output = tmp_path / "site"
     build_site(data=data, output=output, base=BASE)
     warning = "The agenda and state notice show different dates."
-    assert (output / "archive/2026-12-14/index.html").read_text().count(warning) == 1
+    archive = BeautifulSoup(
+        (output / "archive/2026-12-14/index.html").read_text(), "html.parser"
+    )
+    assert [r["id"] for r in archive.select(".row") if warning in r.text] == [
+        "meeting-1096441"
+    ]
     assert warning in (output / "meetings/1096441/index.html").read_text()
     assert warning not in (output / "meetings/1096587/index.html").read_text()
+
+
+def test_date_conflict_reaches_every_public_format(tmp_path):
+    """#204: one conflicting filing and one ordinary unreadable filing."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    data = tmp_path / "data"
+    shutil.copytree(SITE_DATA, data)
+    folder = data / "2026-12-14"
+    saved = json.loads((folder / "summaries.json").read_text())["meetings"]
+    flagged, plain = saved["1096441"], saved["1096587"]
+    report = [
+        {
+            "source": flagged["source"],
+            "date": flagged["date"],
+            "platform": None,
+            "errors": [
+                {
+                    "url": flagged["agenda_url"],
+                    "error": "First date in document 'January 26' differs",
+                }
+            ],
+        }
+    ]
+    (folder / "agendas.json").write_text(json.dumps(report))
+    out = tmp_path / "site"
+    now = datetime(2026, 12, 13, 9, 0, tzinfo=ZoneInfo("America/New_York"))
+    build_site(data=data, output=out, base=BASE, now=now)
+    warning = "The agenda and state notice show different dates."
+
+    def unfold(path):
+        return (out / path).read_text().replace("\r\n ", "")
+
+    # Coming up: the warning sits beside a link that is not called an agenda.
+    page = BeautifulSoup((out / "coming-up/index.html").read_text(), "html.parser")
+    row = page.find("a", href=flagged["source"]).parent
+    assert warning in row.text
+    assert row.find("a", href=flagged["agenda_url"]).text == "Posted document"
+    other = page.find("a", href=plain["source"]).parent
+    assert warning not in other.text
+    assert other.find("a", href=plain["agenda_url"]).text == "Agenda"
+    assert str(page).count(warning) == 1
+
+    # Search shows the warning without making its words searchable.
+    index = {
+        e["url"].split("meeting-")[1]: e
+        for e in json.loads((out / "search.json").read_text())
+    }
+    assert index["1096441"]["text"].startswith(warning)
+    assert "state notice" not in index["1096441"]["find"]
+    assert index["1096587"]["text"] == ""
+    assert sum(warning in e["text"] for e in index.values()) == 1
+
+    # The export keeps the notice's date and status and adds a flag.
+    records = {
+        r["id"]: r for r in json.loads((out / "meetings.json").read_text())["meetings"]
+    }
+    assert records["1096441"]["date_conflict"] is True
+    assert records["1096441"]["status"] == "scheduled"
+    assert records["1096441"]["start"] == "2026-12-14T18:00:00-05:00"
+    assert records["1096441"]["agenda"] == flagged["agenda_url"]
+    assert [r["id"] for r in records.values() if r["date_conflict"]] == ["1096441"]
+
+    # Structured data states no status for the conflict and keeps the others.
+    for path in ("index.html", "meetings/1096441/index.html"):
+        html = BeautifulSoup((out / path).read_text(), "html.parser")
+        graph = json.loads(html.select_one('script[type="application/ld+json"]').string)
+        events = {e["url"].rstrip("/").rsplit("/", 1)[1]: e for e in graph["@graph"]}
+        assert "eventStatus" not in events["1096441"]
+        assert events["1096441"]["description"].startswith(warning)
+        assert events["1096441"]["startDate"] == "2026-12-14T18:00:00-05:00"
+    assert events.keys() == {"1096441"}
+    home = BeautifulSoup((out / "index.html").read_text(), "html.parser")
+    graph = json.loads(home.select_one('script[type="application/ld+json"]').string)
+    rest = [e for e in graph["@graph"] if not e["url"].endswith("/1096441/")]
+    assert rest and all(
+        e["eventStatus"].endswith("EventScheduled") and warning not in str(e)
+        for e in rest
+    )
+
+    # Calendars mark it tentative. Nothing is dropped and no date is changed.
+    for path in ("calendar.ics", "towns/hopkinton/calendar.ics"):
+        blocks = unfold(path).split("BEGIN:VEVENT")[1:]
+        [event] = [b for b in blocks if "UID:meeting-1096441@" in b]
+        assert "STATUS:TENTATIVE" in event
+        assert "SUMMARY:Date unconfirmed: " in event
+        assert warning in event and "DTSTART:20261214T230000Z" in event
+    county = unfold("calendar.ics")
+    assert county.count("STATUS:TENTATIVE") == 1 and county.count(warning) == 1
+    assert county.count("BEGIN:VEVENT") == 48
+    assert "TENTATIVE" not in unfold("towns/richmond/calendar.ics")
+
+    # Town RSS names the conflict in the title and the description.
+    feed = ElementTree.fromstring((out / "towns/hopkinton/feed.xml").read_text())
+    item = feed.find("./channel/item[guid='meeting-1096441']")
+    assert item.findtext("title").startswith("Date unconfirmed: ")
+    assert warning in item.findtext("description")
+    feed = ElementTree.fromstring((out / "towns/richmond/feed.xml").read_text())
+    item = feed.find("./channel/item[guid='meeting-1096587']")
+    assert not item.findtext("title").startswith("Date unconfirmed")
+    assert item.findtext("description").startswith("No preview. See the posting.")
 
 
 def test_week_labels_and_earlier_weeks_reflect_build_date(tmp_path):

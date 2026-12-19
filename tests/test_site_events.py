@@ -2,6 +2,7 @@ import json
 
 from bs4 import BeautifulSoup
 
+from sca.build.public import CONFLICT
 from sca.build.site import build_site
 
 
@@ -25,8 +26,9 @@ def test_events_match_visible_listings(tmp_path):
             assert (e["@id"], e["startDate"], e.get("description")) == (
                 r["source"],
                 r["start"],
-                r["lead"],
+                CONFLICT if r["date_conflict"] else r["lead"],
             )
+            assert ("eventStatus" in e) != r["date_conflict"]
 
 
 def test_event_escaping_and_missing_location(tmp_path):
