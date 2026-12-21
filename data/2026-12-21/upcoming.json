@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T11:22:05.965827-05:00",
+  "checked": "2026-12-21T15:25:18.079068-05:00",
   "state": [
     {
       "town": "Charlestown",
@@ -7,6 +7,15 @@
       "start": "2027-01-01T07:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=477&MeetingID=1097354",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4572%5C2026%5C574223.pdf",
+      "cancelled": false,
+      "date_conflict": true
+    },
+    {
+      "town": "Richmond",
+      "body": "Investment for Commercial Health Task Force Commisison",
+      "start": "2027-01-01T16:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8703&MeetingID=1097275",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8703%5C2026%5C574674.pdf",
       "cancelled": false,
       "date_conflict": true
     },
@@ -27,9 +36,26 @@
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4067%5C2026%5C574480.pdf",
       "cancelled": false,
       "date_conflict": false
+    },
+    {
+      "town": "Hopkinton",
+      "body": "Ashaway Fire District",
+      "start": "2027-01-19T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=148&MeetingID=1093756",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4493%5C2026%5C572515.pdf",
+      "cancelled": false,
+      "date_conflict": true
     }
   ],
   "towns": [
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2027-01-19T19:00:00-05:00",
+      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=11213",
+      "agenda": null,
+      "cancelled": false
+    },
     {
       "town": "Narragansett",
       "body": "Town Council",
