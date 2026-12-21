@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-20T12:26:16-05:00",
+    "checked": "2026-12-21T15:30:10-05:00",
     "failed": false,
     "items": [
       {
@@ -266,33 +266,69 @@
         "all_day": false,
         "location": "Peace Dale Children's Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18126263"
+      },
+      {
+        "id": "LibCal-18616-18015618",
+        "title": "The Wellness Shelf: A Big Ideas Book Club",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-19T13:00:00-05:00",
+        "ends": "2027-01-19T14:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18015618"
+      },
+      {
+        "id": "LibCal-18616-18015725",
+        "title": "Computer Basics: Getting Started, Week 1",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-20T14:30:00-05:00",
+        "ends": "2027-01-20T16:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18015725"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-20T12:26:17-05:00",
+    "checked": "2026-12-21T15:30:11-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-20T12:26:27-05:00",
+    "checked": "2026-12-21T15:30:21-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-20T12:26:28-05:00",
+    "checked": "2026-12-21T15:30:23-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-20T12:26:28-05:00",
+    "checked": "2026-12-21T15:30:24-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-20T12:26:32-05:00",
+    "checked": "2026-12-21T15:30:30-05:00",
     "failed": false,
     "items": [
+      {
+        "id": "10000381-1798156800-1799107199@rilandtrusts.org",
+        "title": "We are out of the office! Happy holidays!",
+        "town": "Washington County",
+        "category": "land-trust",
+        "organizer": "Rhode Island Land Trust Council",
+        "starts": "2026-12-25T00:00:00-05:00",
+        "ends": "2027-01-05T00:00:00-05:00",
+        "all_day": true,
+        "location": null,
+        "url": "https://rilandtrusts.org/event/we-are-out-of-the-office-happy-holidays/"
+      },
       {
         "id": "10000379-1799172000-1799172000@rilandtrusts.org",
         "title": "Land Protection Grant Program - Application Due",
