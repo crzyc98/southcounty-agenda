@@ -447,7 +447,9 @@ def build_site(
                 )  # Joint aliases point to the primary canonical page.
 
     page = env.get_template("index.html")
-    for issue in weeks:
+    for idx, issue in enumerate(weeks):
+        prev_week = weeks[idx + 1] if idx + 1 < len(weeks) else None
+        next_week = weeks[idx - 1] if idx > 0 else None
         export = (
             json.dumps(
                 {
@@ -464,9 +466,28 @@ def build_site(
             write("meetings.json", export)
         write(
             f"archive/{issue['week']}/index.html",
-            page.render(**issue, root="../../", archive=True),
+            page.render(
+                **issue,
+                root="../../",
+                archive=True,
+                prev_week=prev_week,
+                next_week=next_week,
+            ),
         )
-    write("index.html", page.render(**weeks[0], root="", archive=False))
+    write(
+        "archive/index.html",
+        env.get_template("archive.html").render(root="../"),
+    )
+    write(
+        "index.html",
+        page.render(
+            **weeks[0],
+            root="",
+            archive=False,
+            prev_week=weeks[1] if len(weeks) > 1 else None,
+            next_week=None,
+        ),
+    )
     for name in ["feed.xml", "favicon.svg"]:
         write(name, env.get_template(name).render())
     # Calendar files: one per meeting, one to subscribe to per town and one for all.
@@ -551,6 +572,7 @@ def build_site(
 ## Meetings
 - [Latest week]({base})
 - [Coming up over 30 days]({base}coming-up/)
+- [Past meetings archive]({base}archive/)
 - [Browse by town]({base}towns/)
 - [Current weekly JSON]({base}meetings.json)
 - [Weekly RSS]({base}feed.xml)

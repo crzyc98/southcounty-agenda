@@ -18,6 +18,13 @@
 <h1>{{ label }}</h1>
 <p class="stats"><span id="stats" role="status">{% if meetings %}{{ rows.count(meetings|length, 'meeting') }} in {{ rows.count(active, 'town') }}{% if hearings %} · {{ hearings }} with a public hearing{% endif %}{% else %}No meetings were listed {{ 'that week' if archive else week_phrase }}.{% endif %}</span> <a id="townlink" hidden></a></p>
 <p class="follow">Follow: <a href="{{ webcal }}calendar.ics">Subscribe to the calendar</a> · <a href="{{ root }}feed.xml">RSS feed</a>{% if email_signup %} · <a href="{{ email_signup }}">Sunday email</a>{% endif %}</p>
+{% if prev_week or next_week or archive %}
+<nav class="weeknav" aria-label="Browse weeks">
+{% if prev_week %}<a href="{{ root }}archive/{{ prev_week.week }}/index.html"><span aria-hidden="true">←</span> Previous week ({{ prev_week.label }})</a>{% endif %}
+{% if next_week %}{% if next_week.week == weeks[0].week %}<a href="{{ root }}index.html">Latest week ({{ next_week.label }}) <span aria-hidden="true">→</span></a>{% else %}<a href="{{ root }}archive/{{ next_week.week }}/index.html">Next week ({{ next_week.label }}) <span aria-hidden="true">→</span></a>{% endif %}{% endif %}
+<a href="{{ root }}archive/index.html">All past meetings</a>
+</nav>
+{% endif %}
 <div class="chips" id="towns" role="group" aria-label="Show meetings for one town" hidden>
 <button type="button" aria-pressed="true" data-town="">All towns <span class="n">{{ meetings|length }}</span></button>
 {% for town in town_names %}<button type="button" aria-pressed="false" data-town="{{ town }}">{{ town }} <span class="n">{{ counts[town] }}</span></button>{% endfor %}
