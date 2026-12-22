@@ -9,19 +9,25 @@ from xml.etree.ElementTree import ParseError
 import httpx
 import yaml
 
+from sca import ocr
 from sca.download import download
 from sca.extraction import ocr_pdf
 from sca.sources import civic, clerk, docx, iqm, pdf
 
 
-def scan_key(meeting, content, text):
+def scan_key(meeting, content, text, *, backend=None):
     """Bind the saved transcription to this filing, exact PDF and OCR policy."""
     context = [
         meeting.get(k) for k in ("source", "agenda_url", "town", "body", "date", "time")
     ]
     return sha256(
         json.dumps(
-            ["state-ocr-v1", *context, sha256(content).hexdigest(), text]
+            [
+                ocr.policy_version(ocr.resolve_backend(backend)),
+                *context,
+                sha256(content).hexdigest(),
+                text,
+            ]
         ).encode()
     ).hexdigest()
 

@@ -14,6 +14,7 @@ from io import BytesIO
 
 import pdfplumber
 
+from sca import ocr
 from sca.sources import clerk, docx, pdf
 
 OCR_RESOLUTION = 300
@@ -264,12 +265,18 @@ def ocr_pdf(
     min_page_confidence: float = MIN_OCR_PAGE_CONFIDENCE,
     max_low_conf_share: float = MAX_LOW_CONF_SHARE,
     timeout: int = OCR_TIMEOUT,
+    backend: str | None = None,
+    preserve_tables: bool = True,
 ) -> str:
-    """Render PDF pages with pdfplumber and run confidence-gated Tesseract OCR."""
+    """Render PDF pages with pdfplumber and run confidence-gated OCR.
+
+    Uses Tesseract by default, or Apple Vision on macOS when `backend="vision"`
+    (or `SCA_OCR_BACKEND=vision|auto`) is selected.
+    """
     if not _is_pdf(content):
         raise ValueError("Expected a PDF")
-    parts: list[str] = []
-    all_confs: list[float] = []
+    resolved_backend = ocr.resolve_backend(backend)
+    png_pages: list[bytes] = []
     try:
         document = pdfplumber.open(BytesIO(content))
     except Exception as exc:
@@ -287,7 +294,7 @@ def ocr_pdf(
                 image = page.to_image(resolution=resolution).original
                 buf = BytesIO()
                 image.save(buf, format="PNG")
-                png_bytes = buf.getvalue()
+                png_pages.append(buf.getvalue())
             except Exception as exc:
                 raise ValueError(
                     f"Failed to render PDF page {page.page_number}: {exc}"
@@ -295,19 +302,34 @@ def ocr_pdf(
             finally:
                 page.close()
 
-            tsv = _run_tesseract(png_bytes, timeout=timeout)
-            page_text, page_confs = _parse_tesseract_tsv(tsv)
-            if require_all_pages and (not page_confs or not page_text):
-                raise ValueError(f"No readable OCR text on page {page.page_number}")
-            if page_confs:
-                page_mean = sum(page_confs) / len(page_confs)
-                if page_mean < min_page_confidence:
-                    raise ValueError(
-                        f"Low OCR confidence on page {page.page_number}: {page_mean:.1f}"
-                    )
-                all_confs.extend(page_confs)
-            if page_text:
-                parts.append(page_text)
+    parts: list[str] = []
+    all_confs: list[float] = []
+    if resolved_backend == "vision":
+        box_pages = ocr.run_vision(png_pages, timeout=timeout)
+        if len(box_pages) != len(png_pages):
+            raise ValueError("Apple Vision returned unexpected page count")
+        page_results = [
+            ocr.reconstruct_page(boxes, preserve_tables=preserve_tables)
+            for boxes in box_pages
+        ]
+    else:
+        page_results = [
+            _parse_tesseract_tsv(_run_tesseract(png, timeout=timeout))
+            for png in png_pages
+        ]
+
+    for page_num, (page_text, page_confs) in enumerate(page_results, start=1):
+        if require_all_pages and (not page_confs or not page_text):
+            raise ValueError(f"No readable OCR text on page {page_num}")
+        if page_confs:
+            page_mean = sum(page_confs) / len(page_confs)
+            if page_mean < min_page_confidence:
+                raise ValueError(
+                    f"Low OCR confidence on page {page_num}: {page_mean:.1f}"
+                )
+            all_confs.extend(page_confs)
+        if page_text:
+            parts.append(page_text)
 
     if not all_confs or not parts:
         raise ValueError("OCR produced no readable text")
