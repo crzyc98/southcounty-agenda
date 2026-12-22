@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-21T22:41:16-05:00",
+    "checked": "2026-12-22T12:09:56-05:00",
     "failed": false,
     "items": [
       {
@@ -278,31 +278,43 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18015725"
+      },
+      {
+        "id": "LibCal-18616-17756477",
+        "title": "Family Storytime",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-21T10:30:00-05:00",
+        "ends": "2027-01-21T11:30:00-05:00",
+        "all_day": false,
+        "location": "Peace Dale Meeting Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/17756477"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-21T22:41:16-05:00",
+    "checked": "2026-12-22T12:09:56-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-21T22:41:26-05:00",
+    "checked": "2026-12-22T12:10:06-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-21T22:41:27-05:00",
+    "checked": "2026-12-22T12:10:07-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-21T22:41:28-05:00",
+    "checked": "2026-12-22T12:10:08-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-21T22:41:31-05:00",
+    "checked": "2026-12-22T12:10:11-05:00",
     "failed": false,
     "items": [
       {
