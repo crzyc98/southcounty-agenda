@@ -30,6 +30,7 @@ function due(now, grace = 3 * hour) {
     const council = ['Discover, extract and screen', 'Commit pipeline state'];
     add(date, '07:13', 'Morning council', 'pilot.yml', council);
     add(date, '12:13', 'Noon council', 'pilot.yml', council);
+    add(date, '19:13', 'Evening council', 'pilot.yml', council);
     add(date, weekday === 6 ? '08:17' : '06:41', weekday === 6 ? 'Saturday build' : 'Weekly refresh', 'weekly.yml',
       ['Build weekly digest', 'Commit weekly data', 'Check the live site serves this build'],
       weekday === 6 ? 'weekly' : 'refresh');
