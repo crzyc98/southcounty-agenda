@@ -67,9 +67,7 @@ uv run python -m sca.runner submit-pr
 | Scope | Files |
 | --- | --- |
 | `midweek` | The latest week's `data/YYYY-MM-DD/summaries.json` |
-| `council` | `pilot/drafts/*.json`, `pilot/recap-drafts/*.json`, and in `pilot/`: `state.json`, `queue.json`, `reviews.json`, `REVIEW.md`, `recaps.json`, `recap-queue.json`, `corrections.json` |
-
-`pilot/status.json` (rewritten by `sca.daily review` and `screen`) and `pilot/recap-gate.json` (rewritten by `sca.recaps publish`) are not on the list, so a run that changed either one is refused.
+| `council` | `pilot/drafts/*.json`, `pilot/recap-drafts/*.json`, and in `pilot/`: `state.json`, `status.json`, `queue.json`, `reviews.json`, `REVIEW.md`, `recaps.json`, `recap-gate.json`, `recap-queue.json`, `corrections.json` |
 
 The command then compares `HEAD` with `origin/main`, runs `ruff check`, `ruff format --check` and `pytest`, commits only those files to `mac-studio/<scope>-<time>` (or `--branch`), pushes without force and opens a PR against `main`. The PR links each file at its commit and references #231 and #221, or each `--issue`. Any failure stops it. `--dry-run` runs the same checks and prints the plan without changing git or GitHub.
 

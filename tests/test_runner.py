@@ -459,7 +459,13 @@ def test_submit_pr_opens_a_clean_midweek_pr(repo):
 
 
 def test_submit_pr_commits_only_council_files(repo):
-    files = ["pilot/drafts/b.json", "pilot/recap-drafts/1.json", "pilot/state.json"]
+    files = [
+        "pilot/drafts/b.json",
+        "pilot/recap-drafts/1.json",
+        "pilot/recap-gate.json",
+        "pilot/state.json",
+        "pilot/status.json",
+    ]
     for path in files:
         repo.write(path)
     _git(repo.root, "add", files[0])  # Already staged work is accepted too.
@@ -485,7 +491,7 @@ def test_submit_pr_dry_run_checks_everything_and_changes_nothing(repo):
         ([], "auto", "No changed files"),
         (["src/code.py"], "auto", "outside the allowlist: src/code.py"),
         (["notes.txt", WEEK_FILE], "midweek", "outside the allowlist: notes.txt"),
-        (["pilot/status.json"], "council", "outside the allowlist"),
+        (["pilot/accuracy.json"], "council", "outside the allowlist"),
         (["pilot/drafts/deep/a.json"], "council", "outside the allowlist"),
         (["pilot/drafts/a.py"], "council", "outside the allowlist"),
         (["other/pilot/drafts/a.json"], "council", "outside the allowlist"),

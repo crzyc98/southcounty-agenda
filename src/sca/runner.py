@@ -27,10 +27,12 @@ COUNCIL_FILES = {
     f"pilot/{name}"
     for name in (
         "state.json",
+        "status.json",
         "queue.json",
         "reviews.json",
         "REVIEW.md",
         "recaps.json",
+        "recap-gate.json",
         "recap-queue.json",
         "corrections.json",
     )
