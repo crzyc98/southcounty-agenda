@@ -261,7 +261,8 @@ and the per-town `coverage` switches in `config/pilot.yaml`.
 
 Drafts are never written by a paid API. Documents that need one are listed
 in `pilot/queue.json`. A scheduled agent on an existing subscription follows
-[docs/drafting.md](docs/drafting.md) and saves `pilot/drafts/<sha256>.json`.
+[docs/drafting.md](docs/drafting.md) (and [docs/mac-studio-runner.md](docs/mac-studio-runner.md)
+when running locally via `uv run python -m sca.runner`) and saves `pilot/drafts/<sha256>.json`.
 `uv run python -m sca.daily screen` then checks each draft against its exact
 document version, with no requests. A rejected draft is retried up to three
 times, then the document stays source only. `config/pilot.yaml` holds the
