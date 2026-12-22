@@ -159,6 +159,46 @@ def test_conflicting_dates_keep_notice_links_in_warning(monkeypatch):
     ]
 
 
+DATE_CONFLICT = "First date in document 'January 26' differs from 2026-12-21"
+FILING = "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?MeetingID=1097430"
+DATE_WARNING = (
+    f"Library: {DATE_CONFLICT} — summary withheld. Check official filing {FILING}"
+)
+
+
+@pytest.mark.parametrize(
+    "flags, errors, expected",
+    [
+        ({"annual_calendar": True}, [DATE_CONFLICT], []),
+        ({"annual_calendar": False}, [DATE_CONFLICT], [DATE_WARNING]),
+        ({}, [DATE_CONFLICT], [DATE_WARNING]),
+        ({"annual_calendar": True}, [DATE_CONFLICT, "HTTP 503"], ["Library: HTTP 503"]),
+    ],
+)
+def test_only_annual_calendar_date_conflicts_are_expected(
+    monkeypatch, flags, errors, expected
+):
+    meeting = {"source": FILING, "body": "Library"}
+    reports = {
+        "failures.json": [],
+        "meetings.json": [{**meeting, **flags}],
+        "agendas.json": [
+            {**meeting, "platform": None, "errors": [{"error": e} for e in errors]}
+        ],
+        "summaries.json": {
+            "meetings": {
+                "1097430": {
+                    **meeting,
+                    "status": "unavailable",
+                    "error": "No verified text.",
+                }
+            }
+        },
+    }
+    monkeypatch.setattr(weekly, "read", lambda folder, name: reports[name])
+    assert weekly.warnings(None) == expected
+
+
 def test_push_correction_verification_is_scoped_to_corrections_file():
     import yaml
 
