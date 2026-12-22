@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% import 'rows.html' as rows %}
+{% block title %}Past meetings · South County Agenda · Rhode Island{% endblock %}
+{% block description %}Earlier weekly public meeting listings across nine Washington County, Rhode Island towns.{% endblock %}
+{% block head %}
+<meta property="og:title" content="Past meetings · South County Agenda · Rhode Island">
+<meta property="og:description" content="Earlier weekly public meeting listings across nine Washington County, Rhode Island towns.">
+<link rel="canonical" href="{{ base }}archive/">
+{% endblock %}
+{% block main %}
+<div class="hero">
+<p class="kicker">Archive · South County town meetings · <a href="{{ root }}index.html">Latest week</a></p>
+<h1>Past meetings</h1>
+<p class="lede">Browse earlier weekly listings across nine Washington County, Rhode Island towns. You can also <a href="{{ root }}search/index.html">search all meetings</a>, check a <a href="{{ root }}towns/index.html">town page</a>{% if councils %}, or read <a href="{{ root }}council/index.html">council previews and recaps</a>{% endif %}.</p>
+</div>
+<section class="plain">
+{% if weeks|length > 1 %}
+<h2>Earlier weeks</h2>
+<ul class="townlist" role="list">
+{% for issue in weeks[1:] %}
+{% set active = town_names|length - issue.quiet|length %}
+<li><a href="{{ issue.week }}/index.html">{{ issue.label }}</a> <span class="meta">{{ rows.count(issue.meetings|length, 'meeting') }} in {{ rows.count(active, 'town') }}</span></li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="note">No earlier weeks are archived yet. View the current listing for <a href="{{ weeks[0].week }}/index.html">{{ weeks[0].label }}</a>.</p>
+{% endif %}
+</section>
+{% endblock %}

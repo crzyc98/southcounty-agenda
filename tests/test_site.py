@@ -492,11 +492,30 @@ def test_week_labels_and_earlier_weeks_reflect_build_date(tmp_path):
         ]
         assert "archive/2026-12-14/index.html" in earlier_links
         assert "archive/2026-12-21/index.html" not in earlier_links
-        # Archive page lists all weeks.
+        # Top navigation and hero week bar expose past meetings above the fold.
+        nav_links = {a.text: a["href"] for a in home.select("header nav a")}
+        assert nav_links["Past meetings"] == "archive/index.html"
+        weeknav_links = [a["href"] for a in home.select(".hero .weeknav a")]
+        assert "archive/2026-12-14/index.html" in weeknav_links
+        assert "archive/index.html" in weeknav_links
+        # Dedicated /archive/ index lists earlier weeks cleanly.
+        archive_index = BeautifulSoup(
+            (out / "archive/index.html").read_text(), "html.parser"
+        )
+        assert archive_index.select_one("h1").text == "Past meetings"
+        assert not re.search(r"\bofficial\b", archive_index.text, re.IGNORECASE)
+        assert "2026-12-14/index.html" in [
+            a["href"] for a in archive_index.select(".townlist a")
+        ]
+        assert f"{BASE}archive/" in (out / "sitemap.xml").read_text()
+        # Archive page lists all weeks and links forward to the latest week.
         archive = BeautifulSoup(
             (out / "archive/2026-12-14/index.html").read_text(), "html.parser"
         )
         assert "All weeks" in [h.text for h in archive.select("#about h3")]
+        archive_weeknav = [a["href"] for a in archive.select(".hero .weeknav a")]
+        assert "../../index.html" in archive_weeknav
+        assert "../../archive/index.html" in archive_weeknav
         # Search page covers all weeks without calling upcoming meetings past.
         search = (out / "search/index.html").read_text()
         assert "<h1>Search meetings</h1>" in search
