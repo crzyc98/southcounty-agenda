@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21T15:29:20.001886-05:00",
+  "checked": "2026-12-22T07:26:56.376637-05:00",
   "state": [
     {
       "town": "Charlestown",
@@ -18,6 +18,15 @@
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8703%5C2026%5C574674.pdf",
       "cancelled": false,
       "date_conflict": true
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Historic District Commission",
+      "start": "2027-01-04T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2280&MeetingID=1097534",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4112%5C2026%5C574709.pdf",
+      "cancelled": false,
+      "date_conflict": false
     },
     {
       "town": "Westerly",
@@ -45,6 +54,42 @@
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4493%5C2026%5C572515.pdf",
       "cancelled": false,
       "date_conflict": true
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Town Council",
+      "start": "2027-01-20T13:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097195",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C573922.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Richmond",
+      "body": "Chariho Finance Committee",
+      "start": "2027-01-20T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=451&MeetingID=1097429",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4508%5C2026%5C574456.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Richmond",
+      "body": "Town Council",
+      "start": "2027-01-20T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3138&MeetingID=1097406",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6007%5C2026%5C574407.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Richmond",
+      "body": "Chariho Regional School Committee",
+      "start": "2027-01-20T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=455&MeetingID=1097427",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4404%5C2026%5C574454.pdf",
+      "cancelled": false,
+      "date_conflict": false
     }
   ],
   "towns": [
@@ -61,14 +106,6 @@
       "body": "Town Council",
       "start": "2027-01-04T19:00:00-05:00",
       "source": "https://www.narragansettri.gov/Calendar.aspx?EID=11201",
-      "agenda": null,
-      "cancelled": false
-    },
-    {
-      "town": "Narragansett",
-      "body": "Town Council",
-      "start": "2026-12-21T19:00:00-05:00",
-      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=10781",
       "agenda": null,
       "cancelled": false
     },
