@@ -46,7 +46,12 @@ def warnings(folder):
     problems = []
     for failure in read(folder, "failures.json"):
         problems.append(f"{failure.get('body', 'State listing')}: {failure['error']}")
-    reported = set()
+    try:
+        meetings = read(folder, "meetings.json")
+    except (FileNotFoundError, KeyError):
+        meetings = []
+    annual = {row["source"] for row in meetings if row.get("annual_calendar") is True}
+    handled = set()
     for entry in read(folder, "agendas.json"):
         for failure in entry["errors"]:
             # ClerkBase may list two sessions on one date. Rejecting one while
@@ -55,18 +60,21 @@ def warnings(folder):
                 "agenda does not start at"
             ):
                 continue
-            reported.add(entry["source"])
+            handled.add(entry["source"])
+            date_conflict = failure["error"].startswith("First date in document")
+            # An annual schedule can start on another date. Keep the site caution
+            # without alerting again for the unavailable summary.
+            if date_conflict and entry["source"] in annual:
+                continue
             problem = f"{entry['body']}: {failure['error']}"
-            if not entry["platform"] and failure["error"].startswith(
-                "First date in document"
-            ):
+            if not entry["platform"] and date_conflict:
                 problem += (
                     f" — summary withheld. Check official filing {entry['source']}"
                 )
             problems.append(problem)
     for item in read(folder, "summaries.json")["meetings"].values():
         if item["status"] == "review" or (
-            item["status"] == "unavailable" and item["source"] not in reported
+            item["status"] == "unavailable" and item["source"] not in handled
         ):
             problems.append(f"{item['body']}: {item['error']}")
     return problems
