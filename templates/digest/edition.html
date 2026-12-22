@@ -11,6 +11,15 @@
 <h1>{{ edition.label }}</h1>
 <p class="stats">Covers {{ edition.towns|listing }}.</p>
 </div>
+{% if edition.audio is defined and edition.audio %}
+<section id="audio-briefing" class="prose">
+<h2>Sunday audio briefing ({{ edition.audio.duration_label }})</h2>
+<p class="note">AI-generated voice reading only the published summaries on this page. Check the official links below before attending.</p>
+<audio controls preload="metadata" src="{{ edition.audio.url }}">
+<a href="{{ edition.audio.url }}">Download audio briefing ({{ edition.audio.duration_label }})</a>
+</audio>
+</section>
+{% endif %}
 {% if edition.decisions %}
 <section id="decisions">
 <h2>Upcoming decisions</h2>

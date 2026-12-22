@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+  <title>South County Agenda · Sunday Audio Briefing</title>
+  <link>{{ base_url }}digest/</link>
+  <description>Five-minute Sunday audio briefings for Washington County, Rhode Island, synthesized locally using an AI voice strictly from published South County Agenda digests.</description>
+  <language>en-us</language>
+  <itunes:explicit>false</itunes:explicit>
+{% for ep in episodes %}
+  <item>
+    <title>Sunday Briefing · {{ ep.label }}</title>
+    <link>{{ ep.edition_url }}</link>
+    <guid isPermaLink="true">{{ ep.audio.url }}</guid>
+    <pubDate>{{ ep.audio.pub_date_rfc2822 }}</pubDate>
+    <description>AI-voiced Sunday briefing for {{ ep.label }} covering {{ ep.towns }}. Official agendas and minutes at {{ ep.edition_url }}</description>
+    <enclosure url="{{ ep.audio.url }}" length="{{ ep.audio.bytes }}" type="{{ ep.audio.mime_type }}"/>
+    <itunes:duration>{{ ep.audio.duration_label }}</itunes:duration>
+  </item>
+{% endfor %}
+</channel>
+</rss>

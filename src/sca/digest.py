@@ -2,6 +2,7 @@
 
 import json
 import re
+import shutil
 from datetime import date, datetime, timedelta
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
@@ -9,6 +10,7 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
+from sca import audio_briefing
 from sca.build.site import COLORS, DEFAULT_BASE, listing, web_url
 from sca.delivery import load_ledger
 
@@ -525,7 +527,7 @@ def _still_published(edition, site_root):
     }
 
 
-def publish_archive(store, site_root, base_url):
+def publish_archive(store, site_root, base_url, *, audio_enabled=False):
     """Render every saved edition into a fresh site build."""
     editions = saved_editions(store)
     if not editions:
@@ -537,13 +539,39 @@ def publish_archive(store, site_root, base_url):
             editions=editions, base_url=base, root="../", councils=False
         )
     }
+    episodes = []
+    audio_copies = []
     for edition in editions:
-        page, _, _ = render_edition(_still_published(edition, site_root), env=env)
+        filtered = _still_published(edition, site_root)
+        audio = (
+            audio_briefing.verified_audio(filtered, store / edition["date"], base)
+            if audio_enabled
+            else None
+        )
+        if audio:
+            filtered = {**filtered, "audio": audio}
+            audio_copies.append((audio["path"], edition["date"], audio["filename"]))
+            episodes.append(
+                {
+                    "label": filtered["label"],
+                    "edition_url": filtered["url"],
+                    "towns": listing(filtered["towns"]),
+                    "audio": audio,
+                }
+            )
+        page, _, _ = render_edition(filtered, env=env)
         written[edition["date"] + "/"] = page
     for path, page in written.items():
         folder = site_root / "digest" / path
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(page)
+    for src_audio, day, filename in audio_copies:
+        shutil.copy2(src_audio, site_root / "digest" / day / filename)
+    if audio_enabled and episodes:
+        podcast = env.get_template("digest/podcast.xml").render(
+            base_url=base, episodes=episodes
+        )
+        (site_root / "digest" / "podcast.xml").write_text(podcast)
     sitemap = site_root / "sitemap.xml"
     links = "".join(f"<url><loc>{base}digest/{path}</loc></url>\n" for path in written)
     sitemap.write_text(sitemap.read_text().replace("</urlset>", links + "</urlset>"))
