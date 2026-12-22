@@ -49,3 +49,11 @@ rm -f /tmp/astra.json /tmp/neon.json /tmp/fable.json /tmp/panel-<sha12>.json
 2. **Mac Studio midweek previews** (Sunday–Friday at 07:25 Eastern): follows [midweek.md](midweek.md) to draft, validate, PR, and publish queued midweek weekly-list previews.
 
 All scheduled tasks keep `main` protected (PRs only, never force-push or bypass checks) and preserve zero-paid-API subscription execution.
+
+## Post-merge local archive refresh
+
+After pipeline merges land on `main`, refresh the out-of-repo hybrid archive index incrementally (see [archive-search.md](archive-search.md)):
+
+```bash
+uv run python -m sca.archive_index index
+```
