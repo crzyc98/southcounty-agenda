@@ -12,7 +12,7 @@ from sca.build.public import CONFLICT
 from sca.download import download
 from sca.events import EASTERN, parse_ics
 from sca.pilot_http import Fetcher
-from sca.sources import pdf, ri
+from sca.sources import docx, pdf, ri
 from sca.sources.ri import BASE, agenda_url, details, listings
 
 CALENDARS = {
@@ -62,7 +62,9 @@ def date_conflict(client, raw, url, day):
     read is left unflagged, since nothing is known about its date.
     """
     try:
-        pdf.extract(download(client, raw, url), {"date": day})
+        content = download(client, raw, url)
+        extractor = docx.extract if docx.is_docx(content) else pdf.extract
+        extractor(content, {"date": day})
     except Exception as exc:  # noqa: BLE001 - PDF parsers raise many types
         return str(exc).startswith("First date in document")
     return False

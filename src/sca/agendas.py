@@ -11,7 +11,7 @@ import yaml
 
 from sca.download import download
 from sca.extraction import ocr_pdf
-from sca.sources import civic, clerk, iqm, pdf
+from sca.sources import civic, clerk, docx, iqm, pdf
 
 
 def scan_key(meeting, content, text):
@@ -48,6 +48,8 @@ def resolve(meeting, config, get, previous=None):
             content = get(url)
             if source == "ClerkBase" and not content.startswith(b"%PDF"):
                 text = clerk.extract(content, meeting)
+            elif docx.is_docx(content):
+                text = docx.extract(content, meeting)
             else:
                 try:
                     text = pdf.extract(content, meeting)
