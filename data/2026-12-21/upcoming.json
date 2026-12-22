@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22T07:26:56.376637-05:00",
+  "checked": "2026-12-22T13:17:12.465489-05:00",
   "state": [
     {
       "town": "Charlestown",
@@ -25,6 +25,15 @@
       "start": "2027-01-04T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2280&MeetingID=1097534",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4112%5C2026%5C574709.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Building Committee for Public Safety Complex",
+      "start": "2027-01-05T09:45:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8690&MeetingID=1097558",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C574762.pdf",
       "cancelled": false,
       "date_conflict": false
     },
