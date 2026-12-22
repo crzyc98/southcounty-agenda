@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-22T12:09:56-05:00",
+    "checked": "2026-12-22T13:23:15-05:00",
     "failed": false,
     "items": [
       {
@@ -290,31 +290,43 @@
         "all_day": false,
         "location": "Peace Dale Meeting Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/17756477"
+      },
+      {
+        "id": "LibCal-18616-18202833",
+        "title": "Literacy Volunteers of Washington County Drop-In Hours",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-21T13:00:00-05:00",
+        "ends": "2027-01-21T14:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18202833"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-22T12:09:56-05:00",
+    "checked": "2026-12-22T13:23:15-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-22T12:10:06-05:00",
+    "checked": "2026-12-22T13:23:25-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-22T12:10:07-05:00",
+    "checked": "2026-12-22T13:23:26-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-22T12:10:08-05:00",
+    "checked": "2026-12-22T13:23:26-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-22T12:10:11-05:00",
+    "checked": "2026-12-22T13:23:29-05:00",
     "failed": false,
     "items": [
       {
