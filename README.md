@@ -65,9 +65,11 @@ cache aside will force fresh requests, including for previously failed parses.
 
 PDF extraction uses the embedded text layer. It retries overprinted text
 in content order. Image-only pages in state filings trigger local Tesseract
-OCR. Each page must yield readable text and the header date and time must
-match the listing. Missing OCR, low confidence and date conflicts leave the
-official link in place and produce a warning.
+OCR by default (or macOS Apple Vision via `SCA_OCR_BACKEND=vision|auto`;
+see [docs/ocr-benchmark.md](docs/ocr-benchmark.md)). Each page must yield
+readable text and the header date and time must match the listing. Missing
+OCR, low confidence and date conflicts leave the official link in place and
+produce a warning.
 
 On refresh, the weekly pipeline reuses a verified transcription only if
 the downloaded PDF bytes, filing and agenda URLs, town, body, date, time and
