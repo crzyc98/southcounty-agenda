@@ -214,3 +214,22 @@ def test_push_correction_verification_is_scoped_to_corrections_file():
     assert "github.event_name == 'push'" in condition
     assert "pilot/corrections.json" in condition
     assert "added" in condition and "modified" in condition
+
+
+def test_merged_midweek_previews_publish_without_the_correction_check():
+    import yaml
+
+    workflow = yaml.safe_load(Path(".github/workflows/weekly.yml").read_text())
+    # YAML 1.1 reads the bare key `on` as true.
+    push = workflow[True]["push"]
+    assert push["branches"] == ["main"]
+    assert push["paths"] == [
+        "pilot/corrections.json",
+        "pilot/reviews.json",
+        "pilot/recaps.json",
+        "data/*/summaries.json",
+    ]
+    job = workflow["jobs"]["digest"]
+    assert "github.event_name == 'push' && 'publish_saved'" in job["env"]["MODE"]
+    (verify,) = [s for s in job["steps"] if "correction pages" in s.get("name", "")]
+    assert "summaries.json" not in verify["if"]

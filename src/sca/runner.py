@@ -1,23 +1,46 @@
-"""Local queue inspector and ballot validator for the Mac Studio runner (#221).
+"""Local queue inspector, draft validator and PR submitter for the Mac Studio (#221).
 
-Reads saved queue files and latest weekly data without making network or model
-calls so scheduled local tasks can exit immediately when no work is pending.
+Queue and draft checks read saved files without making network or model calls so
+scheduled local tasks can exit immediately when no work is pending. Only
+`submit-pr` contacts GitHub.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
+import subprocess
 import sys
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from zoneinfo import ZoneInfo
 
-from sca import midweek, panel
+from sca import midweek, panel, summaries
 
 EASTERN = ZoneInfo("America/New_York")
 DEFAULT_DRAFTER = "claude-sonnet-5-6"
 RECAP_REVIEWER = "gemini-4-neon"
+ISSUES = (231, 221)
+COUNCIL_FILES = {
+    f"pilot/{name}"
+    for name in (
+        "state.json",
+        "queue.json",
+        "reviews.json",
+        "REVIEW.md",
+        "recaps.json",
+        "recap-queue.json",
+        "corrections.json",
+    )
+}
+COUNCIL_FOLDERS = {"pilot/drafts", "pilot/recap-drafts"}
+CHECKS = (
+    ("uv", "run", "ruff", "check", "."),
+    ("uv", "run", "ruff", "format", "--check", "."),
+    ("uv", "run", "pytest", "-q"),
+)
 
 
 def _load(path: Path, default):
@@ -197,6 +220,254 @@ def combine_ballots(
     return combined
 
 
+def validate_midweek(week_dir: Path, drafts: dict, now: str) -> dict:
+    """Check every draft against the queue and the agenda it was written from."""
+    if not isinstance(drafts, dict):
+        raise TypeError("Expected a mapping of filing IDs to drafts")
+    queue = {item["id"]: item for item in midweek.pending(week_dir, now)}
+    valid, invalid, stale, unknown = [], [], [], []
+    for key, draft in drafts.items():
+        item = queue.get(key)
+        if item is None:
+            unknown.append(key)
+        elif not isinstance(draft, dict):
+            invalid.append({"id": key, "error": "Expected a draft object"})
+        elif draft.get("fingerprint") != item["fingerprint"]:
+            stale.append(
+                {
+                    "id": key,
+                    "expected": item["fingerprint"],
+                    "found": draft.get("fingerprint"),
+                }
+            )
+        else:
+            try:
+                summaries.validate(draft, item["meeting"]["agenda_text"])
+                valid.append(key)
+            except ValueError as exc:
+                invalid.append({"id": key, "error": str(exc)})
+    return {
+        "week": week_dir.name,
+        "ok": not (invalid or stale or unknown),
+        "valid": valid,
+        "invalid": invalid,
+        "stale": stale,
+        "unknown": unknown,
+        "undrafted": [key for key in queue if key not in drafts],
+        "applied": False,
+    }
+
+
+def _format_validation(report: dict) -> str:
+    lines = [f"Midweek drafts for {report['week']}"]
+    lines += [f"  valid: {key}" for key in report["valid"]]
+    lines += [f"  invalid: {x['id']}: {x['error']}" for x in report["invalid"]]
+    lines += [
+        f"  stale: {x['id']}: expected {x['expected']}, found {x['found']}"
+        for x in report["stale"]
+    ]
+    lines += [f"  unknown: {key}: not in the queue" for key in report["unknown"]]
+    lines += [f"  undrafted: {key}" for key in report["undrafted"]]
+    lines.append(f"  applied: {report['applied']}")
+    return "\n".join(lines)
+
+
+def _call(run, cmd, root: Path) -> str:
+    """Run one command unattended and return its output, or raise with the reason."""
+    try:
+        proc = run(
+            list(cmd),
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GH_PROMPT_DISABLED": "1"},
+        )
+    except OSError as exc:
+        raise ValueError(f"Could not run {cmd[0]}: {exc}") from exc
+    if proc.returncode != 0:
+        detail = f"{proc.stdout or ''}\n{proc.stderr or ''}".strip()[-2000:]
+        raise ValueError(f"`{' '.join(cmd[:4])}` failed:\n{detail}")
+    return proc.stdout or ""
+
+
+def changed_files(root: Path, *, run=subprocess.run) -> dict[str, str]:
+    """Map each changed path to its two-letter git status, untracked files included."""
+    cmd = ("git", "status", "--porcelain=v1", "-z", "--untracked-files=all")
+    fields = iter(_call(run, cmd, root).split("\0"))
+    changes = {}
+    for field in fields:
+        if not field:
+            continue
+        status, path = field[:2], field[3:]
+        changes[path] = status
+        if "R" in status or "C" in status:  # The original path is its own field.
+            changes[next(fields)] = status
+    return changes
+
+
+def _scope_of(path: str, week_file: str | None) -> str | None:
+    if path == week_file:
+        return "midweek"
+    pure = PurePosixPath(path)
+    if path in COUNCIL_FILES or (
+        str(pure.parent) in COUNCIL_FOLDERS and pure.suffix == ".json"
+    ):
+        return "council"
+    return None
+
+
+def check_scope(changes: dict[str, str], scope: str, root: Path) -> str:
+    """Return the one scope that covers every change, or refuse the whole set."""
+    if not changes:
+        raise ValueError("No changed files to submit")
+    week = latest_week(root / "data")
+    week_file = f"data/{week.name}/summaries.json" if week else None
+    scopes = {path: _scope_of(path, week_file) for path in changes}
+    outside = sorted(p for p, s in scopes.items() if s is None)
+    if outside:
+        raise ValueError(f"Files outside the allowlist: {', '.join(outside)}")
+    found = set(scopes.values())
+    if len(found) > 1:
+        raise ValueError(f"Mixed midweek and council changes: {', '.join(scopes)}")
+    (actual,) = found
+    if scope not in ("auto", actual):
+        raise ValueError(f"Expected {scope} changes only, found {', '.join(scopes)}")
+    # A preview edits a week the refresh already saved. Nothing is moved or removed.
+    allowed = {" M", "M ", "MM"}
+    if actual == "council":
+        allowed |= {"??", "A ", "AM"}
+    for path, status in changes.items():
+        if status not in allowed or (root / path).is_symlink():
+            raise ValueError(f"Unexpected change type {status!r} for {path}")
+    return actual
+
+
+def _remote_refs(root: Path, branch: str, run) -> dict[str, str]:
+    """Read main and the topic branch from GitHub without updating local refs."""
+    refs = ("refs/heads/main", f"refs/heads/{branch}")
+    lines = _call(run, ("git", "ls-remote", "origin", *refs), root).splitlines()
+    return {ref: sha for sha, ref in (line.split("\t") for line in lines)}
+
+
+def _check_base(root: Path, branch: str, skip: bool, run) -> None:
+    if not re.fullmatch(r"[A-Za-z0-9][\w./-]*", branch) or (
+        branch.casefold() in ("main", "head") or branch.startswith("refs/")
+    ):
+        raise ValueError(f"Refusing to push to branch {branch!r}")
+    _call(run, ("git", "check-ref-format", "--branch", branch), root)
+    if skip:
+        return
+    refs = _remote_refs(root, branch, run)
+    head = _call(run, ("git", "rev-parse", "HEAD"), root).strip()
+    if refs.get("refs/heads/main") != head:
+        raise ValueError("HEAD does not match origin/main. Start from a fresh checkout")
+    if f"refs/heads/{branch}" in refs:
+        raise ValueError(f"Branch {branch!r} already exists on origin")
+
+
+def submit_pr(
+    *,
+    scope: str = "auto",
+    branch: str | None = None,
+    issues: tuple[int, ...] = ISSUES,
+    dry_run: bool = False,
+    skip_base_check: bool = False,
+    root: Path = Path("."),
+    now: datetime | None = None,
+    run=subprocess.run,
+) -> dict:
+    """Check the working tree, then commit it to a topic branch and open one PR."""
+    now = (now or datetime.now(EASTERN)).astimezone(EASTERN)
+    root = Path(_call(run, ("git", "rev-parse", "--show-toplevel"), root).strip())
+    changes = changed_files(root, run=run)
+    scope = check_scope(changes, scope, root)
+    files = sorted(changes)
+    branch = branch or f"mac-studio/{scope}-{now:%Y%m%d%H%M%S}"
+    _check_base(root, branch, skip_base_check, run)
+    origin = _call(run, ("git", "remote", "get-url", "origin"), root).strip()
+    match = re.search(r"github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$", origin)
+    if not match:
+        raise ValueError("origin is not a GitHub repository")
+    repo = match[1]
+
+    for cmd in CHECKS:
+        _call(run, cmd, root)
+    # The checks take a while. Nothing may have moved underneath them.
+    if changed_files(root, run=run) != changes:
+        raise ValueError("The working tree changed while the checks ran")
+    _check_base(root, branch, skip_base_check, run)
+
+    refs = ", ".join(f"#{number}" for number in issues)
+    if scope == "midweek":
+        title = f"Update midweek previews for {PurePosixPath(files[0]).parent.name}"
+    else:
+        title = "Update council reviews and recaps from the Mac Studio"
+
+    def body(ref: str) -> str:
+        return "\n".join(
+            [
+                f"Prepared by the Mac Studio runner ({scope}). Refs {refs}.",
+                "",
+                "Updated files:",
+                *(
+                    f"- [`{path}`](https://github.com/{repo}/blob/{ref}/{path})"
+                    for path in files
+                ),
+                "",
+                "Passed locally before the push:",
+                *(f"- `{' '.join(cmd)}`" for cmd in CHECKS),
+            ]
+        )
+
+    plan = {
+        "scope": scope,
+        "files": files,
+        "branch": branch,
+        "title": title,
+        "commit_message": f"{title}\n\nRefs {refs}",
+        "body": body(branch),
+        "dry_run": dry_run,
+    }
+    if dry_run:
+        return plan
+
+    _call(run, ("git", "switch", "-c", branch), root)
+    _call(run, ("git", "add", "--", *files), root)
+    staged = _call(run, ("git", "diff", "--cached", "--name-only", "-z"), root)
+    if sorted(filter(None, staged.split("\0"))) != files:
+        raise ValueError("Staged files differ from the allowlisted changes")
+    _call(run, ("git", "commit", "-m", plan["commit_message"]), root)
+    sha = _call(run, ("git", "rev-parse", "HEAD"), root).strip()
+    ref = f"refs/heads/{branch}"
+    _call(run, ("git", "push", "origin", f"{ref}:{ref}"), root)
+    # Links pin the commit so they outlive the topic branch.
+    plan.update(commit=sha, body=body(sha))
+    create = ("gh", "pr", "create", "--repo", repo, "--base", "main")
+    create += ("--head", branch, "--title", title, "--body", plan["body"])
+    try:
+        plan["url"] = _call(run, create, root).strip()
+    except ValueError as exc:
+        raise ValueError(f"Pushed {branch} at {sha} but opened no PR. {exc}") from None
+    return plan
+
+
+def _format_plan(plan: dict) -> str:
+    return "\n".join(
+        [
+            f"{'Planned' if plan['dry_run'] else 'Opened'} {plan['scope']} PR",
+            *([f"URL: {plan['url']}"] if "url" in plan else []),
+            f"Branch: {plan['branch']}",
+            *([f"Commit: {plan['commit']}"] if "commit" in plan else []),
+            f"Files: {', '.join(plan['files'])}",
+            f"Commit message:\n{plan['commit_message']}",
+            f"PR title: {plan['title']}",
+            f"PR body:\n{plan['body']}",
+        ]
+    )
+
+
 def _format_status(report: dict) -> str:
     counts = report["counts"]
     lines = [
@@ -238,7 +509,87 @@ def main(argv: list[str] | None = None) -> int:
     )
     plan.add_argument("--drafter", default=DEFAULT_DRAFTER)
 
+    val = sub.add_parser(
+        "validate-midweek",
+        help="Check midweek drafts against the queue and their agendas",
+    )
+    val.add_argument("drafts", type=Path, help="JSON drafts keyed by MeetingID")
+    val.add_argument("--data", type=Path, default=Path("data"))
+    val.add_argument("--json", action="store_true", dest="as_json")
+    val.add_argument(
+        "--strict",
+        action="store_true",
+        help="Also fail when a queued meeting has no draft",
+    )
+    val.add_argument(
+        "--apply",
+        action="store_true",
+        help="Save the drafts to the weekly digest when every one passes",
+    )
+
+    pr = sub.add_parser(
+        "submit-pr", help="Check allowlisted changes and open a PR against main"
+    )
+    pr.add_argument("--scope", choices=("auto", "midweek", "council"), default="auto")
+    pr.add_argument("--branch", help="Topic branch, default mac-studio/<scope>-<time>")
+    pr.add_argument(
+        "--issue",
+        type=int,
+        action="append",
+        help="Issue to reference, repeatable. Default #231 and #221",
+    )
+    pr.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run every check and print the plan without changing git or GitHub",
+    )
+    pr.add_argument(
+        "--skip-base-check",
+        action="store_true",
+        help="Do not compare HEAD with origin/main. For isolated tests only",
+    )
+    pr.add_argument("--json", action="store_true", dest="as_json")
+
     args = parser.parse_args(argv)
+    if args.command == "validate-midweek":
+        now = datetime.now(EASTERN).isoformat(timespec="minutes")
+        try:
+            week_dir = latest_week(args.data)
+            if week_dir is None:
+                raise ValueError(f"No saved week in {args.data}")
+            drafts = json.loads(args.drafts.read_text())
+            report = validate_midweek(week_dir, drafts, now)
+        except (OSError, TypeError, ValueError) as exc:
+            print(f"Cannot validate drafts: {exc}", file=sys.stderr)
+            return 1
+        passed = report["ok"] and not (args.strict and report["undrafted"])
+        if args.apply and passed and drafts:
+            summaries.build(week_dir, now=now, drafts=drafts)
+            report["applied"] = True
+        if args.as_json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            print(_format_validation(report))
+        return 0 if passed else 1
+
+    if args.command == "submit-pr":
+        try:
+            plan = submit_pr(
+                scope=args.scope,
+                branch=args.branch,
+                issues=tuple(args.issue or ISSUES),
+                dry_run=args.dry_run,
+                skip_base_check=args.skip_base_check,
+            )
+        except ValueError as exc:
+            print(f"Not submitted: {exc}", file=sys.stderr)
+            return 1
+        if args.as_json:
+            print(json.dumps(plan, ensure_ascii=False, indent=2))
+        else:
+            print(_format_plan(plan))
+        return 0
+
     if args.command == "status":
         report = inspect_queues(root=args.root, data_root=args.data)
         if args.as_json:
