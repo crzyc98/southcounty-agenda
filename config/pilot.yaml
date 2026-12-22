@@ -6,6 +6,8 @@ content:
   # four-week accuracy gate has passed.
   digest: true
   events: true
+  # Optional local neural TTS audio briefing for Sunday editions (#224).
+  audio_briefing: false
   # Phase 6 candidates stay off until Phase 5 meets its coverage target and
   # reader demand is documented.
   topics: false

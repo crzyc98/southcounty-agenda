@@ -207,7 +207,12 @@ def main():
         )
         problems = problems + failed
     if enabled:
-        digest.publish_archive(store, public, base)
+        digest.publish_archive(
+            store,
+            public,
+            base,
+            audio_enabled=accuracy.enabled(settings, "audio_briefing"),
+        )
     report = f"## Week of {folder.name}\n\n{len(problems)} source or review warnings\n"
     for problem in problems:
         report += "    " + " ".join(problem.split())[:400] + "\n"
