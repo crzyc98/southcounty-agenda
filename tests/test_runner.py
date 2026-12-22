@@ -1,10 +1,12 @@
 import json
+import subprocess
 from datetime import datetime
 from pathlib import Path
 
 import pytest
 
-from sca import panel, runner
+from sca import midweek, panel, runner
+from sca.summaries import fingerprint
 
 
 def _ballot(token: str, scores=None, violations=None, notes=None):
@@ -108,8 +110,6 @@ def test_inspect_queues_detects_all_four_work_types(tmp_path):
         "agenda_text": "Agenda text here",
         "cancelled": False,
     }
-    from sca.summaries import fingerprint
-
     (week / "meetings.json").write_text(json.dumps([row]))
     (week / "summaries.json").write_text(
         json.dumps({"midweek": {"1097448": fingerprint(row)}, "meetings": {}})
@@ -226,3 +226,394 @@ def test_status_reads_live_repo_cleanly():
         "recaps",
         "midweek",
     }
+
+
+WEEK = "2099-12-21"  # Far enough ahead that every meeting is upcoming.
+WEEK_FILE = f"data/{WEEK}/summaries.json"
+
+
+def _meeting(key, text="The school budget is on the agenda.", **extra):
+    return {
+        "town": "Westerly",
+        "body": "Westerly Town Council",
+        "date": WEEK,
+        "time": "18:00",
+        "source": f"https://example.org/?MeetingID={key}",
+        "agenda_url": f"https://example.org/{key}.pdf",
+        "agenda_text": f"{text} Item {key}.",
+        **extra,
+    }
+
+
+def _draft(row, **extra):
+    return {
+        "fingerprint": fingerprint(row),
+        "bullets": ["The council may vote on the school budget."],
+        "evidence": ["school budget"],
+        "flags": ["budget"],
+        **extra,
+    }
+
+
+def _save_week(root, rows):
+    week = root / "data" / WEEK
+    week.mkdir(parents=True)
+    (week / "meetings.json").write_text(json.dumps(rows))
+    queue = {str(i): fingerprint(row) for i, row in enumerate(rows, 1)}
+    (week / "summaries.json").write_text(json.dumps({"midweek": queue, "meetings": {}}))
+    return week
+
+
+def _validate(tmp_path, drafts, *flags):
+    path = tmp_path / "drafts.json"
+    path.write_text(json.dumps(drafts))
+    data = str(tmp_path / "data")
+    return runner.main(["validate-midweek", str(path), "--data", data, *flags])
+
+
+def test_validate_midweek_reports_each_kind_of_problem(tmp_path, capsys):
+    rows = [_meeting(n) for n in range(1, 6)]
+    week = _save_week(tmp_path, rows)
+    before = (week / "summaries.json").read_text()
+    drafts = {
+        "1": _draft(rows[0]),
+        "2": _draft(rows[1], evidence=["invented"]),
+        "3": _draft(rows[2], fingerprint="old"),
+        "4": "not a draft",
+        "99": _draft(rows[0]),
+    }
+    assert _validate(tmp_path, drafts, "--json", "--apply") == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["valid"] == ["1"]
+    assert report["invalid"] == [
+        {"id": "2", "error": "Excerpt missing from agenda"},
+        {"id": "4", "error": "Expected a draft object"},
+    ]
+    assert report["stale"] == [
+        {"id": "3", "expected": fingerprint(rows[2]), "found": "old"}
+    ]
+    assert report["unknown"] == ["99"]
+    assert report["undrafted"] == ["5"]
+    assert report["ok"] is report["applied"] is False
+    # One bad draft keeps the good ones from being saved too.
+    assert (week / "summaries.json").read_text() == before
+
+    assert _validate(tmp_path, drafts) == 1
+    text = capsys.readouterr().out
+    assert "invalid: 2: Excerpt missing from agenda" in text
+    assert "stale: 3" in text and "unknown: 99" in text
+
+
+@pytest.mark.parametrize("change", ["stale", "unknown", "invalid"])
+def test_validate_midweek_fails_on_any_single_problem(tmp_path, change):
+    row = _meeting(1)
+    _save_week(tmp_path, [row])
+    drafts = {
+        "stale": {"1": _draft(row, fingerprint="old")},
+        "unknown": {"1": _draft(row), "2": _draft(row)},
+        "invalid": {"1": _draft(row, bullets=[], evidence=[])},
+    }[change]
+    assert _validate(tmp_path, drafts, "--apply") == 1
+
+
+def test_validate_midweek_strict_and_apply(tmp_path, capsys):
+    rows = [_meeting(1), _meeting(2)]
+    week = _save_week(tmp_path, rows)
+    partial = {"1": _draft(rows[0])}
+    before = (week / "summaries.json").read_text()
+    assert _validate(tmp_path, partial) == 0
+    assert _validate(tmp_path, partial, "--strict", "--apply") == 1
+    assert (week / "summaries.json").read_text() == before
+    capsys.readouterr()
+
+    assert _validate(tmp_path, partial, "--apply", "--json") == 0
+    assert json.loads(capsys.readouterr().out)["applied"] is True
+    saved = json.loads((week / "summaries.json").read_text())
+    assert saved["meetings"]["1"]["status"] == "ready"
+    now = f"{WEEK}T08:00"
+    assert [item["id"] for item in midweek.pending(week, now)] == ["2"]
+
+
+def test_validate_midweek_rejects_unreadable_input(tmp_path, capsys):
+    assert _validate(tmp_path, {}) == 1
+    assert "No saved week" in capsys.readouterr().err
+    _save_week(tmp_path, [_meeting(1)])
+    assert _validate(tmp_path, []) == 1
+    assert "Expected a mapping" in capsys.readouterr().err
+    (tmp_path / "drafts.json").write_text("{")
+    args = ["validate-midweek", str(tmp_path / "drafts.json")]
+    assert runner.main([*args, "--data", str(tmp_path / "data")]) == 1
+
+
+def _git(root, *args):
+    proc = subprocess.run(
+        ["git", *args], cwd=root, capture_output=True, text=True, check=True
+    )
+    return proc.stdout.strip()
+
+
+class Repo:
+    """A real throwaway clone and origin. Only uv, gh and the origin URL are faked."""
+
+    def __init__(self, tmp_path):
+        self.root = tmp_path / "clone"
+        self.origin = tmp_path / "origin.git"
+        self.calls = []
+        self.fail = {}
+        self.hook = lambda cmd: None
+        _git(tmp_path, "init", "-q", "--bare", "-b", "main", str(self.origin))
+        _git(tmp_path, "init", "-q", "-b", "main", str(self.root))
+        for key, value in {
+            "user.name": "Test",
+            "user.email": "test@example.org",
+            "commit.gpgsign": "false",
+        }.items():
+            _git(self.root, "config", key, value)
+        for path in (
+            "data/2099-12-14/summaries.json",
+            WEEK_FILE,
+            f"data/{WEEK}/meetings.json",
+            "pilot/state.json",
+            "pilot/reviews.json",
+            "pilot/status.json",
+            "pilot/drafts/a.json",
+            "src/code.py",
+        ):
+            self.write(path, "[]\n")
+        _git(self.root, "add", "-A")
+        _git(self.root, "commit", "-qm", "Start")
+        _git(self.root, "remote", "add", "origin", str(self.origin))
+        _git(self.root, "push", "-q", "origin", "main")
+        self.start = _git(self.root, "rev-parse", "HEAD")
+
+    def write(self, path, text="[1]\n"):
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+
+    def run(self, cmd, *, check, **kwargs):
+        self.calls.append(cmd)
+        self.hook(cmd)
+        line = " ".join(cmd)
+        for start, message in self.fail.items():
+            if line.startswith(start):
+                return subprocess.CompletedProcess(cmd, 1, message, "")
+        if cmd[0] == "uv":
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        if cmd[0] == "gh":
+            url = "https://github.com/owner/agenda/pull/9\n"
+            return subprocess.CompletedProcess(cmd, 0, url, "")
+        if cmd[:3] == ["git", "remote", "get-url"]:
+            url = "https://user:secret@github.com/owner/agenda.git\n"
+            return subprocess.CompletedProcess(cmd, 0, url, "")
+        return subprocess.run(cmd, check=check, **kwargs)
+
+    def submit(self, **kwargs):
+        now = datetime(2099, 12, 21, 7, 25, tzinfo=runner.EASTERN)
+        return runner.submit_pr(root=self.root, now=now, run=self.run, **kwargs)
+
+    def branches(self):
+        out = _git(self.origin, "for-each-ref", "--format=%(refname:short)")
+        return out.splitlines()
+
+    def assert_untouched(self):
+        assert self.branches() == ["main"]
+        assert _git(self.origin, "rev-parse", "main") == self.start
+        assert _git(self.root, "rev-parse", "HEAD") == self.start
+        assert _git(self.root, "branch", "--show-current") == "main"
+        assert _git(self.root, "diff", "--cached", "--name-only") == ""
+        assert not [c for c in self.calls if c[0] == "gh" or c[1] == "push"]
+
+
+@pytest.fixture
+def repo(tmp_path):
+    return Repo(tmp_path)
+
+
+def test_submit_pr_opens_a_clean_midweek_pr(repo):
+    repo.write(WEEK_FILE)
+    plan = repo.submit()
+    branch = "mac-studio/midweek-20991221072500"
+    assert plan["scope"] == "midweek" and plan["branch"] == branch
+    assert plan["url"] == "https://github.com/owner/agenda/pull/9"
+    assert repo.branches() == ["mac-studio/midweek-20991221072500", "main"]
+    assert _git(repo.origin, "rev-parse", "main") == repo.start
+    assert _git(repo.origin, "rev-parse", branch) == plan["commit"]
+    assert _git(repo.origin, "rev-parse", f"{branch}^") == repo.start
+    assert _git(repo.root, "diff", "--name-only", "HEAD^", "HEAD") == WEEK_FILE
+    assert _git(repo.root, "status", "--porcelain") == ""
+
+    lines = [" ".join(c) for c in repo.calls]
+    push = next(i for i, line in enumerate(lines) if line.startswith("git push"))
+    for check in runner.CHECKS:
+        assert lines.index(" ".join(check)) < push
+    assert not any("force" in c or c == "-f" for cmd in repo.calls for c in cmd)
+    create = repo.calls[-1]
+    assert create[:3] == ["gh", "pr", "create"]
+    assert create[create.index("--base") + 1] == "main"
+    assert create[create.index("--head") + 1] == branch
+    body = create[create.index("--body") + 1]
+    link = f"https://github.com/owner/agenda/blob/{plan['commit']}/{WEEK_FILE}"
+    assert link in body and "#231, #221" in body
+    assert "secret" not in json.dumps(plan)
+
+
+def test_submit_pr_commits_only_council_files(repo):
+    files = [
+        "pilot/drafts/b.json",
+        "pilot/recap-drafts/1.json",
+        "pilot/recap-gate.json",
+        "pilot/state.json",
+        "pilot/status.json",
+    ]
+    for path in files:
+        repo.write(path)
+    _git(repo.root, "add", files[0])  # Already staged work is accepted too.
+    plan = repo.submit(scope="council", branch="reviews/dec-21", issues=(40,))
+    assert plan["files"] == files and plan["branch"] == "reviews/dec-21"
+    changed = _git(repo.root, "diff", "--name-only", "HEAD^", "HEAD")
+    assert changed.splitlines() == files
+    assert "Refs #40" in plan["body"] and "#231" not in plan["body"]
+
+
+def test_submit_pr_dry_run_checks_everything_and_changes_nothing(repo):
+    repo.write(WEEK_FILE)
+    plan = repo.submit(dry_run=True)
+    assert plan["dry_run"] and "url" not in plan and "commit" not in plan
+    assert WEEK_FILE in plan["body"] and "midweek" in plan["title"]
+    assert [tuple(c) for c in repo.calls if c[0] == "uv"] == list(runner.CHECKS)
+    repo.assert_untouched()
+
+
+@pytest.mark.parametrize(
+    ("paths", "scope", "match"),
+    [
+        ([], "auto", "No changed files"),
+        (["src/code.py"], "auto", "outside the allowlist: src/code.py"),
+        (["notes.txt", WEEK_FILE], "midweek", "outside the allowlist: notes.txt"),
+        (["pilot/accuracy.json"], "council", "outside the allowlist"),
+        (["pilot/drafts/deep/a.json"], "council", "outside the allowlist"),
+        (["pilot/drafts/a.py"], "council", "outside the allowlist"),
+        (["other/pilot/drafts/a.json"], "council", "outside the allowlist"),
+        (["data/2099-12-14/summaries.json"], "midweek", "outside the allowlist"),
+        ([f"data/{WEEK}/meetings.json"], "midweek", "outside the allowlist"),
+        ([WEEK_FILE, "pilot/reviews.json"], "auto", "Mixed"),
+        ([WEEK_FILE], "council", "Expected council"),
+        (["pilot/reviews.json"], "midweek", "Expected midweek"),
+        # A new week belongs to the Saturday build.
+        (["data/2100-01-04/summaries.json"], "midweek", "Unexpected change type"),
+    ],
+)
+def test_submit_pr_refuses_changes_outside_one_scope(repo, paths, scope, match):
+    for path in paths:
+        repo.write(path)
+    with pytest.raises(ValueError, match=match):
+        repo.submit(scope=scope)
+    assert not [c for c in repo.calls if c[0] == "uv"]
+    repo.assert_untouched()
+
+
+def test_submit_pr_refuses_moves_deletions_and_symlinks(repo):
+    (repo.root / "pilot/reviews.json").unlink()
+    with pytest.raises(ValueError, match="Unexpected change type"):
+        repo.submit()
+    repo.write("pilot/reviews.json", "[]\n")
+    (repo.root / "pilot/drafts/b.json").symlink_to("/etc/hosts")
+    with pytest.raises(ValueError, match="Unexpected change type"):
+        repo.submit()
+    (repo.root / "pilot/drafts/b.json").unlink()
+    _git(repo.root, "mv", "src/code.py", "pilot/drafts/code.json")
+    assert set(runner.changed_files(repo.root)) == {
+        "src/code.py",
+        "pilot/drafts/code.json",
+    }
+    with pytest.raises(ValueError, match="outside the allowlist: src/code.py"):
+        repo.submit()
+
+
+@pytest.mark.parametrize(
+    "branch", ["main", "Main", "HEAD", "refs/heads/main", "+x", "HEAD:main", "a..b"]
+)
+def test_submit_pr_refuses_unsafe_branches(repo, branch):
+    repo.write(WEEK_FILE)
+    with pytest.raises(ValueError, match="Refusing|check-ref-format"):
+        repo.submit(branch=branch, skip_base_check=True)
+    repo.assert_untouched()
+
+
+def test_submit_pr_requires_the_current_main(repo):
+    repo.write("src/code.py", "extra = 1\n")
+    _git(repo.root, "commit", "-qam", "Local only")
+    repo.write(WEEK_FILE)
+    with pytest.raises(ValueError, match="does not match origin/main"):
+        repo.submit(dry_run=True)
+    assert repo.submit(dry_run=True, skip_base_check=True)["scope"] == "midweek"
+    assert repo.branches() == ["main"]
+
+
+def test_submit_pr_refuses_an_existing_remote_branch(repo):
+    _git(repo.root, "push", "-q", "origin", "main:taken")
+    repo.write(WEEK_FILE)
+    with pytest.raises(ValueError, match="already exists"):
+        repo.submit(branch="taken")
+    assert _git(repo.origin, "rev-parse", "taken") == repo.start
+
+
+@pytest.mark.parametrize("check", runner.CHECKS)
+def test_submit_pr_stops_when_a_check_fails(repo, check):
+    repo.write(WEEK_FILE)
+    repo.fail[" ".join(check)] = "1 problem found"
+    with pytest.raises(ValueError, match="1 problem found"):
+        repo.submit()
+    repo.assert_untouched()
+
+
+def test_submit_pr_stops_when_something_moves_during_the_checks(repo):
+    repo.write(WEEK_FILE)
+    repo.hook = lambda cmd: cmd[-1] == "-q" and repo.write("pilot/state.json")
+    with pytest.raises(ValueError, match="working tree changed"):
+        repo.submit()
+    repo.assert_untouched()
+
+
+def test_submit_pr_reports_a_pushed_branch_without_a_pr(repo):
+    repo.write(WEEK_FILE)
+    repo.fail["gh pr create"] = "not logged in"
+    with pytest.raises(ValueError, match="(?s)Pushed topic at .* no PR.*not logged in"):
+        repo.submit(branch="topic")
+
+
+def test_submit_pr_command_line(monkeypatch, capsys):
+    seen = {}
+
+    def submit(**kwargs):
+        seen.update(kwargs)
+        if kwargs["scope"] == "council":
+            raise ValueError("No changed files to submit")
+        return {
+            "scope": "midweek",
+            "files": [WEEK_FILE],
+            "branch": "topic",
+            "title": "Title",
+            "commit_message": "Message",
+            "body": "Body",
+            "dry_run": True,
+        }
+
+    monkeypatch.setattr(runner, "submit_pr", submit)
+    args = ["submit-pr", "--dry-run", "--issue", "7", "--branch", "topic"]
+    assert runner.main(args) == 0
+    assert seen == {
+        "scope": "auto",
+        "branch": "topic",
+        "issues": (7,),
+        "dry_run": True,
+        "skip_base_check": False,
+    }
+    out = capsys.readouterr().out
+    assert "Planned midweek PR" in out and WEEK_FILE in out and "Body" in out
+    assert runner.main([*args, "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["branch"] == "topic"
+    assert runner.main(["submit-pr", "--scope", "council"]) == 1
+    assert seen["issues"] == (231, 221) and seen["dry_run"] is False
+    assert "Not submitted: No changed files" in capsys.readouterr().err

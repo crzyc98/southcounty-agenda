@@ -23,16 +23,22 @@ and textless filings need no draft. No model credentials go to Actions.
    sessions, minors and private names. Verify every claim against the text.
 3. Write a temporary JSON object outside the checkout keyed by the returned
    ID. Each value contains the unchanged fingerprint plus bullets, evidence
-   and flags. Use empty arrays for insufficient evidence. Run
-   `uv run python -m sca.midweek --apply "$DRAFTS"` with that file path.
-   Mismatched versions are ignored. Failed validation leaves links alone
-   until the next revision. Check remaining queue entries and review errors.
-4. Run `uv run pytest -q`. Review the diff and commit only the latest
-   week's `summaries.json` when changed. Verify the clone base still matches
-   `origin/main`. Push a topic branch and open a PR to protected main.
+   and flags. Run
+   `uv run python -m sca.runner validate-midweek "$DRAFTS" --apply`.
+   It saves nothing until every entry passes. Fix invalid drafts. Drop
+   unknown entries, and redraft stale ones from the new agenda.
+   To withhold a meeting with insufficient evidence, put its entry with empty
+   arrays in a separate file and run `uv run python -m sca.midweek --apply`
+   with that path. Its links stay alone until the next revision.
+4. Review the diff, then run
+   `uv run python -m sca.runner submit-pr --scope midweek`. It accepts only
+   the latest week's `summaries.json` on the current `origin/main`, runs ruff
+   and pytest, and opens a PR to protected main
+   ([details](mac-studio-runner.md#submitting-a-pr)).
    Confirm the exact changed path, head SHA and base before squash merging
    after checks pass. Never bypass protections, rebase or force push.
-5. Verify the merged summary file on origin/main before dispatching
+5. The merge starts `weekly.yml` in `publish_saved` mode by itself. Confirm
+   that run succeeded. Only if none started, dispatch
    `gh workflow run weekly.yml --ref main -f mode=publish_saved` once.
    Compare the deployed export and detail pages with the approved previews.
    Report drafted, withheld, merged and published counts separately. Remove

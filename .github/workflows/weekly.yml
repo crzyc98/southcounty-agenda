@@ -5,7 +5,12 @@ on:
   push:
     branches: [main]
     # Reviewed previews, recaps and corrections publish when they reach main.
-    paths: ['pilot/corrections.json', 'pilot/reviews.json', 'pilot/recaps.json']
+    # Data merged with the workflow's own GITHUB_TOKEN does not start another run.
+    paths:
+      - 'pilot/corrections.json'
+      - 'pilot/reviews.json'
+      - 'pilot/recaps.json'
+      - 'data/*/summaries.json'
   schedule:
     - cron: '17 8 * * 6'
       timezone: America/New_York
