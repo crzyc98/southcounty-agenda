@@ -140,7 +140,7 @@ check can still be late.
 
 The monitor checks GitHub Actions history on main.
 It allows three hours from each Eastern start time for a scheduled run to
-finish. It checks the latest due morning and noon council runs, Saturday
+finish. It checks the latest due morning, noon and evening council runs, Saturday
 build, Sunday–Friday refresh and Sunday email check separately. A late or
 manual council run counts because every council run does the same work.
 A weekly run counts when its name shows the same mode, however it started.
@@ -149,7 +149,7 @@ Sunday counts. The Sunday check permits disabled delivery. When
 enabled, it requires a send or an existing send recorded for the edition.
 
 One bot issue tracks missed, stalled, failed or incomplete runs and closes
-when all five schedules are healthy. Source warnings remain separate.
+when all six schedules are healthy. Source warnings remain separate.
 The monitor never sends mail or starts an email job. It cannot detect an outage
 of GitHub Actions itself or monitor external subscription tasks. Update
 scripts/schedule-monitor.cjs when changing cron times or required step names.
@@ -246,7 +246,7 @@ The council pipeline writes JSON under `pilot/`. The weekly workflow builds
 the site from it, including `/council/`. To publish saved data by hand, run
 that workflow on `main` with `publish_saved`.
 
-`uv run python -m sca.daily run` runs at 7:13 and 12:13 Eastern in GitHub
+`uv run python -m sca.daily run` runs at 7:13, 12:13 and 19:13 Eastern in GitHub
 Actions. For Charlestown, North Kingstown and Westerly it reads the town's
 own agenda index for the next 21 days, downloads each council document with
 robots checks, rate limits and conditional requests, hashes the bytes, and

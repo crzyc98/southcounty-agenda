@@ -14,7 +14,7 @@ from io import BytesIO
 
 import pdfplumber
 
-from sca.sources import clerk, pdf
+from sca.sources import clerk, docx, pdf
 
 OCR_RESOLUTION = 300
 OCR_TIMEOUT = 30
@@ -1094,6 +1094,10 @@ def extract(content: bytes, row: dict) -> dict[str, object]:
                 raise
         except Exception as exc:
             raise ValueError(f"Unreadable PDF: {exc}") from exc
+    elif docx.is_docx(raw):
+        text = docx.extract(raw, row)
+        method = "docx_text"
+        _validate_text(text, row)
     elif _is_html(raw):
         if not row.get("time"):
             raise ValueError("Missing meeting time")

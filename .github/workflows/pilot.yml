@@ -1,7 +1,7 @@
 name: Council pipeline
 on:
   schedule:
-    - cron: '13 7,12 * * *'
+    - cron: '13 7,12,19 * * *'
       timezone: America/New_York
   workflow_dispatch:
 

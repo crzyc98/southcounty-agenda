@@ -6,11 +6,16 @@ import monitor from '../scripts/schedule-monitor.cjs';
 const now = Date.parse('2026-12-14T21:00Z');
 const slots = monitor.due(now);
 test('distinct schedules match Eastern deadlines and actual step names', () => {
-  assert.equal(slots.length, 5);
+  assert.equal(slots.length, 6);
   for (const slot of slots) {
     const workflow = readFileSync('.github/workflows/' + slot.file, 'utf8');
     for (const step of slot.steps) assert.ok(workflow.includes('name: ' + step));
   }
+  assert.match(slots.find(s => s.label === 'Evening council').when, /12-13 19:13/);
+  assert.match(
+    monitor.due(Date.parse('2026-12-15T03:13Z')).find(s => s.label === 'Evening council').when,
+    /12-14 19:13/
+  );
   assert.match(slots.find(s => s.label === 'Saturday build').when, /12-12 08:17/);
   const morning = time => monitor.due(Date.parse(time)).find(s => s.label === 'Morning council').when;
   assert.match(morning('2026-03-08T14:12Z'), /03-07/);
@@ -45,22 +50,25 @@ test('test and publish runs cannot hide misses, skipped steps and stalled jobs a
   const {issues, runs, jobs, check} = scenario();
   await check();
   assert.equal(issues.length, 0);
-  const refresh = runs[2].display_title;
-  runs[2].display_title = 'Weekly digest (publish_saved)';
-  jobs[4][0].steps.at(-1).conclusion = 'skipped';
-  runs[1].conclusion = null;
-  runs[1].status = 'in_progress';
+  const noon = slots.findIndex(s => s.label === 'Noon council');
+  const refreshIdx = slots.findIndex(s => s.label === 'Weekly refresh');
+  const saturday = slots.findIndex(s => s.label === 'Saturday build');
+  const refresh = runs[refreshIdx].display_title;
+  runs[refreshIdx].display_title = 'Weekly digest (publish_saved)';
+  jobs[saturday][0].steps.at(-1).conclusion = 'skipped';
+  runs[noon].conclusion = null;
+  runs[noon].status = 'in_progress';
   await check();
   assert.match(issues[0].body, /Weekly refresh.*No run found/);
   assert.match(issues[0].body, /Noon council.*in_progress/);
   assert.match(issues[0].body, /Incomplete steps: Check the live site/);
-  runs[2].display_title = refresh;
-  runs[1].conclusion = 'cancelled';
+  runs[refreshIdx].display_title = refresh;
+  runs[noon].conclusion = 'cancelled';
   await check();
   assert.equal(issues.length, 1);
   assert.match(issues[0].body, /cancelled/);
   assert.doesNotMatch(issues[0].body, /Weekly refresh/);
-  runs[1].conclusion = jobs[4][0].steps.at(-1).conclusion = 'success';
+  runs[noon].conclusion = jobs[saturday][0].steps.at(-1).conclusion = 'success';
   await check();
   assert.equal(issues[0].state, 'closed');
 });
