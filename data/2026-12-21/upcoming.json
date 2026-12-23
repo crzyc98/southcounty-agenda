@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T07:26:38.357222-05:00",
+  "checked": "2026-12-23T13:13:32.559318-05:00",
   "state": [
     {
       "town": "Charlestown",
@@ -52,6 +52,15 @@
       "start": "2027-01-05T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2004&MeetingID=1095352",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4642%5C2026%5C570314.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Westerly",
+      "body": "Board of Assessment Review",
+      "start": "2027-01-06T09:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3916&MeetingID=1097585",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4447%5C2026%5C574829.pdf",
       "cancelled": false,
       "date_conflict": false
     },
