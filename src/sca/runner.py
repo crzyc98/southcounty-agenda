@@ -394,10 +394,14 @@ def submit_pr(
         raise ValueError("origin is not a GitHub repository")
     repo = match[1]
 
+    def content_ids():
+        return _call(run, ("git", "hash-object", "--", *files), root).splitlines()
+
+    checked = content_ids()
     for cmd in CHECKS:
         _call(run, cmd, root)
     # The checks take a while. Nothing may have moved underneath them.
-    if changed_files(root, run=run) != changes:
+    if changed_files(root, run=run) != changes or content_ids() != checked:
         raise ValueError("The working tree changed while the checks ran")
     _check_base(root, branch, skip_base_check, run)
 
@@ -435,13 +439,34 @@ def submit_pr(
     if dry_run:
         return plan
 
+    identity = ()
+    try:
+        for role in ("GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"):
+            _call(run, ("git", "var", role), root)
+    except ValueError:
+        account = json.loads(
+            _call(run, ("gh", "api", "--hostname", "github.com", "user"), root)
+        )
+        login, uid = account.get("login"), account.get("id")
+        if (
+            not isinstance(uid, int)
+            or not isinstance(login, str)
+            or not re.fullmatch(r"[A-Za-z0-9-]+", login)
+        ):
+            raise ValueError("Missing GitHub account identity")
+        email = f"{uid}+{login}@users.noreply.github.com"
+        identity = ("-c", f"user.name={login}", "-c", f"user.email={email}")
+
     _call(run, ("git", "switch", "-c", branch), root)
     _call(run, ("git", "add", "--", *files), root)
     staged = _call(run, ("git", "diff", "--cached", "--name-only", "-z"), root)
     if sorted(filter(None, staged.split("\0"))) != files:
         raise ValueError("Staged files differ from the allowlisted changes")
-    _call(run, ("git", "commit", "-m", plan["commit_message"]), root)
+    _call(run, ("git", *identity, "commit", "-m", plan["commit_message"]), root)
     sha = _call(run, ("git", "rev-parse", "HEAD"), root).strip()
+    blobs = _call(run, ("git", "rev-parse", *(f"{sha}:{path}" for path in files)), root)
+    if blobs.splitlines() != checked:
+        raise ValueError("Committed files differ from the checked contents")
     ref = f"refs/heads/{branch}"
     _call(run, ("git", "push", "origin", f"{ref}:{ref}"), root)
     # Links pin the commit so they outlive the topic branch.
