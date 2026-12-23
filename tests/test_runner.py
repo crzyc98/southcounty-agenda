@@ -400,6 +400,8 @@ class Repo:
                 return subprocess.CompletedProcess(cmd, 1, message, "")
         if cmd[0] == "uv":
             return subprocess.CompletedProcess(cmd, 0, "", "")
+        if cmd[:2] == ["gh", "api"]:
+            return subprocess.CompletedProcess(cmd, 0, '{"login":"tester","id":42}', "")
         if cmd[0] == "gh":
             url = "https://github.com/owner/agenda/pull/9\n"
             return subprocess.CompletedProcess(cmd, 0, url, "")
@@ -456,6 +458,17 @@ def test_submit_pr_opens_a_clean_midweek_pr(repo):
     link = f"https://github.com/owner/agenda/blob/{plan['commit']}/{WEEK_FILE}"
     assert link in body and "#231, #221" in body
     assert "secret" not in json.dumps(plan)
+
+
+def test_submit_pr_without_git_identity(repo):
+    repo.write(WEEK_FILE)
+    repo.fail["git var"] = "Author identity unknown"
+    repo.submit()
+    assert (
+        _git(repo.root, "log", "-1", "--format=%ae")
+        == "42+tester@users.noreply.github.com"
+    )
+    assert _git(repo.root, "config", "user.email") == "test@example.org"
 
 
 def test_submit_pr_commits_only_council_files(repo):
@@ -574,6 +587,22 @@ def test_submit_pr_stops_when_something_moves_during_the_checks(repo):
     with pytest.raises(ValueError, match="working tree changed"):
         repo.submit()
     repo.assert_untouched()
+
+
+def test_submit_pr_rejects_edits_to_an_already_modified_preview(repo):
+    repo.write(WEEK_FILE)
+    repo.hook = lambda cmd: cmd[-1] == "-q" and repo.write(WEEK_FILE, "[2]\n")
+    with pytest.raises(ValueError, match="working tree changed"):
+        repo.submit()
+    repo.assert_untouched()
+
+
+def test_submit_pr_checks_committed_preview_before_push(repo):
+    repo.write(WEEK_FILE)
+    repo.hook = lambda cmd: cmd[:2] == ["git", "add"] and repo.write(WEEK_FILE, "[2]\n")
+    with pytest.raises(ValueError, match="Committed files differ"):
+        repo.submit()
+    assert not any(cmd[:2] == ["git", "push"] for cmd in repo.calls)
 
 
 def test_submit_pr_reports_a_pushed_branch_without_a_pr(repo):

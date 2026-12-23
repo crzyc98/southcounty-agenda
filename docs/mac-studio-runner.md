@@ -71,6 +71,8 @@ uv run python -m sca.runner submit-pr
 
 The command then compares `HEAD` with `origin/main`, runs `ruff check`, `ruff format --check` and `pytest`, commits only those files to `mac-studio/<scope>-<time>` (or `--branch`), pushes without force and opens a PR against `main`. The PR links each file at its commit and references #231 and #221, or each `--issue`. Any failure stops it. `--dry-run` runs the same checks and prints the plan without changing git or GitHub.
 
+If Git cannot resolve the author or committer, the runner uses the signed-in GitHub account and its no-reply email for that commit only. It checks that the committed file contents match what passed local checks before pushing.
+
 Merging the PR publishes it: `weekly.yml` runs in `publish_saved` mode when `main` receives a change to `data/*/summaries.json`, `pilot/reviews.json`, `pilot/recaps.json` or `pilot/corrections.json`.
 
 ## Scheduled T3 tasks
@@ -87,3 +89,16 @@ After pipeline merges land on `main`, refresh the out-of-repo hybrid archive ind
 ```bash
 uv run python -m sca.archive_index index
 ```
+
+## Verifying the first live run after #270
+
+For #231, record the agency posting timestamp for the exact filing or revision,
+the runner PR, the merge-triggered publish run and the first time the deployed
+preview was confirmed. Include UTC offsets and the public meeting URL. Compare
+the elapsed time from posting to confirmation against 24 hours. For councils,
+check the matching agenda in `pilot/quality.json` for the #38 measurement.
+A successful empty run, queue discovery time or merge timestamp alone cannot
+establish delivery time. If the posting time is unavailable, mark it unknown.
+
+As of December 23, 2026, the two measured Narragansett previews went live
+December 19, before #270, at 43.5 and 37.7 hours. Neither verifies the new runner.
