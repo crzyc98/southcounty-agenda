@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-22T14:20:21-05:00",
+    "checked": "2026-12-22T21:52:50-05:00",
     "failed": false,
     "items": [
       {
@@ -314,31 +314,55 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18203324"
+      },
+      {
+        "id": "LibCal-18616-18045568",
+        "title": "Tech Help Drop-In",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-21T15:00:00-05:00",
+        "ends": "2027-01-21T17:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18045568"
+      },
+      {
+        "id": "LibCal-18616-18120157",
+        "title": "Exeter Job Corps Tabling",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-21T15:45:00-05:00",
+        "ends": "2027-01-21T17:45:00-05:00",
+        "all_day": false,
+        "location": "Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18120157"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-22T14:20:21-05:00",
+    "checked": "2026-12-22T21:52:50-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-22T14:20:31-05:00",
+    "checked": "2026-12-22T21:53:00-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-22T14:20:33-05:00",
+    "checked": "2026-12-22T21:53:01-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-22T14:20:33-05:00",
+    "checked": "2026-12-22T21:53:02-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-22T14:20:37-05:00",
+    "checked": "2026-12-22T21:53:04-05:00",
     "failed": false,
     "items": [
       {
