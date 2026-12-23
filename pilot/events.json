@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-23T01:03:42-05:00",
+    "checked": "2026-12-23T14:04:33-05:00",
     "failed": false,
     "items": [
       {
@@ -338,26 +338,50 @@
         "all_day": false,
         "location": "Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18120157"
+      },
+      {
+        "id": "LibCal-18616-18015748",
+        "title": "Safe Harbor: Healthy Aging Discussion Group",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-22T10:30:00-05:00",
+        "ends": "2027-01-22T11:30:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18015748"
+      },
+      {
+        "id": "LibCal-18616-18015299",
+        "title": "January Film: \"Disclosure Day\"",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-22T13:00:00-05:00",
+        "ends": "2027-01-22T15:15:00-05:00",
+        "all_day": false,
+        "location": "Peace Dale Meeting Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18015299"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-23T01:03:42-05:00",
+    "checked": "2026-12-23T14:04:33-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-23T01:03:52-05:00",
+    "checked": "2026-12-23T14:04:43-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-23T01:03:53-05:00",
+    "checked": "2026-12-23T14:04:44-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-23T01:03:53-05:00",
+    "checked": "2026-12-23T14:04:44-05:00",
     "failed": false,
     "items": []
   },
