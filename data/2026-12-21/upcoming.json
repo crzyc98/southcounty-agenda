@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22T13:17:12.465489-05:00",
+  "checked": "2026-12-23T07:26:38.357222-05:00",
   "state": [
     {
       "town": "Charlestown",
@@ -7,6 +7,15 @@
       "start": "2027-01-01T07:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=477&MeetingID=1097354",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4572%5C2026%5C574223.pdf",
+      "cancelled": false,
+      "date_conflict": true
+    },
+    {
+      "town": "Richmond",
+      "body": "Tax Assessment Board of Review",
+      "start": "2027-01-01T14:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3135&MeetingID=1097560",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5094%5C2026%5C574788.pdf",
       "cancelled": false,
       "date_conflict": true
     },
