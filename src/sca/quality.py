@@ -120,22 +120,25 @@ def evaluate(documents, reviews, corrections, settings, github, now, *, costs=No
     runs = github.weekly_runs()
     check = live_checker(github)
 
+    versions = {}
     first = {}
     for review in reviews:
         if approved(review):
             stamp = instant(review["reviewed_at"])
             key = review["meeting_id"]
+            version = (key, review.get("sha256"))
+            versions[version] = min(stamp, versions.get(version, stamp))
             first[key] = min(stamp, first.get(key, stamp))
 
     def live(meeting):
         """When the first site build after approval was confirmed live."""
-        if meeting not in first:
+        if meeting not in versions:
             return None
         return next(
             (
                 instant(check(run))
                 for run in runs
-                if instant(run["created_at"]) >= first[meeting] and check(run)
+                if instant(run["created_at"]) >= versions[meeting] and check(run)
             ),
             None,
         )
@@ -149,7 +152,8 @@ def evaluate(documents, reviews, corrections, settings, github, now, *, costs=No
             or (stamp or instant(doc["first_seen"])) < start
         ):
             continue
-        shown = live(subject(doc)["meeting_id"])
+        meeting = subject(doc)["meeting_id"]
+        shown = live((meeting, doc.get("sha256")))
         hours = (
             round((shown - stamp).total_seconds() / 3600, 1)
             if shown and stamp
@@ -165,6 +169,8 @@ def evaluate(documents, reviews, corrections, settings, github, now, *, costs=No
             result = "no preview"
         agendas.append(
             {
+                "meeting_id": meeting,
+                "sha256": doc.get("sha256"),
                 "body": doc["body"],
                 "date": doc["date"],
                 "posted": stamp and stamp.isoformat(),
