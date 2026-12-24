@@ -1825,6 +1825,31 @@
       "drafter": "claude-mythos-5-2",
       "draft": "0920652e4728dbf897175b169437f1cce8740035d0e546ecf504882a70414d97",
       "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3343&MeetingID=1097601": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Planning Board",
+      "first_seen": "2026-12-23T22:39:08-05:00",
+      "versions": [
+        {
+          "sha256": "27635c45472e7dea872fbf0a4e30cbaa71e2ebc99ec63099ee855f70c720194c",
+          "seen": "2026-12-23T22:39:08-05:00"
+        }
+      ],
+      "date": "2027-01-01",
+      "time": "00:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3946%5C2026%5C574865.pdf",
+      "posted_at": "2026-12-23T14:16",
+      "sha256": "27635c45472e7dea872fbf0a4e30cbaa71e2ebc99ec63099ee855f70c720194c",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3343&MeetingID=1097601",
+        "time": "00:00"
+      },
+      "problem": "First time in document '6:30 p.m' differs from 00:00",
+      "first_posted": "2026-12-23T14:16",
+      "status": "source_only",
+      "reason": "First time in document '6:30 p.m' differs from 00:00"
     }
   },
   "towns": {
@@ -1841,7 +1866,7 @@
       "last_new": "2026-12-18"
     },
     "South Kingstown": {
-      "last_new": "2026-12-14"
+      "last_new": "2026-12-23"
     }
   }
 }

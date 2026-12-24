@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-23T13:59:46-05:00",
-  "seconds": 214.6,
+  "run_at": "2026-12-23T22:39:08-05:00",
+  "seconds": 215.4,
   "towns": {
     "Charlestown": {
       "ok": true,
@@ -32,25 +32,27 @@
     },
     "South Kingstown": {
       "ok": true,
-      "documents": 0,
-      "new": 0,
+      "documents": 1,
+      "new": 1,
       "revised": 0,
-      "last_new": "2026-12-14"
+      "last_new": "2026-12-23"
     }
   },
   "alerts": [],
-  "warnings": [],
+  "warnings": [
+    "South Kingstown Planning Board 2027-01-01: First time in document '6:30 p.m' differs from 00:00"
+  ],
   "counts": {
     "awaiting_draft": 0,
     "awaiting_manual_review": 0,
     "reviewed": 0,
-    "source_only": 0
+    "source_only": 1
   },
   "metrics": {
-    "documents": 28,
+    "documents": 29,
     "previews_screened": 11,
     "drafts_rejected": 16,
-    "median_hours_posted_to_seen": 107.3,
+    "median_hours_posted_to_seen": 97.5,
     "median_hours_seen_to_preview": 6.0,
     "mean_review_minutes": 2.0,
     "paid_api_cost_usd": 0
