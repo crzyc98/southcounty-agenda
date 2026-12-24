@@ -9,6 +9,8 @@ from sca.application_audit import audit
 from sca.backfill import ROOT
 from sca.developments import normalize_id
 from sca.recaps import ACTION_LABELS
+from sca.subscription_preview import timeline_catalog
+from sca.topics import LABELS
 
 DOCKET = "SB-2026-02"
 SUBJECT = (
@@ -40,6 +42,20 @@ textarea,button{font:inherit;padding:.6rem;box-sizing:border-box}textarea{width:
 {% endfor %}
 {% if not rows|selectattr('outcome')|list %}<p>Discussion, votes and the outcome remain unknown.</p>{% endif %}
 <p>Coverage is limited to matching agendas. A commission action does not establish a state license decision.</p>
+<h2>Follow updates</h2>
+<p>Test reader · Topics are simulated. Preferences stay on this device unless you export them. No email is sent.</p>
+<form id="prefs">
+{% for group,title in [('project','Project'),('town','Town'),('topic','Topics')] %}
+<fieldset><legend>{{ title }}</legend>
+{% for choice in choices if choice[0]==group %}
+<label style="display:block;padding:.5rem"><input type="checkbox" value='{{ choice|tojson }}'> {{ labels.get(choice[-1],choice[-1]) }}</label>
+{% endfor %}</fieldset>
+{% endfor %}
+<button>Save preferences</button>
+<button type="button" id="export">Export saved preferences</button>
+<button type="button" id="stop">Unsubscribe</button>
+<button type="button" id="delete">Delete test data</button>
+<p role="status" id="status"></p></form>
 <h2>Feedback</h2>
 <p>Private test. Requests stay in this browser. No email will be sent. Leave out personal information.</p>
 <form id="report" data-page="/projects/north-kingstown/{{ docket }}/">
@@ -47,7 +63,7 @@ textarea,button{font:inherit;padding:.6rem;box-sizing:border-box}textarea{width:
 <textarea id="message" name="message" required minlength="10" maxlength="2000" rows="3"></textarea>
 <input hidden name="website" autocomplete="off">
 <button>Save report locally</button>
-<button type="button" id="follow">Request updates</button>
+
 <button type="button" id="clear">Delete local requests</button>
 <p role="status" id="sent"></p></form>
 <script>
@@ -63,7 +79,40 @@ function save(kind,message){
 form.onsubmit=e=>{e.preventDefault(); const msg=form.elements.message.value.trim();
  if(msg.length<10){note.textContent="Please give at least 10 characters.";return;}
  save("correction",msg);};
-document.getElementById("follow").onclick=()=>save("follow","Follow this project");
+const prefs=document.getElementById("prefs"), statusLine=document.getElementById("status");
+const storageKey="sca-test-1:"+form.dataset.page;
+const boxes=[...prefs.querySelectorAll("input")];
+function restore(){
+ const saved=JSON.parse(localStorage.getItem(storageKey)||"null");
+ boxes.forEach(box=>box.checked=!!saved?.choices.some(c=>JSON.stringify(c)===JSON.stringify(JSON.parse(box.value))));
+}
+function safely(fn){try{fn()}catch{statusLine.textContent="Local preferences unavailable."}}
+safely(restore);
+prefs.onsubmit=e=>{
+ e.preventDefault();
+ safely(()=>{
+ const choices=boxes.filter(box=>box.checked).map(box=>JSON.parse(box.value));
+ localStorage.setItem(storageKey,JSON.stringify({reader:"test-1",choices}));
+ statusLine.textContent=choices.length+" saved. No email sent.";
+ });
+};
+document.getElementById("export").onclick=()=>safely(()=>{
+ const data=localStorage.getItem(storageKey);
+ if(!data){statusLine.textContent="Save preferences first.";return;}
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+ a.download="test-1.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+function stop(remove){
+ localStorage.removeItem(storageKey);
+ localStorage.removeItem(key+"follow");
+ if(remove){localStorage.removeItem(key+"correction");form.reset();note.textContent="";}
+ restore();
+ statusLine.textContent=remove?"Local test data deleted. Exported files are separate.":"Unsubscribed.";
+}
+document.getElementById("stop").onclick=()=>safely(()=>stop(false));
+document.getElementById("delete").onclick=()=>safely(()=>stop(true));
+
 document.getElementById("clear").onclick=()=>{localStorage.removeItem(key+"follow");localStorage.removeItem(key+"correction");form.reset();note.textContent="Local requests deleted.";};
 </script>
 {% else %}<h1>Timeline unavailable</h1><p>Insufficient matching records in the current archive.</p>{% endif %}
@@ -108,7 +157,12 @@ def render(report, *, verified=None):
     ):
         rows = []
     rows = [{**row, "outcome": outcome(row, verified or {})} for row in rows]
-    return TEMPLATE.render(rows=rows, docket=DOCKET)
+    return TEMPLATE.render(
+        rows=rows,
+        docket=DOCKET,
+        choices=sorted(timeline_catalog(DOCKET).allowed) if rows else [],
+        labels=LABELS,
+    )
 
 
 if __name__ == "__main__":
