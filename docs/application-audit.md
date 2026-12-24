@@ -34,3 +34,22 @@ directs planning applicants to item attachments in the
 No separate packets or minutes were linked in the Agenda Center sample.
 The attachments remain unaudited. Require an issuing authority, stable
 identifier and repeatable version matching there before expanding coverage.
+
+## Private timeline (#291)
+
+Run `uv run python -m sca.project_timeline` after indexing and open
+`pilot/raw/history/quonset.html` locally. Regenerate after each archive
+change. Only the scoped state docket qualifies. No municipal application
+matching or public deployment is enabled. Release remains subject to #17.
+
+The page reuses the meeting feedback fields and payload with a local storage
+adapter. It keeps one correction and one follow request per project in the
+current browser. Test with synthetic text and delete local requests afterward.
+No production reports, subscriptions or email are created.
+
+The existing public recap gate supports councils only. Consequently the live
+Planning Commission example shows gaps. The private renderer can consume
+independently verified final minutes keyed by meeting and agenda SHA-256
+when that coverage becomes available. A changed version, draft, missing
+record or different docket suppresses the outcome. Deferral is tested with
+synthetic evidence. Repeated agenda appearances alone imply no action.
