@@ -109,6 +109,15 @@ def verify(client, public):
     if client.get(missing).status_code != 404:
         raise ValueError("Unknown paths must return 404")
 
+    history = public / "history/index.html"
+    if history.is_file():
+        live_history = BeautifulSoup(
+            fetch("history/", "text/html"), "html.parser", from_encoding="utf-8"
+        )
+        saved_history = BeautifulSoup(history.read_text(), "html.parser")
+        if live_history.select("script") != saved_history.select("script"):
+            raise ValueError("Stale historical filings")
+
     # Check recent weekly HTML even when the edition title hasn't changed.
     paths = ["", f"archive/{week}/"]
     if (public / "coming-up/index.html").exists():

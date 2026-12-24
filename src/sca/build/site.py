@@ -382,7 +382,9 @@ def build_site(
     )
     env.filters["listing"] = listing
     env.filters["slug"] = slug
+    history_file = data / "history.json"
     env.globals.update(
+        has_history=history_file.is_file(),
         event_graph=event_graph,
         base=base,
         webcal=re.sub(r"^https?:", "webcal:", base),
@@ -536,6 +538,13 @@ def build_site(
             env.get_template("town-feed.xml").render(town=town, items=mine[:60]),
         )
         write(folder + "calendar.ics", calendar(mine, base, f"{town} public meetings"))
+    if history_file.is_file():
+        write(
+            "history/index.html",
+            env.get_template("history.html").render(
+                root="../", history=json.loads(history_file.read_text())
+            ),
+        )
     # Search reads one static file. It holds only text already on the pages.
     write("search/index.html", env.get_template("search.html").render(root="../"))
     write(
