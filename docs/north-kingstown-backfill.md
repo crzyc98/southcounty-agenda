@@ -78,3 +78,21 @@ and 57,344,000 bytes peak process memory. Of 32 PDF pages, 29 used native
 text and three were withheld. One DOCX was indexed. No scans occurred in this
 sample. The small fixed set measures exact keyword retrieval only. Update
 the cases when the rolling archive ages past those records.
+
+## Private archive search (#296)
+
+After indexing, run `uv run python -m sca.history_search` from this checkout
+and open http://127.0.0.1:8765/ locally. Stop with Ctrl-C. Keep this service
+on loopback. It links back to the public weekly archive and search without
+adding private records or links to the public build.
+
+The search matches all keywords and filters by town, board, meeting date
+and document type. The first town is North Kingstown. Each result identifies
+the saved revision and hash prefix. Official URLs may change in place.
+PDF links request the cited page where supported. DOCX links open the whole
+file. Only native text and DOCX records matching the current manifest are
+eligible. Rebuild after each backfill to include newly saved revisions.
+
+For a smoke test on the December 24 snapshot, search Fortinet in Town Council
+agendas on December 14. Expect one result on page 3. Minutes have no results
+in this snapshot. Verify the empty state and clear filters at phone widths.
