@@ -54,3 +54,27 @@ The originals totaled 2,575,666 bytes. Total working storage including cache
 and metadata was about 5.7 MB. At the same rate, 730 days would use roughly
 21 MB for agendas alone. Measure minutes, packets, historical revisions and
 OCR output separately before widening the window.
+
+## Private keyword index (#294)
+
+Run `uv run python -m sca.history_index` after a complete backfill.
+This replaces the local SQLite FTS5 index atomically, using only saved manifest
+entries verified against their SHA-256. A failed rebuild leaves the old index
+in place. Check the current manifest before serving results. Citations retain
+the official URL, meeting, version, hash and one-based PDF page. DOCX citations
+cover the document because pagination depends on the viewer.
+
+Native PDF text is preferred. Sparse or garbled pages use local Tesseract.
+Low-confidence pages and pages flagged by the sensitivity screen retain a
+status and citation with empty text. The screen is conservative and can miss
+context. Never publish the database, OCR text or raw snippets. Public copy
+still requires independent editorial review.
+
+Run `uv run python -m sca.history_benchmark` against the December 24 snapshot.
+It rebuilds the private index and checks six fixed phrases against known
+meeting and page pairs. Each query has one target. On the Studio, 6/6 landed
+in the first five results, with a 0.629 second build, 0.34 ms total retrieval
+and 57,344,000 bytes peak process memory. Of 32 PDF pages, 29 used native
+text and three were withheld. One DOCX was indexed. No scans occurred in this
+sample. The small fixed set measures exact keyword retrieval only. Update
+the cases when the rolling archive ages past those records.
