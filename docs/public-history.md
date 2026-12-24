@@ -14,3 +14,14 @@ triggers the saved weekly build. The homepage, town, archive and weekly
 search pages link to the static /history/ page. Its filters run locally
 and cover metadata, not document contents. A filing is not evidence of
 attendance, a decision or complete coverage.
+
+## Private summary queue
+
+Run `uv run python -m sca.history_queue` on the Studio. Redirect stdout
+to a private file outside the checkout. The report groups filings by body
+and year. Each eligible filing has two slots, agenda and minutes. A gap
+means no verified link yet. It does not prove the document is unavailable.
+Annual calendars and canceled notices have no slots. Rebuild after source
+updates and discard obsolete keys. Check the draft flag on every run,
+even if the bytes are unchanged. Jobs still require text extraction and
+claim verification before publication.
