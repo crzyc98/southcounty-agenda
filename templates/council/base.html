@@ -13,6 +13,7 @@
 <header class="top"><div class="wrap">
 <div class="bar">
 <a class="brand" href="{{ root }}{{ '../' if digest }}index.html">South County Agenda</a>
+{% include 'text-size.html' %}
 <nav><a href="{{ root }}index.html">Councils and boards</a>{% if events_enabled %}<a href="{{ root }}events/index.html">Events</a>{% endif %}{% if topics_enabled %}<a href="{{ root }}topics/index.html">Topics</a>{% endif %}{% if developments_enabled %}<a href="{{ root }}developments/index.html">Developments</a>{% endif %}{% if budgets_enabled %}<a href="{{ root }}budgets/index.html">Budgets</a>{% endif %}{% if voting_enabled %}<a href="{{ root }}voting/index.html">Voting</a>{% endif %}{% if beach_passes_enabled %}<a href="{{ root }}beaches/index.html">Beach passes</a>{% endif %}{% if closures_enabled %}<a href="{{ root }}closures/index.html">Closures</a>{% endif %}<a href="{{ root }}about/index.html">How this works</a></nav>
 </div>
 <p class="tagline">Public meetings across Washington County, Rhode Island.</p>
