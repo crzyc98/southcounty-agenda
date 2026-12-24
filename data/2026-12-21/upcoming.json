@@ -1,6 +1,24 @@
 {
-  "checked": "2026-12-23T13:13:32.559318-05:00",
+  "checked": "2026-12-24T07:26:41.036209-05:00",
   "state": [
+    {
+      "town": "South Kingstown",
+      "body": "Planning Board",
+      "start": "2027-01-01T00:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3343&MeetingID=1097601",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3946%5C2026%5C574865.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "South Kingstown",
+      "body": "Technical Review Committee",
+      "start": "2027-01-01T00:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3353&MeetingID=1097602",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6458%5C2026%5C574864.pdf",
+      "cancelled": false,
+      "date_conflict": true
+    },
     {
       "town": "Charlestown",
       "body": "Fire District",
