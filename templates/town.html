@@ -12,6 +12,7 @@
 <div class="hero">
 <p class="kicker">Town · <a href="{{ root }}index.html">All towns</a></p>
 <h1>{{ town }}</h1>
+{% if has_history %}<p><a class="btn main" href="{{ root }}history/index.html?town={{ town|urlencode }}">Search historical meetings</a></p>{% endif %}
 <p class="stats">{% if meetings %}{{ rows.count(meetings|length, 'meeting') }} listed for {{ label }}{% else %}No meetings were listed for {{ town }} for {{ label }}. Check the <a href="{{ portal }}">state meetings portal</a> for late postings.{% endif %}</p>
 <p class="follow"><a href="feed.xml">RSS feed</a> · <a href="{{ webcal }}towns/{{ town|slug }}/calendar.ics">Subscribe to the calendar</a></p>
 </div>

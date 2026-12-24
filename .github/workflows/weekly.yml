@@ -11,6 +11,7 @@ on:
       - 'pilot/reviews.json'
       - 'pilot/recaps.json'
       - 'data/*/summaries.json'
+      - 'data/history.json'
   schedule:
     - cron: '17 8 * * 6'
       timezone: America/New_York

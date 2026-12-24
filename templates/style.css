@@ -213,3 +213,12 @@ body{overflow-wrap:anywhere}
   summary.sum::after{display:none}
   .sum{padding:12pt 0}
 }
+
+#filters{margin:1.25rem 0;padding:1rem;background:var(--well);border-radius:12px}
+#filters label{flex:1 1 9rem}
+#filters label:last-of-type{flex-basis:15rem}
+#filters select,#filters input{width:100%;min-height:46px}
+#records{max-width:100%}
+#records li{padding:1rem 0}
+#records .weeknav{margin:0}
+#coverage{margin-top:1rem}

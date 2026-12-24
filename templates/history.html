@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Historical meeting records · South County Agenda{% endblock %}
+{% block description %}Find Rhode Island public meeting filings, agendas and minutes by town, board and date.{% endblock %}
+{% block main %}
+<div class="hero">
+<p class="kicker">Archive · Washington County, Rhode Island</p>
+<h1>Historical meeting records</h1>
+<p class="lede">{{ "{:,}".format(history.rows|length) }} filings from {{ history.bodies|length }} public bodies · {{ history.rows[-1][0][:4] }}–{{ history.rows[0][0][:4] }}</p>
+<p class="note">Coverage is partial. State listings include cancellations and annual calendars. A listing does not confirm a meeting took place. We add direct document links as we check records.</p>
+<details class="fold"><summary>Coverage by town</summary>
+<ul id="coverage" class="townlist"></ul>
+<p class="note">Dates show the earliest and latest listings, with possible gaps. Shared school committees appear under each member town.</p></details>
+</div>
+<noscript>Enable JavaScript to filter records or <a href="https://opengov.sos.ri.gov/openmeetings">search the state portal</a>.</noscript>
+<form id="filters" class="event-filters" role="search">
+<label>Town<select name="town"><option value="">All towns</option>{% for t in town_names %}<option>{{ t }}</option>{% endfor %}</select></label>
+<label>Board<select name="board"><option value="">All boards</option>{% for b in ['Council','Planning','Zoning','School'] %}<option>{{ b }}</option>{% endfor %}</select></label>
+<label>Year<select name="year"><option value="">All years</option>{% for y in range(history.rows[0][0][:4]|int,history.rows[-1][0][:4]|int - 1,-1) %}<option>{{ y }}</option>{% endfor %}</select></label>
+<label>Document<select name="doc"><option value="">All filings</option><option value="5">Agenda linked</option><option value="6">Minutes linked</option></select></label>
+<label>Search listings<input name="q" type="search" placeholder="Board, date or filing ID"></label>
+<button class="btn" type="reset">Clear filters</button>
+</form>
+<p class="note">For keywords inside recent summaries, use <a href="../search/">weekly search</a>.</p>
+<p id="total" role="status"></p>
+<ul class="pastlist" id="records"></ul>
+<button id="more" type="button" class="btn main" hidden>Show 25 more</button>
+{% endblock %}
+{% block script %}
+<script>
+(() => {
+ const {rows,bodies}={{ history|tojson }};
+ const form=document.querySelector('#filters'), list=document.querySelector('#records'), more=document.querySelector('#more');
+ const params=new URLSearchParams(location.search);
+ for(const field of form.elements) if(field.name && params.has(field.name)) field.value=params.get(field.name);
+ const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
+ const format=day=>new Date(day+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ for(const option of form.elements.town.options){
+   if(!option.value) continue;
+   const subset=rows.filter(r=>bodies[r[2]][1].includes(option.value));
+   add(document.querySelector('#coverage'),'li',option.value+' · '+(subset.length?subset.length+' filings · '+format(subset.at(-1)[0])+' – '+format(subset[0][0]):'No listings yet'));
+ }
+ let matches=[],shown=0;
+ function append(){
+   const next=matches.slice(shown,shown+25);
+   for(const [day,clock,entity,id,status,agenda,minutes] of next){
+     const li=add(list,'li','');
+     const [h,m]=clock.split(':');
+     add(li,'div',format(day)+(status==='Annual calendar'||clock==='00:00'?'':' · '+(h%12||12)+':'+m+(h>=12?' PM':' AM'))+(status==='Listing'?'':' · '+status)).className='meta';
+     add(li,'strong',bodies[entity][0]);
+     const links=add(li,'div','');links.className='weeknav';
+     add(links,'a','State filing '+id).href='https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID='+entity+'&MeetingID='+id;
+     for(const [path,title] of [[agenda,'Agenda'],[minutes,status==='Draft minutes'?'Draft minutes':'Minutes']]){
+       if(path) add(links,'a',title).href='https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath='+encodeURIComponent(path.replaceAll('/',String.fromCharCode(92)));
+     }
+   }
+   shown+=next.length;
+   more.hidden=shown>=matches.length;
+   document.querySelector('#total').textContent=shown?'Showing '+shown+' of '+matches.length+' filings':'No matching filings. Try another year or clear the filters.';
+ }
+ function filter(){
+   const {town,board,year,doc,q}=Object.fromEntries(new FormData(form));
+   const terms=q.trim().toLowerCase().split(/\s+/);
+   matches=rows.filter(r=>{
+     const [name,towns,kind]=bodies[r[2]];
+     if((town&&!towns.includes(town))||(board&&board!==kind)||!r[0].startsWith(year)||(doc&&!r[doc])) return false;
+     const text=[name,...towns,r[0],r[3],r[4],format(r[0])].join(' ').toLowerCase();
+     return terms.every(term=>text.includes(term));
+   });
+   list.replaceChildren();shown=0;append();
+ }
+ form.oninput=filter;form.onreset=()=>setTimeout(filter,0);form.onsubmit=e=>{e.preventDefault();filter()};
+ more.onclick=append;filter();
+})();
+</script>
+{% endblock %}

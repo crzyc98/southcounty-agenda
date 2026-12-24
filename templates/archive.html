@@ -11,6 +11,7 @@
 <div class="hero">
 <p class="kicker">Archive · South County town meetings · <a href="{{ root }}index.html">Latest week</a></p>
 <h1>Past meetings</h1>
+{% if has_history %}<p><a class="btn main" href="{{ root }}history/index.html">Search historical meetings</a></p>{% endif %}
 <p class="lede">Browse earlier weekly listings across nine Washington County, Rhode Island towns. You can also <a href="{{ root }}search/index.html">search all meetings</a>, check a <a href="{{ root }}towns/index.html">town page</a>{% if councils %}, or read <a href="{{ root }}council/index.html">council previews and recaps</a>{% endif %}.</p>
 </div>
 <section class="plain">

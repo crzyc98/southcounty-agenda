@@ -5,6 +5,7 @@
 <div class="hero">
 <p class="kicker">Search</p>
 <h1>Search meetings</h1>
+{% if has_history %}<p><a class="btn main" href="{{ root }}history/index.html">Search historical meetings</a></p>{% endif %}
 <p class="stats">Covers {{ weeks[-1].label }}{% if weeks|length > 1 %} to {{ weeks[0].label }}{% endif %}. It searches the board names and AI previews on this site, not the agendas themselves.</p>
 <form id="search" role="search" hidden>
 <label for="q" class="vh">Search meetings</label>
