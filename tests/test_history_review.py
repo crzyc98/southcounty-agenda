@@ -1,8 +1,11 @@
+import json
+
 import pytest
 
 from sca import history_review as hr
-from sca.build.site import archive_recaps
+from sca.build.site import HIGHLIGHT_BODIES, archive_recaps
 from sca.history_text import priority
+from sca.public_history import TARGET
 
 
 def test_gate_requires_matching_independent_review(tmp_path):
@@ -38,6 +41,12 @@ def test_gate_requires_matching_independent_review(tmp_path):
     review["checks"][0]["confirmed"] = False
     hr.accept(pending, [review], tmp_path)
     assert not hr.process([job], tmp_path)[1]
+
+
+def test_every_reviewed_council_reaches_the_site():
+    assert set(HIGHLIGHT_BODIES) == set(hr.TOWNS)
+    history = json.loads(TARGET.read_text())
+    assert set(archive_recaps(history, {}, [])) == set(history["highlights"])
 
 
 def test_archive_source_and_draft_guard():
