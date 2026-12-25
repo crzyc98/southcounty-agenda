@@ -25,3 +25,18 @@ Annual calendars and canceled notices have no slots. Rebuild after source
 updates and discard obsolete keys. Check the draft flag on every run,
 even if the bytes are unchanged. Jobs still require text extraction and
 claim verification before publication.
+
+## Private text extraction
+
+Run `uv run python -m sca.history_text --limit 20` to process up to 20
+new verified objects. Each run reads the current queue. The private
+`state-history/summary-text-v1` directory holds one JSON file per SHA-256.
+Use only entries matching a current job. Multiple filings may share bytes.
+Keep draft status and filing identity from the current queue.
+
+PDF citations use one-based page numbers. Sparse pages use local Tesseract
+with confidence checks. DOCX citations count body paragraphs in XML order,
+including blank paragraphs. Headers and embedded images are outside this
+pass. A hold replaces the entire extraction if any page fails. Use
+`--retry` to include holds after resolving parser or OCR problems.
+Extraction alone does not verify meeting identity or authorize publication.
