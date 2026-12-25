@@ -72,7 +72,9 @@ def highlights(agenda, minutes):
         ):
             continue
         motion = own.split("VOTED:")[1].strip()
-        if re.search(r"Roll Call|\b(?:Street|Road|Avenue|Lane|Drive)\b", motion, re.IGNORECASE):
+        if re.search(
+            r"Roll Call|\b(?:Street|Road|Avenue|Lane|Drive)\b", motion, re.IGNORECASE
+        ):
             continue
         if (
             not motion.startswith("To ")
