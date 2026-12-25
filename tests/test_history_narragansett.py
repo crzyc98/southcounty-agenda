@@ -133,3 +133,9 @@ def test_archive_layout_uses_the_same_review_gate():
         "checks": [dict(c, confirmed=True) for c in packet["claims"]],
     }
     assert recaps.evaluate(state, source, draft, review)[1] == packet["claims"]
+
+
+def test_denials_never_reach_review_as_approvals():
+    text = "7. {} approve the committee recommendation{}. So unanimously voted."
+    assert hn.candidates([unit(text.format(BY, ""))])
+    assert not hn.candidates([unit(text.format(BY, " and deny a waiver"))])

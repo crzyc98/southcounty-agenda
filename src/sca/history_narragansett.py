@@ -17,6 +17,10 @@ ROUTINE = re.compile(
 )
 
 
+# "Approve the recommendation and deny a waiver" is no approval to a reader.
+DENIAL = re.compile(r"\b(?:deny|denying|denial|reject)\b", re.IGNORECASE)
+
+
 def matches(units, day, kind):
     """The first page names the council and the date the state lists."""
     if kind != "minutes" or not units or "page" not in units[0]:
@@ -41,6 +45,8 @@ def candidates(units):
     found = []
     for page, vote_page, text in parser.passages(units):
         if len(text) > 3000 or ROUTINE.search(text) or sensitive_passage(BODY, text):
+            continue
+        if DENIAL.search(text):
             continue
         found.append((page, vote_page, text, parser.classify(text)))
     return sorted(
