@@ -9,7 +9,18 @@ from sca.public_history import TARGET, export
 
 def test_snapshot_has_only_public_metadata():
     data = json.loads(TARGET.read_text())
-    assert set(data) == {"bodies", "rows"}
+    assert set(data) - {"highlights"} == {"bodies", "rows"}
+    eligible = {
+        fid
+        for _, _, entity, fid, status, _, minutes in data["rows"]
+        if entity == "2296" and status == "Listing" and minutes
+    }
+    for fid, items in data.get("highlights", {}).items():
+        assert fid in eligible and items
+        for item in items:
+            assert set(item) == {"summary", "page", "action"}
+            assert type(item["page"]) is int and item["page"] > 0
+            assert 0 < len(item["summary"]) <= 160
     assert len(data["bodies"]) == 34
     assert len({row[3] for row in data["rows"]}) == len(data["rows"])
     for day, clock, entity, fid, status, agenda, minutes in data["rows"]:

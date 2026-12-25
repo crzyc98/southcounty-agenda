@@ -4,7 +4,7 @@ import json
 import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -352,6 +352,18 @@ def archive_recaps(history, pages, meetings):
         if fid in pages and status not in ("Canceled", "Annual calendar")
     }
     result = {}
+    for day, _, entity, fid, status, _, minutes in history["rows"]:
+        items = history.get("highlights", {}).get(fid)
+        if items and entity == "2296" and status == "Listing" and minutes:
+            result[fid] = {
+                "label": "Selected decisions · AI highlights independently checked against posted minutes · May contain errors",
+                "lines": [
+                    f"{item['action']} · {item['summary']} (PDF p. {item['page']})"
+                    for item in items
+                ],
+                "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath="
+                + quote(minutes.replace("/", chr(92)), safe=""),
+            }
     for meeting in meetings:
         fid = meeting.get("id")
         recap = meeting.get("recap") or {}
@@ -578,13 +590,35 @@ def build_site(
         write(folder + "calendar.ics", calendar(mine, base, f"{town} public meetings"))
     if history_file.is_file():
         history = json.loads(history_file.read_text())
+        summaries = archive_recaps(history, pages, council_meetings)
+        highlights = history.pop("highlights", {})
+        for day, clock, entity, fid, *_ in history["rows"]:
+            if (
+                fid in highlights
+                and fid in summaries
+                and fid.isascii()
+                and fid.isdigit()
+                and fid not in pages
+            ):
+                summaries[fid]["detail"] = f"{fid}/index.html"
+                write(
+                    f"history/{fid}/index.html",
+                    env.get_template("history_meeting.html").render(
+                        root="../../",
+                        body=history["bodies"][entity][0],
+                        day=day,
+                        clock=clock,
+                        items=highlights[fid],
+                        recap=summaries[fid],
+                    ),
+                )
         write(
             "history/index.html",
             env.get_template("history.html").render(
                 root="../",
                 history=history,
                 coverage=pages,
-                recaps=archive_recaps(history, pages, council_meetings),
+                recaps=summaries,
             ),
         )
     # Search reads one static file. It holds only text already on the pages.

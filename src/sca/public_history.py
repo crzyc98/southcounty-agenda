@@ -98,7 +98,14 @@ def export(root=ROOT, *, records=None):
 
 
 if __name__ == "__main__":
-    data = export()
+    from sca.history_review import build, process
+
+    records = json.loads((ROOT / "records.json").read_text())
+    data = export(records=records)
+    jobs, _ = build(data, records)
+    _, released = process(jobs)
+    if released:
+        data["highlights"] = released
     TARGET.write_text(
         json.dumps(data, indent=None, separators=(",", ":")).replace("],[", "],\n[")
         + "\n"

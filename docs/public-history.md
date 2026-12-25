@@ -12,7 +12,7 @@ Only publish the generated file after tests pass and the filing count
 has not regressed unexpectedly. A data-only pull request merged into main
 triggers the saved weekly build. The homepage, town, archive and weekly
 search pages link to the static /history/ page. Its filters run locally
-and cover metadata, not document contents. A filing is not evidence of
+and cover metadata and independently checked recap text. A filing is not evidence of
 attendance, a decision or complete coverage.
 
 ## Private summary queue
@@ -72,7 +72,7 @@ establish factual accuracy. Never feed this output directly to publishing.
 The user LaunchAgent `org.southcountyagenda.private-drafts` runs
 `.venv/bin/python scripts/history_nightly.py` at 03:10 local time while
 logged in. Keep this checkout and the two virtual environments available.
-Each run processes up to 40 new documents across the archive and 80 new
+Each run processes up to 120 new documents across the archive with three extraction workers, 160 new North Kingstown review drafts and 160 new
 Narragansett motion rewrites. A nonblocking lock prevents overlapping runs.
 Extraction, motion matching and generation time out after 30, 5 and 15
 minutes respectively. Logs are under ~/.sca/local-ai/nightly*.log.
@@ -100,3 +100,28 @@ filing ID, body and date. Choose Reviewed recap or search for words in
 the public summaries. The original minutes label and source link travel
 with each recap. Rebuilding removes a recap when its public checks fail.
 The Studio review files are never inputs to the public build.
+
+## Historical North Kingstown reviews
+
+At 03:10 the Studio prioritizes final North Kingstown minutes. The private
+nightly/north directory holds a per-filing status report, source-bound jobs,
+MLX drafts and pending review packets. A failed full-document OCR pass can
+still supply complete typed passages. OCR pages cannot support a decision
+or consent vote. The existing minutes parser checks the format. Up to six
+eligible items per meeting enter drafting, with one per meeting first.
+These are selected highlights. Some meetings have no eligible typed action.
+
+At 04:20 the Studio review task sends up to four batches of ten packets to
+the independent reviewer specified in docs/recaps.md. Keep the minutes and
+review files private. The exact review array goes to
+`python -m sca.history_review --accept` via stdin. Rejected items stay
+private. Changed evidence, source hashes, parser qualification or summaries
+require a new review. If review is unavailable the queue remains pending.
+
+At 05:10 the historical export recomputes eligibility. The optional
+`highlights` object in data/history.json contains only filing IDs mapped to
+lists of checked summaries, action labels and PDF page numbers. An existing
+council recap takes precedence. Never commit packets or model caches.
+To pause review, disable the independent review schedule. To withdraw an
+item, remove its verdict from the private reviews directory and regenerate
+the export before publishing the corrected snapshot.

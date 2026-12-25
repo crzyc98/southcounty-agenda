@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 AI = Path.home() / ".sca/local-ai/.venv/bin/python"
 
 
-def run(extract_limit=40, draft_limit=80):
+def run(extract_limit=120, draft_limit=160):
     os.umask(0o077)
     BASE.mkdir(exist_ok=True, parents=True)
     with (BASE / "lock").open("a") as lock, TemporaryDirectory(dir=BASE) as temp:
@@ -28,11 +28,22 @@ def run(extract_limit=40, draft_limit=80):
                     "sca.history_text",
                     "--limit",
                     str(extract_limit),
+                    "--workers",
+                    "3",
                 ],
                 cwd=REPO,
                 timeout=1800,
                 check=True,
             )
+        prepare = [sys.executable, "-m", "sca.history_review"]
+        subprocess.run(prepare, cwd=REPO, timeout=300, check=True)
+        subprocess.run(
+            [AI, "scripts/north_mlx.py", str(draft_limit)],
+            cwd=REPO,
+            timeout=900,
+            check=True,
+        )
+        subprocess.run(prepare, cwd=REPO, timeout=300, check=True)
         with source.open("w") as f:
             subprocess.run(
                 [sys.executable, "-m", "sca.history_drafts"],
