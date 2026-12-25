@@ -125,3 +125,18 @@ council recap takes precedence. Never commit packets or model caches.
 To pause review, disable the independent review schedule. To withdraw an
 item, remove its verdict from the private reviews directory and regenerate
 the export before publishing the corrected snapshot.
+
+### Historical Narragansett reviews
+
+Narragansett Town Council (entity 2104) shares the same queue, private
+directory and review steps. Its archived minutes use three layouts, so
+`sca.minutes.narragansett_history` reads them apart from the live parser.
+Changing one never requalifies the other. The archive layout has its own
+controls and its own entry in pilot/recap-gate.json. After changing that
+parser, run `python -m sca.recaps qualify "Historical Narragansett Town
+Council"`. This discards every earlier review of its highlights.
+
+An item is used only when it has one motion and one readable result. Amended,
+withdrawn, failed and denied motions are left out, as are minutes approvals
+and routine tax waivers. A consent item needs a count that matches the motion.
+Work sessions and scanned pages usually yield nothing.
