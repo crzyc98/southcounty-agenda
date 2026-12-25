@@ -344,6 +344,10 @@ def load_week(path):
     }
 
 
+# Councils with reviewed archive highlights: Narragansett and North Kingstown.
+HIGHLIGHT_BODIES = ("2104", "2296")
+
+
 def archive_recaps(history, pages, meetings):
     """Project only verified, public council copy from this build."""
     eligible = {
@@ -354,7 +358,7 @@ def archive_recaps(history, pages, meetings):
     result = {}
     for day, _, entity, fid, status, _, minutes in history["rows"]:
         items = history.get("highlights", {}).get(fid)
-        if items and entity == "2296" and status == "Listing" and minutes:
+        if items and entity in HIGHLIGHT_BODIES and status == "Listing" and minutes:
             result[fid] = {
                 "label": "Selected decisions · AI highlights independently checked against posted minutes · May contain errors",
                 "lines": [
