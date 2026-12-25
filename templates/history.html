@@ -55,7 +55,7 @@
      const [h,m]=clock.split(':');
      const [name,towns]=bodies[entity];
      const recap=recaps[id];
-     const page=coverage[id] && status!=='Canceled' && status!=='Annual calendar' ? '../council/'+coverage[id] : null;
+     const page=recap?.detail || (coverage[id] && status!=='Canceled' && status!=='Annual calendar' ? '../council/'+coverage[id] : null);
      const row=add(group,'details','');row.className='row';row.id='meeting-'+id;
      const sum=add(row,'summary','');sum.className='sum';
      add(sum,'span',status==='Annual calendar'||clock==='00:00'?'—':(h%12||12)+':'+m+(h>=12?' PM':' AM')).className='time';

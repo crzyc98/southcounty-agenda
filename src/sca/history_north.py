@@ -18,7 +18,9 @@ def matches(units, day, kind):
         and (
             expected in header.split("AGENDA")[0] and "AGENDA" in header
             if kind == "agenda"
-            else header.startswith(expected + "BOOK")
+            else header.startswith(
+                (expected + "BOOK", expected + "ATTHEREGULARMEETING")
+            )
         )
     )
 

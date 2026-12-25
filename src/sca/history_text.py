@@ -2,7 +2,9 @@
 
 import argparse
 import json
+import os
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -75,12 +77,21 @@ def extract(raw, *, spacing=3):
     return units
 
 
-def batch(root: Path = ROOT, limit=20, retry=False):
+def priority(job):
+    if job.get("entity") == "2296":
+        if job.get("kind") == "minutes" and not job.get("draft"):
+            return 0
+        return 1
+    return 2
+
+
+def batch(root: Path = ROOT, limit=20, retry=False, *, workers=1):
     folder = root / "summary-text-v1"
     folder.mkdir(mode=0o700, exist_ok=True)
     counts = Counter()
     seen = set()
-    for job in audit(root)["jobs"]:
+    tasks = []
+    for job in sorted(audit(root)["jobs"], key=priority):
         digest = job["sha256"]
         if digest in seen:
             continue
@@ -94,30 +105,43 @@ def batch(root: Path = ROOT, limit=20, retry=False):
             and (not retry or "units" in previous)
         ):
             continue
-        if counts.total() >= limit:
+        if len(tasks) >= limit:
             break
-        result = {"sha256": digest}
-        if spacing == 1:
-            result["spacing"] = 1
-        try:
-            raw = (root / "objects" / digest).read_bytes()
-            if sha256(raw).hexdigest() != digest:
-                raise ValueError("source changed")
-            result["units"] = extract(raw, spacing=spacing)
-            counts["extracted"] += 1
-        except Exception as exc:
-            if isinstance(exc, (NameError, AttributeError, TypeError, MemoryError)):
-                raise
-            result["hold"] = type(exc).__name__
-            counts["held"] += 1
-        with NamedTemporaryFile(mode="w", dir=folder, delete=False) as out:
-            json.dump(result, out)
-        Path(out.name).replace(target)
+        tasks.append((root, folder, target, digest, spacing))
+    if workers == 1:
+        counts.update(map(extract_one, tasks))
+    elif tasks:
+        os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            counts.update(pool.map(extract_one, tasks))
     return dict(counts)
+
+
+def extract_one(task):
+    root, folder, target, digest, spacing = task
+    result = {"sha256": digest}
+    if spacing == 1:
+        result["spacing"] = 1
+    try:
+        raw = (root / "objects" / digest).read_bytes()
+        if sha256(raw).hexdigest() != digest:
+            raise ValueError("source changed")
+        result["units"] = extract(raw, spacing=spacing)
+        status = "extracted"
+    except Exception as exc:
+        if isinstance(exc, (NameError, AttributeError, TypeError, MemoryError)):
+            raise
+        result["hold"] = type(exc).__name__
+        status = "held"
+    with NamedTemporaryFile(mode="w", dir=folder, delete=False) as out:
+        json.dump(result, out)
+    Path(out.name).replace(target)
+    return status
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument("--retry", action="store_true")
     print(json.dumps(batch(**vars(parser.parse_args()))))

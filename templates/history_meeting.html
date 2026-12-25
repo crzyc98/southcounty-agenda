@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ body }} · {{ day }} · South County Agenda{% endblock %}
+{% block description %}Selected decisions from the {{ day }} meeting of the {{ body }}.{% endblock %}
+{% block main %}
+<article class="hero">
+<p class="kicker"><a href="../?doc=recap">Meeting recaps</a> · Rhode Island</p>
+<h1>{{ body }}</h1>
+<p class="stats"><time datetime="{{ day }}">{{ day }}</time>{% if clock != '00:00' %} · {{ clock }} Eastern{% endif %}</p>
+<p><a class="btn main" href="{{ recap.url }}">Read the full minutes ↗</a></p>
+<h2>What happened</h2>
+<p class="note">{{ recap.label }}</p>
+{% for item in items %}
+<section class="row">
+<h3 class="meta">{{ item.action }}</h3>
+<p class="lede">{{ item.summary }}</p>
+<p><a href="{{ recap.url }}#page={{ item.page }}">Minutes · PDF page {{ item.page }}</a></p>
+</section>
+{% endfor %}
+</article>
+{% endblock %}
