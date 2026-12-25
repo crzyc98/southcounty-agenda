@@ -51,7 +51,7 @@
 {% if item.proposed_amount %}<div style="font-size:14px;color:#566267">Proposed cost: <b style="color:#1b2225">{{ item.proposed_amount }}</b></div>{% endif %}
 {% if item.approved_amount %}<div style="font-size:14px;color:#566267">Approved spending: <b style="color:#1b2225">{{ item.approved_amount }}</b></div>{% endif %}
 {% if item.capped_amount %}<div style="font-size:14px;color:#566267">Approved up to: <b style="color:#1b2225">{{ item.capped_amount }}</b></div>{% endif %}
-{% if item.vote %}<div style="font-size:14px;color:#566267">Vote: {{ item.vote }}</div>{% endif %}
+{% if item.vote %}<div style="font-size:14px;color:#566267">{% if not item.vote.startswith('Motion:') %}Vote: {% endif %}{{ item.vote }}</div>{% endif %}
 </div>
 {% if loop.last or loop.nextitem.url != item.url %}
 <div style="font-size:14px;margin:8px 0 0"><a href="{{ item.url }}" style="color:#0e5a6b">Full recap</a> · <a href="{{ item.minutes_url }}" style="color:#0e5a6b">Minutes</a></div>

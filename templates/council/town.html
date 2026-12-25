@@ -1,20 +1,37 @@
 {% extends 'council/base.html' %}
+{% block index_styles %}{% include 'meeting-index.css' %}{% endblock %}
 {% block title %}{{ town }} {% if boards %}council and board{% else %}Town Council{% endif %} meetings{% endblock %}
 {% block description %}{{ town }} {% if boards %}council and board{% else %}Town Council{% endif %} meetings previewed in plain English, with links to the agendas.{% endblock %}
 {% block header %}
 <p class="kicker">Town council{% if boards %} and boards{% endif %}</p>
 <h1>{{ town }}</h1>
-<p class="lede">{% if boards %}What is on the agenda for the council and the {{ boards|listing }}, from the documents the town posts.{% else %}What is on the council’s agenda, from the documents the town posts.{% endif %}</p>
+<p class="lede">{% if boards %}Agendas and recaps for the council and the {{ boards|listing }}.{% else %}What is on the council’s agenda and what happened at past meetings.{% endif %}</p>
+{% if not meetings %}
+<p class="quiet note upcoming-empty">No {% if not boards %}council {% endif %}agenda is posted yet.{% if notices %} <a class="inline-jump" href="#notices">Public notices ↓</a>{% endif %}</p>
+{% elif past or notices %}
+<nav class="recap-nav town-jump" aria-label="Page sections">
+<a class="g-decided" href="#upcoming"><b>{{ meetings|length }}</b> upcoming</a>
+{% if past %}<a class="g-decided" href="#past"><b>{{ past|length }}</b> past meeting{{ '' if past|length == 1 else 's' }}</a>{% endif %}
+{% if notices %}<a class="g-later" href="#notices">Public notices</a>{% endif %}
+</nav>
+{% endif %}
 {% endblock %}
 {% block main %}
-<section>
-<h2>Upcoming meetings</h2>
+<div class="meeting-index">
 {% if meetings %}
+<section id="upcoming">
+<h2>Upcoming meetings <span>{{ meetings|length }}</span></h2>
 {% include 'council/list.html' %}
-{% else %}<p class="note">No {% if not boards %}council {% endif %}agenda is posted yet.</p>{% endif %}
 </section>
+{% endif %}
+{% if past %}
+<section id="past">
+<h2>Past meetings <span>{{ past|length }}</span></h2>
+{% set meetings = past %}{% set held = true %}{% include 'council/list.html' %}
+</section>
+{% endif %}
 {% if notices %}
-<section class="town-notices">
+<section class="town-notices" id="notices">
 <h2>Public notices</h2>
 {% for source in notices %}
 {% if not source.failed %}
@@ -30,17 +47,17 @@
 </article>
 {% endfor %}
 {% endif %}
+{% endfor %}
+<details class="story-source notice-sources">
+<summary>Notice sources ({{ notices|length }})</summary>
+{% for source in notices %}
 <p class="notice-source note"><a href="{{ source.url }}">{{ source.label|default('Town notices') }}</a>{% if source.checked %} · Last successful check {{ source.checked }}{% endif %}</p>
 {% endfor %}
+</details>
 {% if notices|rejectattr('failed')|selectattr('items')|first is defined %}
 <script>{% include 'council/expiry.js' %}</script>
 {% endif %}
 </section>
 {% endif %}
-{% if past %}
-<section>
-<h2>Past meetings</h2>
-{% set meetings = past %}{% set held = true %}{% include 'council/list.html' %}
-</section>
-{% endif %}
+</div>
 {% endblock %}

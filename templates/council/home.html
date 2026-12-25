@@ -1,21 +1,24 @@
 {% extends 'council/base.html' %}
+{% block index_styles %}{% include 'meeting-index.css' %}{% endblock %}
 {% block title %}Upcoming council and board meetings{% endblock %}
 {% block header %}
 <p class="kicker">Councils and boards</p>
-<h1>Upcoming council and board meetings</h1>
-<p class="lede">Council{% if expanded %} and board{% endif %} agendas for {{ town_links|map('first')|list|listing }}, item by item in plain English.</p>
+<h1>Council and board meetings</h1>
+<p class="lede">Upcoming agendas and recent decisions from {{ town_links|length }} towns in South County.</p>
 {% endblock %}
 {% block main %}
-<section>
-<h2>Upcoming meetings</h2>
+<div class="meeting-index">
 {% if meetings %}
+<section>
+<h2>Upcoming meetings <span>{{ meetings|length }}</span></h2>
 {% include 'council/list.html' %}
-{% else %}<p class="note">No agendas are posted yet.</p>{% endif %}
 </section>
+{% else %}<p class="quiet note">No upcoming agendas are posted yet.</p>{% endif %}
 {% if past %}
 <section>
-<h2>Recent meetings</h2>
+<h2>Recent meetings <span>{{ past|length }}</span></h2>
 {% set meetings = past %}{% set held = true %}{% include 'council/list.html' %}
 </section>
 {% endif %}
+</div>
 {% endblock %}

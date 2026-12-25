@@ -8,7 +8,7 @@
 {% block head %}{% endblock %}
 <link rel="alternate" type="application/rss+xml" title="South County Agenda" href="{{ root }}feed.xml">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
-<style>{% include 'style.css' %}</style>
+<style>{% include 'style.css' %}{% block index_styles %}{% endblock %}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -16,10 +16,10 @@
 <div class="bar">
 <a class="brand" href="{{ root }}index.html">South County Agenda</a>
 {% include 'text-size.html' %}
-<nav><a href="{{ root }}coming-up/">Coming up</a><a href="{{ root }}archive/index.html">Past meetings</a>{% if councils %}<a href="{{ root }}council/index.html">Councils and boards</a>{% endif %}<a href="{{ root }}towns/index.html">Towns</a><a href="{{ root }}search/index.html">Search</a><a href="{{ root }}index.html#about">About</a></nav>
+<nav><a href="{{ root }}coming-up/">Coming up</a><a href="{{ root }}archive/index.html"{% block nav_archive %}{% endblock %}>Past meetings</a>{% if councils %}<a href="{{ root }}council/index.html">Councils and boards</a>{% endif %}<a href="{{ root }}towns/index.html">Towns</a><a href="{{ root }}search/index.html">Search</a><a href="{{ root }}index.html#about">About</a></nav>
 </div>
-<p class="tagline">Public meetings across nine Washington County, Rhode Island towns.</p>
-<p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
+<p class="tagline">Public meetings · Washington County, Rhode Island</p>
+{% block masthead %}<p class="masthead">Unofficial · AI previews from posted agendas may contain errors — check the original posting.</p>{% endblock %}
 </div></header>
 <main class="wrap" id="main">
 {% block main %}{% endblock %}
