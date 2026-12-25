@@ -1,6 +1,7 @@
 {% extends 'council/base.html' %}
 {% block title %}{{ m.body }}, {{ m.day }}{% endblock %}
 {% block description %}What is on the agenda for the {{ m.body }} meeting on {{ m.day }}, with links to the agenda.{% endblock %}
+{% block masthead %}<p class="masthead">{% if m.recap and (m.recap.status == 'verified' or (m.recap.early is defined and m.recap.early)) %}Unofficial · AI recap from posted minutes may contain errors — check the source.{% else %}Unofficial · AI previews may contain errors — check the original posting.{% endif %}</p>{% endblock %}
 {% block header %}
 <p class="kicker"><a href="{{ root }}{{ m.town_slug }}/index.html">{{ m.town }}</a></p>
 <div class="headline"><span class="tile" aria-hidden="true"><span>{{ m.month }}</span><b>{{ m.dom }}</b></span><h1>{{ m.body }}</h1></div>
@@ -68,7 +69,7 @@
 <p class="acts"><a class="btn main" href="{{ m.recap.minutes_url }}">Read the minutes <span aria-hidden="true">↗</span></a></p>
 {% if m.recap.groups | length > 1 %}
 <nav class="recap-nav" aria-label="Sections of this recap">
-{% for group in m.recap.groups %}<a class="g-{{ group.key }}" href="#recap-{{ group.key }}"><b>{{ group['items'] | length }}</b> {{ {'decided': 'decided', 'consent': 'passed together', 'later': 'postponed or not final', 'talk': 'discussed'}[group.key] }}</a>{% endfor %}
+{% for group in m.recap.groups %}<a class="g-{{ group.key }}" href="#recap-{{ group.key }}"><b>{{ group['items'] | length }}</b><span>{{ {'decided': 'decided', 'consent': 'passed together', 'later': 'postponed or not final', 'talk': 'discussed'}[group.key] }}</span></a>{% endfor %}
 </nav>
 {% endif %}
 {% for group in m.recap.groups %}
@@ -84,7 +85,7 @@
 {% if item.proposed_amount %}<div class="recap-meta">Proposed cost: <b>{{ item.proposed_amount }}</b></div>{% endif %}
 {% if item.approved_amount %}<div class="recap-meta">Approved spending: <b>{{ item.approved_amount }}</b></div>{% endif %}
 {% if item.capped_amount %}<div class="recap-meta">Approved up to: <b>{{ item.capped_amount }}</b></div>{% endif %}
-{% if item.vote %}<div class="recap-meta">Vote: {{ item.vote }}</div>{% endif %}
+{% if item.vote %}<div class="recap-meta">{% if not item.vote.startswith('Motion:') %}Vote: {% endif %}{{ item.vote }}</div>{% endif %}
 </li>
 {% endfor %}
 </ul>

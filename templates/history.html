@@ -1,29 +1,41 @@
 {% extends 'base.html' %}
+{% block index_styles %}{% include 'meeting-index.css' %}{% endblock %}
+{% block nav_archive %} aria-current="page"{% endblock %}
 {% block title %}Historical meeting records · South County Agenda{% endblock %}
 {% block description %}Find Rhode Island public meeting filings, agendas and minutes by town, board and date.{% endblock %}
+{% block masthead %}<p class="masthead" id="masthead-note">Unofficial · Filings and AI recaps may contain errors — check the source.</p>{% endblock %}
 {% block main %}
+<div class="archive-view">
 <div class="hero">
-<p class="kicker">Archive · Washington County, Rhode Island</p>
-<h1>Historical meeting records</h1>
-<p class="lede">{{ "{:,}".format(history.rows|length) }} filings from {{ history.bodies|length }} public bodies · {{ history.rows[-1][0][:4] }}–{{ history.rows[0][0][:4] }}</p>
+<p class="kicker">Archive<span class="eyebrow-ext"> · Washington County, Rhode Island</span></p>
+<h1 id="archive-title">Historical meeting records</h1>
+<p class="lede" id="archive-intro">{{ "{:,}".format(history.rows|length) }} filings from {{ history.bodies|length }} public bodies ({{ history.rows[-1][0][:4] }}–{{ history.rows[0][0][:4] }})</p>
+<details class="fold" id="coverage-fold"><summary>Coverage by town · partial records</summary>
 <p class="note">Coverage is partial. State listings include cancellations and annual calendars. A listing does not confirm a meeting took place. We add direct document links as we check records.</p>
-<details class="fold"><summary>Coverage by town</summary>
 <ul id="coverage" class="townlist"></ul>
 <p class="note">Dates show the earliest and latest listings, with possible gaps. Shared school committees appear under each member town.</p></details>
 </div>
 <noscript>Enable JavaScript to filter records or <a href="https://opengov.sos.ri.gov/openmeetings">search the state portal</a>.</noscript>
+<nav class="archive-modes" aria-label="Meeting archive">
+<a id="filings" href="./">All filings</a><a id="recaps" href="?doc=recap">Meeting recaps <span class="tab-count" id="recap-tab-count"></span></a>
+</nav>
+<div class="archive-layout">
+<details class="filter-panel" open>
+<summary>Search and filter</summary>
 <form id="filters" class="event-filters" role="search">
+<label>Search<input name="q" type="search" placeholder="Topic, board or ID"></label>
 <label>Town<select name="town"><option value="">All towns</option>{% for t in town_names %}<option>{{ t }}</option>{% endfor %}</select></label>
 <label>Board<select name="board"><option value="">All boards</option>{% for b in ['Council','Planning','Zoning','School'] %}<option>{{ b }}</option>{% endfor %}</select></label>
 <label>Year<select name="year"><option value="">All years</option>{% for y in range(history.rows[0][0][:4]|int,history.rows[-1][0][:4]|int - 1,-1) %}<option>{{ y }}</option>{% endfor %}</select></label>
-<label>Document<select name="doc"><option value="">All filings</option><option value="recap">Meeting recap</option><option value="5">Agenda linked</option><option value="6">Minutes linked</option></select></label>
-<label>Search listings and recaps<input name="q" type="search" placeholder="Topic, board, date or filing ID"></label>
-<button class="btn" type="reset">Clear filters</button>
+<label id="doc-filter">Document<select name="doc"><option value="">All filings</option><option value="recap">Meeting recap</option><option value="5">Agenda linked</option><option value="6">Minutes linked</option></select></label>
+<button id="clear-filters" class="btn clear-btn" type="button" hidden>Clear filters</button>
 </form>
-<p class="note"><a href="?doc=recap">Browse meeting recaps</a> · Select a meeting to see highlights and sources.</p>
+</details>
+<div>
 <p id="total" role="status"></p>
 <div id="records"></div>
 <button id="more" type="button" class="btn main" hidden>Show 25 more</button>
+</div></div></div>
 {% endblock %}
 {% block script %}
 <script>
@@ -32,6 +44,8 @@
  const coverage={{ coverage|default({})|tojson }};
  const {rows,bodies}={{ history|tojson }};
  const form=document.querySelector('#filters'), list=document.querySelector('#records'), more=document.querySelector('#more');
+ const docFilter=document.querySelector('#doc-filter'), clearBtn=document.querySelector('#clear-filters');
+ const coverageFold=document.querySelector('#coverage-fold'), masthead=document.querySelector('#masthead-note');
  const params=new URLSearchParams(location.search);
  for(const field of form.elements) if(field.name && params.has(field.name)) field.value=params.get(field.name);
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
@@ -41,7 +55,40 @@
    const subset=rows.filter(r=>bodies[r[2]][1].includes(option.value));
    add(document.querySelector('#coverage'),'li',option.value+' · '+(subset.length?subset.length+' filings · '+format(subset.at(-1)[0])+' – '+format(subset[0][0]):'No listings yet'));
  }
- let matches=[],shown=0;
+ const panel=document.querySelector('.filter-panel');
+ const title=document.querySelector('#archive-title'), intro=document.querySelector('#archive-intro');
+ const defaultTitle=title.textContent, defaultIntro=intro.textContent, defaultTab=document.title;
+ const defaultMasthead=masthead.textContent;
+ const recapCount=rows.filter(r=>recaps[r[3]]).length;
+ document.querySelector('#recap-tab-count').textContent=recapCount;
+ panel.open=matchMedia('(min-width: 850px)').matches;
+ const slotCounts=new Map();
+ for(const [day,clock,entity] of rows){
+   const k=day+'|'+clock+'|'+entity;
+   slotCounts.set(k,(slotCounts.get(k)||0)+1);
+ }
+ function renderTeaser(parent, raw){
+   let text=raw.replace(/\s*\(PDF p\.\s*\d+\)\s*$/,'').trim();
+   const splitAction=text.match(/^([^·]+?)\s*·\s*(.+)$/);
+   if(splitAction){
+     const action=splitAction[1].trim(), rest=splitAction[2].trim();
+     const dropAction=/^(Approved|Discussion|Passed)$/i.test(action) || rest.toLowerCase().includes(action.toLowerCase());
+     text=dropAction?rest:(action+': '+rest);
+   }
+   const splitTopic=text.match(/^([^:]{2,45}):\s*(.+)$/);
+   if(splitTopic){
+     const topic=splitTopic[1].trim(), rest=splitTopic[2].trim();
+     if(/^[A-Z]/.test(rest)){
+       parent.textContent=rest;
+       return;
+     }
+     add(parent,'strong',topic+': ');
+     parent.append(document.createTextNode(rest));
+     return;
+   }
+   parent.textContent=text;
+ }
+ let matches=[],shown=0,recapMode=false;
  function append(){
    const next=matches.slice(shown,shown+25);
    for(const [day,clock,entity,id,status,agenda,minutes] of next){
@@ -56,19 +103,47 @@
      const [name,towns]=bodies[entity];
      const recap=recaps[id];
      const page=recap?.detail || (coverage[id] && status!=='Canceled' && status!=='Annual calendar' ? '../council/'+coverage[id] : null);
-     const row=add(group,'details','');row.className='row';row.id='meeting-'+id;
+     const entry=add(group,'div','');entry.className='archive-entry'+(recap?' is-recap':'');
+     const row=add(entry,'details','');row.className='row';row.id='meeting-'+id;
      const sum=add(row,'summary','');sum.className='sum';
-     add(sum,'span',status==='Annual calendar'||clock==='00:00'?'—':(h%12||12)+':'+m+(h>=12?' PM':' AM')).className='time';
+     const timeText=status==='Annual calendar'||clock==='00:00'?'—':(h%12||12)+':'+m+(h>=12?' PM':' AM');
+     add(sum,'span',timeText).className='time';
      const meta=add(sum,'span','');meta.className='meta';
-     add(meta,'span',towns.join(' · ')).className='town';
-     if(status!=='Listing') add(meta,'span',status).className='badge';
-     if(recap) add(meta,'span',recap.early?'Early recap':'Meeting recap').className='tag';
-     add(sum,'span',name).className='who';
-     if(recap) add(sum,'span',recap.lines[0]).className='gist';
-     const box=add(row,'div','');box.className='more';
-     if(page && recap){
-       const full=add(box,'a','Meeting details');full.href=page;full.className='council';
+     const redundantTown=towns.length===1 && name.toLowerCase().startsWith(towns[0].toLowerCase());
+     if(!redundantTown) add(meta,'span',towns.join(' · ')).className='town';
+     if(status==='Canceled') add(meta,'span','Canceled').className='doc-pill doc-cancel';
+     else if(status==='Annual calendar') add(meta,'span','Annual calendar').className='doc-pill doc-neutral';
+     if(recap){
+       row.classList.add('has-recap');
+       const count=recap.lines.length;
+       if(recap.early){
+         add(meta,'span','Early recap').className='doc-pill doc-draft';
+       } else if(!recapMode){
+         add(meta,'span','Meeting recap').className='doc-pill';
+       }
+       add(meta,'span',count+(count===1?' highlight':' highlights')).className='meta-count';
+     } else {
+       if(agenda) add(meta,'span','Agenda').className='doc-pill';
+       if(minutes){
+         const isDraft=status==='Draft minutes';
+         add(meta,'span',isDraft?'Draft minutes':'Minutes').className='doc-pill'+(isDraft?' doc-draft':'');
+       } else if(status==='Draft minutes'){
+         add(meta,'span','Draft minutes').className='doc-pill doc-draft';
+       } else if(!agenda && status==='Listing'){
+         const dup=slotCounts.get(day+'|'+clock+'|'+entity)>1;
+         add(meta,'span',dup?'Filing #'+id:'Listing only').className='doc-muted';
+       }
      }
+     add(sum,'span',name).className='who';
+     if(recap){
+       const gist=add(sum,'span','');gist.className='gist';
+       renderTeaser(gist,recap.lines[0]);
+     }
+     const cue=add(sum,'span','');cue.className='expand-cue';
+     const closedLabel=recap?(recap.lines.length>1?'+'+(recap.lines.length-1)+' more':'Sources'):'Details';
+     add(cue,'span',closedLabel).className='cue-closed';
+     add(cue,'span','Show less').className='cue-open';
+     const box=add(row,'div','');box.className='more';
      if(recap){
        add(box,'p',recap.label).className='fine';
        if(recap.lines.length>1){
@@ -85,16 +160,46 @@
      for(const [path,title] of [[agenda,'Agenda'],[minutes,status==='Draft minutes'?'Draft minutes':'Minutes']]){
        if(path) add(links,'a',title).href='https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath='+encodeURIComponent(path.replaceAll('/',String.fromCharCode(92)));
      }
+     if(page && recap){
+       const foot=add(entry,'div','');foot.className='entry-foot';
+       const full=add(foot,'a','Read full recap →');full.href=page;full.className='full-recap';
+     }
    }
    shown+=next.length;
    more.hidden=shown>=matches.length;
-   document.querySelector('#total').textContent=shown?'Showing '+shown+' of '+matches.length+' filings':'No matching filings. Try another year or clear the filters.';
+   const unit=recapMode?'recap':'filing';
+   const totalEl=document.querySelector('#total');
+   if(!shown){
+     totalEl.textContent='No matching '+unit+'s. Try another year or clear the filters.';
+   } else if(recapMode && shown===matches.length){
+     totalEl.textContent=matches.length+' '+unit+(matches.length===1?'':'s');
+   } else {
+     totalEl.textContent='Showing '+shown+' of '+matches.length.toLocaleString('en-US')+' '+unit+(matches.length===1?'':'s');
+   }
  }
  function filter(){
    const {town,board,year,doc,q}=Object.fromEntries(new FormData(form));
    const query=new URLSearchParams(new FormData(form));
    for(const key of [...query.keys()]) if(!query.get(key)) query.delete(key);
    window.history.replaceState(null,'',location.pathname+(query.size?'?'+query:''));
+   recapMode=doc==='recap';
+   title.textContent=recapMode?'Meeting recaps':defaultTitle;
+   document.title=recapMode?'Meeting recaps · South County Agenda':defaultTab;
+   intro.textContent=recapMode?'Plain-English highlights checked against posted minutes and town overviews.':defaultIntro;
+   masthead.textContent=recapMode?'Unofficial · AI recaps from minutes and overviews may contain errors — check the source.':defaultMasthead;
+   docFilter.hidden=recapMode;
+   coverageFold.hidden=recapMode;
+   for(const mode of ['filings','recaps']){
+     const link=document.getElementById(mode);
+     const target=new URLSearchParams(query);
+     if(mode==='recaps') target.set('doc','recap'); else target.delete('doc');
+     link.href=location.pathname+(target.size?'?'+target:'');
+     if(mode==='recaps'?recapMode:!doc) link.setAttribute('aria-current','page');
+     else link.removeAttribute('aria-current');
+   }
+   const active=[town,board,year,q,recapMode?'':doc].filter(Boolean).length;
+   clearBtn.hidden=!active;
+   panel.querySelector('summary').textContent='Search and filter'+(active?' ('+active+')':'');
    const terms=q.trim().toLowerCase().split(/\s+/);
    matches=rows.filter(r=>{
      const [name,towns,kind]=bodies[r[2]];
@@ -104,7 +209,13 @@
    });
    list.replaceChildren();shown=0;append();
  }
- form.oninput=filter;form.onreset=()=>setTimeout(filter,0);form.onsubmit=e=>{e.preventDefault();filter()};
+ clearBtn.onclick=()=>{
+   const keepRecap=recapMode;
+   form.reset();
+   if(keepRecap) form.elements.doc.value='recap';
+   filter();
+ };
+ form.oninput=filter;form.onsubmit=e=>{e.preventDefault();filter()};
  more.onclick=append;filter();
 })();
 </script>

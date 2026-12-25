@@ -66,7 +66,7 @@
 {% if item.proposed_amount %}<div class="recap-meta">Proposed cost: <b>{{ item.proposed_amount }}</b></div>{% endif %}
 {% if item.approved_amount %}<div class="recap-meta">Approved spending: <b>{{ item.approved_amount }}</b></div>{% endif %}
 {% if item.capped_amount %}<div class="recap-meta">Approved up to: <b>{{ item.capped_amount }}</b></div>{% endif %}
-{% if item.vote %}<div class="recap-meta">Vote: {{ item.vote }}</div>{% endif %}
+{% if item.vote %}<div class="recap-meta">{% if not item.vote.startswith('Motion:') %}Vote: {% endif %}{{ item.vote }}</div>{% endif %}
 </li>
 {% if loop.last or loop.nextitem.url != item.url %}
 </ul>

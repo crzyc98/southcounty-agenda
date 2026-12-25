@@ -6,7 +6,7 @@
 <title>{% block title %}{% endblock %} · South County Agenda · RI</title>
 <meta name="description" content="{% block description %}Council and board meetings in South County, Rhode Island, previewed in plain English with links to the agendas.{% endblock %}">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
-<style>{% include 'style.css' %}</style>
+<style>{% include 'style.css' %}{% block index_styles %}{% endblock %}</style>
 </head>
 <body class="narrow">
 <a class="skip" href="#main">Skip to content</a>
@@ -14,11 +14,12 @@
 <div class="bar">
 <a class="brand" href="{{ root }}{{ '../' if digest }}index.html">South County Agenda</a>
 {% include 'text-size.html' %}
-<nav><a href="{{ root }}index.html">Councils and boards</a>{% if events_enabled %}<a href="{{ root }}events/index.html">Events</a>{% endif %}{% if topics_enabled %}<a href="{{ root }}topics/index.html">Topics</a>{% endif %}{% if developments_enabled %}<a href="{{ root }}developments/index.html">Developments</a>{% endif %}{% if budgets_enabled %}<a href="{{ root }}budgets/index.html">Budgets</a>{% endif %}{% if voting_enabled %}<a href="{{ root }}voting/index.html">Voting</a>{% endif %}{% if beach_passes_enabled %}<a href="{{ root }}beaches/index.html">Beach passes</a>{% endif %}{% if closures_enabled %}<a href="{{ root }}closures/index.html">Closures</a>{% endif %}<a href="{{ root }}about/index.html">How this works</a></nav>
+{% set active_town = town|default(m.town if m is defined else '') %}
+<nav>{% if digest %}<a href="{{ root }}../coming-up/">Coming up</a><a href="{{ root }}../archive/index.html">Past meetings</a>{% endif %}<a href="{{ root }}index.html"{% block nav_councils %} aria-current="page"{% endblock %}>Councils and boards</a>{% if digest %}<a href="{{ root }}../towns/index.html">Towns</a><a href="{{ root }}../search/index.html">Search</a>{% endif %}{% if events_enabled %}<a href="{{ root }}events/index.html">Events</a>{% endif %}{% if topics_enabled %}<a href="{{ root }}topics/index.html">Topics</a>{% endif %}{% if developments_enabled %}<a href="{{ root }}developments/index.html">Developments</a>{% endif %}{% if budgets_enabled %}<a href="{{ root }}budgets/index.html">Budgets</a>{% endif %}{% if voting_enabled %}<a href="{{ root }}voting/index.html">Voting</a>{% endif %}{% if beach_passes_enabled %}<a href="{{ root }}beaches/index.html">Beach passes</a>{% endif %}{% if closures_enabled %}<a href="{{ root }}closures/index.html">Closures</a>{% endif %}<a href="{{ root }}about/index.html"{% block nav_about %}{% endblock %}>{{ 'About' if digest else 'How this works' }}</a></nav>
 </div>
-<p class="tagline">Public meetings across Washington County, Rhode Island.</p>
-<p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
-<nav class="towns" aria-label="Towns">{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html">{{ name }}</a>{% endfor %}</nav>
+<p class="tagline">Public meetings · Washington County, Rhode Island</p>
+{% block masthead %}<p class="masthead">Unofficial · AI previews and recaps may contain errors — check the source.</p>{% endblock %}
+<nav class="towns" aria-label="Towns">{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html"{% if name == active_town %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
 </div></header>
 <main class="wrap" id="main">
 <div class="hero">{% block header %}{% endblock %}</div>

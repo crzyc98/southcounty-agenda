@@ -1,20 +1,35 @@
-<ul class="list" role="list">
+<ul class="list meeting-list{% if held|default(false) %} is-past{% endif %}" role="list">
 {% for m in meetings %}
+{% set happened = m.recap and m.recap.status == 'verified' and m.recap['items'] %}
+{% set early = m.recap and m.recap.early is defined and m.recap.early %}
+{% set is_held = held|default(false) %}
+{% set when_parts = m.when.split(' · ') %}
 <li>
 <span class="tile" aria-hidden="true"><span>{{ m.month }}</span><b>{{ m.dom }}</b></span>
-<div>
-<p class="when">{{ m.when }}</p>
+<div class="meeting-head">
+<p class="when"><time datetime="{{ m.date }}">{% if m.clock == "00:00" %}{{ m.when.replace(" · 12:00 AM", " · Check time in posting") }}{% elif when_parts|length >= 2 %}<span class="when-date">{{ when_parts[0] }}</span><span class="when-sep"> · </span><span class="nowrap when-time">{{ when_parts[1] }}</span>{% if when_parts|length > 2 %}<span class="when-venue-sep"> · </span><span class="when-venue">{{ when_parts[2:]|join(' · ') }}</span>{% endif %}{% else %}{{ m.when }}{% endif %}</time></p>
 <h3><a href="{{ root }}{{ m.path }}index.html">{{ m.body }}</a></h3>
-{# A held meeting leads with what happened; an upcoming one with its preview. #}
-{% set happened = m.recap and m.recap.status == 'verified' and m.recap['items'] %}
-{% if happened %}<p>{{ m.recap['items'][0].summary }}</p>
-<p class="label">What happened · {{ m.recap.label }}</p>
-{% elif m.recap and m.recap.early is defined and m.recap.early %}<p>{{ m.recap.early['items'][0].summary }}</p>
-<p class="label">What happened · early recap from the town’s meeting overview</p>
-{% elif m.preview %}<p>{{ m.preview.overview[0] }}</p>
-<p class="label">{{ m.preview.label }}</p>
-{% elif held is defined and held %}<p class="note">No preview was published for this meeting. The agenda is linked on the meeting page.</p>
-{% else %}<p class="note">No preview yet. The agenda is linked on the meeting page.</p>{% endif %}
+</div>
+<div class="meeting-body">
+{% if happened or early or m.preview %}
+<p class="story-kind{% if early %} early{% elif is_held and not happened %} pending-recap{% endif %}">{{ 'Meeting recap' if happened else 'Early recap' if early else 'From the agenda · minutes pending' if is_held else 'Agenda preview' }}</p>
+<p class="story-lead">{{ m.recap['items'][0].summary if happened else m.recap.early['items'][0].summary if early else m.preview.overview[0] }}</p>
+<div class="card-foot">
+<a class="card-cta" href="{{ root }}{{ m.path }}index.html">{{ 'Read full recap' if (happened or early) else 'Read agenda preview' }} <span class="nowrap" aria-hidden="true">→</span></a>
+<details class="story-source"><summary>AI summary · Sources</summary>
+{% if happened %}<p class="label">What happened · {{ m.recap.label }}</p>
+{% elif early %}<p class="label">What happened · early recap from the town’s meeting overview</p>
+{% else %}<p class="label">{{ m.preview.label }}</p>{% endif %}
+<a href="{{ m.recap.minutes_url if happened else early.url if early and early.url else m.url }}">{{ 'Minutes' if happened else 'Town overview' if early and early.url else 'Agenda' }} ↗</a>
+</details>
+</div>
+{% else %}
+<p class="note no-preview-note">{{ 'No preview was published for this meeting.' if is_held else 'No preview yet.' }}</p>
+<div class="card-foot">
+<a class="card-cta" href="{{ m.url }}">Read the <span class="nowrap">agenda ↗</span></a>
+<a class="card-secondary" href="{{ root }}{{ m.path }}index.html">Meeting <span class="nowrap">page →</span></a>
+</div>
+{% endif %}
 </div>
 </li>
 {% endfor %}

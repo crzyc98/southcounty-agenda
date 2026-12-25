@@ -30,7 +30,7 @@ VERIFIED OUTCOMES
 {% if item.proposed_amount %}  Proposed cost: {{ item.proposed_amount }}
 {% endif %}{% if item.approved_amount %}  Approved spending: {{ item.approved_amount }}
 {% endif %}{% if item.capped_amount %}  Approved up to: {{ item.capped_amount }}
-{% endif %}{% if item.vote %}  Vote: {{ item.vote }}
+{% endif %}{% if item.vote %}  {% if not item.vote.startswith('Motion:') %}Vote: {% endif %}{{ item.vote }}
 {% endif %}{% if loop.last or loop.nextitem.url != item.url %}  Full recap: {{ item.url }}
   Minutes: {{ item.minutes_url }}
 
