@@ -82,3 +82,33 @@ def test_export_limits_links_and_removes_private_content(tmp_path):
     save("plan.json", [row, {**row, "time": "20:00"}])
     with pytest.raises(ValueError):
         export(tmp_path)
+
+
+def test_archive_recaps_require_current_public_match():
+    from sca.build.site import archive_recaps
+
+    history = {
+        "bodies": {"1": ["Council"]},
+        "rows": [["2026-12-07", "12:00", "1", "123", "Listing", None, None]],
+    }
+    pages = {"123": "meeting/index.html"}
+    recap = {
+        "status": "verified",
+        "label": "Draft minutes",
+        "items": [
+            {"action_label": "Deferred", "summary": "Testing", "private": "secret"}
+        ],
+        "minutes_url": "https://example.org/minutes",
+    }
+    meeting = {"id": "123", "date": "2026-12-07", "body": "Council", "recap": recap}
+    result = archive_recaps(history, pages, [meeting])
+    assert result["123"] == {
+        "label": "Draft minutes",
+        "lines": ["Deferred · Testing"],
+        "url": recap["minutes_url"],
+    }
+    assert not archive_recaps(history, {}, [meeting])
+    assert not archive_recaps(history, pages, [dict(meeting, date="2026-12-08")])
+    assert not archive_recaps(history, pages, [dict(meeting, body="Other")])
+    recap["status"] = "pending"
+    assert not archive_recaps(history, pages, [meeting])

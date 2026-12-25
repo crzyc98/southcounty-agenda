@@ -92,3 +92,11 @@ from recorded actions. Only uniquely located typed minutes passages with
 explicit votes qualify. Consent decisions retain a separate vote page.
 The history page links by filing ID to council coverage included in the
 same build. Private drafts never supply these links or their content.
+
+### Incremental publication
+
+Saved weekly builds project verified council recaps into the archive by
+filing ID, body and date. Choose Reviewed recap or search for words in
+the public summaries. The original minutes label and source link travel
+with each recap. Rebuilding removes a recap when its public checks fail.
+The Studio review files are never inputs to the public build.

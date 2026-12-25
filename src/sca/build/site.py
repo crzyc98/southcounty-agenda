@@ -344,6 +344,36 @@ def load_week(path):
     }
 
 
+def archive_recaps(history, pages, meetings):
+    """Project only verified, public council copy from this build."""
+    eligible = {
+        (fid, day, history["bodies"][entity][0])
+        for day, _, entity, fid, status, *_ in history["rows"]
+        if fid in pages and status not in ("Canceled", "Annual calendar")
+    }
+    result = {}
+    for meeting in meetings:
+        fid = meeting.get("id")
+        recap = meeting.get("recap") or {}
+        if (
+            recap.get("status") != "verified"
+            or (fid, meeting["date"], meeting["body"]) not in eligible
+        ):
+            continue
+        lines = [
+            item["action_label"] + " · " + item["summary"]
+            for item in recap["items"]
+            if item.get("summary")
+        ]
+        if lines:
+            result[fid] = {
+                "label": recap["label"],
+                "lines": lines,
+                "url": recap["minutes_url"],
+            }
+    return result
+
+
 def build_site(
     data=Path("data"),
     output=Path("site"),
@@ -352,6 +382,7 @@ def build_site(
     *,
     published=None,
     council_previews=None,
+    council_meetings=(),
     email_signup=None,
     now=None,
 ):
@@ -539,10 +570,14 @@ def build_site(
         )
         write(folder + "calendar.ics", calendar(mine, base, f"{town} public meetings"))
     if history_file.is_file():
+        history = json.loads(history_file.read_text())
         write(
             "history/index.html",
             env.get_template("history.html").render(
-                root="../", history=json.loads(history_file.read_text()), coverage=pages
+                root="../",
+                history=history,
+                coverage=pages,
+                recaps=archive_recaps(history, pages, council_meetings),
             ),
         )
     # Search reads one static file. It holds only text already on the pages.

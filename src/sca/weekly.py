@@ -197,6 +197,7 @@ def main():
         base,
         councils,
         published=published,
+        council_meetings=collected.get("meetings", []),
         council_previews={
             m["id"]: m["preview"]
             for m in collected.get("meetings", [])

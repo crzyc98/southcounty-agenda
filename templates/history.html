@@ -16,8 +16,8 @@
 <label>Town<select name="town"><option value="">All towns</option>{% for t in town_names %}<option>{{ t }}</option>{% endfor %}</select></label>
 <label>Board<select name="board"><option value="">All boards</option>{% for b in ['Council','Planning','Zoning','School'] %}<option>{{ b }}</option>{% endfor %}</select></label>
 <label>Year<select name="year"><option value="">All years</option>{% for y in range(history.rows[0][0][:4]|int,history.rows[-1][0][:4]|int - 1,-1) %}<option>{{ y }}</option>{% endfor %}</select></label>
-<label>Document<select name="doc"><option value="">All filings</option><option value="5">Agenda linked</option><option value="6">Minutes linked</option></select></label>
-<label>Search listings<input name="q" type="search" placeholder="Board, date or filing ID"></label>
+<label>Document<select name="doc"><option value="">All filings</option><option value="recap">Reviewed recap</option><option value="5">Agenda linked</option><option value="6">Minutes linked</option></select></label>
+<label>Search listings and recaps<input name="q" type="search" placeholder="Topic, board, date or filing ID"></label>
 <button class="btn" type="reset">Clear filters</button>
 </form>
 <p class="note">For keywords inside recent summaries, use <a href="../search/">weekly search</a>.</p>
@@ -28,6 +28,7 @@
 {% block script %}
 <script>
 (() => {
+ const recaps={{ recaps|default({})|tojson }};
  const coverage={{ coverage|default({})|tojson }};
  const {rows,bodies}={{ history|tojson }};
  const form=document.querySelector('#filters'), list=document.querySelector('#records'), more=document.querySelector('#more');
@@ -48,6 +49,15 @@
      const [h,m]=clock.split(':');
      add(li,'div',format(day)+(status==='Annual calendar'||clock==='00:00'?'':' · '+(h%12||12)+':'+m+(h>=12?' PM':' AM'))+(status==='Listing'?'':' · '+status)).className='meta';
      add(li,'strong',bodies[entity][0]);
+     const recap=recaps[id];
+     if(recap){
+       const box=add(li,'details','');box.className='fold';
+       add(box,'summary','Read meeting recap');
+       add(box,'p',recap.label).className='note';
+       const bullets=add(box,'ul','');
+       for(const line of recap.lines) add(bullets,'li',line);
+       add(box,'a','Read the source minutes').href=recap.url;
+     }
      const links=add(li,'div','');links.className='weeknav';
      add(links,'a','State filing '+id).href='https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID='+entity+'&MeetingID='+id;
      if(coverage[id] && status!=='Canceled' && status!=='Annual calendar'){
@@ -66,8 +76,8 @@
    const terms=q.trim().toLowerCase().split(/\s+/);
    matches=rows.filter(r=>{
      const [name,towns,kind]=bodies[r[2]];
-     if((town&&!towns.includes(town))||(board&&board!==kind)||!r[0].startsWith(year)||(doc&&!r[doc])) return false;
-     const text=[name,...towns,r[0],r[3],r[4],format(r[0])].join(' ').toLowerCase();
+     if((town&&!towns.includes(town))||(board&&board!==kind)||!r[0].startsWith(year)||(doc==='recap'?!recaps[r[3]]:doc&&!r[doc])) return false;
+     const text=[name,...towns,r[0],r[3],r[4],format(r[0]),...(recaps[r[3]]?.lines||[])].join(' ').toLowerCase();
      return terms.every(term=>text.includes(term));
    });
    list.replaceChildren();shown=0;append();
