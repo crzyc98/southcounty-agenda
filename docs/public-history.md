@@ -40,3 +40,12 @@ including blank paragraphs. Headers and embedded images are outside this
 pass. A hold replaces the entire extraction if any page fails. Use
 `--retry` to include holds after resolving parser or OCR problems.
 Extraction alone does not verify meeting identity or authorize publication.
+
+## Private motion highlights
+
+Run `uv run python -m sca.history_drafts` with output redirected outside
+the checkout. This pilot handles selected Narragansett Town Council PDF
+motions only. It requires matching header dates and pairs same-page motion
+text with an explicit result and vote. Missing outcomes imply no conclusion.
+Rebuild from current jobs after any source change. These provisional extracts
+still need independent verification, privacy review and editorial checks.

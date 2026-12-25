@@ -6,9 +6,10 @@ from collections import Counter, defaultdict
 from sca.public_history import ROOT, export
 
 
-def audit(root=ROOT):
+def audit(root=ROOT, *, records=None):
     # Use the same snapshot for link verification and job identities.
-    records = json.loads((root / "records.json").read_text())
+    if records is None:
+        records = json.loads((root / "records.json").read_text())
     history = export(root, records=records)
     groups = defaultdict(Counter)
     jobs = []
