@@ -29,7 +29,14 @@ Library: donations for the summer reading program were accepted.
 Parking rules: the proposal received a first reading.
 Use only facts from the input. Output only one line."""
 CONDITIONS = """
-If the approval is subject to a condition, such as state and local regulations or a later review, say so briefly. If it covers only part of a project, such as a design or a change order, say which part. Call people by role, never by name."""
+
+More rules:
+Never use quotation marks, dollar signs or prices. Write fiscal years with a slash, such as 2026/2027. Say food service license, not victualling. Call people by role, never by name.
+If only part of a project is covered, such as a design or a change order, say which part.
+Most approvals have no conditions. Add a condition only when the evidence itself says so, and never otherwise:
+Evidence says "approve the purchase of a mower": Parks: the purchase of a mower was approved.
+Evidence says "approve a road race, subject to state and local regulations": Road race: the event was approved, subject to state and local regulations.
+Evidence says "sign the contract after review by the Town Solicitor": Pump repair: a contract was approved, pending review by the town solicitor."""
 
 
 def save(path, data):
