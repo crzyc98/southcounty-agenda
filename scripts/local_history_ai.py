@@ -57,6 +57,19 @@ def checks(row, summary):
 
     if negatives(row["text"]) != negatives(summary):
         flags.append("qualification")
+    if (
+        row.get("entity") == "2296"
+        and row["kind"] == "minutes"
+        and not summary.lower()
+        .removeprefix("the council ")
+        .startswith(" ".join(row["text"].lower().split()[:3]) + " ")
+    ):
+        flags.append("motion")
+    if (
+        "first reading" in row["text"].lower()
+        and "first reading" not in summary.lower()
+    ):
+        flags.append("reading")
     if row.get("draft_minutes"):
         flags.append("draft minutes")
     return flags

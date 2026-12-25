@@ -32,6 +32,7 @@ def audit(root=ROOT, *, records=None):
                 {
                     "key": f"{fid}:{kind}:{digest}",
                     "filing": fid,
+                    "entity": entity,
                     "kind": kind,
                     "sha256": digest,
                     "draft": draft,

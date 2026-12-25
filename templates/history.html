@@ -28,6 +28,7 @@
 {% block script %}
 <script>
 (() => {
+ const coverage={{ coverage|default({})|tojson }};
  const {rows,bodies}={{ history|tojson }};
  const form=document.querySelector('#filters'), list=document.querySelector('#records'), more=document.querySelector('#more');
  const params=new URLSearchParams(location.search);
@@ -49,6 +50,9 @@
      add(li,'strong',bodies[entity][0]);
      const links=add(li,'div','');links.className='weeknav';
      add(links,'a','State filing '+id).href='https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID='+entity+'&MeetingID='+id;
+     if(coverage[id] && status!=='Canceled' && status!=='Annual calendar'){
+       add(links,'a','Meeting coverage').href='../council/'+coverage[id];
+     }
      for(const [path,title] of [[agenda,'Agenda'],[minutes,status==='Draft minutes'?'Draft minutes':'Minutes']]){
        if(path) add(links,'a',title).href='https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath='+encodeURIComponent(path.replaceAll('/',String.fromCharCode(92)));
      }

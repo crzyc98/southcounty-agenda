@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 from datetime import date
 
+from sca import history_north
 from sca.history_queue import audit
 from sca.public_history import ROOT
 
@@ -117,24 +118,31 @@ def drafts(root=ROOT):
         fid = job["filing"]
         record = records.get(fid, {})
         if (
-            str(record.get("entity")) != "2104"
+            str(record.get("entity")) not in ("2104", "2296")
             or record.get(job["kind"], {}).get("sha256") != job["sha256"]
         ):
             continue
         path = root / "summary-text-v1" / (job["sha256"] + ".json")
         if path.exists():
             doc = json.loads(path.read_text())
-            if doc.get("sha256") == job["sha256"] and matches(
+            check = history_north.matches if job["entity"] == "2296" else matches
+            if doc.get("sha256") == job["sha256"] and check(
                 doc.get("units"), record["date"], job["kind"]
             ):
                 groups[fid][job["kind"]] = (job, doc["units"])
     for fid, pair in groups.items():
         if "agenda" not in pair:
             continue
-        for claim in highlights(pair["agenda"][1], pair.get("minutes", (None, []))[1]):
+        parser = (
+            history_north.highlights
+            if pair["agenda"][0]["entity"] == "2296"
+            else highlights
+        )
+        for claim in parser(pair["agenda"][1], pair.get("minutes", (None, []))[1]):
             job = pair[claim["kind"]][0]
             yield {
                 **claim,
+                **({"entity": "2296"} if job["entity"] == "2296" else {}),
                 "filing": fid,
                 "date": records[fid]["date"],
                 "source": job["key"],

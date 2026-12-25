@@ -542,7 +542,7 @@ def build_site(
         write(
             "history/index.html",
             env.get_template("history.html").render(
-                root="../", history=json.loads(history_file.read_text())
+                root="../", history=json.loads(history_file.read_text()), coverage=pages
             ),
         )
     # Search reads one static file. It holds only text already on the pages.

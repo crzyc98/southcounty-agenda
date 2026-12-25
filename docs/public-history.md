@@ -85,3 +85,10 @@ for internal review, which falls back to the source when flagged.
 No record is cleared for public release. Stop the schedule with
 `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/org.southcountyagenda.private-drafts.plist`.
 Move the plist outside LaunchAgents to keep it disabled after login.
+
+North Kingstown Town Council (entity 2296) also participates in nightly
+drafting. Its PDFs use tighter word spacing. Agenda topics are separate
+from recorded actions. Only uniquely located typed minutes passages with
+explicit votes qualify. Consent decisions retain a separate vote page.
+The history page links by filing ID to council coverage included in the
+same build. Private drafts never supply these links or their content.

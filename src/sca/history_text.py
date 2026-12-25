@@ -45,7 +45,7 @@ def paragraphs(node):
         yield from paragraphs(child)
 
 
-def extract(raw):
+def extract(raw, *, spacing=3):
     if docx.is_docx(raw):
         with ZipFile(BytesIO(raw)) as archive:
             tree = ElementTree.fromstring(
@@ -59,7 +59,7 @@ def extract(raw):
         with pdfplumber.open(BytesIO(raw)) as pdf:
             for page in pdf.pages:
                 try:
-                    text = page.extract_text().strip()
+                    text = page.extract_text(x_tolerance=spacing).strip()
                     ocr = sum(c.isalpha() for c in text) < 30 or "(cid:" in text
                     if ocr:
                         text = scan(page)
@@ -86,16 +86,24 @@ def batch(root: Path = ROOT, limit=20, retry=False):
             continue
         seen.add(digest)
         target = folder / (digest + ".json")
-        if target.exists() and (not retry or "units" in json.loads(target.read_text())):
+        spacing = 1 if job.get("entity") == "2296" else 3
+        previous = json.loads(target.read_text()) if target.exists() else {}
+        if (
+            previous
+            and previous.get("spacing", 3) == spacing
+            and (not retry or "units" in previous)
+        ):
             continue
         if counts.total() >= limit:
             break
         result = {"sha256": digest}
+        if spacing == 1:
+            result["spacing"] = 1
         try:
             raw = (root / "objects" / digest).read_bytes()
             if sha256(raw).hexdigest() != digest:
                 raise ValueError("source changed")
-            result["units"] = extract(raw)
+            result["units"] = extract(raw, spacing=spacing)
             counts["extracted"] += 1
         except Exception as exc:
             if isinstance(exc, (NameError, AttributeError, TypeError, MemoryError)):
