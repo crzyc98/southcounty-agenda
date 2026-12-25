@@ -66,3 +66,22 @@ Each line retains the original text, evidence keys, page, vote and OCR
 status. Only the item text and kind go to the model. Flags identify
 some numerical and action discrepancies. An empty flag list does not
 establish factual accuracy. Never feed this output directly to publishing.
+
+### Nightly private processing on the Studio
+
+The user LaunchAgent `org.southcountyagenda.private-drafts` runs
+`.venv/bin/python scripts/history_nightly.py` at 03:10 local time while
+logged in. Keep this checkout and the two virtual environments available.
+Each run processes up to 40 new documents across the archive and 80 new
+Narragansett motion rewrites. A nonblocking lock prevents overlapping runs.
+Extraction, motion matching and generation time out after 30, 5 and 15
+minutes respectively. Logs are under ~/.sca/local-ai/nightly*.log.
+
+The private archive's nightly/review.jsonl is the last successful snapshot.
+Check the log for failures before relying on it. Only current matches are
+included when rebuilding. Cache keys include the full cited row, prompt
+and model revision. Flags are recalculated on reuse. Display review_text
+for internal review, which falls back to the source when flagged.
+No record is cleared for public release. Stop the schedule with
+`launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/org.southcountyagenda.private-drafts.plist`.
+Move the plist outside LaunchAgents to keep it disabled after login.
