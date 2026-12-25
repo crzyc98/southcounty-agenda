@@ -18,7 +18,7 @@ ROUTINE = re.compile(
 
 
 # "Approve the recommendation and deny a waiver" is no approval to a reader.
-DENIAL = re.compile(r"\b(?:deny|denying|denial|reject)\b", re.IGNORECASE)
+DENIAL = re.compile(r"\b(?:deny|denying|denial)\b", re.IGNORECASE)
 
 
 def matches(units, day, kind):
