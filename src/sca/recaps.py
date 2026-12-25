@@ -23,6 +23,7 @@ from sca.minutes import (
     CONSENT,
     IMAGE,
     narragansett,
+    narragansett_history,
     north_kingstown,
     south_kingstown,
     typed,
@@ -84,6 +85,18 @@ FORMATS = {
     "Narragansett Town Council": ("narragansett_council", narragansett),
     "South Kingstown Town Council": ("south_kingstown_council", south_kingstown),
 }
+# Older layouts, for the archive only. Live collection never uses these.
+HISTORY_FORMATS = {
+    "Historical Narragansett Town Council": (
+        "narragansett_history",
+        narragansett_history,
+    ),
+}
+
+
+def layout(body):
+    """The controls name and parser registered for a live or archived layout."""
+    return FORMATS.get(body) or HISTORY_FORMATS[body]
 
 
 def digest(value):
@@ -94,7 +107,7 @@ def digest(value):
 
 def signature(body):
     """Re-run the controls and bind qualification to both parser and examples."""
-    name, module = FORMATS[body]
+    name, module = layout(body)
     cases = load(FIXTURES / f"{name}.json", {})
     if set(cases) != CASES or any(
         module.classify(text) != label for label, text in cases.items()
@@ -137,7 +150,7 @@ def sensitive_passage(body, text):
 
 def named(body, passage, summary):
     """A public comment speaker named in the summary, if any."""
-    parser = FORMATS[body][1]
+    parser = layout(body)[1]
     if not PUBLIC_COMMENT.match(passage) or not hasattr(parser, "speakers"):
         return None
     for name in parser.speakers(passage):
@@ -183,7 +196,7 @@ def claims(body, passages, draft):
             raise ValueError("Invalid or repeated citation")
         seen.add(index)
         text = passages[index]
-        if sensitive_passage(body, text) or item["action"] != FORMATS[body][1].classify(
+        if sensitive_passage(body, text) or item["action"] != layout(body)[1].classify(
             text
         ):
             raise ValueError("Unsupported outcome")
@@ -271,7 +284,7 @@ def claims(body, passages, draft):
         # Verify exactly the tally, officers and individual votes that readers see,
         # including when the drafter supplied no vote field.
         if item["action"] != "discussion":
-            vote = format_vote(FORMATS[body][1].extract_vote(text))
+            vote = format_vote(layout(body)[1].extract_vote(text))
             if vote:
                 result.append({"passage": index, "field": "parsed_vote", "value": vote})
     return result
@@ -285,7 +298,7 @@ def evaluate(state, source, draft, review=None):
     format. A new source version always requires fresh review.
     """
     body = source.get("body")
-    if body not in FORMATS or body not in state:
+    if body not in FORMATS | HISTORY_FORMATS or body not in state:
         return None, []
     entry = state[body]
     try:
@@ -294,7 +307,7 @@ def evaluate(state, source, draft, review=None):
             entry["signature"] != signature(body)
             or not isinstance(passages, list)
             or not passages
-            or any(FORMATS[body][1].classify(text) not in ACTIONS for text in passages)
+            or any(layout(body)[1].classify(text) not in ACTIONS for text in passages)
         ):
             raise ValueError("Minutes format changed")
     except (KeyError, TypeError, ValueError, OSError, AttributeError):
@@ -594,7 +607,9 @@ def stage(state, filing, record):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("qualify").add_argument("body", choices=sorted(FORMATS))
+    commands.add_parser("qualify").add_argument(
+        "body", choices=sorted(FORMATS | HISTORY_FORMATS)
+    )
     check = commands.add_parser("check")
     check.add_argument("source", type=Path)
     check.add_argument("draft", type=Path)

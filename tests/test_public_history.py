@@ -13,7 +13,7 @@ def test_snapshot_has_only_public_metadata():
     eligible = {
         fid
         for _, _, entity, fid, status, _, minutes in data["rows"]
-        if entity == "2296" and status == "Listing" and minutes
+        if entity in ("2104", "2296") and status == "Listing" and minutes
     }
     for fid, items in data.get("highlights", {}).items():
         assert fid in eligible and items
