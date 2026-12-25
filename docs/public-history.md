@@ -14,3 +14,89 @@ triggers the saved weekly build. The homepage, town, archive and weekly
 search pages link to the static /history/ page. Its filters run locally
 and cover metadata, not document contents. A filing is not evidence of
 attendance, a decision or complete coverage.
+
+## Private summary queue
+
+Run `uv run python -m sca.history_queue` on the Studio. Redirect stdout
+to a private file outside the checkout. The report groups filings by body
+and year. Each eligible filing has two slots, agenda and minutes. A gap
+means no verified link yet. It does not prove the document is unavailable.
+Annual calendars and canceled notices have no slots. Rebuild after source
+updates and discard obsolete keys. Check the draft flag on every run,
+even if the bytes are unchanged. Jobs still require text extraction and
+claim verification before publication.
+
+## Private text extraction
+
+Run `uv run python -m sca.history_text --limit 20` to process up to 20
+new verified objects. Each run reads the current queue. The private
+`state-history/summary-text-v1` directory holds one JSON file per SHA-256.
+Use only entries matching a current job. Multiple filings may share bytes.
+Keep draft status and filing identity from the current queue.
+
+PDF citations use one-based page numbers. Sparse pages use local Tesseract
+with confidence checks. DOCX citations count body paragraphs in XML order,
+including blank paragraphs. Headers and embedded images are outside this
+pass. A hold replaces the entire extraction if any page fails. Use
+`--retry` to include holds after resolving parser or OCR problems.
+Extraction alone does not verify meeting identity or authorize publication.
+
+## Private motion highlights
+
+Run `uv run python -m sca.history_drafts` with output redirected outside
+the checkout. This pilot handles selected Narragansett Town Council PDF
+motions only. It requires matching header dates and pairs same-page motion
+text with an explicit result and vote. Missing outcomes imply no conclusion.
+Rebuild from current jobs after any source change. These provisional extracts
+still need independent verification, privacy review and editorial checks.
+
+## Offline rewrite pilot
+
+Use a separate Apple Silicon Python 3.12 environment with mlx-lm 0.32.2.
+The local model directory is `~/.sca/local-ai/model`. Use the
+`mlx-community/Qwen2.5-14B-Instruct-4bit` revision pinned in
+`scripts/local_history_ai.py`. Verify the weights against the matching
+Hub manifest before running. No model server is needed.
+
+From the checkout, pass a private JSON array produced by
+`python -m sca.history_drafts` to
+`~/.sca/local-ai/.venv/bin/python scripts/local_history_ai.py INPUT --limit 50`.
+Redirect JSON lines to a new private file outside Git with umask 077.
+Each line retains the original text, evidence keys, page, vote and OCR
+status. Only the item text and kind go to the model. Flags identify
+some numerical and action discrepancies. An empty flag list does not
+establish factual accuracy. Never feed this output directly to publishing.
+
+### Nightly private processing on the Studio
+
+The user LaunchAgent `org.southcountyagenda.private-drafts` runs
+`.venv/bin/python scripts/history_nightly.py` at 03:10 local time while
+logged in. Keep this checkout and the two virtual environments available.
+Each run processes up to 40 new documents across the archive and 80 new
+Narragansett motion rewrites. A nonblocking lock prevents overlapping runs.
+Extraction, motion matching and generation time out after 30, 5 and 15
+minutes respectively. Logs are under ~/.sca/local-ai/nightly*.log.
+
+The private archive's nightly/review.jsonl is the last successful snapshot.
+Check the log for failures before relying on it. Only current matches are
+included when rebuilding. Cache keys include the full cited row, prompt
+and model revision. Flags are recalculated on reuse. Display review_text
+for internal review, which falls back to the source when flagged.
+No record is cleared for public release. Stop the schedule with
+`launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/org.southcountyagenda.private-drafts.plist`.
+Move the plist outside LaunchAgents to keep it disabled after login.
+
+North Kingstown Town Council (entity 2296) also participates in nightly
+drafting. Its PDFs use tighter word spacing. Agenda topics are separate
+from recorded actions. Only uniquely located typed minutes passages with
+explicit votes qualify. Consent decisions retain a separate vote page.
+The history page links by filing ID to council coverage included in the
+same build. Private drafts never supply these links or their content.
+
+### Incremental publication
+
+Saved weekly builds project verified council recaps into the archive by
+filing ID, body and date. Choose Reviewed recap or search for words in
+the public summaries. The original minutes label and source link travel
+with each recap. Rebuilding removes a recap when its public checks fail.
+The Studio review files are never inputs to the public build.

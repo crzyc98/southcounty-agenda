@@ -39,8 +39,9 @@ def document(root, doc, kind):
     return path
 
 
-def export(root=ROOT):
-    records = json.loads((root / "records.json").read_text())
+def export(root=ROOT, *, records=None):
+    if records is None:
+        records = json.loads((root / "records.json").read_text())
     bodies = {}
     rows = {}
     for filename in ("plan.json", "board-plan.json"):
