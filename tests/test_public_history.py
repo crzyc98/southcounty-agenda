@@ -112,3 +112,29 @@ def test_archive_recaps_require_current_public_match():
     assert not archive_recaps(history, pages, [dict(meeting, body="Other")])
     recap["status"] = "pending"
     assert not archive_recaps(history, pages, [meeting])
+
+
+def test_history_early_recap_links_to_overview_only():
+    from sca.build.site import archive_recaps
+
+    history = {
+        "bodies": {"2296": ["North Kingstown Town Council"]},
+        "rows": [["2026-12-14", "18:00", "2296", "1097146", "Listing", None, None]],
+    }
+    early = {
+        "items": [{"summary": "A ban was approved.", "private": "hidden"}],
+        "url": "https://example.org/overview",
+    }
+    meeting = {
+        "id": "1097146",
+        "date": "2026-12-14",
+        "body": "North Kingstown Town Council",
+        "recap": {"status": "pending", "early": early},
+    }
+    data = archive_recaps(history, {"1097146": "meeting/index.html"}, [meeting])[
+        "1097146"
+    ]
+    assert data["early"] and "overview" in data["label"]
+    assert data["url"] == early["url"]
+    assert data["lines"] == ["A ban was approved."]
+    assert "hidden" not in json.dumps(data)

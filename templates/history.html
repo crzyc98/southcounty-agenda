@@ -16,13 +16,13 @@
 <label>Town<select name="town"><option value="">All towns</option>{% for t in town_names %}<option>{{ t }}</option>{% endfor %}</select></label>
 <label>Board<select name="board"><option value="">All boards</option>{% for b in ['Council','Planning','Zoning','School'] %}<option>{{ b }}</option>{% endfor %}</select></label>
 <label>Year<select name="year"><option value="">All years</option>{% for y in range(history.rows[0][0][:4]|int,history.rows[-1][0][:4]|int - 1,-1) %}<option>{{ y }}</option>{% endfor %}</select></label>
-<label>Document<select name="doc"><option value="">All filings</option><option value="recap">Reviewed recap</option><option value="5">Agenda linked</option><option value="6">Minutes linked</option></select></label>
+<label>Document<select name="doc"><option value="">All filings</option><option value="recap">Meeting recap</option><option value="5">Agenda linked</option><option value="6">Minutes linked</option></select></label>
 <label>Search listings and recaps<input name="q" type="search" placeholder="Topic, board, date or filing ID"></label>
 <button class="btn" type="reset">Clear filters</button>
 </form>
-<p class="note">For keywords inside recent summaries, use <a href="../search/">weekly search</a>.</p>
+<p class="note"><a href="?doc=recap">Browse meeting recaps</a> · Select a meeting to see highlights and sources.</p>
 <p id="total" role="status"></p>
-<ul class="pastlist" id="records"></ul>
+<div id="records"></div>
 <button id="more" type="button" class="btn main" hidden>Show 25 more</button>
 {% endblock %}
 {% block script %}
@@ -45,24 +45,43 @@
  function append(){
    const next=matches.slice(shown,shown+25);
    for(const [day,clock,entity,id,status,agenda,minutes] of next){
-     const li=add(list,'li','');
+     let group=list.lastElementChild;
+     if(group?.dataset.date!==day){
+       group=add(list,'section','');group.className='daygroup';group.dataset.date=day;
+       const heading=add(group,'h2','');heading.className='day';
+       const date=add(heading,'time',new Date(day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}));
+       date.dateTime=day;
+     }
      const [h,m]=clock.split(':');
-     add(li,'div',format(day)+(status==='Annual calendar'||clock==='00:00'?'':' · '+(h%12||12)+':'+m+(h>=12?' PM':' AM'))+(status==='Listing'?'':' · '+status)).className='meta';
-     add(li,'strong',bodies[entity][0]);
+     const [name,towns]=bodies[entity];
      const recap=recaps[id];
+     const page=coverage[id] && status!=='Canceled' && status!=='Annual calendar' ? '../council/'+coverage[id] : null;
+     const row=add(group,'details','');row.className='row';row.id='meeting-'+id;
+     const sum=add(row,'summary','');sum.className='sum';
+     add(sum,'span',status==='Annual calendar'||clock==='00:00'?'—':(h%12||12)+':'+m+(h>=12?' PM':' AM')).className='time';
+     const meta=add(sum,'span','');meta.className='meta';
+     add(meta,'span',towns.join(' · ')).className='town';
+     if(status!=='Listing') add(meta,'span',status).className='badge';
+     if(recap) add(meta,'span',recap.early?'Early recap':'Meeting recap').className='tag';
+     add(sum,'span',name).className='who';
+     if(recap) add(sum,'span',recap.lines[0]).className='gist';
+     const box=add(row,'div','');box.className='more';
+     if(page && recap){
+       const full=add(box,'a','Meeting details');full.href=page;full.className='council';
+     }
      if(recap){
-       const box=add(li,'details','');box.className='fold';
-       add(box,'summary','Read meeting recap');
-       add(box,'p',recap.label).className='note';
-       const bullets=add(box,'ul','');
-       for(const line of recap.lines) add(bullets,'li',line);
-       add(box,'a','Read the source minutes').href=recap.url;
+       add(box,'p',recap.label).className='fine';
+       if(recap.lines.length>1){
+         const bullets=add(box,'ul','');
+         for(const line of recap.lines.slice(1)) add(bullets,'li',line);
+       }
      }
-     const links=add(li,'div','');links.className='weeknav';
+     const links=add(box,'p','');links.className='acts';
+     if(page && !recap){
+       const link=add(links,'a','Meeting details');link.href=page;link.className='btn main';
+     }
+     if(recap && (recap.early || !minutes)) add(links,'a',recap.early?'Town overview':'Source minutes').href=recap.url;
      add(links,'a','State filing '+id).href='https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID='+entity+'&MeetingID='+id;
-     if(coverage[id] && status!=='Canceled' && status!=='Annual calendar'){
-       add(links,'a','Meeting coverage').href='../council/'+coverage[id];
-     }
      for(const [path,title] of [[agenda,'Agenda'],[minutes,status==='Draft minutes'?'Draft minutes':'Minutes']]){
        if(path) add(links,'a',title).href='https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath='+encodeURIComponent(path.replaceAll('/',String.fromCharCode(92)));
      }
@@ -73,6 +92,9 @@
  }
  function filter(){
    const {town,board,year,doc,q}=Object.fromEntries(new FormData(form));
+   const query=new URLSearchParams(new FormData(form));
+   for(const key of [...query.keys()]) if(!query.get(key)) query.delete(key);
+   window.history.replaceState(null,'',location.pathname+(query.size?'?'+query:''));
    const terms=q.trim().toLowerCase().split(/\s+/);
    matches=rows.filter(r=>{
      const [name,towns,kind]=bodies[r[2]];

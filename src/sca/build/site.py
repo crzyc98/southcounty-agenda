@@ -355,10 +355,17 @@ def archive_recaps(history, pages, meetings):
     for meeting in meetings:
         fid = meeting.get("id")
         recap = meeting.get("recap") or {}
-        if (
-            recap.get("status") != "verified"
-            or (fid, meeting["date"], meeting["body"]) not in eligible
-        ):
+        if (fid, meeting["date"], meeting["body"]) not in eligible:
+            continue
+        if recap.get("status") != "verified":
+            early = recap.get("early")
+            if early and early.get("items"):
+                result[fid] = {
+                    "early": True,
+                    "label": "Early AI recap from the town’s overview · Official minutes pending · May contain errors",
+                    "lines": [item["summary"] for item in early["items"]],
+                    "url": early["url"],
+                }
             continue
         lines = [
             item["action_label"] + " · " + item["summary"]
