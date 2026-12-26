@@ -1,0 +1,43 @@
+<footer><div class="wrap">
+<nav class="foot-nav" aria-label="Footer">
+<div>
+<h2>Meetings</h2>
+<ul role="list">
+{% if integrated %}
+<li><a href="{{ site_root }}index.html">Weekly schedule</a></li>
+<li><a href="{{ site_root }}coming-up/">Coming up</a></li>
+{% if show_councils %}<li><a href="{{ council_root }}index.html">Councils and boards</a></li>{% endif %}
+{% if show_history %}<li><a href="{{ site_root }}history/index.html?doc=recap">Meeting recaps</a></li>
+<li><a href="{{ site_root }}history/index.html">All historical filings</a></li>{% endif %}
+<li><a href="{{ site_root }}archive/index.html">By week</a></li>
+<li><a href="{{ site_root }}search/index.html">Preview search</a></li>
+{% else %}
+<li><a href="{{ council_root }}index.html">Councils and boards</a></li>
+<li><a href="{{ council_root }}about/index.html">How this works</a></li>
+{% endif %}
+</ul>
+</div>
+<div>
+<h2>Towns</h2>
+<ul class="foot-towns" role="list">
+{% if integrated %}
+{% for t in footer_towns %}<li><a href="{{ site_root }}towns/{{ t|lower|replace(' ', '-') }}/index.html">{{ t }}</a></li>{% endfor %}
+{% else %}
+{% for name, slug_name in town_links %}<li><a href="{{ council_root }}{{ slug_name }}/index.html">{{ name }}</a></li>{% endfor %}
+{% endif %}
+</ul>
+</div>
+<div>
+<h2>About &amp; feeds</h2>
+<ul role="list">
+<li><a href="{{ about_href }}">How this works</a></li>
+{% if integrated %}
+<li><a href="{{ site_root }}feed.xml">RSS feed</a></li>
+<li><a href="{{ site_root }}calendar.ics">Calendar (.ics)</a></li>
+{% endif %}
+<li><a href="{{ portal_url|default(portal|default('https://opengov.sos.ri.gov/openmeetings')) }}">RI Open Meetings portal ↗</a></li>
+</ul>
+</div>
+</nav>
+<p class="foot-note">Unofficial community site. Not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. Previews and recaps are written by AI from public town and state records and may contain errors. Always check the original posting.</p>
+</div></footer>

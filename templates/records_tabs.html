@@ -1,0 +1,8 @@
+<nav class="archive-modes" aria-label="Records">
+{% if has_history %}
+<a id="recaps" href="{{ root }}history/index.html?doc=recap"{% if records_tab == 'recaps' %} aria-current="page"{% endif %}>Recaps{% if recap_count %} <span class="tab-count" id="recap-tab-count">{{ recap_count }}</span>{% else %} <span class="tab-count" id="recap-tab-count"></span>{% endif %}</a>
+<a id="filings" href="{{ root }}history/index.html"{% if records_tab == 'filings' %} aria-current="page"{% endif %}>Filings{% if filing_count %} <span class="tab-count">{{ "{:,}".format(filing_count) }}</span>{% endif %}</a>
+{% endif %}
+<a href="{{ root }}archive/index.html"{% if records_tab == 'weeks' %} aria-current="page"{% endif %}>By week</a>
+<a href="{{ root }}search/index.html"{% if records_tab == 'search' %} aria-current="page"{% endif %}>Previews</a>
+</nav>

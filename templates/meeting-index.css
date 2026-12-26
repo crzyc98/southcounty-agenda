@@ -1,13 +1,7 @@
 /* The archive and council indexes share the recap page's section rules. */
-.archive-view .kicker,.hero:has(+.meeting-index) .kicker{color:var(--accent)}
 .archive-view .fold{border:0;padding:4px 0;font-size:1rem}
 .archive-view .fold summary,.filter-panel summary,.story-source summary{cursor:pointer;color:var(--accent);padding:6px 0}
-.archive-modes{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:8px 0 20px}
-.archive-modes a{display:inline-flex;align-items:center;gap:7px;padding:9px 0;border-bottom:4px solid transparent;text-decoration:none;font-weight:650;color:var(--soft)}
-.archive-modes a[aria-current],.archive-modes a:hover{border-color:var(--accent);color:var(--accent)}
-.tab-count{font-size:0.875rem;font-weight:700;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;background:var(--well);color:var(--soft)}
-.archive-modes a[aria-current] .tab-count{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent)}
-.archive-layout{display:grid;grid-template-columns:16.5rem minmax(0,1fr);gap:28px;align-items:start}
+.archive-layout{display:grid;grid-template-columns:16.5rem minmax(0,1fr);gap:28px;align-items:start;margin-top:12px}
 .filter-panel{border:1px solid var(--line);border-radius:8px;background:var(--well);padding:4px 16px}
 .filter-panel summary{font-weight:700}
 .filter-panel #filters{display:grid;grid-template-columns:100%;gap:10px;margin:0;padding:2px 0 14px}
@@ -87,7 +81,6 @@
 .meeting-index .notice-source{font-size:0.9375rem;margin:6px 0 0}
 @media(max-width:849px){
  .archive-layout{grid-template-columns:100%;gap:14px}
- .archive-modes{margin:4px 0 12px}
  .filter-panel #filters{grid-template-columns:repeat(2,minmax(0,1fr))}
  .filter-panel :is(label:first-child,.clear-btn){grid-column:1/-1}
 }

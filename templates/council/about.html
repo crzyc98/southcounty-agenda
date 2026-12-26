@@ -1,13 +1,14 @@
 {% extends 'council/base.html' %}
-{% block nav_councils %}{% endblock %}
-{% block nav_about %} aria-current="page"{% endblock %}
+{% block nav_section %}about{% endblock %}
+{% block nav_exact %}1{% endblock %}
+{% block show_towns_bar %}{% endblock %}
 {% block title %}How this works{% endblock %}
 {% block header %}<p class="kicker">About</p><h1>How this works</h1>
-<p class="lede">What this site is, how the previews are made, and what it does not do.</p>{% endblock %}
+<p class="lede">What South County Agenda covers, how AI previews and recaps are checked, and what the site does not do.</p>{% endblock %}
 {% block main %}
 <section class="prose">
 <h2>What this is</h2>
-<p>South County Agenda is an unofficial, independent community project. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. It previews town council meetings in {{ town_links|map('first')|list|listing }}{% if expanded %}, and some school, planning and zoning meetings,{% endif %} so residents can see what is coming up without reading every agenda.</p>
+<p>South County Agenda is an unofficial, independent community project. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. The weekly schedule covers public meetings across all nine Washington County towns, alongside a searchable archive of historical state filings. Deeper council and board previews and recaps currently cover {{ town_links|map('first')|list|listing }}{% if expanded %}, including selected school, planning and zoning meetings{% endif %}.</p>
 <p>A South County resident runs the site. It is fully automated and has no staff.</p>
 </section>
 <section class="prose">
@@ -29,7 +30,7 @@
 <section class="prose">
 <h2>What this site does not do</h2>
 <ul>
-<li>It does not report votes or outcomes. A preview says what is scheduled. A proposal can change before a vote.</li>
+<li>Agenda previews do not predict votes or outcomes; a proposal can change before a vote. Meeting recaps report votes and outcomes only after checking posted minutes or town overviews.</li>
 <li>It does not quote anyone.</li>
 <li>It does not name private residents, including applicants, appointees and people who comment. Officials and staff are named only in their public roles.</li>
 <li>It does not cover candidates or campaigns.</li>

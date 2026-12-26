@@ -1,3 +1,15 @@
+{% set nav_section %}{% block nav_section %}councils{% endblock %}{% endset %}
+{% set nav_exact %}{% block nav_exact %}{% endblock %}{% endset %}
+{% set integrated = digest %}
+{% set site_root = root ~ '../' if digest else root %}
+{% set council_root = root %}
+{% set show_councils = true %}
+{% set show_history = true %}
+{% set about_href = root ~ 'about/index.html' %}
+{% set footer_towns = all_town_names %}
+{% set active_town = town|default(m.town if m is defined else '') %}
+{% set show_towns_bar %}{% block show_towns_bar %}1{% endblock %}{% endset %}
+{% set has_extras = events_enabled or topics_enabled or developments_enabled or budgets_enabled or voting_enabled or beach_passes_enabled or closures_enabled %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,16 +26,17 @@
 <div class="bar">
 <a class="brand" href="{{ root }}{{ '../' if digest }}index.html">South County Agenda</a>
 {% include 'text-size.html' %}
-{% set active_town = town|default(m.town if m is defined else '') %}
-<nav>{% if digest %}<a href="{{ root }}../coming-up/">Coming up</a><a href="{{ root }}../archive/index.html">Past meetings</a>{% endif %}<a href="{{ root }}index.html"{% block nav_councils %} aria-current="page"{% endblock %}>Councils and boards</a>{% if digest %}<a href="{{ root }}../towns/index.html">Towns</a><a href="{{ root }}../search/index.html">Search</a>{% endif %}{% if events_enabled %}<a href="{{ root }}events/index.html">Events</a>{% endif %}{% if topics_enabled %}<a href="{{ root }}topics/index.html">Topics</a>{% endif %}{% if developments_enabled %}<a href="{{ root }}developments/index.html">Developments</a>{% endif %}{% if budgets_enabled %}<a href="{{ root }}budgets/index.html">Budgets</a>{% endif %}{% if voting_enabled %}<a href="{{ root }}voting/index.html">Voting</a>{% endif %}{% if beach_passes_enabled %}<a href="{{ root }}beaches/index.html">Beach passes</a>{% endif %}{% if closures_enabled %}<a href="{{ root }}closures/index.html">Closures</a>{% endif %}<a href="{{ root }}about/index.html"{% block nav_about %}{% endblock %}>{{ 'About' if digest else 'How this works' }}</a></nav>
+{% include 'site_nav.html' %}
 </div>
 <p class="tagline">Public meetings · Washington County, Rhode Island</p>
-{% block masthead %}<p class="masthead">Unofficial · AI previews and recaps may contain errors — check the source.</p>{% endblock %}
-<nav class="towns" aria-label="Towns">{% for name, slug in town_links %}<a href="{{ root }}{{ slug }}/index.html"{% if name == active_town %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+{% block masthead %}<p class="masthead">Unofficial · AI summaries may contain errors — check the source. <a href="{{ about_href }}">How this works</a></p>{% endblock %}
+{% if digest and has_extras %}
+<nav class="council-extras" aria-label="More sections">{% if events_enabled %}<a href="{{ root }}events/index.html">Events</a>{% endif %}{% if topics_enabled %}<a href="{{ root }}topics/index.html">Topics</a>{% endif %}{% if developments_enabled %}<a href="{{ root }}developments/index.html">Developments</a>{% endif %}{% if budgets_enabled %}<a href="{{ root }}budgets/index.html">Budgets</a>{% endif %}{% if voting_enabled %}<a href="{{ root }}voting/index.html">Voting</a>{% endif %}{% if beach_passes_enabled %}<a href="{{ root }}beaches/index.html">Beach passes</a>{% endif %}{% if closures_enabled %}<a href="{{ root }}closures/index.html">Closures</a>{% endif %}</nav>
+{% endif %}
 </div></header>
 <main class="wrap" id="main">
 <div class="hero">{% block header %}{% endblock %}</div>
 {% block main %}{% endblock %}
 </main>
-<footer><div class="wrap">Unofficial community site. Not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. Previews are written by AI from public agendas and may contain errors. Agendas can change. Always check the original posting.</div></footer>
+{% include 'site_footer.html' %}
 </body></html>
