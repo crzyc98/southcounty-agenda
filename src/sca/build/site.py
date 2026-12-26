@@ -437,8 +437,30 @@ def build_site(
     env.filters["listing"] = listing
     env.filters["slug"] = slug
     history_file = data / "history.json"
+    pages = published if councils and published else {}
+    reviewed = council_previews if councils and council_previews else {}
+    council_towns = set()
+    if councils:
+        for m in council_meetings:
+            if m.get("town"):
+                council_towns.add(m["town"])
+        slug_to_town = {slug(t): t for t in COLORS}
+        for rel in pages.values():
+            head = rel.split("/", 1)[0]
+            if head in slug_to_town:
+                council_towns.add(slug_to_town[head])
+    history = None
+    summaries = {}
+    highlights = {}
+    if history_file.is_file():
+        history = json.loads(history_file.read_text())
+        summaries = archive_recaps(history, pages, council_meetings)
+        highlights = history.pop("highlights", {})
     env.globals.update(
-        has_history=history_file.is_file(),
+        has_history=history is not None,
+        recap_count=len(summaries),
+        filing_count=len(history["rows"]) if history else 0,
+        council_towns=sorted(council_towns),
         event_graph=event_graph,
         base=base,
         webcal=re.sub(r"^https?:", "webcal:", base),
@@ -453,8 +475,6 @@ def build_site(
     everything = [m for issue in weeks for m in issue["meetings"]]
     # Only this build's council pages qualify. A joint row can carry the
     # council filing under the other board's primary ID.
-    pages = published if councils and published else {}
-    reviewed = council_previews if councils and council_previews else {}
     for m in everything:
         matched = [
             filing["id"]
@@ -592,10 +612,7 @@ def build_site(
             env.get_template("town-feed.xml").render(town=town, items=mine[:60]),
         )
         write(folder + "calendar.ics", calendar(mine, base, f"{town} public meetings"))
-    if history_file.is_file():
-        history = json.loads(history_file.read_text())
-        summaries = archive_recaps(history, pages, council_meetings)
-        highlights = history.pop("highlights", {})
+    if history is not None:
         for day, clock, entity, fid, *_ in history["rows"]:
             if (
                 fid in highlights
@@ -605,11 +622,13 @@ def build_site(
                 and fid not in pages
             ):
                 summaries[fid]["detail"] = f"{fid}/index.html"
+                body_towns = history["bodies"][entity][1]
                 write(
                     f"history/{fid}/index.html",
                     env.get_template("history_meeting.html").render(
                         root="../../",
                         body=history["bodies"][entity][0],
+                        town=body_towns[0] if len(body_towns) == 1 else None,
                         day=day,
                         clock=clock,
                         items=highlights[fid],

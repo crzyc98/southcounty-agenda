@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 {% import 'rows.html' as rows %}
+{% block nav_section %}towns{% endblock %}
+{% block nav_exact %}{% endblock %}
 {% block title %}{{ town }}, RI public meetings · South County Agenda{% endblock %}
 {% block description %}Public meetings in {{ town }}, Rhode Island for {{ label }}, with plain-English previews and links to the agendas.{% endblock %}
 {% block head %}
@@ -10,12 +12,18 @@
 {% endblock %}
 {% block main %}
 <div class="hero">
-<p class="kicker">Town · <a href="{{ root }}index.html">All towns</a></p>
+<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="{{ root }}towns/index.html">Towns</a></li></ol></nav>
 <h1>{{ town }}</h1>
-{% if has_history %}<p><a class="btn main" href="{{ root }}history/index.html?town={{ town|urlencode }}">Search historical meetings</a></p>{% endif %}
-<p class="stats">{% if meetings %}{{ rows.count(meetings|length, 'meeting') }} listed for {{ label }}{% else %}No meetings were listed for {{ town }} for {{ label }}. Check the <a href="{{ portal }}">state meetings portal</a> for late postings.{% endif %}</p>
-<p class="follow"><a href="feed.xml">RSS feed</a> · <a href="{{ webcal }}towns/{{ town|slug }}/calendar.ics">Subscribe to the calendar</a></p>
 </div>
+{% if (councils and town in council_towns) or has_history %}
+<nav class="archive-modes town-tabs" aria-label="{{ town }} views">
+<a href="index.html" aria-current="page">Weekly</a>
+{% if councils and town in council_towns %}<a href="{{ root }}council/{{ town|slug }}/index.html">Council &amp; boards</a>{% endif %}
+{% if has_history %}<a class="tab-out" href="{{ root }}history/index.html?town={{ town|urlencode }}">Records →</a>{% endif %}
+</nav>
+{% endif %}
+<p class="stats records-intro">{% if meetings %}{{ rows.count(meetings|length, 'meeting') }} listed for {{ label }}{% else %}No meetings were listed for {{ town }} for {{ label }}. Check the <a href="{{ portal }}">state meetings portal</a> for late postings.{% endif %}</p>
+<p class="follow"><a href="feed.xml">RSS feed</a> · <a href="{{ webcal }}towns/{{ town|slug }}/calendar.ics">Subscribe to the calendar</a></p>
 <div class="layout">
 <section id="week" aria-labelledby="week-h">
 <h2 id="week-h" class="vh">{{ week_label }}</h2>

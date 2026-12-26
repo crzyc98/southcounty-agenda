@@ -1,9 +1,11 @@
 {% extends 'council/base.html' %}
+{% block nav_section %}{{ 'towns' if digest else 'councils' }}{% endblock %}
+{% block show_towns_bar %}{% endblock %}
 {% block title %}{{ m.body }}, {{ m.day }}{% endblock %}
 {% block description %}What is on the agenda for the {{ m.body }} meeting on {{ m.day }}, with links to the agenda.{% endblock %}
-{% block masthead %}<p class="masthead">{% if m.recap and (m.recap.status == 'verified' or (m.recap.early is defined and m.recap.early)) %}Unofficial · AI recap from posted minutes may contain errors — check the source.{% else %}Unofficial · AI previews may contain errors — check the original posting.{% endif %}</p>{% endblock %}
+{% block masthead %}<p class="masthead">{% if m.recap and (m.recap.status == 'verified' or (m.recap.early is defined and m.recap.early)) %}Unofficial · AI recaps may contain errors — check the source.{% else %}Unofficial · AI previews may contain errors — check the source.{% endif %} <a href="{{ about_href }}">How this works</a></p>{% endblock %}
 {% block header %}
-<p class="kicker"><a href="{{ root }}{{ m.town_slug }}/index.html">{{ m.town }}</a></p>
+<nav class="crumb" aria-label="Breadcrumb"><ol>{% if digest %}<li><a href="{{ root }}../towns/index.html">Towns</a></li><li><a href="{{ root }}../towns/{{ m.town_slug }}/index.html">{{ m.town }}</a></li><li><a href="{{ root }}{{ m.town_slug }}/index.html">Council &amp; boards</a></li>{% else %}<li><a href="{{ root }}index.html">Councils</a></li><li><a href="{{ root }}{{ m.town_slug }}/index.html">{{ m.town }}</a></li>{% endif %}</ol></nav>
 <div class="headline"><span class="tile" aria-hidden="true"><span>{{ m.month }}</span><b>{{ m.dom }}</b></span><h1>{{ m.body }}</h1></div>
 <p class="lede">{{ m.when }}</p>
 <p class="btns"><a class="btn{{ '' if m.recap and m.recap.status == 'verified' else ' main' }}" href="{{ m.url }}">Read the agenda <span aria-hidden="true">↗</span></a>{% if m.state_url %}<a href="{{ m.state_url }}">State meeting notice <span aria-hidden="true">↗</span></a>{% endif %}</p>

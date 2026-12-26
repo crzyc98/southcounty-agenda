@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 {% import 'rows.html' as rows %}
+{% block nav_section %}records{% endblock %}
+{% block nav_exact %}{% endblock %}
 {% block title %}Past meetings · South County Agenda · Rhode Island{% endblock %}
 {% block description %}Earlier weekly public meeting listings across nine Washington County, Rhode Island towns.{% endblock %}
 {% block head %}
@@ -9,11 +11,11 @@
 {% endblock %}
 {% block main %}
 <div class="hero">
-<p class="kicker">Archive · South County town meetings · <a href="{{ root }}index.html">Latest week</a></p>
+<p class="kicker">Records · By week</p>
 <h1>Past meetings</h1>
-{% if has_history %}<p><a class="btn main" href="{{ root }}history/index.html">Search historical meetings</a></p>{% endif %}
-<p class="lede">Browse earlier weekly listings across nine Washington County, Rhode Island towns. You can also <a href="{{ root }}search/index.html">search all meetings</a>, check a <a href="{{ root }}towns/index.html">town page</a>{% if councils %}, or read <a href="{{ root }}council/index.html">council previews and recaps</a>{% endif %}.</p>
 </div>
+{% set records_tab = 'weeks' %}{% include 'records_tabs.html' %}
+<p class="lede records-intro">Browse earlier weekly listings across nine Washington County, Rhode Island towns.</p>
 <section class="plain">
 {% if weeks|length > 1 %}
 <h2>Earlier weeks</h2>

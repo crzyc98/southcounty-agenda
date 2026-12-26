@@ -1,10 +1,13 @@
 {% extends 'council/base.html' %}
+{% block nav_section %}councils{% endblock %}
+{% block nav_exact %}1{% endblock %}
 {% block index_styles %}{% include 'meeting-index.css' %}{% endblock %}
 {% block title %}Upcoming council and board meetings{% endblock %}
 {% block header %}
 <p class="kicker">Councils and boards</p>
 <h1>Council and board meetings</h1>
 <p class="lede">Upcoming agendas and recent decisions from {{ town_links|length }} towns in South County.</p>
+<nav class="towns council-towns" aria-label="Covered towns">{% for name, slug_name in town_links %}<a href="{{ root }}{{ slug_name }}/index.html">{{ name }}</a>{% endfor %}</nav>
 {% endblock %}
 {% block main %}
 <div class="meeting-index">

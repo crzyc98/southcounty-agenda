@@ -1,9 +1,11 @@
 {% extends 'base.html' %}
+{% block nav_section %}records{% endblock %}
+{% block nav_exact %}{% endblock %}
 {% block title %}{{ body }} · {{ day }} · South County Agenda{% endblock %}
 {% block description %}Selected decisions from the {{ day }} meeting of the {{ body }}.{% endblock %}
 {% block main %}
 <article class="hero">
-<p class="kicker"><a href="../?doc=recap">Meeting recaps</a> · Rhode Island</p>
+<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Records</a></li><li><a href="../index.html?doc=recap">Recaps</a></li>{% if town %}<li><a href="../index.html?doc=recap&amp;town={{ town|urlencode }}">{{ town }}</a></li>{% endif %}</ol></nav>
 <h1>{{ body }}</h1>
 <p class="stats"><time datetime="{{ day }}">{{ day }}</time>{% if clock != '00:00' %} · {{ clock }} Eastern{% endif %}</p>
 <p><a class="btn main" href="{{ recap.url }}">Read the full minutes ↗</a></p>
