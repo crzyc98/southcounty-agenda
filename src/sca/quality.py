@@ -112,6 +112,25 @@ def posted(doc):
     return stamp.astimezone(EASTERN) if stamp.tzinfo else stamp.replace(tzinfo=EASTERN)
 
 
+def owner_work(costs, start, today):
+    """Count routine minutes on completed Eastern dates in the reporting window."""
+    entries = (costs or {}).get("routine_owner_minutes", {})
+    if not isinstance(entries, dict):
+        raise TypeError("routine_owner_minutes must map dates to minutes")
+    recorded = {}
+    for key, minutes in entries.items():
+        day = date.fromisoformat(str(key))
+        if day in recorded or type(minutes) is not int or not 0 <= minutes <= 1440:
+            raise ValueError(f"Invalid or duplicate routine owner minutes for {day}")
+        recorded[day] = minutes
+    values = [m for day, m in recorded.items() if start <= day < today]
+    return {
+        "minutes": sum(values) if values else None,
+        "recorded_days": len(values),
+        "days": max(0, (today - start).days),
+    }
+
+
 def evaluate(documents, reviews, corrections, settings, github, now, *, costs=None):
     now = now.astimezone(EASTERN)
     start = max(
@@ -196,6 +215,7 @@ def evaluate(documents, reviews, corrections, settings, github, now, *, costs=No
         "budget_usd": cost_summary["budget_usd"],
         "monthly_cost_usd": cost_summary["monthly_cost_usd"],
         "cost_items": cost_summary["items"],
+        "owner_work": owner_work(costs, start.date(), now.date()),
         "agendas": agendas,
     }
 
@@ -209,6 +229,16 @@ def report(result):
     budget = result.get("budget_usd", BUDGET_USD)
     cost = result.get("monthly_cost_usd")
     cost_items = result.get("cost_items", [])
+    work = result.get("owner_work")
+    owner_label, owner_status = "not recorded", "no data yet"
+    if work and work["minutes"] is not None:
+        owner_label = f"{work['minutes']} min ({work['recorded_days']} of {work['days']} days recorded)"
+        if work["minutes"]:
+            owner_status = "not met"
+        elif work["recorded_days"] == work["days"]:
+            owner_status = "met"
+        else:
+            owner_status = "incomplete"
     budget_label = f"${int(budget)}" if float(budget).is_integer() else f"${budget:.2f}"
     lines = [
         "### Preview timeliness and quality",
@@ -245,6 +275,7 @@ def report(result):
             + f" | under {budget_label} | "
             + f"{verdict(cost, (cost if cost is not None else budget) < budget)} |"
         ),
+        f"| Routine owner work | {owner_label} | 0 min | {owner_status} |",
         "",
         (
             f"Missing posting times: {result['missing_times']}, counted as not on time. "
@@ -267,13 +298,11 @@ def report(result):
                 f"| {a['body']}, {a['date']} | {(a['posted'] or 'unknown')[:16]} | "
                 f"{'' if a['hours'] is None else a['hours']} | {a['result']} |"
             )
-    cost_note = (
-        "Drafting and review make no paid model calls. Owner time is not recorded here."
-        if cost is not None
-        else (
-            "Drafting and review make no paid model calls. Record domain and email "
-            "charges in config/costs.yaml; owner time is not recorded here."
-        )
+    cost_note = "Drafting and review make no paid model calls. "
+    if cost is None:
+        cost_note += "Record domain and email charges in config/costs.yaml. "
+    cost_note += (
+        "Record routine owner minutes for completed Eastern dates in config/costs.yaml."
     )
     lines += [
         "",
