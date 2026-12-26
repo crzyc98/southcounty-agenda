@@ -58,6 +58,9 @@ jobs:
         env:
           PUBLISH_DIR: ${{ runner.temp }}/public
         run: uv run python -m sca.weekly
+      - name: Test the generated data before it merges
+        if: env.MODE == 'weekly' || env.MODE == 'refresh'
+        run: uv run pytest -q
       - name: Commit weekly data
         if: env.MODE == 'weekly' || env.MODE == 'refresh'
         env:
