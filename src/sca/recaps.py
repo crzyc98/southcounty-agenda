@@ -26,6 +26,7 @@ from sca.minutes import (
     narragansett_history,
     north_kingstown,
     south_kingstown,
+    south_kingstown_history,
     typed,
 )
 
@@ -90,6 +91,10 @@ HISTORY_FORMATS = {
     "Historical Narragansett Town Council": (
         "narragansett_history",
         narragansett_history,
+    ),
+    "Historical South Kingstown Town Council": (
+        "south_kingstown_history",
+        south_kingstown_history,
     ),
 }
 

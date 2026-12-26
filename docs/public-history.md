@@ -140,3 +140,16 @@ An item is used only when it has one motion and one readable result. Amended,
 withdrawn, failed and denied motions are left out, as are minutes approvals
 and routine tax waivers. A consent item needs a count that matches the motion.
 Work sessions and scanned pages usually yield nothing.
+
+### Historical South Kingstown reviews
+
+South Kingstown Town Council (entity 3354) uses the same queue and review
+steps. `sca.minutes.south_kingstown_history` reads the clerk's "VOTED:" lines
+one item at a time. After changing it, run `python -m sca.recaps qualify
+"Historical South Kingstown Town Council"`, which discards earlier reviews of
+its highlights.
+
+An item needs one decision. A vote that is not unanimous needs every dissent
+named. Joint meetings with the School Committee are held, because the minutes
+do not always say which body acted. Licenses, appointments, abatements, legal
+claims, hearing notices and proclamations are left out.

@@ -344,8 +344,8 @@ def load_week(path):
     }
 
 
-# Councils with reviewed archive highlights: Narragansett and North Kingstown.
-HIGHLIGHT_BODIES = ("2104", "2296")
+# Councils with reviewed archive highlights: Narragansett, North and South Kingstown.
+HIGHLIGHT_BODIES = ("2104", "2296", "3354")
 
 
 def archive_recaps(history, pages, meetings):
