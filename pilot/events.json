@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-26T12:45:44-05:00",
+    "checked": "2026-12-27T00:47:03-05:00",
     "failed": false,
     "items": [
       {
@@ -374,31 +374,67 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18201235"
+      },
+      {
+        "id": "LibCal-18616-18045223",
+        "title": "Afternoon Preschool Math Storytime",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-25T13:30:00-05:00",
+        "ends": "2027-01-25T14:30:00-05:00",
+        "all_day": false,
+        "location": "Peace Dale Meeting Room",
+        "url": "https://skpl.libcal.com/event/18045223"
+      },
+      {
+        "id": "LibCal-18616-18245622",
+        "title": "Stretch Breathe Yoga",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-25T17:00:00-05:00",
+        "ends": "2027-01-25T18:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18245622"
+      },
+      {
+        "id": "LibCal-18616-18016772",
+        "title": "Next Chapter Network: A Big Ideas Book Club",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-25T18:30:00-05:00",
+        "ends": "2027-01-25T19:30:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18016772"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-26T12:45:44-05:00",
+    "checked": "2026-12-27T00:47:03-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-26T12:45:54-05:00",
+    "checked": "2026-12-27T00:47:13-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-26T12:45:54-05:00",
+    "checked": "2026-12-27T00:47:14-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-26T12:45:55-05:00",
+    "checked": "2026-12-27T00:47:14-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-26T12:45:58-05:00",
+    "checked": "2026-12-27T00:47:17-05:00",
     "failed": false,
     "items": [
       {
