@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T12:57:04.320045-05:00",
+  "checked": "2026-12-27T07:27:14.055750-05:00",
   "state": [
     {
       "town": "South Kingstown",
@@ -160,6 +160,14 @@
       "body": "Town Council",
       "start": "2027-01-04T19:00:00-05:00",
       "source": "https://www.narragansettri.gov/Calendar.aspx?EID=11201",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Town Council",
+      "start": "2027-01-25T19:00:00-05:00",
+      "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2242",
       "agenda": null,
       "cancelled": false
     },
