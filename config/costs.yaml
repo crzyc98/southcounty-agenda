@@ -5,3 +5,9 @@
 # Optional `since` and `until` ISO dates bound when a charge applies.
 budget_usd: 30
 items: []
+
+# Log routine work needed to run the service, excluding one-off development.
+# Use completed Eastern dates only. Example entry under routine_owner_minutes
+#   "2026-12-14": 15
+# Enter 0 only for confirmed hands-off days. Missing days prevent a pass.
+routine_owner_minutes: {}
