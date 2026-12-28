@@ -18,10 +18,12 @@ from sca.editorial import sensitive_item
 from sca.sources import docx, pdf
 
 
-def page_text(page):
+def page_text(page, ocr=True):
     text = page.extract_text().strip()
     if len(text.split()) >= 8 and not pdf.garbled(text):
         return "native", text
+    if not ocr:
+        return "unreadable", ""
     image = BytesIO()
     page.to_image(resolution=250).original.save(image, format="PNG")
     text, scores = extraction._parse_tesseract_tsv(
@@ -42,9 +44,12 @@ def pages(raw, row):
         yield None, "docx", docx.extract(raw, row)
         return
     with pdfplumber.open(BytesIO(raw)) as document:
+        scans = 0
         for page in document.pages:
             try:
-                yield page.page_number, *page_text(page)
+                method, text = page_text(page, ocr=scans < extraction.MAX_OCR_PAGES)
+                scans += method != "native"
+                yield page.page_number, method, text
             finally:
                 page.close()
 

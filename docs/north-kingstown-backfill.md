@@ -66,7 +66,8 @@ in place. Check the current manifest before serving results. Citations retain
 the official URL, meeting, version, hash and one-based PDF page. DOCX citations
 cover the document because pagination depends on the viewer.
 
-Native PDF text is preferred. Sparse or garbled pages use local Tesseract.
+Native PDF text is preferred. Sparse or garbled pages use local Tesseract,
+up to 25 pages per PDF. Later scanned pages are recorded as unreadable.
 Low-confidence pages and pages flagged by the sensitivity screen retain a
 status and citation with empty text. The screen is conservative and can miss
 context. Never publish the database, OCR text or raw snippets. Public copy

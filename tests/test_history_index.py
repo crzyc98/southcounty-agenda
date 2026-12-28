@@ -1,7 +1,7 @@
 import hashlib
 import json
 import sqlite3
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 import pytest
 
@@ -18,6 +18,25 @@ def test_scanned_page_confidence(monkeypatch):
             index.extraction, "_parse_tesseract_tsv", lambda raw, s=score: (text, [s])
         )
         assert index.page_text(page) == expected
+
+
+def test_ocr_page_limit(monkeypatch):
+    scan, typed = Mock(), Mock()
+    scan.extract_text.return_value = ""
+    typed.extract_text.return_value = "one two three four five six seven eight"
+    document = Mock(pages=[scan, scan, typed, scan, typed])
+    opened = MagicMock()
+    opened.__enter__.return_value = document
+    monkeypatch.setattr(index.pdfplumber, "open", lambda _: opened)
+    monkeypatch.setattr(index.extraction, "MAX_OCR_PAGES", 2)
+    run = Mock(return_value="tsv")
+    monkeypatch.setattr(index.extraction, "_run_tesseract", run)
+    monkeypatch.setattr(
+        index.extraction, "_parse_tesseract_tsv", lambda _: ("word " * 9, [95])
+    )
+    methods = [method for _, method, _ in index.pages(b"", {"format": "pdf"})]
+    assert methods == ["ocr", "ocr", "native", "unreadable", "native"]
+    assert run.call_count == 2
 
 
 def test_rebuild_replaces_prior_version(tmp_path, monkeypatch):
