@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Kingstown records · Private preview</title>
+<style>
+body{margin:4vw auto;padding:1rem;max-width:58rem;background:#faf9f4;color:#173339;font:1rem/1.6 system-ui}
+h1{font:normal clamp(2rem,6vw,4rem) Georgia;margin:.5rem 0}header{border-top:5px solid #126557;padding-top:1rem}
+form{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end;margin:2rem 0}label{flex:1;min-width:10rem}
+input,select,button{font:inherit;box-sizing:border-box;padding:.6rem;border:1px solid #849892;border-radius:.3rem;background:white;width:100%}
+button{background:#126557;color:white;width:auto}a{color:#126557}article{border-top:1px solid #cad3ce;padding:1rem 0}small{letter-spacing:.12em}
+nav{margin-bottom:1rem} input,select{min-width:0} @media(max-width:600px){label,button{flex:1 1 100%}}
+</style>
+<nav><a href="https://southcountyagenda.org/archive/">Weekly archive</a> · <a href="https://southcountyagenda.org/search/">Search weekly previews</a></nav>
+<header><small>SOUTH COUNTY AGENDA · PRIVATE PREVIEW</small><h1>North Kingstown records</h1>
+{{ manifest.start }} through {{ manifest.end }} · {{ missing }} unavailable documents. Coverage is incomplete. Scans and sensitive pages are excluded. The town may replace files at the same URL. Check the date on the official copy.</header>
+<form role="search">
+<label>Town<select name="town"><option value="">All covered towns</option><option {% if params.get("town")==town %}selected{% endif %}>{{ town }}</option></select></label>
+<label>Keywords<input name="q" type="search" value="{{ params.get('q','') }}" placeholder="Water quality"></label>
+{% for key,choices in [('board',boards),('kind',['agenda','minutes','packet'])] %}
+<label>{{ 'Board' if key=='board' else 'Document' }}<select name="{{ key }}"><option value="">All</option>{% for item in choices %}<option value="{{ item }}" {% if params.get(key)==item %}selected{% endif %}>{{ item|capitalize if key=='kind' else item }}</option>{% endfor %}</select></label>
+{% endfor %}
+<label>Meeting date<input type="date" name="date" value="{{ params.get('date','') }}"></label><button>Search</button></form>
+<strong>{{ results|length }} {{ "match" if results|length == 1 else "matches" }}</strong> · <a href="/">Clear filters</a>
+{% for r in results %}<article>{{ r.date }} · {{ r.board }} · {{ r.kind|capitalize }} · Saved version {{ r.version }} · <code title="{{ r.sha256 }}">{{ r.sha256[:10] }}</code><br>
+<a href="{{ r.url }}{% if r.page %}#page={{ r.page }}{% endif %}">Open official {{ r.kind }}{% if r.page %} · Page {{ r.page }}{% endif %}</a></article>
+{% else %}<p>No matching records. Try fewer words or clear the filters.</p>{% endfor %}
+</html>
