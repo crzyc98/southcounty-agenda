@@ -6,7 +6,8 @@ import json
 import re
 import shutil
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urljoin
@@ -89,6 +90,21 @@ def save(path, data):
     tmp.replace(path)
 
 
+def retry_at(header, now):
+    """When a rate-limited host may be asked again, at least 15 minutes out."""
+    soonest = now + timedelta(minutes=15)
+    try:
+        if header.strip().isdecimal():
+            wanted = now + timedelta(seconds=int(header))
+        else:
+            wanted = parsedate_to_datetime(header)
+            if wanted.tzinfo is None:
+                wanted = wanted.replace(tzinfo=UTC)
+    except (ValueError, OverflowError):
+        return now + timedelta(hours=1)
+    return max(soonest, wanted)
+
+
 def usage(root):
     return sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
 
@@ -118,10 +134,28 @@ def run(root, end, client, *, requests=32, max_bytes=1_000_000_000):
         count += 1
 
     client.event_hooks["request"].append(before_request)
-    get = Fetcher(client, root / "http")
+    fetch = Fetcher(client, root / "http")
+    backoff = root / "backoff.json"
+
+    def get(url):
+        try:
+            return fetch(url)
+        except httpx.HTTPStatusError as exc:
+            header = exc.response.headers.get("retry-after", "")
+            if exc.response.status_code != 429 and not header:
+                raise
+            # Every request goes to one town, so stop them all, not just this URL.
+            until = retry_at(header, datetime.now(UTC))
+            save(backoff, {"until": until.isoformat()})
+            raise Pause("rate limited") from exc
+
     objects = root / "objects"
     objects.mkdir(exist_ok=True)
     try:
+        if backoff.exists():
+            until = json.loads(backoff.read_text())["until"]
+            if datetime.now(UTC) < datetime.fromisoformat(until):
+                raise Pause("rate limited")
         guard(1_000_000)
         docs.extend(inventory(get, end, gaps))
         pending = [doc for doc in docs if doc["url"]]

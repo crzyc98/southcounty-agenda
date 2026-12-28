@@ -1,5 +1,5 @@
 import json
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 
 import httpx
 import pytest
@@ -73,6 +73,50 @@ def test_limits_and_live_preemption(tmp_path, remote, monkeypatch):
     )
     result = backfill.run(tmp_path, END, client)
     assert (result["paused"], result["requests"]) == ("live queue", 1)
+
+
+@pytest.mark.parametrize(
+    "limited",
+    ["/robots.txt", "/AgendaCenter", f"/AgendaCenter/ViewFile/Agenda/{KEY}"],
+)
+def test_rate_limit_stops_every_request(tmp_path, remote, limited):
+    _, files = remote
+    seen = []
+    blocked = True
+
+    def handler(request):
+        seen.append(request.url.path)
+        if blocked and request.url.path == limited:
+            return httpx.Response(429, headers={"Retry-After": "7200"})
+        return httpx.Response(200, content=files[request.url.path])
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        before = datetime.now(UTC)
+        assert backfill.run(tmp_path, END, client)["paused"] == "rate limited"
+        assert seen[-1] == limited
+        file = tmp_path / "backoff.json"
+        until = datetime.fromisoformat(json.loads(file.read_text())["until"])
+        assert until >= before + timedelta(hours=2)
+        blocked = False
+        seen.clear()
+        again = backfill.run(tmp_path, END, client)
+        assert (again["paused"], again["requests"], seen) == ("rate limited", 0, [])
+        file.write_text(json.dumps({"until": before.isoformat()}))
+        done = backfill.run(tmp_path, END, client)
+        assert done["paused"] is None and done["status"]["saved"] == 2
+
+
+def test_retry_at_formats():
+    now = datetime(2026, 12, 24, 12, tzinfo=UTC)
+    for header, minutes in (
+        ("7200", 120),
+        ("5", 15),
+        ("Thu, 24 Dec 2026 15:00:00 GMT", 180),
+        ("", 60),
+        ("soon", 60),
+        ("9" * 30, 60),
+    ):
+        assert backfill.retry_at(header, now) == now + timedelta(minutes=minutes)
 
 
 def test_missing_and_invalid_files(tmp_path, remote):
