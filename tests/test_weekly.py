@@ -228,6 +228,7 @@ def test_merged_midweek_previews_publish_without_the_correction_check():
         "pilot/reviews.json",
         "pilot/recaps.json",
         "data/*/summaries.json",
+        "data/history.json",
     ]
     job = workflow["jobs"]["digest"]
     assert "github.event_name == 'push' && 'publish_saved'" in job["env"]["MODE"]
