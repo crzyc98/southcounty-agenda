@@ -197,6 +197,7 @@ From Actions → Weekly digest → Run workflow on main, choose one mode.
   If the Saturday build failed, the next refresh collects the missing week. On
   Sunday that is the coming week. The state lists only upcoming meetings, so a
   week recovered after it began carries a note that earlier ones may be missing.
+  A Sunday recovery holds that day's email edition until its first previews merge.
 - `publish_saved` rebuilds the latest saved issue and archives without
   fetching or committing data. It also runs by itself when a merge to `main`
   changes `pilot/reviews.json`, `pilot/recaps.json`,

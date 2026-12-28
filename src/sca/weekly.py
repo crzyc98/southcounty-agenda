@@ -104,9 +104,12 @@ def refresh(folder, client, now=None):
         else {}
     )
     if now:
-        versions = {
-            meeting_id(row["source"]): fingerprint(row) for row in previous.values()
-        }
+        # Without saved summaries, every upcoming filing still needs a draft.
+        versions = (
+            {meeting_id(row["source"]): fingerprint(row) for row in previous.values()}
+            if saved
+            else {}
+        )
         # Fetch everything again, but leave meetings that have started alone.
         shutil.rmtree(folder / "raw", ignore_errors=True)
         if saved:
@@ -124,6 +127,14 @@ def refresh(folder, client, now=None):
     build(folder, now=now, versions=versions, listed_from=listed_from)
     return warnings(folder) + save_upcoming(
         folder, client, datetime.now(ZoneInfo("America/New_York"))
+    )
+
+
+def awaiting_previews(folder):
+    """Whether a recovered week is still waiting for its first drafts."""
+    digest_data = read(folder, "summaries.json")
+    return bool(digest_data.get("midweek")) and not any(
+        item["status"] == "ready" for item in digest_data["meetings"].values()
     )
 
 
@@ -227,10 +238,15 @@ def main():
     sunday = None
     today = datetime.now(ZoneInfo("America/New_York"))
     if mode == "refresh" and today.weekday() == 6:
-        sunday, failed = sunday_edition(
-            folder, collected, public, base, today, store if enabled else None
-        )
-        problems = problems + failed
+        if awaiting_previews(folder):
+            # An edition can be sent only once, so never build it without previews.
+            # The midweek runbook starts another refresh after drafting.
+            sunday = "Waiting for previews. Refresh again after they are merged."
+        else:
+            sunday, failed = sunday_edition(
+                folder, collected, public, base, today, store if enabled else None
+            )
+            problems = problems + failed
     if enabled:
         digest.publish_archive(
             store,

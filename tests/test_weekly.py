@@ -1,9 +1,12 @@
+import json
+import shutil
 from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
 
 from sca import weekly
+from sca.summaries import build, fingerprint
 
 
 def test_saturday_rollover():
@@ -157,6 +160,81 @@ def test_refresh_updates_the_current_week_only(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="newer digest"):
         weekly.main()
     assert calls[1:] == [(following, moment)]
+
+
+@pytest.mark.parametrize("moment", ["2026-12-27T06:41", "2026-12-28T19:00"])
+def test_refresh_publishes_a_recovered_week(tmp_path, monkeypatch, moment):
+    root = Path.cwd()
+    for name in ("config", "templates"):
+        (tmp_path / name).symlink_to(root / name)
+    shutil.copytree(
+        root / "data/2026-12-21",
+        tmp_path / "data/2026-12-21",
+        ignore=shutil.ignore_patterns("raw"),
+    )
+    monkeypatch.chdir(tmp_path)
+    for name, value in {
+        "MODE": "refresh",
+        "SITE_URL": "https://example.org/",
+        "PUBLISH_DIR": "public",
+        "GITHUB_STEP_SUMMARY": "report",
+        "GITHUB_OUTPUT": "outputs",
+    }.items():
+        monkeypatch.setenv(name, value)
+    text = "The planning board will hold a public hearing."
+    row = {
+        "town": "Exeter",
+        "body": "Exeter Planning Board",
+        "date": "2026-12-29",
+        "time": "18:00",
+        "source": "https://example.org/?MeetingID=1",
+        "agenda_url": "https://example.org/1.pdf",
+        "agenda_text": text,
+        "location": None,
+    }
+
+    def collect(monday, folder, client, now):
+        folder.mkdir(exist_ok=True)
+        (folder / "meetings.json").write_text(json.dumps([row]))
+        (folder / "failures.json").write_text("[]")
+        return 1, 0
+
+    class Clock(weekly.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromisoformat(moment).replace(tzinfo=tz)
+
+    editions = []
+    monkeypatch.setattr(weekly, "datetime", Clock)
+    monkeypatch.setattr(weekly, "collect", collect)
+    monkeypatch.setattr(
+        weekly,
+        "enrich",
+        lambda folder, *_: (folder / "agendas.json").write_text("[]"),
+    )
+    monkeypatch.setattr(weekly, "save_upcoming", lambda *_: [])
+    monkeypatch.setattr(weekly, "council_gate_passed", lambda **_: False)
+    monkeypatch.setattr(
+        weekly, "sunday_edition", lambda *_: editions.append(1) or ("Built", [])
+    )
+    weekly.main()
+    outputs = Path("outputs").read_text()
+    assert "week=2026-12-28\n" in outputs and "warnings=0\n" in outputs
+    assert "December 28, 2026" in Path("public/index.html").read_text()
+    sunday = moment.startswith("2026-12-27")
+    assert ("Waiting for previews" in Path("report").read_text()) == sunday
+    # The Sunday edition is built only once the first previews are in.
+    folder = Path("data/2026-12-28")
+    draft = {
+        "fingerprint": fingerprint(row),
+        "flags": ["hearing"],
+        "bullets": [text],
+        "evidence": [text],
+    }
+    build(folder, now=moment, drafts={"1": draft})
+    assert not editions
+    weekly.main()
+    assert len(editions) == sunday
 
 
 def test_conflicting_dates_keep_notice_links_in_warning(monkeypatch):

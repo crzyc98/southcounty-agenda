@@ -42,6 +42,10 @@ and textless filings need no draft. No model credentials go to Actions.
 5. The merge starts `weekly.yml` in `publish_saved` mode by itself. Confirm
    that run succeeded. Only if none started, dispatch
    `gh workflow run weekly.yml --ref main -f mode=publish_saved` once.
+   On a Sunday when the refresh summary says the edition is waiting for
+   previews, wait for that publish to finish, then dispatch
+   `gh workflow run weekly.yml --ref main -f mode=refresh` once so the edition
+   is built with them.
    Compare the deployed export and detail pages with the approved previews.
    Report drafted, withheld, merged and published counts separately. Remove
    temporary files. Never touch the council pipeline or Saturday task.
