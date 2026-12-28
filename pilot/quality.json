@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T01:30:48-05:00",
+  "checked": "2026-12-28T09:16:38-05:00",
   "since": "2026-12-14",
   "due": 3,
   "pending": 0,
@@ -13,6 +13,11 @@
   "budget_usd": 30.0,
   "monthly_cost_usd": null,
   "cost_items": [],
+  "owner_work": {
+    "minutes": null,
+    "recorded_days": 0,
+    "days": 14
+  },
   "agendas": [
     {
       "body": "Narragansett Town Council",
