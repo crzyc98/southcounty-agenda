@@ -23,6 +23,7 @@ jobs:
     outputs:
       alerts: ${{ steps.run.outputs.alerts }}
       alert_text: ${{ steps.run.outputs.alert_text }}
+      accuracy: ${{ steps.accuracy.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -50,6 +51,8 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          FEEDBACK_GITHUB_TOKEN: ${{ secrets.FEEDBACK_GITHUB_TOKEN }}
+          FEEDBACK_REPO: ${{ github.repository }}-reports
         run: |
           uv run python -m sca.accuracy record --report "$RUNNER_TEMP/accuracy.md"
           if [ -f "$RUNNER_TEMP/accuracy.md" ]; then
@@ -113,6 +116,7 @@ jobs:
           PIPELINE: Council pipeline
           RESULT: ${{ needs.pipeline.result }}
           COUNT: ${{ needs.pipeline.outputs.alerts }}
+          ACCURACY: ${{ needs.pipeline.outputs.accuracy }}
         with:
           script: |
             await require('./scripts/pipeline-alert.cjs')({github, context})

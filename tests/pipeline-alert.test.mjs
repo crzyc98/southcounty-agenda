@@ -16,8 +16,8 @@ function scenario() {
   };
   const github = {rest: {issues: api}, paginate: async () => issues.filter(i => i.state === 'open')};
   let run = 0;
-  function report(RESULT, COUNT, PIPELINE = 'Weekly digest') {
-    return reconcile({github, context, env: {PIPELINE, RESULT, COUNT,
+  function report(RESULT, COUNT, PIPELINE = 'Weekly digest', ACCURACY) {
+    return reconcile({github, context, env: {PIPELINE, RESULT, COUNT, ACCURACY,
       GITHUB_SERVER_URL: 'https://github.com', GITHUB_RUN_ID: ++run}});
   }
   return {issues, report};
@@ -51,4 +51,12 @@ test('only marked bot issues in the same pipeline are updated', async () => {
   await report('success', '0');
   assert.deepEqual(issues.map(i => i.state), ['closed', 'open', 'open', 'open']);
   assert.match(issues[3].title, /Council pipeline/);
+});
+
+test('a failed accuracy check alerts on its own and clears once it works', async () => {
+  const {issues, report} = scenario();
+  await report('success', '1', 'Council pipeline', 'failure');
+  assert.deepEqual(issues.map(i => i.title), ['Council pipeline · accuracy check', 'Council pipeline · source health']);
+  await report('success', '1', 'Council pipeline', 'success');
+  assert.deepEqual(issues.map(i => i.state), ['closed', 'open']);
 });

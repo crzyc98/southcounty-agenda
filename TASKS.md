@@ -35,8 +35,9 @@ Owner decision, December 13, 2026: town priority is North Kingstown first, Narra
 ## 2. Public site pilot
 - [x] Build home, town, meeting and methodology pages from reviewed pipeline state with `uv run python -m sca.build.council`. Dated AI labels, source version, agenda wording, source links, corrections history and limitations. No project traces. Output goes to `site-council/`, which is not deployed.
 - [x] Publish automatically. Each pipeline run republishes the site with council pages under `/council/`. No approval step.
-- [x] Reader feedback: a Spot a mistake form on every published meeting page files a private issue through `functions/api/feedback.js`. The scheduled agent follows [docs/feedback.md](docs/feedback.md): an independent re-review, and a confirmed error is withdrawn, logged on the page and redrafted.
-- [x] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, this repository).
+- [x] Reader feedback: a Spot a mistake form on every published meeting page files an issue in a separate private repository through `functions/api/feedback.js`. The scheduled agent follows [docs/feedback.md](docs/feedback.md): an independent re-review, and a confirmed error is withdrawn, logged on the page and redrafted.
+- [x] Store the one-time `FEEDBACK_GITHUB_TOKEN` Actions secret (issues only, the private `southcounty-agenda-reports` repository).
+- [ ] Count four clean weeks from when that inbox first works (#32). The form refused every report while this repository was public, so the weeks of December 14 and 21, 2026 do not count.
 - [x] The five-outside-readers gate is dropped by owner decision. Reader feedback replaces it.
 
 Develop and test privately now. Verify the live release after publication.

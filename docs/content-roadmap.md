@@ -48,6 +48,7 @@ After council publication, extend reviewed coverage to school committees, planni
 `src/sca/accuracy.py` decides this from saved evidence on each council pipeline run. A week runs Monday to Sunday and counts when all of these hold:
 - At least one council or board preview was approved by its meeting date.
 - A site check passed on the live site after the first approval.
+- The report form's private inbox worked before the week began and was never out of reach for more than a day during it.
 - No reader report from that week is still open.
 - Every correction reported that week was on the live site within 48 hours of the report.
 
