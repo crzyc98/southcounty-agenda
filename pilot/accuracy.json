@@ -1,33 +1,35 @@
 {
-  "checked": "2026-12-28T09:16:32-05:00",
-  "clean_weeks": 2,
+  "checked": "2026-12-28T17:09:18-05:00",
+  "reports_since": "2026-12-28T17:09:18-05:00",
+  "inbox_gaps": [],
+  "clean_weeks": 0,
   "needed": 4,
   "unresolved": 0,
   "passed_on": null,
   "weeks": [
     {
       "week": "2026-12-14",
-      "result": "clean",
+      "result": "no report form",
       "previews": 9,
       "live_check": "https://github.com/crzyc98/southcounty-agenda/actions/runs/49444865922",
       "corrections": [],
-      "open_reports": []
+      "open_reports": 0
     },
     {
       "week": "2026-12-21",
-      "result": "clean",
+      "result": "no report form",
       "previews": 2,
       "live_check": "https://github.com/crzyc98/southcounty-agenda/actions/runs/50891040161",
       "corrections": [],
-      "open_reports": []
+      "open_reports": 0
     },
     {
       "week": "2026-12-28",
-      "result": "in progress",
+      "result": "no report form",
       "previews": 0,
       "live_check": null,
       "corrections": [],
-      "open_reports": []
+      "open_reports": 0
     }
   ]
 }
