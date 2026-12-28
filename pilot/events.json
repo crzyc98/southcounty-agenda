@@ -1,20 +1,8 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-28T09:14:05-05:00",
+    "checked": "2026-12-28T17:06:59-05:00",
     "failed": false,
     "items": [
-      {
-        "id": "LibCal-18616-17819435",
-        "title": "Drop-In Draw Along",
-        "town": "South Kingstown",
-        "category": "library",
-        "organizer": "South Kingstown Public Library",
-        "starts": "2026-12-28T09:00:00-05:00",
-        "ends": "2026-12-28T17:00:00-05:00",
-        "all_day": false,
-        "location": "Peace Dale Children's Room, Peace Dale Library",
-        "url": "https://skpl.libcal.com/event/17819435"
-      },
       {
         "id": "LibCal-18616-18122830",
         "title": "Children's Room Scavenger Hunt",
@@ -422,26 +410,50 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18016878"
+      },
+      {
+        "id": "LibCal-18616-17957567",
+        "title": "Baby Play Date",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-27T10:30:00-05:00",
+        "ends": "2027-01-27T11:15:00-05:00",
+        "all_day": false,
+        "location": "Peace Dale Meeting Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/17957567"
+      },
+      {
+        "id": "LibCal-18616-18016887",
+        "title": "Computer Basics: Internet, Week 2",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-27T14:30:00-05:00",
+        "ends": "2027-01-27T16:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18016887"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-28T09:14:05-05:00",
+    "checked": "2026-12-28T17:06:59-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-28T09:14:15-05:00",
+    "checked": "2026-12-28T17:07:09-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-28T09:14:16-05:00",
+    "checked": "2026-12-28T17:07:09-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-28T09:14:20-05:00",
+    "checked": "2026-12-28T17:07:10-05:00",
     "failed": false,
     "items": []
   },

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T09:16:38-05:00",
+  "checked": "2026-12-28T17:09:24-05:00",
   "since": "2026-12-14",
   "due": 3,
   "pending": 0,
@@ -20,6 +20,8 @@
   },
   "agendas": [
     {
+      "meeting_id": "1097441",
+      "sha256": "95403c071bec76f7533ffa7be7c7080e0ac33fd8f257e165f24ca7bccf8fac6d",
       "body": "Narragansett Town Council",
       "date": "2026-12-21",
       "posted": "2026-12-17T13:01:00-05:00",
@@ -28,6 +30,8 @@
       "result": "late"
     },
     {
+      "meeting_id": "1097461",
+      "sha256": "22a18dd7cd5e5c5d10a188985909627a385378a51a8af8429b3a1493fcf55e68",
       "body": "Narragansett Town Council",
       "date": "2026-12-21",
       "posted": "2026-12-17T18:52:00-05:00",
@@ -36,6 +40,8 @@
       "result": "late"
     },
     {
+      "meeting_id": "1097601",
+      "sha256": "27635c45472e7dea872fbf0a4e30cbaa71e2ebc99ec63099ee855f70c720194c",
       "body": "South Kingstown Planning Board",
       "date": "2027-01-01",
       "posted": "2026-12-23T14:16:00-05:00",
