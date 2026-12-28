@@ -33,13 +33,14 @@ export async function onRequestPost({ request, env }) {
     "User-Agent": "reader-feedback",
   };
   try {
-    // Fail closed if the project becomes public or repository access is lost.
-    const metadata = await fetch(repo, { headers, redirect: "error" });
+    // Fail closed if the inbox becomes public or repository access is lost.
+    // Cloudflare throws on redirect "error". With "manual", a redirect is not ok.
+    const metadata = await fetch(repo, { headers, redirect: "manual" });
     if (!metadata.ok || (await metadata.json()).private !== true) return reply(503);
     const result = await fetch(`${repo}/issues`, {
       method: "POST",
       headers: { ...headers, "Content-Type": "application/json" },
-      redirect: "error",
+      redirect: "manual",
       body: JSON.stringify({
         title: `Reader report: ${page}`,
         labels: ["reader-feedback"],

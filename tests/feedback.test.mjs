@@ -32,7 +32,7 @@ test("files a single private issue, with reader text contained inside the body",
   assert.equal(url, repo + "/issues");
   assert.equal(options.method, "POST");
   assert.equal(options.headers.Authorization, "Bearer test-token");
-  assert.equal(options.redirect, "error");
+  assert.equal(options.redirect, "manual"); // Cloudflare throws on "error"
   const issue = JSON.parse(options.body);
   assert.equal(issue.title, "Reader report: " + page);
   assert.deepEqual(issue.labels, ["reader-feedback"]);
