@@ -23,7 +23,8 @@ def search(params, root=ROOT):
     current = {(r["meeting"], r["kind"], r["sha256"], r["version"]): r for r in saved}
     town = "North Kingstown"
     terms = re.findall(r"\w+", params.get("q", "")[:120])
-    sql = "SELECT citation FROM pages WHERE method IN ('native','docx')"
+    searchable = "SELECT citation FROM pages WHERE method IN ('native','docx')"
+    sql = searchable
     args = []
     if terms:
         sql += " AND pages MATCH ?"
@@ -35,7 +36,7 @@ def search(params, root=ROOT):
             (root / "pages.sqlite").resolve().as_uri() + "?mode=ro", uri=True
         )
     ) as db:
-        for (raw,) in db.execute("SELECT citation FROM pages"):
+        for (raw,) in db.execute(searchable):
             page = json.loads(raw)
             indexed.add(
                 (page["meeting"], page["kind"], page["sha256"], page["version"])

@@ -39,7 +39,9 @@ All files stay under the ignored `pilot/raw/history/` directory.
 The council HTTP client enforces robots rules, retry delays, conditional
 requests and a six-hour cache. Each invocation allows 32 requests by default,
 including robots, redirects and retries. A queued live job stops the next
-request. The runner reserves 1 GB of free disk space and budgets 1 GB for
+request. A 429, or any error that carries a Retry-After header, pauses the
+whole run once the client stops retrying. Later runs make no requests until
+the time saved in `backoff.json` passes. The runner reserves 1 GB of free disk space and budgets 1 GB for
 the archive including HTTP cache. Keep this pilot to 90 days while evaluating
 missing sources and storage.
 
@@ -64,7 +66,8 @@ in place. Check the current manifest before serving results. Citations retain
 the official URL, meeting, version, hash and one-based PDF page. DOCX citations
 cover the document because pagination depends on the viewer.
 
-Native PDF text is preferred. Sparse or garbled pages use local Tesseract.
+Native PDF text is preferred. Sparse or garbled pages use local Tesseract,
+up to 25 pages per PDF. Later scanned pages are recorded as unreadable.
 Low-confidence pages and pages flagged by the sensitivity screen retain a
 status and citation with empty text. The screen is conservative and can miss
 context. Never publish the database, OCR text or raw snippets. Public copy
