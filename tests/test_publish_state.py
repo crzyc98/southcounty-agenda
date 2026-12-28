@@ -58,6 +58,11 @@ esac
     assert "base=main" in create and "head=automation/42-2" in create
     assert "sha=" + git("rev-parse", "HEAD") in merge
     assert "merge_method=squash" in merge
+    # The marker stops an empty failed run and never reaches main.
+    assert "[skip ci]" in git("log", "-1", "--format=%B")
+    assert "commit_title=Scheduled update (#12)" in merge
+    assert "commit_message=Generated files from" in merge
+    assert "skip ci" not in merge
     refs = git("ls-remote", "--heads", "origin")
     assert "refs/heads/main" not in refs
     assert ("automation/42-2" in refs) == (merged == "false")
@@ -82,3 +87,21 @@ def test_scheduled_writers_use_pr(workflow, job):
     assert "git add --" in step["run"]
     assert step["env"]["GH_TOKEN"] == "${{ github.token }}"
     assert "git push" not in str(writer)
+
+
+@pytest.mark.parametrize("workflow,job", [("weekly", "digest"), ("pilot", "pipeline")])
+def test_generated_files_are_tested_before_merging(workflow, job):
+    config = yaml.safe_load(Path(f".github/workflows/{workflow}.yml").read_text())
+    runs = [s.get("run", "") for s in config["jobs"][job]["steps"]]
+    [publish] = [i for i, r in enumerate(runs) if "scripts/publish-state.sh" in r]
+    assert runs[publish - 1] == "uv run pytest -q"
+
+
+def test_sent_email_is_always_recorded():
+    # A failed test must not lose the record of a send, or it could repeat.
+    config = yaml.safe_load(Path(".github/workflows/sunday-digest.yml").read_text())
+    steps = config["jobs"]["deliver"]["steps"]
+    [publish] = [
+        i for i, s in enumerate(steps) if "publish-state.sh" in s.get("run", "")
+    ]
+    assert "sca.delivery" in steps[publish - 1]["run"]

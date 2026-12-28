@@ -1,0 +1,36 @@
+<div class="text-size" role="group" aria-label="Text size" hidden>
+<span>Text size</span>
+<button type="button" aria-label="Decrease text size">A−</button>
+<button type="button" aria-label="Reset text size"><span role="status">100%</span></button>
+<button type="button" aria-label="Increase text size">A+</button>
+</div>
+<script>
+(() => {
+  const group = document.currentScript.previousElementSibling;
+  const [less, reset, more] = group.querySelectorAll('button');
+  const sizes = [90, 100, 115, 130, 150];
+  const key = 'sca-text-size';
+  let index = 1;
+  try {
+    const saved = sizes.indexOf(Number(localStorage.getItem(key)));
+    if (saved >= 0) index = saved;
+  } catch {}
+  function apply(next, save) {
+    index = next;
+    const size = sizes[index] + '%';
+    document.documentElement.style.fontSize = size;
+    reset.firstElementChild.textContent = size;
+    reset.setAttribute('aria-label', 'Reset text size to 100%, currently ' + size);
+    less.disabled = index === 0;
+    more.disabled = index === sizes.length - 1;
+    if (save) {
+      try { localStorage.setItem(key, String(sizes[index])); } catch {}
+    }
+  }
+  less.onclick = () => apply(index - 1, true);
+  reset.onclick = () => apply(1, true);
+  more.onclick = () => apply(index + 1, true);
+  apply(index, false);
+  group.hidden = false;
+})();
+</script>

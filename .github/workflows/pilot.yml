@@ -64,6 +64,8 @@ jobs:
         run: |
           uv run python -m sca.quality --report "$RUNNER_TEMP/quality.md"
           cat "$RUNNER_TEMP/quality.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test the generated state before it merges
+        run: uv run pytest -q
       - name: Commit pipeline state
         env:
           GH_TOKEN: ${{ github.token }}

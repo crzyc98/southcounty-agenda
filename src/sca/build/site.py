@@ -4,7 +4,7 @@ import json
 import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -344,6 +344,59 @@ def load_week(path):
     }
 
 
+# Councils with reviewed archive highlights: Narragansett, North and South Kingstown.
+HIGHLIGHT_BODIES = ("2104", "2296", "3354")
+
+
+def archive_recaps(history, pages, meetings):
+    """Project only verified, public council copy from this build."""
+    eligible = {
+        (fid, day, history["bodies"][entity][0])
+        for day, _, entity, fid, status, *_ in history["rows"]
+        if fid in pages and status not in ("Canceled", "Annual calendar")
+    }
+    result = {}
+    for day, _, entity, fid, status, _, minutes in history["rows"]:
+        items = history.get("highlights", {}).get(fid)
+        if items and entity in HIGHLIGHT_BODIES and status == "Listing" and minutes:
+            result[fid] = {
+                "label": "Selected decisions · AI highlights independently checked against posted minutes · May contain errors",
+                "lines": [
+                    f"{item['action']} · {item['summary']} (PDF p. {item['page']})"
+                    for item in items
+                ],
+                "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath="
+                + quote(minutes.replace("/", chr(92)), safe=""),
+            }
+    for meeting in meetings:
+        fid = meeting.get("id")
+        recap = meeting.get("recap") or {}
+        if (fid, meeting["date"], meeting["body"]) not in eligible:
+            continue
+        if recap.get("status") != "verified":
+            early = recap.get("early")
+            if early and early.get("items"):
+                result[fid] = {
+                    "early": True,
+                    "label": "Early AI recap from the town’s overview · Official minutes pending · May contain errors",
+                    "lines": [item["summary"] for item in early["items"]],
+                    "url": early["url"],
+                }
+            continue
+        lines = [
+            item["action_label"] + " · " + item["summary"]
+            for item in recap["items"]
+            if item.get("summary")
+        ]
+        if lines:
+            result[fid] = {
+                "label": recap["label"],
+                "lines": lines,
+                "url": recap["minutes_url"],
+            }
+    return result
+
+
 def build_site(
     data=Path("data"),
     output=Path("site"),
@@ -352,6 +405,7 @@ def build_site(
     *,
     published=None,
     council_previews=None,
+    council_meetings=(),
     email_signup=None,
     now=None,
 ):
@@ -382,7 +436,31 @@ def build_site(
     )
     env.filters["listing"] = listing
     env.filters["slug"] = slug
+    history_file = data / "history.json"
+    pages = published if councils and published else {}
+    reviewed = council_previews if councils and council_previews else {}
+    council_towns = set()
+    if councils:
+        for m in council_meetings:
+            if m.get("town"):
+                council_towns.add(m["town"])
+        slug_to_town = {slug(t): t for t in COLORS}
+        for rel in pages.values():
+            head = rel.split("/", 1)[0]
+            if head in slug_to_town:
+                council_towns.add(slug_to_town[head])
+    history = None
+    summaries = {}
+    highlights = {}
+    if history_file.is_file():
+        history = json.loads(history_file.read_text())
+        summaries = archive_recaps(history, pages, council_meetings)
+        highlights = history.pop("highlights", {})
     env.globals.update(
+        has_history=history is not None,
+        recap_count=len(summaries),
+        filing_count=len(history["rows"]) if history else 0,
+        council_towns=sorted(council_towns),
         event_graph=event_graph,
         base=base,
         webcal=re.sub(r"^https?:", "webcal:", base),
@@ -397,8 +475,6 @@ def build_site(
     everything = [m for issue in weeks for m in issue["meetings"]]
     # Only this build's council pages qualify. A joint row can carry the
     # council filing under the other board's primary ID.
-    pages = published if councils and published else {}
-    reviewed = council_previews if councils and council_previews else {}
     for m in everything:
         matched = [
             filing["id"]
@@ -536,6 +612,38 @@ def build_site(
             env.get_template("town-feed.xml").render(town=town, items=mine[:60]),
         )
         write(folder + "calendar.ics", calendar(mine, base, f"{town} public meetings"))
+    if history is not None:
+        for day, clock, entity, fid, *_ in history["rows"]:
+            if (
+                fid in highlights
+                and fid in summaries
+                and fid.isascii()
+                and fid.isdigit()
+                and fid not in pages
+            ):
+                summaries[fid]["detail"] = f"{fid}/index.html"
+                body_towns = history["bodies"][entity][1]
+                write(
+                    f"history/{fid}/index.html",
+                    env.get_template("history_meeting.html").render(
+                        root="../../",
+                        body=history["bodies"][entity][0],
+                        town=body_towns[0] if len(body_towns) == 1 else None,
+                        day=day,
+                        clock=clock,
+                        items=highlights[fid],
+                        recap=summaries[fid],
+                    ),
+                )
+        write(
+            "history/index.html",
+            env.get_template("history.html").render(
+                root="../",
+                history=history,
+                coverage=pages,
+                recaps=summaries,
+            ),
+        )
     # Search reads one static file. It holds only text already on the pages.
     write("search/index.html", env.get_template("search.html").render(root="../"))
     write(
