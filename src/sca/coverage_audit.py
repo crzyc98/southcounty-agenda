@@ -1,7 +1,9 @@
 """Offline archive inventory. Counts describe saved evidence, never town performance."""
 
 import json
+import os
 import re
+import tempfile
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from hashlib import sha256
@@ -16,6 +18,18 @@ ROOT = Path.home() / "South County Agenda Archive"
 
 def read(path):
     return json.loads(path.read_text())
+
+
+def write_private(path, data):
+    """Replace a private report atomically. mkstemp creates it owner-only."""
+    handle, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name)
+    try:
+        with os.fdopen(handle, "w") as file:
+            file.write(json.dumps(data, indent=2) + "\n")
+        os.replace(tmp, path)
+    except BaseException:
+        os.unlink(tmp)
+        raise
 
 
 def content(folder, digest):
@@ -217,8 +231,5 @@ def audit(root=ROOT, years=None):
 
 if __name__ == "__main__":
     target = ROOT / "coverage.json"
-    tmp = target.with_suffix(".tmp")
-    tmp.write_text(json.dumps(audit(), indent=2) + "\n")
-    tmp.chmod(0o600)
-    tmp.replace(target)
+    write_private(target, audit())
     print(target)
