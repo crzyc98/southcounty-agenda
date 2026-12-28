@@ -53,3 +53,20 @@ independently verified final minutes keyed by meeting and agenda SHA-256
 when that coverage becomes available. A changed version, draft, missing
 record or different docket suppresses the outcome. Deferral is tested with
 synthetic evidence. Repeated agenda appearances alone imply no action.
+
+## Synthetic preferences (#293)
+
+Regenerate the private timeline and use Follow updates to save or edit
+test-1 in browser storage. The project appears only on a qualifying timeline.
+The private topic fixture uses #39 vocabulary for testing only. It does not
+certify three months of production coverage. The simulator takes the ready
+topic catalog and scoped development records from the caller. It rejects
+unknown choices, and it has no address fields or delivery transport.
+
+Export saved preferences downloads a JSON snapshot for load_preferences.
+Revalidate against the current catalog on import. Unsubscribe stops simulated
+updates. Delete test data clears browser preferences and local feedback.
+Downloaded files are separate snapshots and must not be treated as live
+consent. The Python simulator holds its own temporary state. Its delete
+method removes both choices and simulated delivery history. No production
+subscription or outbound send is enabled. #15 and #17 still apply.
