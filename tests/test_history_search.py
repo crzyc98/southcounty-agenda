@@ -38,6 +38,17 @@ def test_private_results_follow_manifest(tmp_path):
         {"kind": "minutes"},
     ):
         assert "No matching records" in search(params, tmp_path)
+    assert "0 unavailable documents" in search({}, tmp_path)
+    for method in ("unreadable", "withheld", "ocr"):
+        with sqlite3.connect(tmp_path / "pages.sqlite") as db:
+            db.execute("UPDATE pages SET method=?", (method,))
+        db.close()
+        html = search({}, tmp_path)
+        assert "1 unavailable documents" in html and "#page=3" not in html
+    with sqlite3.connect(tmp_path / "pages.sqlite") as db:
+        db.execute("UPDATE pages SET method='native'")
+    db.close()
+    assert "#page=3" in search({}, tmp_path)
     row["status"] = "withdrawn"
     path.write_text(json.dumps(manifest))
     assert "#page=3" not in search({}, tmp_path)
