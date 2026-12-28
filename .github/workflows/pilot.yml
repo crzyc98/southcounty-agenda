@@ -23,6 +23,7 @@ jobs:
     outputs:
       alerts: ${{ steps.run.outputs.alerts }}
       alert_text: ${{ steps.run.outputs.alert_text }}
+      accuracy: ${{ steps.accuracy.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -97,12 +98,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run weekly.yml --ref main -f mode=publish_saved
-      # Last, so an unreachable report inbox raises an alert but holds nothing back.
-      - name: Fail if the accuracy check could not read its evidence
-        if: steps.accuracy.outcome == 'failure'
-        run: |
-          echo "The accuracy check failed. Check access to the reader report inbox."
-          exit 1
 
   alert:
     needs: pipeline
@@ -121,6 +116,7 @@ jobs:
           PIPELINE: Council pipeline
           RESULT: ${{ needs.pipeline.result }}
           COUNT: ${{ needs.pipeline.outputs.alerts }}
+          ACCURACY: ${{ needs.pipeline.outputs.accuracy }}
         with:
           script: |
             await require('./scripts/pipeline-alert.cjs')({github, context})

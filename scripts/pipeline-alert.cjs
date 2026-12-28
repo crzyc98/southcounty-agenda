@@ -34,6 +34,10 @@ module.exports = async ({github, context, env = process.env, scheduleProblems}) 
     return;
   }
   await update('workflow failure', null);
+  if (env.ACCURACY) {
+    await update('accuracy check', env.ACCURACY === 'success' ? null :
+      'The accuracy check could not read its evidence. Check that the reader report inbox and its token still work (docs/feedback.md).');
+  }
   const kind = pipeline === 'Weekly digest' ? 'coverage and review' : 'source health';
   await update(kind, Number(env.COUNT) ?
     `The workflow succeeded with ${env.COUNT} ${kind} warning(s). See the run summary for affected sources and review details.` : null);

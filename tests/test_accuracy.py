@@ -61,12 +61,15 @@ REVIEWS = [
 ]
 
 
-START = at(0, 0)
-
-
-def results(evidence, reviews=REVIEWS, days=28, since=START):
+def results(evidence, reviews=REVIEWS, days=28, **saved):
     now = datetime.fromisoformat(at(days, 7))
-    outcome = accuracy.evaluate(reviews, evidence.log, evidence, now, since)
+    saved = {
+        "reports_since": at(0, 0),
+        "inbox_gaps": [],
+        "checked": at(days, 0),
+        **saved,
+    }
+    outcome = accuracy.evaluate(reviews, evidence.log, evidence, now, saved)
     return outcome, [w["result"] for w in outcome["weeks"]]
 
 
@@ -118,15 +121,23 @@ def test_open_reports_and_corrections_hold_the_gate(evidence):
     assert weeks[0] == "correction not live" and outcome["unresolved"] == 1
 
 
-def test_weeks_before_the_report_form_worked_do_not_count(evidence):
-    outcome, weeks = results(evidence, since=at(7, 1))
+def test_weeks_without_a_working_report_form_do_not_count(evidence):
+    outcome, weeks = results(evidence, reports_since=at(7, 1))
     assert weeks == ["no report form"] * 2 + ["clean"] * 2 + ["in progress"]
     assert outcome["passed_on"] is None
     assert outcome["reports_since"] == at(7, 1)
     # The first successful check starts the clock.
-    outcome, weeks = results(evidence, since=None)
+    outcome, weeks = results(evidence, reports_since=None)
     assert set(weeks) == {"no report form"}
     assert outcome["reports_since"] == outcome["checked"]
+
+    # The inbox failed in the third week and recovered in the fifth.
+    outcome, weeks = results(evidence, checked=at(16))
+    assert weeks == ["clean"] * 2 + ["no report form"] * 3
+    assert outcome["passed_on"] is None
+    # Later checks remember the outage, and earlier clean weeks survive it.
+    outcome, weeks = results(evidence, inbox_gaps=outcome["inbox_gaps"])
+    assert weeks == ["clean"] * 2 + ["no report form"] * 3
 
 
 def test_reports_come_only_from_a_reachable_private_inbox(monkeypatch):
@@ -134,7 +145,7 @@ def test_reports_come_only_from_a_reachable_private_inbox(monkeypatch):
     answers = {}
 
     def run(command, **options):
-        calls.append((command[2], options["env"]["GH_TOKEN"]))
+        calls.append((command[2], (options["env"] or {}).get("GH_TOKEN")))
         return SimpleNamespace(stdout=json.dumps(answers[command[2]]))
 
     monkeypatch.setattr(accuracy.subprocess, "run", run)
@@ -146,13 +157,22 @@ def test_reports_come_only_from_a_reachable_private_inbox(monkeypatch):
     github = accuracy.GitHub("o/site", "o/inbox", "token")
     issues = "repos/o/inbox/issues?state=open&per_page=100"
     # A report counts even if its label is missing.
-    answers[issues] = [[{"number": 3, "created_at": at(1), "labels": []}]]
-    answers["repos/o/inbox"] = {"private": False}
-    with pytest.raises(RuntimeError, match="not private"):
-        github.open_reports()
-    answers["repos/o/inbox"] = {"private": True}
-    assert github.open_reports() == [{"number": 3, "created_at": at(1)}]
+    answers[issues] = [
+        [{"created_at": at(1), "labels": []}],
+        [{"created_at": at(2)}, {"created_at": at(3), "pull_request": {}}],
+    ]
+    usable = {"private": True, "archived": False, "has_issues": True}
+    for broken in ({"private": False}, {"archived": True}, {"has_issues": False}):
+        answers["repos/o/inbox"] = {**usable, **broken}
+        with pytest.raises(RuntimeError, match="cannot take private reports"):
+            github.open_reports()
+    answers["repos/o/inbox"] = usable
+    assert github.open_reports() == [{"created_at": at(1)}, {"created_at": at(2)}]
     assert {token for _, token in calls} == {"token"}
+    # Evidence from this repository never uses the inbox token.
+    answers["repos/o/site/actions/runs/1/jobs"] = {"jobs": []}
+    github.live_check({"id": 1})
+    assert calls[-1][1] is None
 
 
 def test_switches_need_both_the_setting_and_the_gate(tmp_path):
