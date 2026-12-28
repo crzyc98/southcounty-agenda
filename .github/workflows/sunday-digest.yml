@@ -125,7 +125,7 @@ jobs:
     permissions:
       issues: write
     steps:
-      - name: Open a private issue on uncertain, rejected or over-budget delivery
+      - name: Open an issue on uncertain, rejected or over-budget delivery
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

@@ -133,7 +133,7 @@ The site is a static site rebuilt by a scheduled pipeline. There is no server an
 | Component | Choice | Reason |
 | --- | --- | --- |
 | Language | Python | Scraping and PDF tooling. |
-| Scheduler | GitHub Actions for collection (morning and midday), the Saturday weekly build and a morning refresh of the current week from Sunday to Friday. Scheduled agents on the owner's Mac for drafting and review. | Free within the private-repo minutes quota at this volume. No paid model key. |
+| Scheduler | GitHub Actions for collection (morning and midday), the Saturday weekly build and a morning refresh of the current week from Sunday to Friday. Scheduled agents on the owner's Mac for drafting and review. | Free, because the repository is public. No paid model key. |
 | State | JSON files and document hashes in the repo | No database to run; full history in git. |
 | Summaries | Subscription models, structured JSON output, reviewed by a different model | Prompts versioned in the repo. |
 | Event classification | Small, cheap model | High volume, low stakes. |
@@ -143,8 +143,8 @@ The site is a static site rebuilt by a scheduled pipeline. There is no server an
 
 ## Hosting, privacy, and operations
 
-- **Repository.** Private. It stays private permanently.
-- **Hosting.** Cloudflare Pages, deployed from the private repository, served at `https://southcountyagenda.org` (`southcountyagenda.com` and `www.` redirect to it). Access is granted to this one repository only.
+- **Repository.** Public, by owner decision on December 28, 2026, so that GitHub Actions minutes are free. Raw documents, reader reports and subscriber data stay out of it.
+- **Hosting.** Cloudflare Pages, deployed from the repository, served at `https://southcountyagenda.org` (`southcountyagenda.com` and `www.` redirect to it). Access is granted to this one repository only.
 - **No repository traces in the built site.** No source links, account handles, or author fields in footers, meta tags, or generated files. Source maps are off in production.
 - **Secrets.** There is no model API key. The deploy and reader-report tokens, and later the email service key, live in the scheduler's encrypted secrets, never in the repository.
 - **Reader data.** Email addresses for the digest are the only personal data collected, held by the email service. No analytics that track individuals; aggregate page counts only.

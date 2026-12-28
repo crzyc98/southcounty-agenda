@@ -79,6 +79,7 @@ Merging the PR publishes it: `weekly.yml` runs in `publish_saved` mode when `mai
 
 1. **Mac Studio council & recap runner** (hourly interval): fetches `origin/main` in a clean worktree, runs `sca.runner status --json`, exits immediately if `council_drafts`, `council_reviews`, and `recaps` are all `0`, and otherwise executes [drafting.md](drafting.md), [reviewing.md](reviewing.md), and [recaps.md](recaps.md), opening a PR against protected `main`.
 2. **Mac Studio midweek previews** (Sunday–Friday at 07:25 Eastern): follows [midweek.md](midweek.md) to draft, validate, PR, and publish queued midweek weekly-list previews.
+3. **Reader reports** (daily at 08:30 Eastern): follows [feedback.md](feedback.md) to check reports in the private inbox and publish confirmed corrections. Stops immediately if none are open.
 
 All scheduled tasks keep `main` protected (PRs only, never force-push or bypass checks) and preserve zero-paid-API subscription execution.
 
@@ -102,6 +103,10 @@ establish delivery time. If the posting time is unavailable, mark it unknown.
 
 As of December 23, 2026, the two measured Narragansett previews went live
 December 19, before #270, at 43.5 and 37.7 hours. Neither verifies the new runner.
+
+## Pinned private scripts
+
+`~/.sca/agenda-run` and `~/.sca/history-run` run code from the reviewed commit named on their `git archive` line, not from the latest `main`. After merging a fix that they need, such as one to `sca.backfill`, change that commit in both files. Check them with `bash -n` and `~/.sca/agenda-run watch`. A `backoff` result means it did not read the queues, so run it again after the Unix time in `next`. Don't run a live backfill as a test.
 
 ## Queue monitoring and delay diagnosis (#290)
 

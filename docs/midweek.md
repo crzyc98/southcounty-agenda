@@ -1,7 +1,7 @@
 # Midweek weekly-list previews
 
 Sunday through Friday, the 06:41 Eastern refresh publishes listings first.
-It records new and changed upcoming filings in the private weekly
+It records new and changed upcoming filings in the weekly
 `summaries.json` under `midweek`, keyed by state MeetingID with the SHA-256
 fingerprint of the board, town, date, time and extracted agenda text. Scans also include the verified OCR key.
 Unchanged refreshes retain outstanding work. Started, canceled, duplicate

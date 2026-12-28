@@ -6,7 +6,7 @@ Not affiliated with, endorsed by or run by any town, school district or the Stat
 
 ## Product direction
 
-Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site stays public and the repository private. The nine-town weekly service and the council pages under `/council/` are both live. Phases 2–4 can be built, tested and merged now. Email and later phases follow the release rules in TASKS.md.
+Follow the [PRD](South%20County%20Agenda%20PRD.md), [current gates](TASKS.md) and [source audit](docs/sources.md). The site and this repository are both public. The nine-town weekly service and the council pages under `/council/` are both live. Phases 2–4 can be built, tested and merged now. Email and later phases follow the release rules in TASKS.md.
 
 ## Existing weekly implementation
 
@@ -73,7 +73,7 @@ produce a warning.
 
 On refresh, the weekly pipeline reuses a verified transcription only if
 the downloaded PDF bytes, filing and agenda URLs, town, body, date, time and
-saved text still match its private OCR key. A changed scan requires another
+saved text still match its saved OCR key. A changed scan requires another
 review even if the extracted words match. Bump the key version in `scan_key`
 when changing OCR acceptance rules.
 Extraction alone does not generate summaries.
@@ -272,7 +272,7 @@ local names, allowed tags and the per-town and per-content switches.
 
 `pilot/status.json` records each run: town health, alerts, warnings, counts,
 latency, review time and the approved count. A failed source, a failed state
-listing or a town with no new council document for 14 days opens a private
+listing or a town with no new council document for 14 days opens an
 issue. `pilot/REVIEW.md` lists previews awaiting review. The owner reviews
 nothing. The [review panel](docs/reviewing.md) returns independent ballots.
 `pilot/reviews.json` keeps the scores and findings for each completed round.

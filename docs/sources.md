@@ -55,7 +55,7 @@ with the state. Check the exact body and entity before fetching an agenda.
 | Planning Board | 3343 | [1096646](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096646), Dec 8, 6:30 p.m. | 9 items. Stop at adjournment before the streaming link. |
 | Zoning Board of Review | 3356 | [1096915](https://opengov.sos.ri.gov/OpenMeetingsPublic/ViewMeetingDetailByID?MeetingID=1096915), Dec 16, 7 p.m. | 8 items. The scan has three separate cases under one heading. |
 
-The private fixtures in `tests/fixtures/sk_boards/` contain state PDFs and
+The fixtures in `tests/fixtures/sk_boards/` contain state PDFs and
 trimmed detail pages. The replay reconstructs the expired December 8 index
 rows from state records and uses the saved December 16 row. CI replays
 saved OCR text for the scan. Production uses Tesseract with the existing
