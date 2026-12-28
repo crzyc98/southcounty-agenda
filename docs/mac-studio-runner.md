@@ -105,7 +105,7 @@ December 19, before #270, at 43.5 and 37.7 hours. Neither verifies the new runne
 
 ## Pinned private scripts
 
-`~/.sca/agenda-run` and `~/.sca/history-run` run code from the reviewed commit named on their `git archive` line, not from the latest `main`. After merging a fix that they need, such as one to `sca.backfill`, change that commit in both files. Check them with `bash -n` and `~/.sca/agenda-run watch`. Don't run a live backfill as a test.
+`~/.sca/agenda-run` and `~/.sca/history-run` run code from the reviewed commit named on their `git archive` line, not from the latest `main`. After merging a fix that they need, such as one to `sca.backfill`, change that commit in both files. Check them with `bash -n` and `~/.sca/agenda-run watch`. A `backoff` result means it did not read the queues, so run it again after 15 minutes. Don't run a live backfill as a test.
 
 ## Queue monitoring and delay diagnosis (#290)
 

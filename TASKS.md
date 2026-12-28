@@ -100,7 +100,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Trigger Sunday delivery from the Sunday refresh as well as the schedule, and claim each edition with a Git tag so a lost ledger cannot cause a second send.
 - [x] Build each Sunday edition from live data and publish its web archive (#126). Until the accuracy gate passes, each Sunday refresh rehearses privately. A December 15 rehearsal on saved data produced 19 upcoming decisions and 12 verified outcomes.
 - [ ] Verify a live Sunday rehearsal in the run summary.
-- [x] Collect community event feeds (#33) in the council pipeline. They stay private until `content.events` is on.
+- [x] Collect community event feeds (#33) in the council pipeline. They stay off the site until the accuracy gate passes and `content.events` is on.
 - [ ] Gate: four consecutive weekly sends without manual edits.
 
 ## 5. County rollout

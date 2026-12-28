@@ -73,7 +73,7 @@ produce a warning.
 
 On refresh, the weekly pipeline reuses a verified transcription only if
 the downloaded PDF bytes, filing and agenda URLs, town, body, date, time and
-saved text still match its private OCR key. A changed scan requires another
+saved text still match its saved OCR key. A changed scan requires another
 review even if the extracted words match. Bump the key version in `scan_key`
 when changing OCR acceptance rules.
 Extraction alone does not generate summaries.
