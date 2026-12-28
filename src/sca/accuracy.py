@@ -25,7 +25,7 @@ WEEKS = 4
 LIMIT_HOURS = 48
 INBOX_GAP = 24 * 3600  # seconds, checks normally run three times a day
 LIVE_CHECK = "Check the live site serves this build"
-SWITCHES = ("digest", "events")
+SWITCHES = ("digest", "events", "audio_briefing")
 
 
 def load(path, default):
