@@ -1,5 +1,6 @@
 import json
 from datetime import datetime, timedelta
+from types import SimpleNamespace
 
 import pytest
 
@@ -60,9 +61,12 @@ REVIEWS = [
 ]
 
 
-def results(evidence, reviews=REVIEWS, days=28):
+START = at(0, 0)
+
+
+def results(evidence, reviews=REVIEWS, days=28, since=START):
     now = datetime.fromisoformat(at(days, 7))
-    outcome = accuracy.evaluate(reviews, evidence.log, evidence, now)
+    outcome = accuracy.evaluate(reviews, evidence.log, evidence, now, since)
     return outcome, [w["result"] for w in outcome["weeks"]]
 
 
@@ -112,6 +116,43 @@ def test_open_reports_and_corrections_hold_the_gate(evidence):
     evidence.stale = set(range(5))
     outcome, weeks = results(evidence)
     assert weeks[0] == "correction not live" and outcome["unresolved"] == 1
+
+
+def test_weeks_before_the_report_form_worked_do_not_count(evidence):
+    outcome, weeks = results(evidence, since=at(7, 1))
+    assert weeks == ["no report form"] * 2 + ["clean"] * 2 + ["in progress"]
+    assert outcome["passed_on"] is None
+    assert outcome["reports_since"] == at(7, 1)
+    # The first successful check starts the clock.
+    outcome, weeks = results(evidence, since=None)
+    assert set(weeks) == {"no report form"}
+    assert outcome["reports_since"] == outcome["checked"]
+
+
+def test_reports_come_only_from_a_reachable_private_inbox(monkeypatch):
+    calls = []
+    answers = {}
+
+    def run(command, **options):
+        calls.append((command[2], options["env"]["GH_TOKEN"]))
+        return SimpleNamespace(stdout=json.dumps(answers[command[2]]))
+
+    monkeypatch.setattr(accuracy.subprocess, "run", run)
+    for inbox in ((), ("o/inbox", ""), ("", "token")):
+        with pytest.raises(RuntimeError, match="not configured"):
+            accuracy.GitHub("o/site", *inbox).open_reports()
+    assert not calls
+
+    github = accuracy.GitHub("o/site", "o/inbox", "token")
+    issues = "repos/o/inbox/issues?state=open&per_page=100"
+    # A report counts even if its label is missing.
+    answers[issues] = [[{"number": 3, "created_at": at(1), "labels": []}]]
+    answers["repos/o/inbox"] = {"private": False}
+    with pytest.raises(RuntimeError, match="not private"):
+        github.open_reports()
+    answers["repos/o/inbox"] = {"private": True}
+    assert github.open_reports() == [{"number": 3, "created_at": at(1)}]
+    assert {token for _, token in calls} == {"token"}
 
 
 def test_switches_need_both_the_setting_and_the_gate(tmp_path):

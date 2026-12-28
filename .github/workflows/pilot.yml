@@ -50,6 +50,8 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          FEEDBACK_GITHUB_TOKEN: ${{ secrets.FEEDBACK_GITHUB_TOKEN }}
+          FEEDBACK_REPO: ${{ github.repository }}-reports
         run: |
           uv run python -m sca.accuracy record --report "$RUNNER_TEMP/accuracy.md"
           if [ -f "$RUNNER_TEMP/accuracy.md" ]; then
@@ -95,6 +97,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run weekly.yml --ref main -f mode=publish_saved
+      # Last, so an unreachable report inbox raises an alert but holds nothing back.
+      - name: Fail if the accuracy check could not read its evidence
+        if: steps.accuracy.outcome == 'failure'
+        run: |
+          echo "The accuracy check failed. Check access to the reader report inbox."
+          exit 1
 
   alert:
     needs: pipeline
