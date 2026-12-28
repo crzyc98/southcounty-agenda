@@ -146,6 +146,7 @@ def test_reports_come_only_from_a_reachable_private_inbox(monkeypatch):
 
     def run(command, **options):
         calls.append((command[2], (options["env"] or {}).get("GH_TOKEN")))
+        assert ("/issues?" in command[2]) == ({"--paginate", "--slurp"} <= {*command})
         return SimpleNamespace(stdout=json.dumps(answers[command[2]]))
 
     monkeypatch.setattr(accuracy.subprocess, "run", run)

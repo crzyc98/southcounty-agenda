@@ -23,7 +23,7 @@ EASTERN = ZoneInfo("America/New_York")
 FIRST_WEEK = date(2026, 12, 14)  # the first reviewed previews went live that Monday
 WEEKS = 4
 LIMIT_HOURS = 48
-INBOX_GAP = timedelta(days=1)  # checks normally run three times a day
+INBOX_GAP = 24 * 3600  # seconds, checks normally run three times a day
 LIVE_CHECK = "Check the live site serves this build"
 SWITCHES = ("digest", "events")
 
@@ -181,7 +181,8 @@ def evaluate(reviews, corrections, github, now, saved=None):
     since, gaps = now, []
     if saved.get("reports_since"):
         since, gaps = instant(saved["reports_since"]), list(saved["inbox_gaps"])
-        if now - instant(saved["checked"]) > INBOX_GAP:
+        # Real elapsed time, whatever the clocks did in between.
+        if now.timestamp() - instant(saved["checked"]).timestamp() > INBOX_GAP:
             gaps.append([saved["checked"], now.isoformat()])
     runs = github.weekly_runs()
     check = live_checker(github)
