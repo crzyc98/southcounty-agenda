@@ -59,6 +59,18 @@ def test_manual_test_mode_is_offline(tmp_path, monkeypatch):
     assert "warnings=" in (tmp_path / "outputs").read_text()
 
 
+def test_site_builds_once_the_accuracy_gate_passes(tmp_path, monkeypatch):
+    monkeypatch.setenv("MODE", "test")
+    monkeypatch.setenv("SITE_URL", "https://example.org/")
+    monkeypatch.setenv("PUBLISH_DIR", str(tmp_path / "public"))
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "report"))
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "outputs"))
+    # The real settings, as if pilot/accuracy.json recorded a pass.
+    monkeypatch.setattr(weekly.accuracy, "load", lambda *_: {"passed_on": "2027-01-11"})
+    weekly.main()
+    assert (tmp_path / "public/index.html").is_file()
+
+
 def test_council_pages_publish_only_after_the_gate(tmp_path, monkeypatch):
     monkeypatch.setenv("MODE", "test")
     monkeypatch.setenv("SITE_URL", "https://example.org/")

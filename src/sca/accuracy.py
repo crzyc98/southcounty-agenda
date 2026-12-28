@@ -24,7 +24,7 @@ FIRST_WEEK = date(2026, 12, 14)  # the first reviewed previews went live that Mo
 WEEKS = 4
 LIMIT_HOURS = 48
 LIVE_CHECK = "Check the live site serves this build"
-SWITCHES = ("digest", "events")
+SWITCHES = ("digest", "events", "audio_briefing")
 
 
 def load(path, default):
