@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-27T13:09:29-05:00",
+    "checked": "2026-12-27T22:14:37-05:00",
     "failed": false,
     "items": [
       {
@@ -410,31 +410,43 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18016772"
+      },
+      {
+        "id": "LibCal-18616-18016878",
+        "title": "Healthy Bites, Eating Well on a Budget",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-26T18:30:00-05:00",
+        "ends": "2027-01-26T19:30:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18016878"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-27T13:09:30-05:00",
+    "checked": "2026-12-27T22:14:37-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-27T13:09:40-05:00",
+    "checked": "2026-12-27T22:14:47-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-27T13:09:40-05:00",
+    "checked": "2026-12-27T22:14:48-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-27T13:09:41-05:00",
+    "checked": "2026-12-27T22:14:48-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-27T13:09:44-05:00",
+    "checked": "2026-12-27T22:14:51-05:00",
     "failed": false,
     "items": [
       {
