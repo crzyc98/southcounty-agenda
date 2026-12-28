@@ -33,7 +33,7 @@ Tests run offline from saved fixtures. Keep it that way.
 
 ## Rules that are easy to break
 
-- **Merging can publish.** A merge that touches `data/*/summaries.json`, `data/history.json`, or `pilot/reviews.json`, `recaps.json` or `corrections.json` deploys the site at once. Other changes go live with the next site build, whatever starts it.
+- **Merging can publish.** A merge that touches `data/*/summaries.json`, `data/history.json`, or `pilot/reviews.json`, `recaps.json` or `corrections.json` deploys the site at once, unless a workflow merged it with its own token. Other changes go live with the next deployment, whatever starts it.
 - **Running a workflow can publish or send.** Never dispatch one that collects, publishes or sends unless the user asks or the runbook you are following calls for it. That covers `pilot.yml`, `schedule-monitor.yml` (it starts missed runs), `sunday-digest.yml` in `send` mode and every `weekly.yml` mode, because even a `test` run on `main` can start the Sunday email. Never delete a `sunday-digest-*` tag or resend an uncertain edition.
 - **Release gates are automatic.** Don't flip a switch in `config/pilot.yaml`, enable a town or edit accuracy records to release something early. Fixtures and replays never satisfy a live gate.
 - **Nothing may wait on the owner.** Don't add manual review, approval or publishing steps.
