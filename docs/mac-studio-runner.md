@@ -69,7 +69,7 @@ uv run python -m sca.runner submit-pr
 | `midweek` | The latest week's `data/YYYY-MM-DD/summaries.json` |
 | `council` | `pilot/drafts/*.json`, `pilot/recap-drafts/*.json`, and in `pilot/`: `state.json`, `status.json`, `queue.json`, `reviews.json`, `REVIEW.md`, `recaps.json`, `recap-gate.json`, `recap-queue.json`, `corrections.json` |
 
-The command then compares `HEAD` with `origin/main`, runs `ruff check`, `ruff format --check` and `pytest`, commits only those files to `mac-studio/<scope>-<time>` (or `--branch`), pushes without force and opens a PR against `main`. The PR links each file at its commit and references #231 and #221, or each `--issue`. Any failure stops it. `--dry-run` runs the same checks and prints the plan without changing git or GitHub.
+The command then compares `HEAD` with `origin/main`, runs `ruff check`, `ruff format --check` and `pytest`, commits only those files to `mac-studio/<scope>-<content digest>` (or `--branch`), pushes without force and opens a PR against `main`. The PR links each file at its commit and references #231 and #221, or each `--issue`. Any failure stops it. `--dry-run` runs the same checks and prints the plan without changing git or GitHub.
 
 If Git cannot resolve the author or committer, the runner uses the signed-in GitHub account and its no-reply email for that commit only. It checks that the committed file contents match what passed local checks before pushing.
 
@@ -102,3 +102,30 @@ establish delivery time. If the posting time is unavailable, mark it unknown.
 
 As of December 23, 2026, the two measured Narragansett previews went live
 December 19, before #270, at 43.5 and 37.7 hours. Neither verifies the new runner.
+
+## Queue monitoring and delay diagnosis (#290)
+
+In a fresh checkout of main, run `uv run python -m sca.studio_watch`
+at 15-minute intervals. This samples saved queues only. It does not increase
+town website traffic or launch drafting. A nonzero exit with an alert means
+the scheduler should surface the JSON diagnostic. A lock and atomic state in
+`~/.sca/studio-watch/` persist across checkouts. Read failures back off
+from 15 minutes to four hours. An unchanged item alerts after one hour.
+Identical checked files select the same default PR branch on retry. If it
+already exists, check the branch and its PR before retrying. A failed PR
+creation after push leaves the branch in place and reports its commit.
+
+Run `uv run python -m sca.studio_trace` on full main history to join the
+current filing hash and meeting ID to discovery, validation, approval,
+first-parent commit and #38 live-check evidence. Commit time approximates
+merge time on squash merges. Older quality snapshots without IDs leave
+live time unknown until the next quality run. A live check is a site-level
+confirmation, not a per-page observation.
+
+The two December 21 Narragansett filings were discovered December 18 at
+08:13 Eastern, approved by 12:53 and merged at 12:55 (#189). The December 23
+quality snapshot first confirms publication December 19 at 08:33.
+The later #286 failure was a merge conflict on generated PR #285 in run
+51584618730. The saved December 21 weekly data reproduces one warning
+(Hopkinton Land Trust, expected a PDF), consistent with #97. Neither
+December 24 alert establishes the cause of the earlier publication delay.

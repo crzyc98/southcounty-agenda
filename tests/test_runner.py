@@ -435,10 +435,11 @@ def repo(tmp_path):
 def test_submit_pr_opens_a_clean_midweek_pr(repo):
     repo.write(WEEK_FILE)
     plan = repo.submit()
-    branch = "mac-studio/midweek-20991221072500"
+    branch = plan["branch"]
+    assert branch.startswith("mac-studio/midweek-")
     assert plan["scope"] == "midweek" and plan["branch"] == branch
     assert plan["url"] == "https://github.com/owner/agenda/pull/9"
-    assert repo.branches() == ["mac-studio/midweek-20991221072500", "main"]
+    assert repo.branches() == [branch, "main"]
     assert _git(repo.origin, "rev-parse", "main") == repo.start
     assert _git(repo.origin, "rev-parse", branch) == plan["commit"]
     assert _git(repo.origin, "rev-parse", f"{branch}^") == repo.start
@@ -646,3 +647,15 @@ def test_submit_pr_command_line(monkeypatch, capsys):
     assert runner.main(["submit-pr", "--scope", "council"]) == 1
     assert seen["issues"] == (231, 221) and seen["dry_run"] is False
     assert "Not submitted: No changed files" in capsys.readouterr().err
+
+
+def test_restart_after_pr_outage_does_not_resubmit(repo):
+    repo.write(WEEK_FILE)
+    repo.fail["gh pr create"] = "offline"
+    with pytest.raises(ValueError, match="but opened no PR"):
+        repo.submit()
+    _git(repo.root, "switch", "main")
+    repo.write(WEEK_FILE)
+    with pytest.raises(ValueError, match="already exists"):
+        runner.submit_pr(root=repo.root, run=repo.run)
+    assert sum(tuple(cmd[:2]) == ("git", "push") for cmd in repo.calls) == 1

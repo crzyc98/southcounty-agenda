@@ -8,6 +8,7 @@ scheduled local tasks can exit immediately when no work is pending. Only
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -381,13 +382,10 @@ def submit_pr(
     run=subprocess.run,
 ) -> dict:
     """Check the working tree, then commit it to a topic branch and open one PR."""
-    now = (now or datetime.now(EASTERN)).astimezone(EASTERN)
     root = Path(_call(run, ("git", "rev-parse", "--show-toplevel"), root).strip())
     changes = changed_files(root, run=run)
     scope = check_scope(changes, scope, root)
     files = sorted(changes)
-    branch = branch or f"mac-studio/{scope}-{now:%Y%m%d%H%M%S}"
-    _check_base(root, branch, skip_base_check, run)
     origin = _call(run, ("git", "remote", "get-url", "origin"), root).strip()
     match = re.search(r"github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$", origin)
     if not match:
@@ -398,6 +396,10 @@ def submit_pr(
         return _call(run, ("git", "hash-object", "--", *files), root).splitlines()
 
     checked = content_ids()
+    # Fresh checkouts of the same work must compete for the same remote ref.
+    digest = hashlib.sha256(json.dumps([files, checked]).encode()).hexdigest()
+    branch = branch or f"mac-studio/{scope}-{digest[:24]}"
+    _check_base(root, branch, skip_base_check, run)
     for cmd in CHECKS:
         _call(run, cmd, root)
     # The checks take a while. Nothing may have moved underneath them.

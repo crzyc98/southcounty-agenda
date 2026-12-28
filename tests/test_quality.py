@@ -245,6 +245,13 @@ def test_repo_costs_config_loads_cleanly():
     assert summary["items"] == []
 
 
+def test_prior_revision_does_not_confirm_publication(measure):
+    row = measure(
+        [doc("1", at(0), sha256="new")], [dict(review("1", 8), sha256="old")]
+    )["agendas"][0]
+    assert row["sha256"] == "new" and row["live"] is None
+
+
 def test_owner_work_requires_complete_zero_records(measure):
     def row(entries):
         result = measure([], [], hours=48, costs={"routine_owner_minutes": entries})
