@@ -492,9 +492,10 @@ def test_week_labels_and_earlier_weeks_reflect_build_date(tmp_path):
         ]
         assert "archive/2026-12-14/index.html" in earlier_links
         assert "archive/2026-12-21/index.html" not in earlier_links
-        # Top navigation and hero week bar expose past meetings above the fold.
+        # Top navigation and hero week bar expose past records above the fold.
         nav_links = {a.text: a["href"] for a in home.select("header nav a")}
-        assert nav_links["Past meetings"] == "archive/index.html"
+        assert nav_links["Weekly"] == "index.html"
+        assert nav_links["Records"] == "history/index.html"
         weeknav_links = [a["href"] for a in home.select(".hero .weeknav a")]
         assert "archive/2026-12-14/index.html" in weeknav_links
         assert "archive/index.html" in weeknav_links

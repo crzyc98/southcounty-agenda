@@ -1,3 +1,13 @@
+{% set nav_section %}{% block nav_section %}{% endblock %}{% endset %}
+{% set nav_exact %}{% block nav_exact %}1{% endblock %}{% endset %}
+{% set integrated = true %}
+{% set site_root = root %}
+{% set council_root = root ~ 'council/' %}
+{% set show_councils = councils|default(false) %}
+{% set show_history = has_history|default(false) %}
+{% set about_href = (council_root ~ 'about/index.html') if show_councils else (root ~ 'index.html#about') %}
+{% set footer_towns = town_names|default([]) %}
+{% set portal_url = portal|default('https://opengov.sos.ri.gov/openmeetings') %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,21 +18,22 @@
 {% block head %}{% endblock %}
 <link rel="alternate" type="application/rss+xml" title="South County Agenda" href="{{ root }}feed.xml">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
-<style>{% include 'style.css' %}</style>
+<style>{% include 'style.css' %}{% block index_styles %}{% endblock %}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <div class="bar">
 <a class="brand" href="{{ root }}index.html">South County Agenda</a>
-<nav><a href="{{ root }}coming-up/">Coming up</a><a href="{{ root }}archive/index.html">Past meetings</a>{% if councils %}<a href="{{ root }}council/index.html">Councils and boards</a>{% endif %}<a href="{{ root }}towns/index.html">Towns</a><a href="{{ root }}search/index.html">Search</a><a href="{{ root }}index.html#about">About</a></nav>
+{% include 'text-size.html' %}
+{% include 'site_nav.html' %}
 </div>
-<p class="tagline">Public meetings across nine Washington County, Rhode Island towns.</p>
-<p class="masthead">Unofficial. Not run by any town. Previews are written by AI from posted agendas and can be wrong. Check the agenda before you go.</p>
+<p class="tagline">Public meetings · Washington County, Rhode Island</p>
+{% block masthead %}<p class="masthead">Unofficial · AI summaries may contain errors — check the source. <a href="{{ about_href }}">How this works</a></p>{% endblock %}
 </div></header>
 <main class="wrap" id="main">
 {% block main %}{% endblock %}
 </main>
-<footer><div class="wrap">Unofficial community site. Previews are written by AI from public meeting agendas and may contain errors or leave out details. Always check the original posting before attending.</div></footer>
+{% include 'site_footer.html' %}
 {% block script %}{% endblock %}
 </body></html>
