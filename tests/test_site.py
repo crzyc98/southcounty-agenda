@@ -453,6 +453,13 @@ def test_week_labels_and_earlier_weeks_reflect_build_date(tmp_path):
     from datetime import datetime
     from zoneinfo import ZoneInfo
 
+    # Finished weeks only. A newly collected week must not change this test.
+    data = tmp_path / "data"
+    for week in ("2026-12-14", "2026-12-21"):
+        shutil.copytree(
+            Path("data") / week, data / week, ignore=shutil.ignore_patterns("raw")
+        )
+    shutil.copy("data/history.json", data)
     eastern = ZoneInfo("America/New_York")
     for name, stamp, expected_kicker, expected_towns in [
         (
@@ -470,7 +477,7 @@ def test_week_labels_and_earlier_weeks_reflect_build_date(tmp_path):
         ),
     ]:
         out = tmp_path / name
-        build_site(output=out, base=BASE, now=stamp)
+        build_site(data=data, output=out, base=BASE, now=stamp)
         home = BeautifulSoup((out / "index.html").read_text(), "html.parser")
         assert home.select_one(".kicker").text.startswith(
             f"{expected_kicker} · South County town meetings"

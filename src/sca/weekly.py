@@ -38,6 +38,13 @@ def next_monday(today: date) -> date:
     return today + timedelta(days=7 - today.weekday())
 
 
+def expected_monday(today: date) -> date:
+    """The week a refresh should cover. On Sunday that is the coming week."""
+    if today.weekday() == 6:
+        return next_monday(today)
+    return today - timedelta(days=today.weekday())
+
+
 def read(folder, filename):
     return json.loads((folder / filename).read_text())
 
@@ -81,8 +88,12 @@ def warnings(folder):
 
 
 def refresh(folder, client, now=None):
-    """Collect a week. With `now`, update a saved week that is under way."""
+    """Collect a week. With `now`, update a saved week or recover a missed one."""
     monday = date.fromisoformat(folder.name)
+    saved = (folder / "summaries.json").exists()
+    # The state lists only upcoming meetings, so a week first collected after it
+    # began may lack its earlier ones. Record that for the pages.
+    listed_from = now if now and not saved and now[:10] >= folder.name else None
     kept = {}
     versions = None
     # Collection replaces rows (and removes the old agenda report). Keep the
@@ -98,18 +109,19 @@ def refresh(folder, client, now=None):
         }
         # Fetch everything again, but leave meetings that have started alone.
         shutil.rmtree(folder / "raw", ignore_errors=True)
-        kept = {
-            entry["source"]: entry
-            for entry in read(folder, "agendas.json")
-            if f"{entry['date']}T{entry['time']}" <= now
-        }
+        if saved:
+            kept = {
+                entry["source"]: entry
+                for entry in read(folder, "agendas.json")
+                if f"{entry['date']}T{entry['time']}" <= now
+            }
     count, _ = collect(monday, folder, client, now)
     if not count:
         raise RuntimeError(
             "No meetings collected. Check the state portal before publishing."
         )
     enrich(folder, client, kept, previous)
-    build(folder, now=now, versions=versions)
+    build(folder, now=now, versions=versions, listed_from=listed_from)
     return warnings(folder) + save_upcoming(
         folder, client, datetime.now(ZoneInfo("America/New_York"))
     )
@@ -163,6 +175,10 @@ def main():
     elif mode in {"test", "publish_saved", "refresh"}:
         folder = max(data.glob("????-??-??/summaries.json")).parent
         now = datetime.now(ZoneInfo("America/New_York"))
+        if mode == "refresh":
+            # A failed Saturday build leaves no folder for this week. Collect it
+            # now instead of refreshing or republishing the week before.
+            folder = max(folder, data / expected_monday(now.date()).isoformat())
         last = date.fromisoformat(folder.name) + timedelta(days=6)
         problems = None
         if mode == "refresh" and now.date() <= last:

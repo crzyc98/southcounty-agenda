@@ -4,6 +4,8 @@ Sunday through Friday, the 06:41 Eastern refresh publishes listings first.
 It records new and changed upcoming filings in the weekly
 `summaries.json` under `midweek`, keyed by state MeetingID with the SHA-256
 fingerprint of the board, town, date, time and extracted agenda text. Scans also include the verified OCR key.
+After a failed Saturday build it collects the missing week and queues every
+upcoming filing with agenda text.
 Unchanged refreshes retain outstanding work. Started, canceled, duplicate
 and textless filings need no draft. No model credentials go to Actions.
 

@@ -91,6 +91,59 @@ def test_refresh_and_subscription_drafts(tmp_path, monkeypatch):
     check_pages(True)
 
 
+def test_refresh_recovers_a_week_with_no_saved_files(tmp_path, monkeypatch):
+    row = {
+        "town": "Westerly",
+        "body": "Westerly Town Council",
+        "time": "18:00",
+        "agenda_url": "https://example.org/1.pdf",
+        "agenda_text": "The utilities budget is on the agenda.",
+        "location": None,
+    }
+
+    def recover(week, now):
+        folder = tmp_path / week / "data" / week
+        rows = [dict(row, date=week, source="https://example.org/?MeetingID=1")]
+
+        def collect(*args):
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "meetings.json").write_text(json.dumps(rows))
+            (folder / "failures.json").write_text("[]")
+            return 1, 0
+
+        def enrich(folder, client, kept, previous):
+            (folder / "agendas.json").write_text("[]")
+
+        monkeypatch.setattr(weekly, "collect", collect)
+        monkeypatch.setattr(weekly, "enrich", enrich)
+        monkeypatch.setattr(weekly, "save_upcoming", lambda *_: [])
+        weekly.refresh(folder, None, now)
+        # New filings reach the drafter the same day.
+        assert [x["id"] for x in pending(folder, now)] == ["1"]
+        # A later refresh keeps the first collection time.
+        weekly.refresh(folder, None, f"{week}T12:00")
+        site = tmp_path / week / "site"
+        build_site(folder.parent, site, "https://example.org/")
+        saved = json.loads((folder / "summaries.json").read_text())
+        pages = [
+            (site / name).read_text()
+            for name in (
+                "index.html",
+                f"archive/{week}/index.html",
+                "towns/exeter/index.html",
+            )
+        ]
+        return saved.get("listed_from"), pages
+
+    started, pages = recover("2026-12-14", "2026-12-14T06:41")
+    assert started == "2026-12-14T06:41"
+    assert all("first collected on Monday, December 14" in page for page in pages)
+    # Recovered on the Sunday before, the list is complete and needs no note.
+    started, pages = recover("2026-12-21", "2026-12-20T06:41")
+    assert started is None
+    assert not any("first collected on" in page for page in pages)
+
+
 def test_refresh_reuses_only_verified_identical_scans(tmp_path, monkeypatch):
     from pathlib import Path
 

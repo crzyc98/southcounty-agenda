@@ -145,7 +145,9 @@ def summarize(meeting, previous, generate):
     }
 
 
-def build(folder, generate=None, *, now=None, versions=None, drafts=None):
+def build(
+    folder, generate=None, *, now=None, versions=None, drafts=None, listed_from=None
+):
     path = folder / "summaries.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     saved = old.get("meetings", {})
@@ -228,8 +230,11 @@ def build(folder, generate=None, *, now=None, versions=None, drafts=None):
         and all(key in ready for key in previous_watch)
     ):
         watch = previous_watch
+    listed_from = old.get("listed_from") or listed_from
     data = {
         "week": folder.name,
+        # Set when collection began after the week did. Earlier meetings may be missing.
+        **({"listed_from": listed_from} if listed_from else {}),
         **({"midweek": queue} if queue else {}),
         "towns": intros,
         "worth_watching": watch,

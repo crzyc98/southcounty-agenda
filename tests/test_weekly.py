@@ -11,6 +11,13 @@ def test_saturday_rollover():
     assert weekly.next_monday(date(2026, 12, 31)) == date(2027, 1, 4)
 
 
+def test_refresh_covers_the_coming_week_from_sunday():
+    assert weekly.expected_monday(date(2026, 12, 26)) == date(2026, 12, 21)
+    assert weekly.expected_monday(date(2026, 12, 27)) == date(2026, 12, 28)
+    assert weekly.expected_monday(date(2026, 12, 28)) == date(2026, 12, 28)
+    assert weekly.expected_monday(date(2027, 1, 2)) == date(2026, 12, 28)
+
+
 def test_empty_collection_stops_even_with_old_data(monkeypatch):
     monkeypatch.setattr(weekly, "collect", lambda *_: (0, 1))
     with pytest.raises(RuntimeError, match="No meetings"):
@@ -109,7 +116,7 @@ def test_refresh_updates_the_current_week_only(tmp_path, monkeypatch):
     calls = []
 
     def refresh(folder, client, now):
-        calls.append(now)
+        calls.append((folder.name, now))
         return ["queued", "source conflict", "validation error"]
 
     monkeypatch.setattr(weekly, "refresh", refresh)
@@ -139,15 +146,17 @@ def test_refresh_updates_the_current_week_only(tmp_path, monkeypatch):
     midweek = f"{(latest + timedelta(days=2)).isoformat()}T06:41"
     moment = midweek
     weekly.main()
-    assert calls == [midweek]
+    assert calls == [(latest.isoformat(), midweek)]
     # Source problems still alert while queued drafts await the subscription task.
     assert "warnings=2\n" in (tmp_path / "outputs").read_text()
     assert "3 source or review warnings" in (tmp_path / "report").read_text()
-    moment = (
-        f"{(latest + timedelta(days=7)).isoformat()}T06:41"  # the saved week is over
-    )
-    weekly.main()
-    assert len(calls) == 1
+    # The saved week is over and Saturday's build left nothing, so collect this
+    # week. The stub saves no files, which stops the run before it publishes.
+    following = (latest + timedelta(days=7)).isoformat()
+    moment = f"{following}T06:41"
+    with pytest.raises(RuntimeError, match="newer digest"):
+        weekly.main()
+    assert calls[1:] == [(following, moment)]
 
 
 def test_conflicting_dates_keep_notice_links_in_warning(monkeypatch):
