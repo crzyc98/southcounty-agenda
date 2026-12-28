@@ -29,7 +29,7 @@ from sca import (
     topics,
     voting,
 )
-from sca.build.site import filing_id, listing, place, web_url
+from sca.build.site import COLORS, PORTAL, filing_id, listing, place, web_url
 from sca.discovery import BOARD
 from sca.editorial import BOARD_IDENTIFIER, sensitive_item
 from sca.participation import instructions
@@ -293,6 +293,7 @@ def build(
         lstrip_blocks=True,
     )
     env.filters["listing"] = listing
+    env.filters["slug"] = slug
     active_towns = [
         town
         for town, cfg in settings["towns"].items()
@@ -351,7 +352,9 @@ def build(
         raw_closures = json.loads(path.read_text()) if path.exists() else []
         closure_data = closures.evaluate(raw_closures, now=now)
     env.globals.update(
-        town_links=[(town, slug(town)) for town in active_towns],
+        town_links=[(town, slug(town)) for town in sorted(active_towns)],
+        all_town_names=list(COLORS),
+        portal=PORTAL,
         digest=digest,  # link back to the weekly digest when published beside it
         expanded=any(
             t.get("enabled") and t.get("coverage") for t in settings["towns"].values()

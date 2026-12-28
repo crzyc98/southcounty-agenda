@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-24T13:45:17-05:00",
+    "checked": "2026-12-28T01:29:42-05:00",
     "failed": false,
     "items": [
       {
@@ -362,31 +362,91 @@
         "all_day": false,
         "location": "Peace Dale Meeting Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18015299"
+      },
+      {
+        "id": "LibCal-18616-18201235",
+        "title": "Literacy Volunteers of Washington County Drop-In Hours",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-25T10:00:00-05:00",
+        "ends": "2027-01-25T12:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18201235"
+      },
+      {
+        "id": "LibCal-18616-18045223",
+        "title": "Afternoon Preschool Math Storytime",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-25T13:30:00-05:00",
+        "ends": "2027-01-25T14:30:00-05:00",
+        "all_day": false,
+        "location": "Peace Dale Meeting Room",
+        "url": "https://skpl.libcal.com/event/18045223"
+      },
+      {
+        "id": "LibCal-18616-18245622",
+        "title": "Stretch Breathe Yoga",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-25T17:00:00-05:00",
+        "ends": "2027-01-25T18:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18245622"
+      },
+      {
+        "id": "LibCal-18616-18016772",
+        "title": "Next Chapter Network: A Big Ideas Book Club",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-25T18:30:00-05:00",
+        "ends": "2027-01-25T19:30:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18016772"
+      },
+      {
+        "id": "LibCal-18616-18016878",
+        "title": "Healthy Bites, Eating Well on a Budget",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-26T18:30:00-05:00",
+        "ends": "2027-01-26T19:30:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18016878"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-24T13:45:18-05:00",
+    "checked": "2026-12-28T01:29:42-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-24T13:45:27-05:00",
+    "checked": "2026-12-28T01:29:52-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-24T13:45:32-05:00",
+    "checked": "2026-12-28T01:29:53-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-24T13:45:33-05:00",
+    "checked": "2026-12-28T01:29:53-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-24T13:45:36-05:00",
+    "checked": "2026-12-28T01:29:55-05:00",
     "failed": false,
     "items": [
       {

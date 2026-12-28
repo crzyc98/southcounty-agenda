@@ -2,6 +2,8 @@
 {% import 'rows.html' as rows %}
 {% set hearings = meetings|selectattr('hearing')|list|length %}
 {% set active = town_names|length - quiet|length %}
+{% block nav_section %}{{ 'records' if archive else 'weekly' }}{% endblock %}
+{% block nav_exact %}{{ '' if archive else '1' }}{% endblock %}
 {% block title %}South County Agenda · Rhode Island · {{ label }}{% endblock %}
 {% block description %}Public meetings in nine South County, Rhode Island towns for {{ label }}. Find meeting times, plain-English previews and links to the agendas.{% endblock %}
 {% block head %}
@@ -22,7 +24,7 @@
 <nav class="weeknav" aria-label="Browse weeks">
 {% if prev_week %}<a href="{{ root }}archive/{{ prev_week.week }}/index.html"><span aria-hidden="true">←</span> Previous week ({{ prev_week.label }})</a>{% endif %}
 {% if next_week %}{% if next_week.week == weeks[0].week %}<a href="{{ root }}index.html">Latest week ({{ next_week.label }}) <span aria-hidden="true">→</span></a>{% else %}<a href="{{ root }}archive/{{ next_week.week }}/index.html">Next week ({{ next_week.label }}) <span aria-hidden="true">→</span></a>{% endif %}{% endif %}
-<a href="{{ root }}archive/index.html">All past meetings</a>
+<a href="{{ root }}archive/index.html">All weeks</a>{% if has_history %}<a href="{{ root }}history/index.html">All records</a>{% endif %}
 </nav>
 {% endif %}
 <div class="chips" id="towns" role="group" aria-label="Show meetings for one town" hidden>
@@ -56,18 +58,14 @@
 <section id="about" class="about">
 <div class="prose">
 <h2>About</h2>
-<p>South County Agenda is an unofficial community site for {{ town_names|listing }}. It is not run by, affiliated with or endorsed by any town, school district or the State of Rhode Island. A South County resident runs it. It is fully automated and has no staff or inbox.</p>
-<p>Meetings come from Rhode Island’s <a href="https://opengov.sos.ri.gov/openmeetings">Open Meetings portal</a> and town agenda pages. AI drafts each preview from the posted agenda. A preview says what is scheduled, never what was decided. Late postings may be missing, and agendas can change, so check the original posting before you go. The site is provided as is, and the town or state posting is the record that counts.</p>
-<p><a href="{{ root }}feed.xml">RSS feed</a> · <a href="{{ webcal }}calendar.ics">Subscribe to the calendar</a>{% if email_signup %} · <a href="{{ email_signup }}">Sunday email</a>{% endif %} · <a href="{{ root }}search/index.html">Search meetings</a></p>
+<p>South County Agenda is an unofficial community site covering {{ town_names|listing }}. Meetings come from Rhode Island’s <a href="https://opengov.sos.ri.gov/openmeetings">Open Meetings portal</a> and town agenda pages; check the original posting before you go.{% if councils %} <a href="{{ root }}council/about/index.html">How this works →</a>{% endif %}</p>
 </div>
 <div>
-<h3>Town pages</h3>
-<ul class="archive" role="list">{% for town in town_names %}<li><a href="{{ root }}towns/{{ town|slug }}/index.html">{{ town }}</a></li>{% endfor %}</ul>
 {% if archive %}
-<h3 style="margin-top:18px">All weeks</h3>
+<h3>All weeks</h3>
 <ul class="archive" role="list">{% for issue in weeks %}<li><a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a></li>{% endfor %}</ul>
 {% elif weeks|length > 1 %}
-<h3 style="margin-top:18px">Earlier weeks</h3>
+<h3>Earlier weeks</h3>
 <ul class="archive" role="list">{% for issue in weeks[1:] %}<li><a href="{{ root }}archive/{{ issue.week }}/index.html">{{ issue.label }}</a></li>{% endfor %}</ul>
 {% endif %}
 </div>
