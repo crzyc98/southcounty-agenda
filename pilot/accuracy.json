@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-24T01:02:12-05:00",
-  "clean_weeks": 1,
+  "checked": "2026-12-28T01:30:42-05:00",
+  "clean_weeks": 2,
   "needed": 4,
   "unresolved": 0,
   "passed_on": null,
@@ -15,9 +15,17 @@
     },
     {
       "week": "2026-12-21",
-      "result": "in progress",
+      "result": "clean",
       "previews": 2,
       "live_check": "https://github.com/crzyc98/southcounty-agenda/actions/runs/50891040161",
+      "corrections": [],
+      "open_reports": []
+    },
+    {
+      "week": "2026-12-28",
+      "result": "in progress",
+      "previews": 0,
+      "live_check": null,
       "corrections": [],
       "open_reports": []
     }

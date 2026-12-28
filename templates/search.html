@@ -1,17 +1,21 @@
 {% extends 'base.html' %}
+{% block nav_section %}records{% endblock %}
+{% block nav_exact %}{% endblock %}
 {% block title %}Search · South County Agenda · Rhode Island{% endblock %}
 {% block description %}Search weekly public meeting previews for nine South County, Rhode Island towns.{% endblock %}
 {% block main %}
 <div class="hero">
-<p class="kicker">Search</p>
+<p class="kicker">Records · Previews</p>
 <h1>Search meetings</h1>
-<p class="stats">Covers {{ weeks[-1].label }}{% if weeks|length > 1 %} to {{ weeks[0].label }}{% endif %}. It searches the board names and AI previews on this site, not the agendas themselves.</p>
+</div>
+{% set records_tab = 'search' %}{% include 'records_tabs.html' %}
+<p class="stats records-intro">Covers {{ weeks[-1].label }}{% if weeks|length > 1 %} to {{ weeks[0].label }}{% endif %}. Searches recent board names and AI previews on this site, not full agenda PDFs.</p>
 <form id="search" role="search" hidden>
-<label for="q" class="vh">Search meetings</label>
+<label for="q" class="vh">Search recent previews</label>
 <input id="q" type="search" autocomplete="off" placeholder="A board, street or topic">
 </form>
 <p id="found" role="status" class="note"></p>
-</div>
+{% if has_history %}<p id="history-handoff" class="note"><a id="history-handoff-link" href="{{ root }}history/index.html">Search all {{ "{:,}".format(filing_count) }} historical filings (2021–{{ weeks[0].week[:4] }})&#160;→</a></p>{% endif %}
 <section class="plain">
 <ul id="results" class="pastlist results" role="list"></ul>
 <h2>All weeks</h2>
@@ -22,14 +26,26 @@
 <script>
 const form = document.getElementById('search'), box = document.getElementById('q');
 const found = document.getElementById('found'), results = document.getElementById('results');
+const handoff = document.getElementById('history-handoff-link');
+const defaultHandoff = handoff ? handoff.textContent : '';
 fetch('../search.json').then(reply => reply.ok ? reply.json() : Promise.reject()).then(entries => {
   form.hidden = false;
   const show = () => {
-    const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const raw = box.value.trim();
+    const words = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    if (handoff) {
+      if (raw) {
+        handoff.href = '../history/index.html?q=' + encodeURIComponent(raw);
+        handoff.textContent = 'Search all historical filings for “' + raw + '” →';
+      } else {
+        handoff.href = '../history/index.html';
+        handoff.textContent = defaultHandoff;
+      }
+    }
     results.replaceChildren();
     if (!words.some(word => word.length > 1)) { found.textContent = ''; return; }
     const hits = entries.filter(entry => words.every(word => entry.find.includes(word)));
-    found.textContent = hits.length ? hits.length + (hits.length === 1 ? ' meeting' : ' meetings') + ' found' + (hits.length > 50 ? ', showing the newest 50' : '') : 'Nothing found.';
+    found.textContent = hits.length ? hits.length + (hits.length === 1 ? ' meeting' : ' meetings') + ' found' + (hits.length > 50 ? ', showing the newest 50' : '') : 'Nothing found in recent previews.';
     for (const entry of hits.slice(0, 50)) {
       const item = document.createElement('li'), when = document.createElement('span'), link = document.createElement('a'), text = document.createElement('p');
       when.className = 'meta'; when.textContent = entry.when + ' ';
