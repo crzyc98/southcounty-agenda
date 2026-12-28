@@ -12,7 +12,7 @@ uv run python -m sca.local_kb ingest ~/Documents/personal-vault
 uv run python -m sca.local_kb ask "When did I pay the Q3 property tax installment?"
 
 # Optional synthesis via loopback-only local MLX server
-uv run python -m sca.local_kb ask "Summarize the roof repair memo" --mlx-url http://127.0.0.1:8080
+uv run python -m sca.local_kb ask "Summarize the roof repair memo" --mlx-url http://127.0.0.1:1234
 ```
 
 ## Security, remote access, and backups

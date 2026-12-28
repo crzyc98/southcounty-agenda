@@ -422,6 +422,7 @@ def answer_question(
                 json={
                     "model": llm_config.model,
                     "temperature": 0.0,
+                    "reasoning_effort": "none",
                     "messages": [
                         {
                             "role": "system",
