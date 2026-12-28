@@ -25,8 +25,8 @@ import httpx
 
 from sca.editorial import sensitive_item
 
-DEFAULT_BASE_URL = "http://127.0.0.1:8080"
-DEFAULT_MODEL = "mlx-community/Qwen2.5-14B-Instruct-4bit"
+DEFAULT_BASE_URL = "http://127.0.0.1:1234"
+DEFAULT_MODEL = "qwen3.5-9b"
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 ALLOWED_CATEGORIES = (
     "routine_notice",
@@ -39,6 +39,18 @@ ALLOWED_CATEGORIES = (
     "legal",
     "other",
 )
+TRIAGE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "category": {"type": "string", "enum": list(ALLOWED_CATEGORIES)},
+        "confidence": {"type": "number"},
+        "sensitive": {"type": "boolean"},
+        "entities": {"type": "array", "items": {"type": "string"}},
+        "rationale": {"type": "string"},
+    },
+    "required": ["category", "confidence", "sensitive", "entities", "rationale"],
+}
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
@@ -49,9 +61,9 @@ class LoopbackMLXConfig:
     base_url: str = DEFAULT_BASE_URL
     model: str = DEFAULT_MODEL
     max_memory_gb: float = 20.0
-    timeout_seconds: float = 15.0
+    timeout_seconds: float = 60.0  # The first request also loads the model.
     idle_unload_seconds: int = 900
-    max_workers: int = 4
+    max_workers: int = 2
 
     def __post_init__(self) -> None:
         parts = urlsplit(self.base_url)
@@ -218,6 +230,12 @@ def _call_local_mlx(
     body = {
         "model": config.model,
         "temperature": 0.0,
+        "max_tokens": 600,
+        "reasoning_effort": "none",
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": "triage", "strict": True, "schema": TRIAGE_SCHEMA},
+        },
         "messages": [
             {"role": "system", "content": system_prompt},
             {

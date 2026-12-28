@@ -100,6 +100,9 @@ def test_deduplicate_triage_and_escalation_handoff():
 
     def handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
+        assert body["reasoning_effort"] == "none"
+        sent = body["response_format"]["json_schema"]["schema"]
+        assert sent["properties"]["category"]["enum"] == list(lt.ALLOWED_CATEGORIES)
         user_msg = body["messages"][1]["content"]
         for title, payload in responses.items():
             if f"Title: {title}\n" in user_msg:

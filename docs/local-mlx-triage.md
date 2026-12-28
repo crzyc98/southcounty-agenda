@@ -1,6 +1,6 @@
 # Hybrid local MLX triage and escalation
 
-`sca.local_triage` uses a loopback-only local MLX model server on the Mac Studio (`36 GB` unified memory, targeting 14B–32B 4-bit quantized models under a `20 GB` memory ceiling) for high-volume, zero-cost preprocessing before escalating complex or reader-facing items to frontier cloud LLMs.
+`sca.local_triage` uses the Mac Studio's shared local model server (LM Studio, `http://127.0.0.1:1234`, `qwen3.5-9b` by default) for high-volume, zero-cost preprocessing before escalating complex or reader-facing items to frontier cloud LLMs.
 
 ## Safety guardrails
 
@@ -11,12 +11,13 @@
 ## Usage on Mac Studio
 
 ```bash
-# Start a loopback-only local MLX OpenAI-compatible server (optional)
-mlx_lm.server --model mlx-community/Qwen2.5-14B-Instruct-4bit --host 127.0.0.1 --port 8080
-
-# Verify loopback server health
+# Verify loopback server health. LM Studio starts it at login.
 uv run python -m sca.local_triage health
 
 # Run deduplication + local triage + escalation routing on a batch JSON file
 uv run python -m sca.local_triage triage batch.json --min-confidence 0.82
 ```
+
+The server loads the model on the first request and unloads it after five idle minutes. Requests turn thinking off and send a JSON schema, and the reply is still validated before use. For another loopback server, pass `--base-url` without `/v1` and `--model`. It must accept `response_format` with a JSON schema.
+
+The default model reports about 0.98 confidence on nearly every agenda, so the confidence threshold rarely escalates anything. The sensitive-content and category rules do that work.
