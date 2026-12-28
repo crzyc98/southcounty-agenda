@@ -55,7 +55,7 @@ Suggested stack: Python 3.12, httpx, BeautifulSoup, pdfplumber, Jinja2, editor-r
 - [ ] Send the digest by email after each build, or paste it in by hand at first
 
 ## 8. Launch
-- [x] Keep the repository private and use Cloudflare Pages Direct Upload
+- [x] Use Cloudflare Pages Direct Upload
 - [ ] Buy southcountyagenda.com and point it at Cloudflare Pages
 - [ ] Check any employer outside-activity rules before the site ever makes money
 

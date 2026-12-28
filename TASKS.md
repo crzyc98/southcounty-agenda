@@ -4,9 +4,11 @@
 
 Owner decision, December 12, 2026: nothing in this project may depend on the owner doing anything. No manual reviews, approvals or publishing steps. Reader feedback is the only human input. Gates that needed people are replaced by automated checks and pass or fail on their own.
 
-Owner decision, December 12, 2026: the pilot is public. Keep the repository private and the existing nine-town site running. Upgrade three councils first. The current weekly digest does not establish that any new quality gate has passed. Preserve subscription-based editorial work without a paid model key.
+Owner decision, December 12, 2026: the pilot is public. Keep the existing nine-town site running. Upgrade three councils first. The current weekly digest does not establish that any new quality gate has passed. Preserve subscription-based editorial work without a paid model key.
 
 Owner decision, December 13, 2026: development, testing and merges to `main` can proceed for phases 2–4. Use private builds and simulated sends until release. Fixtures and replays never satisfy live gates. Keep the nine-town weekly list independent.
+
+Owner decision, December 28, 2026: the repository is public, so that GitHub Actions minutes are free. This replaces the December 12 decision to keep it private. Treat everything committed or posted to it as public.
 
 - Publish council pages only after #19. Release expanded boards after council publication, with the separate recap checks in #30.
 - Publish events and start Sunday delivery only after four live weeks without uncorrected errors (#32). Keep the county rollout for later, after four consecutive automated sends (#36).
