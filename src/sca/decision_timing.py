@@ -3,7 +3,8 @@
 An agenda posting date is never an application filing date. A scheduled
 hearing does not establish attendance, a deferral, or a decision. Only
 version-specific links in the supplied identity catalog qualify. Do not
-derive this catalog from names, addresses, or dates.
+derive this catalog from names, addresses, or dates. Links that give one
+case different identity URLs are ambiguous and excluded from every rate.
 """
 
 from collections import defaultdict
@@ -69,7 +70,8 @@ def measure(register, links, *, start: date, end: date):
         }
         identity = {"town": town, "issuer": issuer, "application_id": code}
         if (
-            len(filings) > 1
+            len({link["identity_url"] for _, _, _, link in entries}) > 1
+            or len(filings) > 1
             or any(d > first for d in filings)
             or len(finals) > 1
             or any(day < entries[-1][0] for day, _, _ in finals)

@@ -68,6 +68,19 @@ def test_missing_minutes_different_issuers_and_unverified_identity():
     assert {c["status"] for c in data["cases"]} == {"no_verified_disposition", "denial"}
 
 
+def test_conflicting_identity_urls_have_no_rate():
+    data = report(
+        ("2026-01-03", "deferral", {}),
+        (
+            "2026-01-04",
+            "approval",
+            {"final": True, "identity_url": "https://example.org/other"},
+        ),
+    )
+    assert len(data["ambiguous"]) == 1 and not data["cases"]
+    assert data["eligible_case_meetings"] == 0 and data["deferral_rate"] is None
+
+
 def test_reused_id_has_no_rate():
     data = report(
         ("2026-01-03", "withdrawal", {"final": True}),

@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
-from sca.coverage_audit import ROOT, content, read
+from sca.coverage_audit import ROOT, content, read, write_private
 
 EASTERN = ZoneInfo("America/New_York")
 STAMP = re.compile(
@@ -19,9 +19,26 @@ STAMP = re.compile(
 )
 
 
+def minutes_kind(label):
+    """Classify the clerk's label on a minutes filing.
+
+    An unlabeled filing counts as final, as in the rest of the archive. Vote
+    lists, cancellations, amendments and conflicting labels stay unknown.
+    """
+    words = set(re.findall(r"[a-z]+", label.casefold()))
+    if words & {"vote", "votes", "voting", "cancelled", "canceled"}:
+        return "unknown"
+    approved = words & {"approved", "final"}
+    if words & {"draft", "unofficial", "unapproved"}:
+        return "unknown" if approved and "not" not in words else "draft"
+    if "not" in words or words & {"amended", "corrected", "revised"}:
+        return "unknown"
+    return "final" if approved or not words else "unknown"
+
+
 def timestamps(page):
     """Use only official document filing labels, never cache timestamps."""
-    groups = {"agenda": [], "draft": [], "final": []}
+    groups = {"agenda": [], "draft": [], "final": [], "unknown": []}
     for link in page.select('a[onclick^="DownloadMeetingFiles"]'):
         match = STAMP.search(" ".join(link.stripped_strings).replace("  ", " "))
         if not match:
@@ -31,16 +48,7 @@ def timestamps(page):
         if kind.lower() == "agenda" and not prefix:
             field = "agenda"
         elif kind.lower() == "minutes":
-            if prefix in ("draft", "revised draft") or prefix.startswith(
-                "draft minutes"
-            ):
-                field = "draft"
-            elif prefix in ("", "approved", "final") or prefix.startswith(
-                "approved minutes"
-            ):
-                field = "final"
-            else:
-                continue
+            field = minutes_kind(prefix)
         else:
             continue
         try:
@@ -95,6 +103,7 @@ def timing(record, page):
         "revision_lead_hours": [-delta(d) for d in agenda[1:]],
         "draft_hours": delta(stamps["draft"][0]) if stamps["draft"] else None,
         "final_hours": delta(stamps["final"][0]) if stamps["final"] else None,
+        "unclassified_minutes": len(stamps["unknown"]),
         "no_minutes_listed": not record.get("minutes")
         and not record.get("error")
         and not any("Minutes filed on" in a.get_text() for a in page.select("a")),
@@ -105,6 +114,7 @@ def summary(rows):
     result = {
         "filings": len(rows),
         "no_minutes_listed": sum(r["no_minutes_listed"] for r in rows),
+        "with_unclassified_minutes": sum(r["unclassified_minutes"] > 0 for r in rows),
     }
     for field in ("notice_hours", "draft_hours", "final_hours"):
         values = sorted(r[field] for r in rows if r[field] is not None)
@@ -150,5 +160,5 @@ def report(root=ROOT):
 if __name__ == "__main__":
     data = report()
     target = ROOT / "analytics" / "notice-timing.json"
-    target.write_text(json.dumps(data, indent=2) + "\n")
+    write_private(target, data)
     print(json.dumps(data["cohorts"]))
