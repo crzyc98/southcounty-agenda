@@ -16,8 +16,8 @@ function scenario() {
   };
   const github = {rest: {issues: api}, paginate: async () => issues.filter(i => i.state === 'open')};
   let run = 0;
-  function report(RESULT, COUNT, PIPELINE = 'Weekly digest', ACCURACY) {
-    return reconcile({github, context, env: {PIPELINE, RESULT, COUNT, ACCURACY,
+  function report(RESULT, COUNT, PIPELINE = 'Weekly digest', ACCURACY, FORM) {
+    return reconcile({github, context, env: {PIPELINE, RESULT, COUNT, ACCURACY, FORM,
       GITHUB_SERVER_URL: 'https://github.com', GITHUB_RUN_ID: ++run}});
   }
   return {issues, report};
@@ -59,4 +59,14 @@ test('a failed accuracy check alerts on its own and clears once it works', async
   assert.deepEqual(issues.map(i => i.title), ['Council pipeline · accuracy check', 'Council pipeline · source health']);
   await report('success', '1', 'Council pipeline', 'success');
   assert.deepEqual(issues.map(i => i.state), ['closed', 'open']);
+});
+
+test('a broken report form alerts on its own and clears once it works', async () => {
+  const {issues, report} = scenario();
+  await report('success', '0', 'Council pipeline', 'skipped', 'failure');
+  assert.deepEqual(issues.map(i => i.title), ['Council pipeline · report form']);
+  await report('failure', '', 'Council pipeline');
+  assert.equal(issues[0].state, 'open');
+  await report('success', '0', 'Council pipeline', 'success', 'success');
+  assert.deepEqual(issues.map(i => i.state), ['closed', 'closed']);
 });

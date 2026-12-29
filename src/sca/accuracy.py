@@ -48,9 +48,10 @@ def instant(value):
 
 
 class GitHub:
-    """Read-only evidence from this repository, through the gh CLI.
+    """Evidence from this repository, through the gh CLI.
 
     Reader reports are in a separate private repository with its own token.
+    Only `close_report` changes anything. The gate never calls it.
     """
 
     def __init__(self, repo, inbox=None, inbox_token=None):
@@ -71,8 +72,8 @@ class GitHub:
         )
         return json.loads(result.stdout)
 
-    def open_reports(self):
-        """Every open report, or an error if the inbox is unusable."""
+    def inbox_issues(self):
+        """Every open issue in the inbox, or an error if it is unusable."""
         if not (self.inbox and self.inbox_token):
             raise RuntimeError("The reader report inbox is not configured")
         repo = f"repos/{self.inbox}"
@@ -90,12 +91,22 @@ class GitHub:
             "--slurp",
             token=self.inbox_token,
         )
-        return [
-            {"created_at": i["created_at"]}
-            for page in pages
-            for i in page
-            if "pull_request" not in i
-        ]
+        return [i for page in pages for i in page if "pull_request" not in i]
+
+    def open_reports(self):
+        return [{"created_at": i["created_at"]} for i in self.inbox_issues()]
+
+    def close_report(self, number):
+        saved = self._api(
+            f"repos/{self.inbox}/issues/{number}",
+            "-X",
+            "PATCH",
+            "-f",
+            "state=closed",
+            token=self.inbox_token,
+        )
+        if saved["state"] != "closed":
+            raise RuntimeError("The test report could not be closed")
 
     def weekly_runs(self):
         """Successful runs on main, oldest first."""
