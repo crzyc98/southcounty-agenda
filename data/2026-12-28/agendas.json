@@ -1,0 +1,612 @@
+[
+  {
+    "town": "Richmond",
+    "body": "Richmond Rural Preservation Land Trust",
+    "date": "2027-01-01",
+    "time": "00:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3130&MeetingID=1095264",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3924%5C2026%5C570139.pdf",
+        "error": "First date in document 'January 4th' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Charlestown",
+    "body": "Charlestown Town Council",
+    "date": "2027-01-01",
+    "time": "00:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=497&MeetingID=1097561",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3962%5C2026%5C574766.pdf",
+        "error": "First date in document 'January 11, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "South Kingstown",
+    "body": "South Kingstown Planning Board",
+    "date": "2027-01-01",
+    "time": "00:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3343&MeetingID=1097601",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3946%5C2026%5C574865.pdf",
+    "errors": []
+  },
+  {
+    "town": "South Kingstown",
+    "body": "South Kingstown Technical Review Committee",
+    "date": "2027-01-01",
+    "time": "00:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3353&MeetingID=1097602",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6458%5C2026%5C574864.pdf",
+        "error": "First date in document 'January 13' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "South Kingstown",
+    "body": "South Kingstown Economic Development Committee",
+    "date": "2027-01-01",
+    "time": "00:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3336&MeetingID=1097612",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3955%5C2026%5C574883.pdf",
+        "error": "First date in document 'January 6' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Charlestown",
+    "body": "Charlestown Fire District",
+    "date": "2027-01-01",
+    "time": "07:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=477&MeetingID=1097354",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4572%5C2026%5C574223.pdf",
+        "error": "First date in document '1/13/2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Charlestown",
+    "body": "Charlestown Wastewater Management Commission",
+    "date": "2027-01-01",
+    "time": "08:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=498&MeetingID=1095450",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3982%5C2026%5C570486.pdf",
+        "error": "First date in document 'February 2, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Planning Board",
+    "date": "2027-01-01",
+    "time": "09:45",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3127&MeetingID=1097058",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3922%5C2026%5C573673.pdf",
+        "error": "Insufficient readable PDF text"
+      }
+    ]
+  },
+  {
+    "town": "Westerly",
+    "body": "Westerly Town Council",
+    "date": "2027-01-01",
+    "time": "09:45",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3994&MeetingID=1097633",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4479%5C2026%5C574925.pdf",
+        "error": "First date in document 'January 11, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Library Board",
+    "date": "2027-01-01",
+    "time": "10:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2094&MeetingID=1096974",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4254%5C2026%5C573505.pdf",
+        "error": "First date in document 'January 11, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "New Shoreham",
+    "body": "New Shoreham Tourism Council",
+    "date": "2027-01-01",
+    "time": "10:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2159&MeetingID=1097015",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C359%5C2026%5C573596.pdf",
+        "error": "First date in document 'January 12' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Canvassing Authority",
+    "date": "2027-01-01",
+    "time": "10:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3114&MeetingID=1097324",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4032%5C2026%5C574162.pdf",
+        "error": "First date in document 'January 21st' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Westerly",
+    "body": "Westerly Board of Canvassers",
+    "date": "2027-01-01",
+    "time": "10:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3917&MeetingID=1097632",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4448%5C2026%5C574924.pdf",
+        "error": "First date in document 'January 26, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Hopkinton",
+    "body": "Hopkinton Town Council",
+    "date": "2027-01-01",
+    "time": "10:15",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1479&MeetingID=1096874",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4512%5C2026%5C573293.pdf",
+        "error": "Missing meeting date in scanned notice"
+      }
+    ]
+  },
+  {
+    "town": "Hopkinton",
+    "body": "Hopkinton Planning Board",
+    "date": "2027-01-01",
+    "time": "10:15",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1476&MeetingID=1096875",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4514%5C2026%5C573294.pdf",
+        "error": "First date in document 'January 6' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "South Kingstown",
+    "body": "Kingston Fire District",
+    "date": "2027-01-01",
+    "time": "11:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1710&MeetingID=1095505",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4077%5C2026%5C570591.pdf",
+    "errors": []
+  },
+  {
+    "town": "North Kingstown",
+    "body": "North Kingstown Planning Commission",
+    "date": "2027-01-01",
+    "time": "12:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1096167",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4120%5C2026%5C571838.pdf",
+        "error": "First date in document 'January 5' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "New Shoreham",
+    "body": "New Shoreham Coastal Resilience Committee",
+    "date": "2027-01-01",
+    "time": "12:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7405&MeetingID=1096819",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7405%5C2026%5C573183.pdf",
+        "error": "First date in document 'Jan 5, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "New Shoreham",
+    "body": "New Shoreham Police Advisory Commission",
+    "date": "2027-01-01",
+    "time": "12:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2151&MeetingID=1096993",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4270%5C2026%5C573549.pdf",
+        "error": "First date in document 'January 21, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "South Kingstown",
+    "body": "South Kingstown Town Council",
+    "date": "2027-01-01",
+    "time": "12:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1097520",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C574668.pdf",
+        "error": "First date in document 'January 11, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Recreation Commission",
+    "date": "2027-01-01",
+    "time": "12:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3128&MeetingID=1097521",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3923%5C2026%5C574677.pdf",
+        "error": "First date in document 'January 21, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Conservation Commission",
+    "date": "2027-01-01",
+    "time": "12:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3116&MeetingID=1097272",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3918%5C2026%5C574055.pdf",
+    "errors": []
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Economic Development Commission",
+    "date": "2027-01-01",
+    "time": "13:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3118&MeetingID=1097387",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3919%5C2026%5C574332.pdf",
+        "error": "First date in document 'November 18,\\n2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Tax Assessment Board of Review",
+    "date": "2027-01-01",
+    "time": "14:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3135&MeetingID=1097560",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5094%5C2026%5C574788.pdf",
+        "error": "First date in document 'March 18, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Dog Park Committee",
+    "date": "2027-01-01",
+    "time": "14:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3117&MeetingID=1097572",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6012%5C2026%5C574789.pdf",
+        "error": "First date in document 'March 18, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Investment for Commercial Health Task Force Commisison",
+    "date": "2027-01-01",
+    "time": "16:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8703&MeetingID=1097275",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8703%5C2026%5C574674.pdf",
+        "error": "First date in document 'January 20' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Charlestown",
+    "body": "Charlestown Climate Resiliency Commission",
+    "date": "2027-01-01",
+    "time": "17:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7428&MeetingID=1095451",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7428%5C2026%5C570489.pdf",
+        "error": "First date in document 'JANUARY 14, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Westerly",
+    "body": "Westerly School Committee",
+    "date": "2027-01-01",
+    "time": "17:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3972&MeetingID=1097422",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C574442.pdf",
+        "error": "First date in document 'January 6, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Finance Board",
+    "date": "2027-01-01",
+    "time": "17:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3121&MeetingID=1097546",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3920%5C2026%5C574734.pdf",
+        "error": "First date in document 'February 23, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Recreation Advisory Board",
+    "date": "2027-01-01",
+    "time": "17:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2099&MeetingID=1097603",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4262%5C2026%5C574868.pdf",
+        "error": "First date in document 'January 11th' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Economic Development Committee",
+    "date": "2027-01-01",
+    "time": "17:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2081&MeetingID=1097636",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5610%5C2026%5C574930.pdf",
+        "error": "First date in document 'January 19' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Conservation Commission - Tree Board",
+    "date": "2027-01-01",
+    "time": "17:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2080&MeetingID=1097651",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5874%5C2026%5C574951.pdf",
+        "error": "First date in document 'January 5' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "North Kingstown",
+    "body": "Willett Free Library",
+    "date": "2027-01-01",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8472&MeetingID=1093350",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8472%5C2026%5C565929.pdf",
+        "error": "First date in document 'July 15, 2026' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Town Council",
+    "date": "2027-01-01",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3138&MeetingID=1096919",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6007%5C2026%5C573398.pdf",
+        "error": "First date in document 'January 5' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Historic District Commission",
+    "date": "2027-01-01",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2085&MeetingID=1097014",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5725%5C2026%5C573591.pdf",
+        "error": "First date in document 'January 12' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Planning Board",
+    "date": "2027-01-01",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2097&MeetingID=1097390",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4250%5C2026%5C574342.pdf",
+        "error": "First date in document 'January 20' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Towers Committee",
+    "date": "2027-01-01",
+    "time": "18:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2103&MeetingID=1097631",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4252%5C2026%5C574918.pdf",
+        "error": "First date in document 'JANUARY 26, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Coastal Access Improvement Committee",
+    "date": "2027-01-01",
+    "time": "18:15",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7345&MeetingID=1096478",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7345%5C2026%5C572567.pdf",
+        "error": "First date in document 'January 20, 2027' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Zoning Board",
+    "date": "2027-01-01",
+    "time": "18:30",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2107&MeetingID=1097600",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4251%5C2026%5C574861.pdf",
+        "error": "First date in document 'January 21' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Town Council",
+    "date": "2027-01-01",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097051",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C573659.pdf",
+        "error": "First date in document 'January 4' differs from 2027-01-01"
+      }
+    ]
+  },
+  {
+    "town": "Charlestown",
+    "body": "Charlestown Planning Commission",
+    "date": "2027-01-01",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=486&MeetingID=1097421",
+    "platform": "state",
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3976%5C2026%5C574441.pdf",
+    "errors": []
+  },
+  {
+    "town": "Narragansett",
+    "body": "Narragansett Harbor Management Commission",
+    "date": "2027-01-01",
+    "time": "19:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2084&MeetingID=1097650",
+    "platform": null,
+    "text_url": null,
+    "errors": [
+      {
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4253%5C2026%5C574950.pdf",
+        "error": "First date in document 'January 5' differs from 2027-01-01"
+      }
+    ]
+  }
+]
