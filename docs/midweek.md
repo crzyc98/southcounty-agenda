@@ -4,6 +4,8 @@ Sunday through Friday, the 06:41 Eastern refresh publishes listings first.
 It records new and changed upcoming filings in the weekly
 `summaries.json` under `midweek`, keyed by state MeetingID with the SHA-256
 fingerprint of the board, town, date, time and extracted agenda text. Scans also include the verified OCR key.
+After a failed Saturday build it collects the missing week and queues every
+upcoming filing with agenda text.
 Unchanged refreshes retain outstanding work. Started, canceled, duplicate
 and textless filings need no draft. No model credentials go to Actions.
 
@@ -40,6 +42,10 @@ and textless filings need no draft. No model credentials go to Actions.
 5. The merge starts `weekly.yml` in `publish_saved` mode by itself. Confirm
    that run succeeded. Only if none started, dispatch
    `gh workflow run weekly.yml --ref main -f mode=publish_saved` once.
+   On a Sunday when the refresh summary says the edition is waiting for
+   previews, wait for that publish to finish, then dispatch
+   `gh workflow run weekly.yml --ref main -f mode=refresh` once so the edition
+   is built with them.
    Compare the deployed export and detail pages with the approved previews.
    Report drafted, withheld, merged and published counts separately. Remove
    temporary files. Never touch the council pipeline or Saturday task.

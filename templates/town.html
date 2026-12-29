@@ -23,6 +23,7 @@
 </nav>
 {% endif %}
 <p class="stats records-intro">{% if meetings %}{{ rows.count(meetings|length, 'meeting') }} listed for {{ label }}{% else %}No meetings were listed for {{ town }} for {{ label }}. Check the <a href="{{ portal }}">state meetings portal</a> for late postings.{% endif %}</p>
+{{ rows.partial(listed_from) }}
 <p class="follow"><a href="feed.xml">RSS feed</a> · <a href="{{ webcal }}towns/{{ town|slug }}/calendar.ics">Subscribe to the calendar</a></p>
 <div class="layout">
 <section id="week" aria-labelledby="week-h">

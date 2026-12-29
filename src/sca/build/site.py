@@ -334,6 +334,9 @@ def load_week(path):
     return {
         "week": week,
         "label": label,
+        "listed_from": f"{datetime.fromisoformat(digest['listed_from']):%A, %B %-d at %-I:%M %p} Eastern"
+        if digest.get("listed_from")
+        else None,
         "days": days,
         "meetings": list(meetings.values()),
         "counts": {t: sum(m["town"] == t for m in meetings.values()) for t in COLORS},
