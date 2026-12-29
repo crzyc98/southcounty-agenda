@@ -26,7 +26,7 @@ import httpx
 from sca.editorial import sensitive_item
 
 DEFAULT_BASE_URL = "http://127.0.0.1:1234"
-DEFAULT_MODEL = "qwen3.5-9b"
+DEFAULT_MODEL = "glimmer-1.5-30b"
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 ALLOWED_CATEGORIES = (
     "routine_notice",
