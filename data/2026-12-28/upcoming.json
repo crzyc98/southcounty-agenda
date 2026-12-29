@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T07:28:40.656128-05:00",
+  "checked": "2026-12-29T14:12:47.174817-05:00",
   "state": [
     {
       "town": "North Kingstown",
@@ -7,6 +7,15 @@
       "start": "2027-01-04T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2280&MeetingID=1097534",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4112%5C2026%5C574709.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Town Council",
+      "start": "2027-01-04T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097675",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C574985.pdf",
       "cancelled": false,
       "date_conflict": false
     },
@@ -29,6 +38,15 @@
       "date_conflict": false
     },
     {
+      "town": "Richmond",
+      "body": "Chariho Building Committee",
+      "start": "2027-01-05T17:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=449&MeetingID=1097678",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4507%5C2026%5C574988.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
       "town": "Westerly",
       "body": "Misquamicut Fire Department",
       "start": "2027-01-05T19:00:00-05:00",
@@ -47,6 +65,15 @@
       "date_conflict": false
     },
     {
+      "town": "Westerly",
+      "body": "School Committee",
+      "start": "2027-01-06T17:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3972&MeetingID=1097699",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C575014.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
       "town": "South Kingstown",
       "body": "Economic Development Committee",
       "start": "2027-01-06T18:00:00-05:00",
@@ -56,29 +83,20 @@
       "date_conflict": false
     },
     {
-      "town": "Exeter",
-      "body": "Exeter-West Greenwich Regional School Committee",
-      "start": "2027-01-12T18:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1188&MeetingID=1097442",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4067%5C2026%5C574480.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "Hopkinton",
-      "body": "Ashaway Fire District",
-      "start": "2027-01-19T18:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=148&MeetingID=1093756",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4493%5C2026%5C572515.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
       "town": "Richmond",
       "body": "Chariho Regional School Committee",
       "start": "2027-01-20T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=455&MeetingID=1097427",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4404%5C2026%5C574454.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Richmond",
+      "body": "Zoning Board of Review",
+      "start": "2027-01-25T17:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3140&MeetingID=1097681",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3927%5C2026%5C574991.pdf",
       "cancelled": false,
       "date_conflict": false
     },
