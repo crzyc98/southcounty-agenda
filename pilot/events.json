@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-29T13:49:32-05:00",
+    "checked": "2026-12-29T14:57:52-05:00",
     "failed": false,
     "items": [
       {
@@ -458,31 +458,43 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18202834"
+      },
+      {
+        "id": "LibCal-18616-18203325",
+        "title": "Literacy Volunteers of Washington County: English Conversation Class",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-28T14:00:00-05:00",
+        "ends": "2027-01-28T15:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18203325"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-29T13:49:32-05:00",
+    "checked": "2026-12-29T14:57:53-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-29T13:49:42-05:00",
+    "checked": "2026-12-29T14:58:03-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-29T13:49:43-05:00",
+    "checked": "2026-12-29T14:58:03-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-29T13:49:43-05:00",
+    "checked": "2026-12-29T14:58:03-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-29T13:49:46-05:00",
+    "checked": "2026-12-29T14:58:06-05:00",
     "failed": false,
     "items": [
       {
