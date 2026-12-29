@@ -1,4 +1,10 @@
+import json
 from runpy import run_path
+
+import httpx
+import pytest
+
+from sca.local_triage import LoopbackMLXConfig
 
 checks = run_path("scripts/local_history_ai.py")["checks"]
 
@@ -39,3 +45,23 @@ def test_resume_and_invalidate(tmp_path):
     assert len(list(batch(rows, tmp_path, 1, rewrite))) == 2
     assert list(batch([row], tmp_path, 1, rewrite)) == first
     assert calls == rows
+
+
+def test_rewrite_sends_only_kind_and_text_and_refuses_cut_off_replies():
+    rewrite = run_path("scripts/local_history_ai.py")["rewrite"]
+    row = {"kind": "minutes", "text": "Approved the lease.", "source": "A"}
+    reply = {"finish_reason": "stop", "message": {"content": "Approved the lease."}}
+    sent = []
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [reply]})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        result = rewrite(row, LoopbackMLXConfig(), client)
+        assert result["summary"] == "Approved the lease." and result["flags"] == []
+        user = json.loads(sent[0]["messages"][1]["content"])
+        assert user == {"kind": "minutes", "text": "Approved the lease."}
+        reply.update(finish_reason="length", message={"content": None})
+        with pytest.raises(ValueError, match="Incomplete reply: length"):
+            rewrite(row, LoopbackMLXConfig(), client)

@@ -50,22 +50,28 @@ text with an explicit result and vote. Missing outcomes imply no conclusion.
 Rebuild from current jobs after any source change. These provisional extracts
 still need independent verification, privacy review and editorial checks.
 
-## Offline rewrite pilot
+## Local rewrite pilot
 
-Use a separate Apple Silicon Python 3.12 environment with mlx-lm 0.32.2.
-The local model directory is `~/.sca/local-ai/model`. Use the
-`mlx-community/Qwen2.5-14B-Instruct-4bit` revision pinned in
-`scripts/local_history_ai.py`. Verify the weights against the matching
-Hub manifest before running. No model server is needed.
+Rewrites use the Mac's shared model server, described in
+[local triage](local-mlx-triage.md), and its default model. Requests stay on
+this Mac. A failed or cut-off reply stops the run, and drafts already
+cached are kept.
 
 From the checkout, pass a private JSON array produced by
 `python -m sca.history_drafts` to
-`~/.sca/local-ai/.venv/bin/python scripts/local_history_ai.py INPUT --limit 50`.
+`uv run python scripts/local_history_ai.py INPUT --limit 50`.
 Redirect JSON lines to a new private file outside Git with umask 077.
 Each line retains the original text, evidence keys, page, vote and OCR
 status. Only the item text and kind go to the model. Flags identify
 some numerical and action discrepancies. An empty flag list does not
 establish factual accuracy. Never feed this output directly to publishing.
+
+The North Kingstown, Narragansett and South Kingstown review drafts from
+`scripts/north_mlx.py` still use a separate Python 3.12 environment,
+`~/.sca/local-ai/.venv`, with mlx-lm 0.32.2. Its model in
+`~/.sca/local-ai/model` is `mlx-community/Qwen2.5-14B-Instruct-4bit` at
+revision `dad510143ae5cdb1466778bde3161460f9e9f604`. Verify the weights
+against the matching Hub manifest before running.
 
 ### Nightly private processing on the Studio
 
@@ -80,8 +86,10 @@ minutes respectively. Logs are under ~/.sca/local-ai/nightly*.log.
 The private archive's nightly/review.jsonl is the last successful snapshot.
 Check the log for failures before relying on it. Only current matches are
 included when rebuilding. Cache keys include the full cited row, prompt
-and model revision. Flags are recalculated on reuse. Display review_text
-for internal review, which falls back to the source when flagged.
+and model revision, so changing `REVISION` in `scripts/local_history_ai.py`
+redoes every draft over the next runs and keeps the old ones in the cache.
+Flags are recalculated on reuse. Display review_text for internal review,
+which falls back to the source when flagged.
 No record is cleared for public release. Stop the schedule with
 `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/org.southcountyagenda.private-drafts.plist`.
 Move the plist outside LaunchAgents to keep it disabled after login.
