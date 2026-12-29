@@ -53,6 +53,7 @@
 {% for d in days %}
 {{ rows.day(d, meetings|selectattr('day','equalto',d.offset)|list, root) }}
 {% endfor %}
+{% if schedules %}<p class="note schedules">{{ rows.count(schedules, 'yearly meeting schedule') }} filed with the state under these dates {{ 'is' if schedules == 1 else 'are' }} not shown, because a yearly schedule is not a notice of a meeting that day.</p>{% endif %}
 {% if quiet %}<p class="note quiet">No meetings were listed for {{ quiet|listing }} {{ 'that week' if archive else week_phrase }}.</p>{% endif %}
 </section>
 </div>

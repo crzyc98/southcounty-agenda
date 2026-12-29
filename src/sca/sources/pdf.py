@@ -12,6 +12,42 @@ class ImageOnlyPage(ValueError):
     """A scanned page needs OCR before the document can be used."""
 
 
+class DateConflict(ValueError):
+    """The document names another date first. `text` is what it says."""
+
+    def __init__(self, message, text):
+        super().__init__(message)
+        self.text = text
+
+
+# Titles seen on yearly schedules, such as "2027 Meeting Calendar",
+# "Schedule of Open Meetings - 2027" or "Meeting Schedule / 2027 Calendar Year".
+KIND = (
+    r"(?:meeting (?:schedule|calendar|dates)|schedule of (?:\w+ )?meetings"
+    r"|annual calendar)"
+)
+SCHEDULE = re.compile(
+    rf"^[ \t]*(?:20\d\d [\w&,' ]{{0,40}}{KIND}"
+    rf"|(?:[\w&]+ ){{0,4}}{KIND}[ ,:–-]*\n?[ \t]*20\d\d(?: calendar year)?)[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def yearly_schedule(text, meeting_date):
+    """Whether a document is a year's list of meetings, not an agenda for one.
+
+    An agenda can mention a schedule, so a document that opens with the
+    meeting's own date never counts.
+    """
+    if not SCHEDULE.search(text[:650]):
+        return False
+    try:
+        check_header(text, meeting_date, required=True)
+    except ValueError:
+        return True
+    return False
+
+
 def check_header(text, meeting_date, *, required=False):
     # A filing date in the portal can disagree with the actual document.
     # Only inspect the header, since minutes frequently mention older dates.
@@ -38,8 +74,8 @@ def check_header(text, meeting_date, *, required=False):
         day.month,
         day.day,
     ):
-        raise ValueError(
-            f"First date in document {found[0]!r} differs from {meeting_date}"
+        raise DateConflict(
+            f"First date in document {found[0]!r} differs from {meeting_date}", text
         )
 
 

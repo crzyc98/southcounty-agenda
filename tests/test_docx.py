@@ -131,6 +131,7 @@ def test_extraction_and_upcoming_support_docx(tmp_path):
         return httpx.Response(200, content=wrong_date)
 
     with httpx.Client(transport=httpx.MockTransport(respond)) as client:
-        assert upcoming.date_conflict(
+        problem = upcoming.document_problem(
             client, tmp_path, "https://example.org/agenda.docx", "2026-12-21"
         )
+    assert problem == "conflict"

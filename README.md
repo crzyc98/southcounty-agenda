@@ -197,7 +197,8 @@ From Actions → Weekly digest → Run workflow on main, choose one mode.
   If the Saturday build failed, the next refresh collects the missing week. On
   Sunday that is the coming week. The state lists only upcoming meetings, so a
   week recovered after it began carries a note that earlier ones may be missing.
-  A Sunday recovery holds that day's email edition until its first previews merge.
+  A week under way with no meetings left still publishes, unless the state list
+  had errors. A Sunday recovery holds that day's email edition until its first previews merge.
 - `publish_saved` rebuilds the latest saved issue and archives without
   fetching or committing data. It also runs by itself when a merge to `main`
   changes `pilot/reviews.json`, `pilot/recaps.json`,
@@ -301,6 +302,13 @@ and `meetings` in listing order. Each row includes the state filing `id`,
 public `url`, and `verified_at` (last successful notice check). Unknown values
 are null. Joint sessions list additional IDs, bodies and sources in
 `joint_filings`.
+
+Towns also file yearly meeting schedules as if they were meetings, often dated
+January 1. The weekly list, calendars, preview queue and 30-day list leave out a
+filing whose document is titled as a yearly schedule and does not open with the
+listed date. They also leave out one the state marks as an annual calendar when
+no agenda could be read. `agendas.json` keeps these with `schedule: true`, and the
+weekly page gives their number. Weeks collected before this rule are unchanged.
 
 `date_conflict` is true when the posted document shows a different date than
 the state notice. `annual_calendar` repeats the state's own mark for a yearly

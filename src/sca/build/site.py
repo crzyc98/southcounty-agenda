@@ -201,9 +201,10 @@ def load_week(path):
         raise ValueError(f"Invalid digest week {week}")
     rows = json.loads((path.parent / "meetings.json").read_text())
     report = path.parent / "agendas.json"
+    filings = json.loads(report.read_text()) if report.exists() else []
     conflicts = {
         (item["source"], item["date"], error.get("url"))
-        for item in (json.loads(report.read_text()) if report.exists() else [])
+        for item in filings
         if not item.get("platform")
         for error in item["errors"]
         if error["error"].startswith("First date in document")
@@ -337,6 +338,7 @@ def load_week(path):
         "listed_from": f"{datetime.fromisoformat(digest['listed_from']):%A, %B %-d at %-I:%M %p} Eastern"
         if digest.get("listed_from")
         else None,
+        "schedules": sum(bool(item.get("schedule")) for item in filings),
         "days": days,
         "meetings": list(meetings.values()),
         "counts": {t: sum(m["town"] == t for m in meetings.values()) for t in COLORS},

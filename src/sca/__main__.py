@@ -12,11 +12,11 @@ from sca.models import Meeting
 from sca.sources.ri import (
     BASE,
     agenda_url,
-    annual_calendar,
     details,
     fetch,
     listings,
 )
+from sca.upcoming import annual_calendar
 
 
 def collect(monday, folder, client, now=None):
@@ -50,7 +50,7 @@ def collect(monday, folder, client, now=None):
                 cell = detail.select_one("#trMeetingAddress td:nth-of-type(2)")
                 location = cell.get_text(" ", strip=True) if cell else None
                 agenda = agenda_url(detail)
-                annual = annual_calendar(detail)
+                annual = annual_calendar(detail, mid)
                 if not cancelled and (not agenda or not location):
                     missing = [
                         k

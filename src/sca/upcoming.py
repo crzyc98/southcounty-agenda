@@ -55,19 +55,21 @@ def annual_calendar(detail, mid):
     return mid == 1097058 or ri.annual_calendar(detail)
 
 
-def date_conflict(client, raw, url, day):
-    """Whether the posted document's first date differs from the notice's.
+def document_problem(client, raw, url, day):
+    """ "schedule" for a yearly schedule, "conflict" for another first date, or None.
 
-    The same check the weekly list uses. A document that cannot be fetched or
+    The same checks the weekly list uses. A document that cannot be fetched or
     read is left unflagged, since nothing is known about its date.
     """
     try:
         content = download(client, raw, url)
         extractor = docx.extract if docx.is_docx(content) else pdf.extract
-        extractor(content, {"date": day})
-    except Exception as exc:  # noqa: BLE001 - PDF parsers raise many types
-        return str(exc).startswith("First date in document")
-    return False
+        text = extractor(content, {"date": day})
+    except pdf.DateConflict as exc:
+        return "schedule" if pdf.yearly_schedule(exc.text, day) else "conflict"
+    except Exception:  # noqa: BLE001 - PDF parsers raise many types
+        return None
+    return "schedule" if pdf.yearly_schedule(text, day) else None
 
 
 def save_upcoming(folder, client, now):
@@ -82,6 +84,12 @@ def save_upcoming(folder, client, now):
     known = {
         row["source"] for row in json.loads((folder / "meetings.json").read_text())
     }
+    report = folder / "agendas.json"
+    if report.exists():
+        # The weekly list already left these out.
+        known |= {
+            r["source"] for r in json.loads(report.read_text()) if r.get("schedule")
+        }
     seen = set()
     for town, body, start, source, mid in listings(
         page, now.date(), towns, errors, days=30
@@ -99,6 +107,13 @@ def save_upcoming(folder, client, now):
                 raise ValueError("Unrecognized notice")
             agenda = agenda_url(detail)
             cancelled = bool(detail.select_one('#HdnCancelMeetingFlag[value="1"]'))
+            problem = (
+                document_problem(client, raw, agenda, start.date().isoformat())
+                if agenda and not cancelled
+                else None
+            )
+            if problem == "schedule":
+                continue
             rows.append(
                 {
                     "town": town,
@@ -107,9 +122,7 @@ def save_upcoming(folder, client, now):
                     "source": source,
                     "agenda": agenda,
                     "cancelled": cancelled,
-                    "date_conflict": bool(agenda)
-                    and not cancelled
-                    and date_conflict(client, raw, agenda, start.date().isoformat()),
+                    "date_conflict": problem == "conflict",
                 }
             )
         except (ValueError, httpx.HTTPError) as exc:

@@ -118,8 +118,9 @@ def refresh(folder, client, now=None):
                 for entry in read(folder, "agendas.json")
                 if f"{entry['date']}T{entry['time']}" <= now
             }
-    count, _ = collect(monday, folder, client, now)
-    if not count:
+    count, failures = collect(monday, folder, client, now)
+    # A week under way can run out of meetings. Any failure means we cannot tell.
+    if not count and (failures or not now):
         raise RuntimeError(
             "No meetings collected. Check the state portal before publishing."
         )
