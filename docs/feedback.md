@@ -30,6 +30,10 @@ An open report stops that week from counting toward the [accuracy gate](content-
 
 The form and the gate share the `FEEDBACK_GITHUB_TOKEN` Actions secret, a token with read and write access to issues in the private repository only. If the token stops working, or the repository is archived or stops being private, the form refuses reports, an alert opens in this repository and the gate stays where it was. A week with more than a day between working checks does not count.
 
-The gate can tell that the inbox is readable, but not that the form can write to it. After changing the token or the repository, deploy the site, send one test report through a live meeting page, confirm that it arrives and close it.
+The gate can tell that the inbox is readable, but not that the form can write to it. So each council pipeline run also executes `sca.form_check`. It finds a live meeting page with the form, sends a test report to the site's function, confirms that it arrives and closes it. A failure opens a "Council pipeline · report form" alert in this repository, which closes once a later check passes. The gate also stays where it was until a check passes, and more than a day without one spoils the week. The check doesn't run the page's script in a browser.
+
+A test report's whole message is "Automated delivery check. No meeting error reported. Check" and a random code. If one is still open, skip it. The next check closes it.
+
+After changing the token or the repository, deploy the site, then send one test report through a live meeting page in a browser, confirm that it arrives and close it.
 
 Then continue with drafting and review as usual, for upcoming meetings. Three failures for one agenda version leave only its source until the document changes.

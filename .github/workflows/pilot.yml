@@ -24,6 +24,7 @@ jobs:
       alerts: ${{ steps.run.outputs.alerts }}
       alert_text: ${{ steps.run.outputs.alert_text }}
       accuracy: ${{ steps.accuracy.outcome }}
+      form: ${{ steps.form.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -45,9 +46,22 @@ jobs:
         run: uv run python -m sca.minutes.collect
       - name: Reconcile the publication gate with recorded reviews
         run: uv run python -m sca.daily audit
+      # Files one marked test report in the private inbox and closes it. It runs
+      # before the gate, which counts every open report.
+      - name: Check that the live report form delivers
+        id: form
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://southcountyagenda.org/' }}
+          FEEDBACK_GITHUB_TOKEN: ${{ secrets.FEEDBACK_GITHUB_TOKEN }}
+          FEEDBACK_REPO: ${{ github.repository }}-reports
+        run: uv run python -m sca.form_check
       # A failed lookup keeps the last saved evidence and never opens the gate.
+      # A broken form skips this, so more than a day of it spoils the week.
       - name: Record the accuracy gate
         id: accuracy
+        if: steps.form.outcome == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -117,6 +131,7 @@ jobs:
           RESULT: ${{ needs.pipeline.result }}
           COUNT: ${{ needs.pipeline.outputs.alerts }}
           ACCURACY: ${{ needs.pipeline.outputs.accuracy }}
+          FORM: ${{ needs.pipeline.outputs.form }}
         with:
           script: |
             await require('./scripts/pipeline-alert.cjs')({github, context})

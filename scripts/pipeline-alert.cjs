@@ -34,9 +34,14 @@ module.exports = async ({github, context, env = process.env, scheduleProblems}) 
     return;
   }
   await update('workflow failure', null);
-  if (env.ACCURACY) {
+  // Skipped means the report form is broken, which has its own alert.
+  if (env.ACCURACY && env.ACCURACY !== 'skipped') {
     await update('accuracy check', env.ACCURACY === 'success' ? null :
       'The accuracy check could not read its evidence. Check that the reader report inbox and its token still work (docs/feedback.md).');
+  }
+  if (env.FORM) {
+    await update('report form', env.FORM === 'success' ? null :
+      'A test report sent through the live site did not complete its round trip, so reader reports may be getting lost. See the step "Check that the live report form delivers" and docs/feedback.md.');
   }
   const kind = pipeline === 'Weekly digest' ? 'coverage and review' : 'source health';
   await update(kind, Number(env.COUNT) ?
