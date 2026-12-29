@@ -1,0 +1,147 @@
+{
+  "checked": "2026-12-28T19:09:11.385798-05:00",
+  "state": [
+    {
+      "town": "North Kingstown",
+      "body": "Historic District Commission",
+      "start": "2027-01-04T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2280&MeetingID=1097534",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4112%5C2026%5C574709.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Building Committee for Public Safety Complex",
+      "start": "2027-01-05T09:45:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8690&MeetingID=1097558",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C574762.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Coastal Resilience Committee",
+      "start": "2027-01-05T15:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7405&MeetingID=1097652",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7405%5C2026%5C574952.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Westerly",
+      "body": "Misquamicut Fire Department",
+      "start": "2027-01-05T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2004&MeetingID=1095352",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4642%5C2026%5C570314.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Westerly",
+      "body": "Board of Assessment Review",
+      "start": "2027-01-06T09:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3916&MeetingID=1097585",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4447%5C2026%5C574829.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "South Kingstown",
+      "body": "Economic Development Committee",
+      "start": "2027-01-06T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3336&MeetingID=1097619",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3955%5C2026%5C574900.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Exeter",
+      "body": "Exeter-West Greenwich Regional School Committee",
+      "start": "2027-01-12T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1188&MeetingID=1097442",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4067%5C2026%5C574480.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Hopkinton",
+      "body": "Ashaway Fire District",
+      "start": "2027-01-19T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=148&MeetingID=1093756",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4493%5C2026%5C572515.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Town Council",
+      "start": "2027-01-20T13:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097195",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C573922.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Richmond",
+      "body": "Chariho Finance Committee",
+      "start": "2027-01-20T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=451&MeetingID=1097429",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4508%5C2026%5C574456.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Richmond",
+      "body": "Town Council",
+      "start": "2027-01-20T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3138&MeetingID=1097406",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6007%5C2026%5C574407.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Richmond",
+      "body": "Chariho Regional School Committee",
+      "start": "2027-01-20T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=455&MeetingID=1097427",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4404%5C2026%5C574454.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    }
+  ],
+  "towns": [
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2027-01-19T19:00:00-05:00",
+      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=11213",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2027-01-04T19:00:00-05:00",
+      "source": "https://www.narragansettri.gov/Calendar.aspx?EID=11201",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Town Council",
+      "start": "2027-01-25T19:00:00-05:00",
+      "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2242",
+      "agenda": null,
+      "cancelled": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Town Council",
+      "start": "2027-01-11T19:00:00-05:00",
+      "source": "https://www.northkingstownri.gov/Calendar.aspx?EID=2241",
+      "agenda": null,
+      "cancelled": false
+    }
+  ]
+}
