@@ -35,6 +35,7 @@ def scan_key(meeting, content, text, *, backend=None):
 def resolve(meeting, config, get, previous=None):
     previous = previous if previous is not None else meeting.copy()
     meeting.pop("ocr_key", None)
+    meeting.pop("schedule", None)
     errors = []
     platform = config["platform"]
     provider = {"ClerkBase": clerk, "CivicPlus": civic, "PDF": civic, "IQM2": iqm}[
@@ -77,9 +78,17 @@ def resolve(meeting, config, get, previous=None):
                     meeting["ocr_key"] = scan_key(meeting, content, text)
             if not text.strip():
                 raise ValueError("No agenda text")
+            if source == "state" and pdf.yearly_schedule(text, meeting["date"]):
+                meeting["schedule"] = True
             return text, source, url, errors
         except Exception as exc:  # noqa: BLE001
             # PDF parsers can raise several different exceptions on damaged files.
+            if (
+                source == "state"
+                and isinstance(exc, pdf.DateConflict)
+                and pdf.yearly_schedule(exc.text, meeting["date"])
+            ):
+                meeting["schedule"] = True
             errors.append({"url": url, "error": str(exc) or type(exc).__name__})
     if not errors:
         errors.append({"url": meeting["source"], "error": "No agenda link"})
@@ -87,7 +96,11 @@ def resolve(meeting, config, get, previous=None):
 
 
 def enrich(folder, client, kept=None, previous=None):
-    """Read each agenda. `kept` maps a source to its saved report, to leave as is."""
+    """Read each agenda. `kept` maps a source to its saved report, to leave as is.
+
+    Towns file yearly meeting schedules as if they were meetings, often dated
+    January 1. Those rows leave the list. The report keeps them as `schedule`.
+    """
     kept = kept or {}
     previous = previous or {}
     towns = yaml.safe_load(Path("config/towns.yaml").read_text())
@@ -98,6 +111,7 @@ def enrich(folder, client, kept=None, previous=None):
     get = partial(download, client, raw)
     report = []
     seen = {}
+    schedules = set()
     for meeting in rows:
         if meeting["source"] in kept:
             report.append(kept[meeting["source"]])
@@ -115,6 +129,16 @@ def enrich(folder, client, kept=None, previous=None):
                 meeting, towns[meeting["town"]], get, previous.get(meeting["source"])
             )
         meeting["agenda_text"] = text
+        # The state's mark decides only when no agenda could be read.
+        if meeting.pop("schedule", False) or (
+            meeting.get("annual_calendar") and not text
+        ):
+            schedules.add(meeting["source"])
+            report.append(
+                {k: meeting[k] for k in ("town", "body", "date", "time", "source")}
+                | {"platform": None, "text_url": url, "errors": [], "schedule": True}
+            )
+            continue
         result = {
             key: meeting[key] for key in ("town", "body", "date", "time", "source")
         }
@@ -132,6 +156,7 @@ def enrich(folder, client, kept=None, previous=None):
             else:
                 seen[key] = meeting["source"]
         report.append(result)
+    rows = [row for row in rows if row["source"] not in schedules]
     for output, data in [(folder / "agendas.json", report), (path, rows)]:
         temp = output.with_suffix(".tmp")
         temp.write_text(
