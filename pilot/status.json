@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-28T23:50:57-05:00",
-  "seconds": 216.7,
+  "run_at": "2026-12-29T02:02:44-05:00",
+  "seconds": 2.4,
   "towns": {
     "Charlestown": {
       "ok": true,
@@ -39,9 +39,9 @@
     }
   },
   "alerts": [
-    "Charlestown: no new council documents for 16 days",
-    "North Kingstown: no new council documents for 14 days",
-    "Westerly: no new council documents for 16 days"
+    "Charlestown: no new council documents for 17 days",
+    "North Kingstown: no new council documents for 15 days",
+    "Westerly: no new council documents for 17 days"
   ],
   "warnings": [
     "South Kingstown Planning Board 2027-01-01: First time in document '6:30 p.m' differs from 00:00"
