@@ -55,7 +55,7 @@ def run(extract_limit=120, draft_limit=160):
         with output.open("w") as f:
             subprocess.run(
                 [
-                    AI,
+                    sys.executable,
                     "scripts/local_history_ai.py",
                     source,
                     "--limit",
