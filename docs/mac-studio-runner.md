@@ -4,13 +4,20 @@ The Mac Studio runs T3 Code as a background service (`t3 service install`) with 
 
 ## Queue inspection
 
-Check all pending queues offline (zero network or model calls):
+Check all pending queues (no model calls):
 
 ```bash
 uv run python -m sca.runner status --json
 ```
 
-Pass `--exit-code` to return exit code `0` when work is queued and `2` when all queues are idle.
+When council or recap work is queued, the command also asks GitHub for open PRs against `main`. Work that a PR from this repository already holds moves from `queues` to `covered`, with the PR's URL, and does not count as work:
+
+- A draft or recap is held when a PR changes its `output` file.
+- A review is held when a PR's `pilot/reviews.json` records that exact preview.
+
+Don't redo covered work. If everything is covered, stop and name the waiting PRs in the idle report. Closing a PR without merging it returns its work to the queue. If GitHub can't be read, the command exits `1` without a report: stop and let the next run try again. Midweek items are not checked against open PRs.
+
+Pass `--exit-code` to return exit code `0` when work is queued and `2` when all queues are idle. Pass `--offline` to read only the saved files, covered work included.
 
 ## Model independence
 
@@ -24,7 +31,7 @@ uv run python -m sca.runner panel-plan
 
 | Role | Provider | Model | Effort |
 | --- | --- | --- | --- |
-| Council / board / recap drafter | Claude (`claudeAgent`) | `claude-sonnet-5-6` | `high` |
+| Council / board / recap drafter | Claude (`claudeAgent`) | `claude-opus-5-6` | `high` |
 | Panel judge 1 (Astra) | Codex (`codex`) | `gpt-6.3-astra` | `high` |
 | Panel judge 2 (Neon) | Antigravity (`antigravity`) | `gemini-4-neon` | `high` |
 | Panel judge 3 (Fable) | Claude (`claudeAgent`) | `claude-fable-5-2` | `high` |
@@ -77,7 +84,7 @@ Merging the PR publishes it: `weekly.yml` runs in `publish_saved` mode when `mai
 
 ## Scheduled T3 tasks
 
-1. **Mac Studio council & recap runner** (hourly interval): fetches `origin/main` in a clean worktree, runs `sca.runner status --json`, exits immediately if `council_drafts`, `council_reviews`, and `recaps` are all `0`, and otherwise executes [drafting.md](drafting.md), [reviewing.md](reviewing.md), and [recaps.md](recaps.md), opening a PR against protected `main`.
+1. **Mac Studio council & recap runner** (hourly interval): fetches `origin/main` in a clean worktree, runs `sca.runner status --json`, exits immediately if `council_drafts`, `council_reviews`, and `recaps` are all `0` (naming any PR listed under `covered`), and otherwise executes [drafting.md](drafting.md), [reviewing.md](reviewing.md), and [recaps.md](recaps.md), opening a PR against protected `main`.
 2. **Mac Studio midweek previews** (Sunday–Friday at 07:25 Eastern): follows [midweek.md](midweek.md) to draft, validate, PR, and publish queued midweek weekly-list previews.
 3. **Reader reports** (daily at 08:30 Eastern): follows [feedback.md](feedback.md) to check reports in the private inbox and publish confirmed corrections. Stops immediately if none are open.
 

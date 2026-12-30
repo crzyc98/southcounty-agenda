@@ -1,8 +1,9 @@
 """Local queue inspector, draft validator and PR submitter for the Mac Studio (#221).
 
-Queue and draft checks read saved files without making network or model calls so
-scheduled local tasks can exit immediately when no work is pending. Only
-`submit-pr` contacts GitHub.
+Queue and draft checks read saved files without making model calls so scheduled
+local tasks can exit immediately when no work is pending. Only `submit-pr` and
+`status` contact GitHub. `status` does so only when council or recap work is
+queued, to leave out work that an open PR already holds.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ from zoneinfo import ZoneInfo
 from sca import midweek, panel, summaries
 
 EASTERN = ZoneInfo("America/New_York")
-DEFAULT_DRAFTER = "claude-sonnet-5-6"
+DEFAULT_DRAFTER = "claude-opus-5-6"
 RECAP_REVIEWER = "gemini-4-neon"
 ISSUES = (231, 221)
 COUNCIL_FILES = {
@@ -295,6 +296,66 @@ def _call(run, cmd, root: Path) -> str:
     return proc.stdout or ""
 
 
+def _open_prs(root: Path, run) -> list[dict]:
+    """List open PRs from this repository with their paths. Forks cannot claim work."""
+    fields = "number,url,headRefOid,isCrossRepository,changedFiles,files"
+    cmd = ("gh", "pr", "list", "--state", "open", "--base", "main")
+    listed = json.loads(_call(run, (*cmd, "--limit", "500", "--json", fields), root))
+    prs = []
+    for pr in listed:
+        if pr["isCrossRepository"]:
+            continue
+        paths = {item["path"] for item in pr["files"]}
+        if len(paths) < pr["changedFiles"]:  # The list stops at 100 files per PR.
+            api = f"repos/{{owner}}/{{repo}}/pulls/{pr['number']}/files?per_page=100"
+            cmd_files = ("gh", "api", "--paginate", api, "--jq", ".[].filename")
+            paths = set(_call(run, cmd_files, root).splitlines())
+        prs.append({"url": pr["url"], "head": pr["headRefOid"], "paths": paths})
+    return prs
+
+
+def skip_covered(report: dict, *, root: Path = Path("."), run=subprocess.run) -> dict:
+    """Move council and recap work that an open PR already holds to `covered`.
+
+    A draft or recap is held when a PR changes its output file. A review is held
+    when a PR's `reviews.json` records that exact preview. Raises ValueError when
+    GitHub cannot answer, because the queues alone cannot rule out duplicate work.
+    """
+    report = {**report, "queues": dict(report["queues"]), "covered": []}
+    queues = report["queues"]
+    names = ("council_drafts", "council_reviews", "recaps")
+    if not any(queues[name] for name in names):
+        return report
+    prs = _open_prs(root, run)
+    holders = {path: pr["url"] for pr in prs for path in pr["paths"]}
+    reviewed = {}
+    if queues["council_reviews"]:
+        for pr in prs:
+            if "pilot/reviews.json" not in pr["paths"]:
+                continue
+            api = (
+                f"repos/{{owner}}/{{repo}}/contents/pilot/reviews.json?ref={pr['head']}"
+            )
+            accept = "Accept: application/vnd.github.raw"
+            saved = json.loads(_call(run, ("gh", "api", api, "-H", accept), root))
+            reviewed.update({panel.token(entry): pr["url"] for entry in saved})
+    for name in names:
+        kept = []
+        for item in queues[name]:
+            if name == "council_reviews":
+                url = reviewed.get(item["token"])
+            else:
+                url = holders.get(item["output"])
+            if url:
+                report["covered"].append({"queue": name, "pr": url, **item})
+            else:
+                kept.append(item)
+        queues[name] = kept
+    report["counts"] = {name: len(items) for name, items in queues.items()}
+    report["has_work"] = any(report["counts"].values())
+    return report
+
+
 def changed_files(root: Path, *, run=subprocess.run) -> dict[str, str]:
     """Map each changed path to its two-letter git status, untracked files included."""
     cmd = ("git", "status", "--porcelain=v1", "-z", "--untracked-files=all")
@@ -507,6 +568,10 @@ def _format_status(report: dict) -> str:
         f"  midweek ({report['week'] or 'none'}): {counts['midweek']}",
         f"  has_work: {report['has_work']}",
     ]
+    for item in report.get("covered", []):
+        lines.append(
+            f"  waiting on {item['pr']}: {item['queue']}, {item['body']} {item['date']}"
+        )
     return "\n".join(lines)
 
 
@@ -521,7 +586,12 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument(
         "--exit-code",
         action="store_true",
-        help="Exit 0 when work is pending, 2 when all queues are idle",
+        help="Exit 0 when work is pending, 2 when idle, 1 when GitHub cannot be read",
+    )
+    st.add_argument(
+        "--offline",
+        action="store_true",
+        help="Read saved queues only, including work an open PR already holds",
     )
 
     comb = sub.add_parser(
@@ -621,6 +691,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "status":
         report = inspect_queues(root=args.root, data_root=args.data)
+        if not args.offline:
+            try:
+                report = skip_covered(report)
+            except ValueError as exc:
+                print(
+                    f"Cannot check open PRs, so do not start work: {exc}",
+                    file=sys.stderr,
+                )
+                return 1
         if args.as_json:
             print(json.dumps(report, ensure_ascii=False, indent=2))
         else:
