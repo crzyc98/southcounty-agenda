@@ -231,6 +231,39 @@
     "schedule": true
   },
   {
+    "town": "North Kingstown",
+    "body": "North Kingstown Zoning Board of Review",
+    "date": "2027-01-01",
+    "time": "12:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2303&MeetingID=1097730",
+    "platform": null,
+    "text_url": null,
+    "errors": [],
+    "schedule": true
+  },
+  {
+    "town": "North Kingstown",
+    "body": "North Kingstown Historic District Commission",
+    "date": "2027-01-01",
+    "time": "12:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2280&MeetingID=1097731",
+    "platform": null,
+    "text_url": null,
+    "errors": [],
+    "schedule": true
+  },
+  {
+    "town": "Richmond",
+    "body": "Richmond Buidling Code Board of Appeals",
+    "date": "2027-01-01",
+    "time": "12:15",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3112&MeetingID=1097752",
+    "platform": null,
+    "text_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6242%5C2026%5C575081.pdf",
+    "errors": [],
+    "schedule": true
+  },
+  {
     "town": "Richmond",
     "body": "Richmond Conservation Commission",
     "date": "2027-01-01",

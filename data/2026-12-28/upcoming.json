@@ -1,6 +1,15 @@
 {
-  "checked": "2026-12-30T07:28:45.758763-05:00",
+  "checked": "2026-12-30T13:46:44.961429-05:00",
   "state": [
+    {
+      "town": "Richmond",
+      "body": "Rural Preservation Land Trust",
+      "start": "2027-01-04T17:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3130&MeetingID=1097734",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3924%5C2026%5C575056.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
     {
       "town": "North Kingstown",
       "body": "Historic District Commission",
@@ -16,6 +25,15 @@
       "start": "2027-01-04T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097675",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C574985.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Conservation Commission",
+      "start": "2027-01-05T09:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2138&MeetingID=1097732",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4279%5C2026%5C575054.pdf",
       "cancelled": false,
       "date_conflict": false
     },
@@ -47,6 +65,15 @@
       "date_conflict": false
     },
     {
+      "town": "Narragansett",
+      "body": "Jamestown-Narragansett Superintendency Union, Joint Committee of the",
+      "start": "2027-01-05T17:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8806&MeetingID=1097727",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8806%5C2026%5C575048.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
       "town": "Richmond",
       "body": "Town Council",
       "start": "2027-01-05T18:00:00-05:00",
@@ -65,11 +92,38 @@
       "date_conflict": false
     },
     {
+      "town": "Richmond",
+      "body": "Chariho Regional School Committee",
+      "start": "2027-01-05T18:15:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=455&MeetingID=1097759",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4404%5C2026%5C575089.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Planning Commission",
+      "start": "2027-01-05T18:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1097729",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4120%5C2026%5C575051.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
       "town": "Westerly",
       "body": "Misquamicut Fire Department",
       "start": "2027-01-05T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2004&MeetingID=1095352",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4642%5C2026%5C570314.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "School Committee",
+      "start": "2027-01-05T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097756",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575086.pdf",
       "cancelled": false,
       "date_conflict": false
     },
@@ -88,6 +142,33 @@
       "start": "2027-01-06T17:30:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3972&MeetingID=1097699",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C575014.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "South Kingstown",
+      "body": "Economic Development Committee",
+      "start": "2027-01-06T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3336&MeetingID=1097619",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3955%5C2026%5C575019.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Exeter",
+      "body": "Exeter-West Greenwich Regional School Committee",
+      "start": "2027-01-12T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1188&MeetingID=1097442",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4067%5C2026%5C574480.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "North Kingstown",
+      "body": "Technical Review Committee",
+      "start": "2027-01-13T11:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2295&MeetingID=1097676",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6568%5C2026%5C574986.pdf",
       "cancelled": false,
       "date_conflict": false
     },
