@@ -85,6 +85,10 @@ def test_a_refused_summary_gets_one_rewrite_then_stays_private(tmp_path):
     assert hr.process([JOB], tmp_path) == ([], [], {})
 
 
+def test_a_number_pair_read_as_a_vote_is_named_for_the_rewrite():
+    assert "30 to 40" in hr.refusal(JOB, "Permits: a rise from 30 to 40 was adopted.")
+
+
 def test_an_unusable_check_refuses_only_that_summary(tmp_path):
     (task,), *_ = hr.process([JOB], tmp_path)
     summary = "School budget: the budget was approved."

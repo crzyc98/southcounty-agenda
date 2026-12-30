@@ -217,6 +217,8 @@ def reviewed(state, job, summary, writer, checker, base):
 
 
 def refusal(job, summary):
+    if tally := recaps.CAPTION_VOTE.search(summary):
+        return f"Reads like a vote count, so reword it: {tally.group()}"
     source, draft = packet(job, summary)
     try:
         recaps.claims(source["body"], source["passages"], draft)
