@@ -1850,6 +1850,56 @@
       "first_posted": "2026-12-23T14:16",
       "status": "source_only",
       "reason": "First time in document '6:30 p.m' differs from 00:00"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097756": {
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee",
+      "first_seen": "2026-12-30T12:56:36-05:00",
+      "versions": [
+        {
+          "sha256": "38e44b82c1bb27b2b835a3c92c8b1f41a834166be837300d6500de72af205d78",
+          "seen": "2026-12-30T12:56:36-05:00"
+        }
+      ],
+      "date": "2027-01-05",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575086.pdf",
+      "posted_at": "2026-12-30T12:47",
+      "sha256": "38e44b82c1bb27b2b835a3c92c8b1f41a834166be837300d6500de72af205d78",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097756",
+        "time": "19:00"
+      },
+      "method": "pdf_text",
+      "first_posted": "2026-12-30T12:47",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010": {
+      "town": "North Kingstown",
+      "body": "North Kingstown Planning Commission",
+      "first_seen": "2026-12-30T12:56:36-05:00",
+      "versions": [
+        {
+          "sha256": "ba4280143bbfacc9e077dbe747b1e33e210038346a91d0b8ed05463bd7b5576b",
+          "seen": "2026-12-30T12:56:36-05:00"
+        }
+      ],
+      "date": "2027-01-05",
+      "time": null,
+      "url": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010",
+      "posted_at": "2026-12-30T09:39",
+      "sha256": "ba4280143bbfacc9e077dbe747b1e33e210038346a91d0b8ed05463bd7b5576b",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1097729",
+        "time": "18:30"
+      },
+      "method": "pdf_text",
+      "first_posted": "2026-12-30T09:39",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
     }
   },
   "towns": {
@@ -1857,7 +1907,7 @@
       "last_new": "2026-12-12"
     },
     "North Kingstown": {
-      "last_new": "2026-12-14"
+      "last_new": "2026-12-30"
     },
     "Westerly": {
       "last_new": "2026-12-12"
