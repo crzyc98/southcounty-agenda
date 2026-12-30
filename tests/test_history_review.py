@@ -85,6 +85,18 @@ def test_a_refused_summary_gets_one_rewrite_then_stays_private(tmp_path):
     assert hr.process([JOB], tmp_path) == ([], [], {})
 
 
+def test_an_unusable_check_refuses_only_that_summary(tmp_path):
+    (task,), *_ = hr.process([JOB], tmp_path)
+    summary = "School budget: the budget was approved."
+    hr.accept([task], [reply(task, summary)], tmp_path)
+
+    def broken(*_):
+        raise ValueError("Incomplete reply: length")
+
+    assert hc.check(hr.process([JOB], tmp_path)[1], broken, tmp_path) == [False]
+    assert len(hr.process([JOB], tmp_path)[0]) == 1
+
+
 def test_an_earlier_highlight_stays_until_its_replacement_is_checked(tmp_path):
     old = "Budget: the budget was approved."
     state = json.loads(recaps.STATE.read_text())

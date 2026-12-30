@@ -140,6 +140,14 @@ def problems(action, evidence, summary, vote, ask):
     return found
 
 
+def judge(*args):
+    """An unusable reply refuses that summary. A failed request stops the run."""
+    try:
+        return problems(*args)
+    except ValueError:
+        return ["The checker gave no usable answer"]
+
+
 def verdict(req, found):
     return {
         "id": req["id"],
@@ -156,7 +164,7 @@ def check(packets, ask, base=hr.BASE, workers=2):
         claims = {c["field"]: c["value"] for c in req["claims"]}
         (evidence,) = req["source"]["passages"]
         vote = claims.get("parsed_vote", "")
-        found = problems(claims["action"], evidence, claims["summary"], vote, ask)
+        found = judge(claims["action"], evidence, claims["summary"], vote, ask)
         hr.save(base / "reviews" / (req["id"] + ".json"), verdict(req, found))
         return not found
 
@@ -175,7 +183,7 @@ def recheck(jobs, ask, limit, base=hr.BASE, workers=2):
 
     def one(row):
         job, summary, path = row
-        found = problems(job["action"], job["text"], summary, "", ask)
+        found = judge(job["action"], job["text"], summary, "", ask)
         hr.save(path, found)
 
     waiting = [row for row in rows if not row[2].exists()]
