@@ -103,7 +103,7 @@ if __name__ == "__main__":
     records = json.loads((ROOT / "records.json").read_text())
     data = export(records=records)
     jobs, _ = build(data, records)
-    _, released = process(jobs)
+    *_, released = process(jobs)
     if released:
         data["highlights"] = released
     TARGET.write_text(

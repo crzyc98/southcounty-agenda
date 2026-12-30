@@ -155,7 +155,7 @@ def test_archive_items_need_the_independent_review():
     assert packet["source"]["body"] == hs.BODY and not facts
     review = {
         "id": packet["id"],
-        "reviewer": hr.JUDGE,
+        "reviewer": hr.CHECKER,
         "checks": [dict(c, confirmed=True) for c in packet["claims"]],
     }
     assert recaps.evaluate(state, source, draft, review)[1] == packet["claims"]
