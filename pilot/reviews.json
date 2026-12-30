@@ -7022,5 +7022,446 @@
     "reviewer": "panel",
     "minutes": null,
     "violations": []
+  },
+  {
+    "town": "North Kingstown",
+    "body": "North Kingstown Planning Commission",
+    "date": "2027-01-05",
+    "url": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010",
+    "sha256": "ba4280143bbfacc9e077dbe747b1e33e210038346a91d0b8ed05463bd7b5576b",
+    "drafter": "claude-opus-5-6",
+    "preview": {
+      "overview": [
+        "A proposed 208-megawatt battery energy storage facility in the Quonset business park is the subject of an advisory opinion the commission may discuss and act on.",
+        "A fast food restaurant and a gas station with a convenience store, each with a drive-through, are proposed on Post Road and are at the pre-application stage.",
+        "The commission also reviews a request to change the zoning of land on Exeter Road from rural residential to light industrial, for a recommendation to the Town Council.",
+        "Changes to the development rules for the Quonset business park are open to discussion and possible action."
+      ],
+      "evidence": [
+        "for a License to Construct a 208 MW Battery Energy Storage Facility in the Quonset Business Park",
+        "fast food restaurant with a drive-through",
+        "3.a Review and Recommendation to Town Council",
+        "Quonset Business Park Development Package (Uniform Regulations)"
+      ],
+      "items": [
+        {
+          "line": "1 Call to Order",
+          "evidence": "1 Call to Order",
+          "kind": "title_only"
+        },
+        {
+          "line": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
+          "evidence": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
+          "kind": "title_only"
+        },
+        {
+          "line": "The commission reviews a light industrial zoning request for rural residential land on Exeter Road, in the groundwater wellhead protection area, for a recommendation to the Town Council.",
+          "evidence": "from Rural Residential (RR) to Light Industrial (LI) located in the Groundwater Wellhead Protection Area.",
+          "kind": "summary"
+        },
+        {
+          "line": "The commission takes up a pre-application for a major land development project on Post Road that includes a fast food restaurant, a gas station and convenience store, and associated improvements.",
+          "evidence": "Pre-application: Major land development project submission",
+          "kind": "summary"
+        },
+        {
+          "line": "The commission may discuss and act on an advisory opinion for an energy facility siting board that has an application for a license to construct the battery energy storage facility.",
+          "evidence": "Discussion and Possible Action: Advisory Opinion - Energy Facility Siting Board",
+          "kind": "summary"
+        },
+        {
+          "line": "Members may discuss and act on amendments to the Quonset business park's development package, also called its uniform regulations.",
+          "evidence": "3.d Discussion and Possible Action: Amendments to the Quonset Development Corporation Quonset Business Park Development Package (Uniform Regulations).",
+          "kind": "summary"
+        },
+        {
+          "line": "4 Administrative Actions Report",
+          "evidence": "4 Administrative Actions Report",
+          "kind": "title_only"
+        },
+        {
+          "line": "5 Minutes — 5.a December 15, 2026",
+          "evidence": "5.a December 15, 2026",
+          "kind": "title_only"
+        },
+        {
+          "line": "6 Adjournment",
+          "evidence": "6 Adjournment",
+          "kind": "title_only"
+        }
+      ],
+      "terms": {
+        "advisory opinion": "An advisory opinion is a nonbinding recommendation that one public body gives to another body that makes the final decision.",
+        "energy facility siting board": "An energy facility siting board is a public body that reviews applications to build large energy facilities.",
+        "pre-application": "A pre-application is an early look by a planning board at a proposed project before a full application is considered.",
+        "major land development project": "A major land development project is a larger building proposal that goes through several stages of planning review.",
+        "rural residential": "A rural residential zone is generally meant for homes on larger lots in less developed areas.",
+        "light industrial": "A light industrial zone generally allows uses such as warehouses, workshops and small-scale manufacturing.",
+        "groundwater wellhead protection area": "A groundwater wellhead protection area is land around a drinking water well where some uses may be limited to keep the water clean.",
+        "uniform regulations": "The term uniform regulations means one set of rules that applies across a whole area."
+      },
+      "tags": [
+        "zoning",
+        "utilities"
+      ],
+      "generated_on": "2026-12-30",
+      "source_version": "ba4280143bbfacc9e077dbe747b1e33e210038346a91d0b8ed05463bd7b5576b",
+      "document": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010",
+      "label": "AI-generated preview. May contain errors.",
+      "prompt": "board-v1"
+    },
+    "clock": "18:30",
+    "meeting_id": "1097729",
+    "backfill": false,
+    "panel": {
+      "gpt-6.3-astra": {
+        "token": "243de9f89c93cc5361edc3013a0e4a50b75d4b2eb4070d43c75a77eed76c9e0d",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "violations": [],
+        "notes": []
+      },
+      "gemini-4-neon": {
+        "token": "243de9f89c93cc5361edc3013a0e4a50b75d4b2eb4070d43c75a77eed76c9e0d",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "violations": [],
+        "notes": []
+      },
+      "claude-fable-5-2": {
+        "token": "243de9f89c93cc5361edc3013a0e4a50b75d4b2eb4070d43c75a77eed76c9e0d",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "violations": [],
+        "notes": [
+          "Hard-stop check: none found. Board, date and 6:30 PM time match the source; AI label, generation date and version are present; every source excerpt is verbatim and free of private names, addresses, parcel and docket numbers.",
+          "Resident clarity (-1): item 5 is hard to parse. It stacks an advisory opinion, an energy facility siting board and a license to construct in one nested sentence, calls the state body 'an' energy facility siting board as if generic, and refers to 'the' battery energy storage facility without the size or location given in the overview.",
+          "Resident clarity (same deduction): item 6 leaves 'development package' unexplained, and the definition of uniform regulations is generic and does not help a reader understand what is being amended.",
+          "Facts, no deduction: item 5 says the advisory opinion is for the siting board that has the application. The agenda only pairs the advisory opinion with the board's docket, but this is the natural reading and I count it as supported.",
+          "Stage, no deduction: recommendation to the Town Council, pre-application, and discussion and possible action are each stated as the agenda gives them.",
+          "Tags, no deduction: zoning is backed by item 3 and utilities by the battery energy storage facility in item 5."
+        ]
+      }
+    },
+    "totals": {
+      "gpt-6.3-astra": 10,
+      "gemini-4-neon": 10,
+      "claude-fable-5-2": 9
+    },
+    "prompt": "board-v1",
+    "reviewed_at": "2026-12-30T13:56:03-05:00",
+    "reviewer": "panel",
+    "minutes": null,
+    "violations": []
+  },
+  {
+    "town": "North Kingstown",
+    "body": "North Kingstown School Committee",
+    "date": "2027-01-05",
+    "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575086.pdf",
+    "sha256": "38e44b82c1bb27b2b835a3c92c8b1f41a834166be837300d6500de72af205d78",
+    "drafter": "claude-opus-5-6",
+    "preview": {
+      "overview": [
+        "Proposed redistricting scenarios, which deal with the boundaries that determine where students go to school, are up for an update, discussion and possible action.",
+        "A construction contract for the Davisville middle school is open to discussion and possible action.",
+        "Members may also act on a recommendation to include athletic fields in the main construction bid for the new Wickford middle school.",
+        "Also up for discussion and possible action are projected state funding reductions and federal policy changes affecting student access to free and reduced-price meals."
+      ],
+      "evidence": [
+        "X. Unfinished Business (For Discussion and Possible Action) X.A Update on Proposed Redistricting Scenarios and School Attendance Boundaries",
+        "Construction Contract, Davisville Middle School",
+        "from the Ad Alts List to the Base Bid for the Construction of the New Wickford Middle School.",
+        "Projected State Funding Reductions and Federal Policy Changes Impacting Student Access to Free and Reduced-Price Meals"
+      ],
+      "items": [
+        {
+          "line": "I. Meeting Organization — A. Call to Order to Reconvene into Open Session",
+          "evidence": "A. Call to Order to Reconvene into Open Session",
+          "kind": "title_only"
+        },
+        {
+          "line": "I. Meeting Organization — B. Pledge of Allegiance",
+          "evidence": "B. Pledge of Allegiance",
+          "kind": "title_only"
+        },
+        {
+          "line": "I. Meeting Organization — C. Roll Call",
+          "evidence": "C. Roll Call",
+          "kind": "title_only"
+        },
+        {
+          "line": "The committee's calendar includes advisory meetings on budget and finance on Jan. 11 and on redistricting, start times and transportation on Jan. 12, and a presentation covers school attendance boundaries.",
+          "evidence": "School Redistricting, Start Times and Transportation Advisory Committee Meeting",
+          "kind": "summary"
+        },
+        {
+          "line": "Members of the public may speak on matters within the committee's scope and are asked to keep comments to 5 minutes.",
+          "evidence": "individual's comments are respectfully requested to be limited to 5 minutes",
+          "kind": "summary"
+        },
+        {
+          "line": "The superintendent's report includes a construction update on the Wickford middle school, holiday break food support for families and upcoming dates for the fiscal year 28 budget, among other topics.",
+          "evidence": "6. FY28 Budget: Upcoming Dates",
+          "kind": "summary"
+        },
+        {
+          "line": "IV. Routine Items",
+          "evidence": "IV. Routine Items",
+          "kind": "title_only"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "VII. C. Minutes Approval — VII.B Open Session Minutes 12.1.2026",
+          "evidence": "VII.B Open Session Minutes 12.1.2026",
+          "kind": "title_only"
+        },
+        {
+          "line": "VII. C. Minutes Approval — VII.C Biennial Meeting Minutes 12.7.2026",
+          "evidence": "VII.C Biennial Meeting Minutes 12.7.2026",
+          "kind": "title_only"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "VII. C. Minutes Approval — VII.E Open Session Minutes 12.15.2026",
+          "evidence": "VII.E Open Session Minutes 12.15.2026",
+          "kind": "title_only"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "Withheld pending review.",
+          "evidence": "",
+          "kind": "withheld"
+        },
+        {
+          "line": "The building advisory report covers the high school roof, elementary school stabilization, the Wickford and Davisville middle school projects, project budgets and a construction contract, among other topics.",
+          "evidence": "Budgets will be adjusted as project information is updated",
+          "kind": "summary"
+        },
+        {
+          "line": "A policy advisory committee reports on its Dec. 21, 2026 review of several district policies, including those on coaches and use of facilities.",
+          "evidence": "Reviewed proposed revisions to the Facilities Use Policy.",
+          "kind": "summary"
+        },
+        {
+          "line": "Members may discuss and act on an update about proposed redistricting scenarios and school attendance boundaries.",
+          "evidence": "X.A Update on Proposed Redistricting Scenarios and School Attendance Boundaries Per Policy JCAA",
+          "kind": "summary"
+        },
+        {
+          "line": "A budget and finance advisory committee recommends moving the new Wickford middle school's multi-purpose, baseball and softball fields from the ad alts list to the base bid, and members may act on it.",
+          "evidence": "(multi-purpose field, baseball, and softball field) from the Ad Alts List to the Base Bid",
+          "kind": "summary"
+        },
+        {
+          "line": "A request for administrators to report on the effectiveness of educational software and the criteria for evaluating contract renewals is open to discussion and possible action.",
+          "evidence": "Request for Administration to Provide Effectiveness of the Educational Software and Evaluation Criteria for Contract Renewals",
+          "kind": "summary"
+        },
+        {
+          "line": "X. Unfinished Business — X.D Fourth Read Revised Policy JLDBA - Suicide Prevention Policy",
+          "evidence": "X.D Fourth Read Revised Policy JLDBA - Suicide Prevention Policy",
+          "kind": "title_only"
+        },
+        {
+          "line": "XI. New Business — XI.A Diversity, Equity and Inclusion (DEI) Advisory Committee Recommendations Regarding NKSD Hiring Policies (GCF.2 - Personnel Hiring Policy and GBA-AC Equal Opportunity-Affirmative Action) Pertaining to Explicit Commitment to Workforce Diversity, Proactive and Intentional Recruitment and Culturally Competent Hiring Committees.",
+          "evidence": "XI.A Diversity, Equity and Inclusion (DEI) Advisory Committee Recommendations Regarding NKSD Hiring Policies (GCF.2 - Personnel Hiring Policy and GBA-AC Equal Opportunity-Affirmative Action) Pertaining to Explicit Commitment to Workforce Diversity, Proactive and Intentional Recruitment and Culturally Competent Hiring Committees.",
+          "kind": "title_only"
+        },
+        {
+          "line": "The disposal of textbooks from the world language department is up for discussion and possible action.",
+          "evidence": "Property Disposal - Textbooks - World Language Department",
+          "kind": "summary"
+        },
+        {
+          "line": "Members may also discuss and act on the disposal of technology from the careers department.",
+          "evidence": "Property Disposal - Technology- Careers Department",
+          "kind": "summary"
+        },
+        {
+          "line": "The committee may act on buying custom photography banners for athletic events, recognition ceremonies, student-athlete celebrations and other school-sponsored activities.",
+          "evidence": "Purchase of Custom Step-and-Repeat Photography Banners for Athletic Department Events",
+          "kind": "summary"
+        },
+        {
+          "line": "Members may discuss and act on a contract with a construction company for the Davisville middle school.",
+          "evidence": "Construction Contract, Davisville Middle School",
+          "kind": "summary"
+        },
+        {
+          "line": "A request for training on rules of meeting procedure would cover committee members, the superintendent, the assistant superintendent and administrative support staff, and members may act on it.",
+          "evidence": "Request for training of School Committee members, Superintendent, Assistant Superintendent and administrative support staff",
+          "kind": "summary"
+        },
+        {
+          "line": "Members may discuss and act on the effect of projected state funding reductions and federal policy changes on access to free and reduced-price meals, including data collection and district responses.",
+          "evidence": "Including Data Collection, District Response Strategies, and Potential Community and State Partnerships",
+          "kind": "summary"
+        },
+        {
+          "line": "A revised policy on coaches gets a first read.",
+          "evidence": "First Read Revised Policy - GCA Coaches Policy",
+          "kind": "summary"
+        },
+        {
+          "line": "XI. New Business — XI.I First Read Revised Policy - GCCAB Investigation and Administrative Leave",
+          "evidence": "XI.I First Read Revised Policy - GCCAB Investigation and Administrative Leave",
+          "kind": "title_only"
+        },
+        {
+          "line": "A revised policy on competitive bidding and purchasing procedures also gets a first read.",
+          "evidence": "First Read Revised Policy DJC Competitive Bidding and Purchasing Procedures",
+          "kind": "summary"
+        },
+        {
+          "line": "The author's name and subject line of correspondence sent to the committee's official email address since its last meeting are read, with no discussion or action.",
+          "evidence": "No discussion will be entertained and no action will be taken.",
+          "kind": "summary"
+        },
+        {
+          "line": "XIII. Adjourn",
+          "evidence": "XIII. Adjourn",
+          "kind": "title_only"
+        }
+      ],
+      "terms": {
+        "redistricting": "The term redistricting means redrawing the boundaries that decide which school a student attends.",
+        "base bid": "A base bid is the price a contractor offers for the main work in a construction project, before any optional extras.",
+        "ad alts list": "An ad alts list, short for add alternates, names optional extras that are priced separately from the main work in a construction project.",
+        "free and reduced-price meals": "These are school meals provided at no cost or at a lower cost to students who qualify, often based on household income.",
+        "first read": "A first read is the initial time a board takes up a new or revised policy."
+      },
+      "tags": [
+        "schools",
+        "budget"
+      ],
+      "generated_on": "2026-12-30",
+      "source_version": "38e44b82c1bb27b2b835a3c92c8b1f41a834166be837300d6500de72af205d78",
+      "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575086.pdf",
+      "label": "AI-generated preview. May contain errors.",
+      "prompt": "board-v1"
+    },
+    "clock": "19:00",
+    "meeting_id": "1097756",
+    "backfill": false,
+    "panel": {
+      "gpt-6.3-astra": {
+        "token": "8dfad3d7db77724e39457a5475c08b47ac7d2a7f833e7e324d495d6ed86b636e",
+        "scores": [
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "violations": [],
+        "notes": [
+          "Completeness: Item 21 omits the building advisory committee's next meeting on Jan. 27, 2027, at 5:30 p.m., despite the report identifying that meeting as the expected occasion for roof pricing and a contractor recommendation.",
+          "Resident clarity: Item 21 leaves elementary school stabilization unexplained, and item 6 renders FY28 as fiscal year 28, which is awkward for readers unfamiliar with budget shorthand."
+        ]
+      },
+      "gemini-4-neon": {
+        "token": "8dfad3d7db77724e39457a5475c08b47ac7d2a7f833e7e324d495d6ed86b636e",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "violations": [],
+        "notes": [
+          "Resident clarity (-1): Item 6 uses shorthand 'fiscal year 28' without explaining fiscal year, Item 21 leaves facilities jargon 'elementary school stabilization' unexplained, and Items 23, 29, 31 and 33 repeat the same 'Members may [also] discuss and act on' opening."
+        ]
+      },
+      "claude-fable-5-2": {
+        "token": "8dfad3d7db77724e39457a5475c08b47ac7d2a7f833e7e324d495d6ed86b636e",
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "violations": [],
+        "notes": [
+          "Hard-stop check: none found. Board, date and 7:00 PM business meeting time match the source; AI label, generation date and version are present; every source excerpt is verbatim and names no private person or company.",
+          "Privacy, no deduction: the executive session, executive session minutes, the consent item naming a person, homeschooling requests and all personnel items are withheld; the suicide prevention, hiring policy and investigation and administrative leave items carry their exact agenda titles only; none appears in the overview, terms or tags.",
+          "Rule 12 considered, not recorded: items 22 and 34 summarize a revised coaches policy and item 32 a training request. I read these as policy and governance business, not personnel matters about individuals.",
+          "Facts, no deduction: the overview and item 21 say 'construction contract' where the agenda title embeds the firm's name ending in Construction. The attached contract forms and the building report support the description, and item 31 words it more carefully.",
+          "Stage, no deduction: discussion and possible action, report-outs, first reads and the no-discussion, no-action correspondence item are each stated as the agenda gives them; item 21 avoids repeating the subcommittee's approval wording.",
+          "Completeness, no deduction: item 4 uses open wording but leaves out the Jan. 19 committee meeting and two other advisory meetings; no key decision or cost is missing.",
+          "Resident clarity, no deduction: 'elementary school stabilization' in item 21 is unexplained and 'fiscal year 28' is literal; the rest of the summarized lines are plain and the five terms are useful.",
+          "Tags, no deduction: schools is backed throughout; budget is backed by the projected state funding reductions in item 33 and the base bid recommendation in item 24."
+        ]
+      }
+    },
+    "totals": {
+      "gpt-6.3-astra": 8,
+      "gemini-4-neon": 9,
+      "claude-fable-5-2": 10
+    },
+    "prompt": "board-v1",
+    "reviewed_at": "2026-12-30T13:56:03-05:00",
+    "reviewer": "panel",
+    "minutes": null,
+    "violations": []
   }
 ]

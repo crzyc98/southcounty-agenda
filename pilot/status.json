@@ -46,14 +46,14 @@
     "South Kingstown Planning Board 2027-01-01: First time in document '6:30 p.m' differs from 00:00"
   ],
   "counts": {
-    "awaiting_draft": 2,
+    "awaiting_draft": 0,
     "awaiting_manual_review": 0,
-    "reviewed": 0,
+    "reviewed": 2,
     "source_only": 1
   },
   "metrics": {
     "documents": 31,
-    "previews_screened": 11,
+    "previews_screened": 13,
     "drafts_rejected": 16,
     "median_hours_posted_to_seen": 71.3,
     "median_hours_seen_to_preview": 6.0,
@@ -61,7 +61,7 @@
     "paid_api_cost_usd": 0
   },
   "gate": {
-    "qualified": 11,
+    "qualified": 13,
     "threshold": 8,
     "floor": 7,
     "passed": true
