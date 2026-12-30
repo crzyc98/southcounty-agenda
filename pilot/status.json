@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-30T12:56:36-05:00",
-  "seconds": 237.3,
+  "run_at": "2026-12-30T14:29:38-05:00",
+  "seconds": 1.9,
   "towns": {
     "Charlestown": {
       "ok": true,
@@ -12,7 +12,7 @@
     "North Kingstown": {
       "ok": true,
       "documents": 2,
-      "new": 2,
+      "new": 0,
       "revised": 0,
       "last_new": "2026-12-30"
     },
