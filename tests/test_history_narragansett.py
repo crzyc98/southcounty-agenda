@@ -129,7 +129,7 @@ def test_archive_layout_uses_the_same_review_gate():
     assert packet["source"]["body"] == hn.BODY and not facts
     review = {
         "id": packet["id"],
-        "reviewer": hr.JUDGE,
+        "reviewer": hr.CHECKER,
         "checks": [dict(c, confirmed=True) for c in packet["claims"]],
     }
     assert recaps.evaluate(state, source, draft, review)[1] == packet["claims"]

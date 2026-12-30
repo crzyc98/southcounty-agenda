@@ -66,19 +66,12 @@ status. Only the item text and kind go to the model. Flags identify
 some numerical and action discrepancies. An empty flag list does not
 establish factual accuracy. Never feed this output directly to publishing.
 
-The North Kingstown, Narragansett and South Kingstown review drafts from
-`scripts/north_mlx.py` still use a separate Python 3.12 environment,
-`~/.sca/local-ai/.venv`, with mlx-lm 0.32.2. Its model in
-`~/.sca/local-ai/model` is `mlx-community/Qwen2.5-14B-Instruct-4bit` at
-revision `dad510143ae5cdb1466778bde3161460f9e9f604`. Verify the weights
-against the matching Hub manifest before running.
-
 ### Nightly private processing on the Studio
 
 The user LaunchAgent `org.southcountyagenda.private-drafts` runs
 `.venv/bin/python scripts/history_nightly.py` at 03:10 local time while
-logged in. Keep this checkout and the two virtual environments available.
-Each run processes up to 120 new documents across the archive with three extraction workers, 160 new North Kingstown review drafts and 160 new
+logged in. Keep this checkout and its virtual environment available.
+Each run processes up to 120 new documents across the archive with three extraction workers, checks up to 160 written council highlights and drafts 160 new
 Narragansett motion rewrites. A nonblocking lock prevents overlapping runs.
 Extraction, motion matching and generation time out after 30, 5 and 15
 minutes respectively. Logs are under ~/.sca/local-ai/nightly*.log.
@@ -111,33 +104,64 @@ The Studio review files are never inputs to the public build.
 
 ## Historical North Kingstown reviews
 
-At 03:10 the Studio prioritizes final North Kingstown minutes. The private
-nightly/north directory holds a per-filing status report, source-bound jobs,
-MLX drafts and pending review packets. A failed full-document OCR pass can
-still supply complete typed passages. OCR pages cannot support a decision
-or consent vote. The existing minutes parser checks the format. Up to six
-eligible items per meeting enter drafting, with one per meeting first.
-These are selected highlights. Some meetings have no eligible typed action.
+At 03:10 the Studio prioritizes final North Kingstown minutes. A failed
+full-document OCR pass can still supply complete typed passages. OCR pages
+cannot support a decision or consent vote. The existing minutes parser checks
+the format. Up to six eligible items per meeting qualify. These are selected
+highlights. Some meetings have no eligible typed action.
 
-At 04:20 the Studio review task sends up to four batches of ten packets to
-the independent reviewer specified in docs/recaps.md. Keep the minutes and
-review files private. The exact review array goes to
-`python -m sca.history_review --accept` via stdin. Rejected items stay
-private. Changed evidence, source hashes, parser qualification or summaries
-require a new review. If review is unavailable the queue remains pending.
+Gemini writes each summary from the minutes and the local model checks it, so
+no model checks its own work. These roles apply only to archive highlights.
+Current recaps keep the reviewer named in docs/recaps.md. The private
+nightly/north directory holds everything below. Keep all of it private.
+
+At 04:20 the Studio writing task repeats these steps:
+
+1. `python -m sca.history_review` saves the queue to `pending.json` and the
+   writing rules to `rules.txt`. Stop if the queue is empty.
+2. Give up to 40 tasks and the rules to one read-only `gemini-4-neon` delegate.
+   It writes each summary from that task's `evidence` alone. A task with
+   `previous` and `problems` is a refused summary. The delegate rewrites it and
+   ignores any problem the evidence does not support.
+3. Pass its exact array to `python -m sca.history_review --accept` via stdin.
+   Each entry is `{"id": "<task id>", "writer": "gemini-4-neon", "summary": "..."}`.
+   One wrong entry refuses the whole batch.
+4. `python -m sca.history_check` checks new summaries with the shared model
+   server on this Mac.
+
+Never write or edit a summary or verdict by hand, and never substitute a
+model. If either model is unavailable the queue remains pending. The 03:10 run
+also checks anything left over.
+
+The checker lists the outcome and conditions in the minutes and in the summary
+separately, and code compares them. The model then compares the two directly,
+along with the recorded vote. Any problem refuses the summary. It gets one
+rewrite, then stays private. In trials the checker caught every planted error
+but missed some vague or incomplete summaries, so a pass is not proof of
+accuracy. Changed evidence, source hashes, parser qualification or summaries
+require a new check.
+
+Highlights from the earlier process, which a local model drafted and Gemini
+reviewed, stay published until a checked replacement exists.
+`python -m sca.history_check --published --limit 2000` checks them and saves
+the problems it finds to `recheck.json`. It resumes where it stopped and
+changes nothing public. `python -m sca.history_check --rewrite` then queues the
+highlights in that report for the writing task.
 
 At 05:10 the historical export recomputes eligibility. The optional
 `highlights` object in data/history.json contains only filing IDs mapped to
 lists of checked summaries, action labels and PDF page numbers. An existing
 council recap takes precedence. Never commit packets or model caches.
-To pause review, disable the independent review schedule. To withdraw an
-item, remove its verdict from the private reviews directory and regenerate
-the export before publishing the corrected snapshot.
+To pause writing, disable the 04:20 schedule. To withdraw an item, add its
+filing ID and exact summary to `withdrawn.json` in the private directory, a
+list such as `[["12345", "Budget: it was approved."]]`, and regenerate the
+export before publishing the corrected snapshot. Removing a verdict is not
+enough, because the next check would replace it.
 
 ### Historical Narragansett reviews
 
 Narragansett Town Council (entity 2104) shares the same queue, private
-directory and review steps. Its archived minutes use three layouts, so
+directory and steps. Its archived minutes use three layouts, so
 `sca.minutes.narragansett_history` reads them apart from the live parser.
 Changing one never requalifies the other. The archive layout has its own
 controls and its own entry in pilot/recap-gate.json. After changing that
@@ -151,7 +175,7 @@ Work sessions and scanned pages usually yield nothing.
 
 ### Historical South Kingstown reviews
 
-South Kingstown Town Council (entity 3354) uses the same queue and review
+South Kingstown Town Council (entity 3354) uses the same queue and
 steps. `sca.minutes.south_kingstown_history` reads the clerk's "VOTED:" lines
 one item at a time. After changing it, run `python -m sca.recaps qualify
 "Historical South Kingstown Town Council"`, which discards earlier reviews of

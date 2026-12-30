@@ -1,4 +1,4 @@
-"""Private bounded overnight extraction and MLX drafting."""
+"""Private bounded overnight extraction, checking and local rewrites."""
 
 import fcntl
 import json
@@ -10,7 +10,6 @@ from tempfile import TemporaryDirectory
 
 BASE = Path.home() / "South County Agenda Archive" / "nightly"
 REPO = Path(__file__).resolve().parents[1]
-AI = Path.home() / ".sca/local-ai/.venv/bin/python"
 
 
 def run(extract_limit=120, draft_limit=160):
@@ -38,7 +37,7 @@ def run(extract_limit=120, draft_limit=160):
         prepare = [sys.executable, "-m", "sca.history_review"]
         subprocess.run(prepare, cwd=REPO, timeout=300, check=True)
         subprocess.run(
-            [AI, "scripts/north_mlx.py", str(draft_limit)],
+            [sys.executable, "-m", "sca.history_check", "--limit", str(draft_limit)],
             cwd=REPO,
             timeout=900,
             check=True,
