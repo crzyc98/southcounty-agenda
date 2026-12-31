@@ -16,6 +16,7 @@ from pathlib import Path
 from statistics import median
 from urllib.parse import urljoin, urlsplit
 
+import httpx
 import pdfplumber
 from bs4 import BeautifulSoup
 
@@ -23,6 +24,7 @@ from sca import recaps
 from sca.build.site import filing_id
 from sca.daily import independent, load, save
 from sca.editorial import BOARD_IDENTIFIER, MARKUP, OUTCOME, sensitive_item
+from sca.pilot_http import AGENT, Fetcher
 
 ROOT = Path("pilot")
 WINDOW = 45  # days back, as for minutes
@@ -115,6 +117,55 @@ def find(page, base, day, get):
             if "another meeting" not in str(exc):
                 raise
     return None
+
+
+def support(body, entry):
+    """What a minutes recap may cite from a saved overview: its link and text."""
+    source = (entry or {}).get("source") or {}
+    if source.get("body") != body or not source.get("passages"):
+        return None
+    return {"url": source["url"], "passages": source["passages"]}
+
+
+def attach(filing, get, root=ROOT):
+    """Add the town's overview to saved minutes, so the recap is queued again.
+
+    The published recap stays up until the new one is verified.
+    """
+    path = root / "minutes" / f"{filing}.json"
+    saved = load(path, {})
+    source = saved["source"]
+    body, day = source["body"], source["date"]
+    if body not in PAGES:
+        raise ValueError(f"{body} posts no overviews")
+    documents = load(root / "state.json", {"documents": {}})["documents"]
+    sessions = {
+        filing_id((doc.get("state") or {}).get("source"))
+        for doc in documents.values()
+        if doc["body"] == body and doc["date"] == day
+    }
+    if sessions != {filing}:
+        raise ValueError("The overview cannot be matched to one session")
+    page = BeautifulSoup(get(PAGES[body]), "html.parser")
+    found = find(page, PAGES[body], date.fromisoformat(day), get)
+    if not found:
+        raise ValueError("No overview is posted for this meeting")
+    url, _, passages = found
+    public = [p for p in passages if not sensitive_item(body, p)]
+    source["overview"] = {"url": url, "passages": public}
+    save(path, saved)
+    queued = root / "recap-queue.json"
+    rows = [r for r in load(queued, []) if r["filing"] != filing]
+    rows.append(
+        {
+            "filing": filing,
+            "body": body,
+            "date": day,
+            "input": f"{root.name}/minutes/{filing}.json",
+            "output": f"{root.name}/recap-drafts/{filing}.json",
+        }
+    )
+    save(queued, rows)
 
 
 def collect(documents, records, get, now, root=ROOT):
@@ -294,10 +345,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("packet").add_argument("filing")
+    commands.add_parser("attach").add_argument("filing")
     publish = commands.add_parser("publish")
     publish.add_argument("filing")
     publish.add_argument("--review", type=Path, required=True)
     args = parser.parse_args()
+    if args.command == "attach":
+        with httpx.Client(timeout=40, headers={"User-Agent": AGENT}) as client:
+            attach(args.filing, Fetcher(client, ROOT / "raw", ttl=3 * 3600))
+        print("Overview attached and recap queued")
+        return
     source = load(ROOT / "overviews.json", {})[args.filing]["source"]
     draft = load(ROOT / "recap-drafts" / f"{args.filing}-overview.json", {})
     if args.command == "packet":

@@ -240,6 +240,11 @@ def collect_body(body, documents, records, get, now, root):
             saved.unlink(missing_ok=True)
             problems.append(f"{body} minutes {day}: {exc}")
             continue
+        # The town's overview, when one was saved, can explain a decision that the
+        # minutes record only by title.
+        account = overview.support(
+            body, load(root / "overviews.json", {}).get(filing)
+        ) or prior.get("source", {}).get("overview")
         source = {
             **session,
             "url": url,
@@ -247,6 +252,7 @@ def collect_body(body, documents, records, get, now, root):
             "others": others,
             # Not yet approved by the council. Final minutes replace it.
             **({"draft": True} if DRAFT.search(label) else {}),
+            **({"overview": account} if account else {}),
         }
         save(
             saved,

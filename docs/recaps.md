@@ -23,6 +23,7 @@ For each entry in `pilot/recap-queue.json`, read `input` and write one JSON obje
 - Use the words a resident would use. The check refuses victualling (say food service), revetment (rock wall), sole-source (without competitive bidding), construction manager at risk (a firm to manage construction), lease-purchase (paid for over time) and outfall (drain pipe). Spell out or explain other clerk's terms and abbreviations the same way.
 - `approved_amount` is copied exactly and is allowed only when the council approved spending that sum. Use `proposed_amount` for a sum not yet approved. When the minutes set a ceiling, such as an amount not to exceed, use `capped_amount` instead, which the page shows as “Approved up to”. When the sum is not a cost, leave the amount out.
 - The page takes votes from the minutes itself. Do not add them.
+- North Kingstown minutes may carry the town's own account in `source.overview.passages`. When the minutes record a decision only by its title, use that account to say what the decision does, and add `"overview": <zero-based position in those passages>` to the item. The action, amounts and vote still come from the minutes passage. The page links the overview under that item. If the two disagree, follow the minutes and leave the overview out. To add an overview to minutes saved without one, run `uv run python -m sca.overview attach <filing>`, which queues the recap again.
 - Name no private person, applicant, business owner, honoree or speaker. Describe the thing instead. Omit house numbers.
 - Skip sensitive matters: personnel, litigation, closed sessions, discipline and minors.
 - Attribute claims made in a discussion. Do not state them as fact.
@@ -34,7 +35,7 @@ Run `uv run python -m sca.recaps packet <filing>` until it prints a packet. An e
 
 A different model checks the packet against `source.passages`. Draft minutes are drafted and reviewed exactly like final ones. It must be independent of the drafter. Use one read-only `gemini-4-neon` delegate. If it is unavailable, leave the recap queued.
 
-The reviewer checks every claim: the action, each amount, the vote and whether each summary is accurate, complete enough not to mislead, neutral and free of private names. A summary that rests on `[image text]` lines must match them in substance and use no number from them. A vote that begins “Voted on with the consent agenda” is checked against the consent agenda motion copied into the passage. It returns:
+The reviewer checks every claim: the action, each amount, the vote and whether each summary is accurate, complete enough not to mislead, neutral and free of private names. A claim with the field `overview` gives a position in `source.overview.passages`. Confirm it only if that paragraph describes the same decision, does not contradict the minutes and supports what the summary adds. A summary that rests on `[image text]` lines must match them in substance and use no number from them. A vote that begins “Voted on with the consent agenda” is checked against the consent agenda motion copied into the passage. It returns:
 
 ```json
 {"id": "<packet id>", "reviewer": "gemini-4-neon (automated)", "checks": [{"passage": 0, "field": "summary", "value": "<copied>", "confirmed": true}]}
