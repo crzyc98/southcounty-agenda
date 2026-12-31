@@ -1877,9 +1877,234 @@
       },
       "method": "pdf_text",
       "first_posted": "2026-12-30T12:47",
-      "status": "awaiting_draft",
-      "reason": "Awaiting draft",
-      "validated_at": "2026-12-30T13:52:18-05:00"
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-30T20:52:26-05:00",
+      "preview": {
+        "overview": [
+          "Proposed scenarios for redrawing the boundaries that decide which school a student attends are up for an update, discussion and possible action.",
+          "A construction contract for the Davisville middle school is open to discussion and possible action.",
+          "Members may also act on a recommendation to include athletic fields in the main construction bid for the new Wickford middle school.",
+          "Also up for discussion and possible action are projected state funding reductions and federal policy changes affecting student access to free and reduced-price meals."
+        ],
+        "evidence": [
+          "X.A Update on Proposed Redistricting Scenarios and School Attendance Boundaries",
+          "Construction Contract, Davisville Middle School",
+          "from the Ad Alts List to the Base Bid for the Construction of the New Wickford Middle School.",
+          "Projected State Funding Reductions and Federal Policy Changes Impacting Student Access to Free and Reduced-Price Meals"
+        ],
+        "items": [
+          {
+            "line": "I. Meeting Organization — A. Call to Order to Reconvene into Open Session",
+            "evidence": "A. Call to Order to Reconvene into Open Session",
+            "kind": "title_only"
+          },
+          {
+            "line": "I. Meeting Organization — B. Pledge of Allegiance",
+            "evidence": "B. Pledge of Allegiance",
+            "kind": "title_only"
+          },
+          {
+            "line": "I. Meeting Organization — C. Roll Call",
+            "evidence": "C. Roll Call",
+            "kind": "title_only"
+          },
+          {
+            "line": "The calendar includes a Jan. 12 advisory meeting on redistricting, start times and transportation, and a presentation covers attendance boundaries, with a consultant attending virtually to answer members' questions.",
+            "evidence": "will be attending virtually to answer any School Committee member questions.",
+            "kind": "summary"
+          },
+          {
+            "line": "Members of the public may speak on matters within the committee's scope and are asked to keep comments to 5 minutes.",
+            "evidence": "individual's comments are respectfully requested to be limited to 5 minutes",
+            "kind": "summary"
+          },
+          {
+            "line": "The superintendent's report includes a construction update on the Wickford middle school, holiday break food support for families and upcoming budget dates, among other topics.",
+            "evidence": "6. FY28 Budget: Upcoming Dates",
+            "kind": "summary"
+          },
+          {
+            "line": "IV. Routine Items",
+            "evidence": "IV. Routine Items",
+            "kind": "title_only"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "VII. C. Minutes Approval — VII.B Open Session Minutes 12.1.2026",
+            "evidence": "VII.B Open Session Minutes 12.1.2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "VII. C. Minutes Approval — VII.C Biennial Meeting Minutes 12.7.2026",
+            "evidence": "VII.C Biennial Meeting Minutes 12.7.2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "VII. C. Minutes Approval — VII.E Open Session Minutes 12.15.2026",
+            "evidence": "VII.E Open Session Minutes 12.15.2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "Withheld pending review.",
+            "evidence": "",
+            "kind": "withheld"
+          },
+          {
+            "line": "A school building committee report covers the high school roof, elementary school stabilization work and two middle school projects, among other topics, and gives that committee's next meeting as Jan. 27, 2027.",
+            "evidence": "Budgets will be adjusted as project information is updated",
+            "kind": "summary"
+          },
+          {
+            "line": "A policy advisory subcommittee reports on its Dec. 21, 2026 review of several policies, including those on coaches and use of facilities.",
+            "evidence": "Reviewed proposed revisions to the Facilities Use Policy.",
+            "kind": "summary"
+          },
+          {
+            "line": "Proposed redistricting scenarios and school attendance boundaries get an update, with discussion and possible action.",
+            "evidence": "X.A Update on Proposed Redistricting Scenarios and School Attendance Boundaries Per Policy JCAA",
+            "kind": "summary"
+          },
+          {
+            "line": "A budget and finance advisory committee recommends moving the new Wickford middle school's multi-purpose, baseball and softball fields from the ad alts list to the base bid, and members may act on it.",
+            "evidence": "(multi-purpose field, baseball, and softball field) from the Ad Alts List to the Base Bid",
+            "kind": "summary"
+          },
+          {
+            "line": "A request for administrators to report on the effectiveness of educational software and the criteria for evaluating contract renewals is open to discussion and possible action.",
+            "evidence": "Request for Administration to Provide Effectiveness of the Educational Software and Evaluation Criteria for Contract Renewals",
+            "kind": "summary"
+          },
+          {
+            "line": "X. Unfinished Business — X.D Fourth Read Revised Policy JLDBA - Suicide Prevention Policy",
+            "evidence": "X.D Fourth Read Revised Policy JLDBA - Suicide Prevention Policy",
+            "kind": "title_only"
+          },
+          {
+            "line": "XI. New Business — XI.A Diversity, Equity and Inclusion (DEI) Advisory Committee Recommendations Regarding NKSD Hiring Policies (GCF.2 - Personnel Hiring Policy and GBA-AC Equal Opportunity-Affirmative Action) Pertaining to Explicit Commitment to Workforce Diversity, Proactive and Intentional Recruitment and Culturally Competent Hiring Committees.",
+            "evidence": "XI.A Diversity, Equity and Inclusion (DEI) Advisory Committee Recommendations",
+            "kind": "title_only"
+          },
+          {
+            "line": "The disposal of textbooks from the world language department is up for discussion and possible action.",
+            "evidence": "Property Disposal - Textbooks - World Language Department",
+            "kind": "summary"
+          },
+          {
+            "line": "Members may also discuss and act on the disposal of technology from the careers department.",
+            "evidence": "Property Disposal - Technology- Careers Department",
+            "kind": "summary"
+          },
+          {
+            "line": "The committee may act on buying custom photography banners for athletic events, recognition ceremonies, student-athlete celebrations and other school-sponsored activities.",
+            "evidence": "Purchase of Custom Step-and-Repeat Photography Banners for Athletic Department Events",
+            "kind": "summary"
+          },
+          {
+            "line": "A contract with a construction company for the Davisville middle school is open to discussion and possible action.",
+            "evidence": "Construction Contract, Davisville Middle School",
+            "kind": "summary"
+          },
+          {
+            "line": "A request for training on rules of meeting procedure would cover committee members, the superintendent, the assistant superintendent and administrative support staff, and members may act on it.",
+            "evidence": "Request for training of School Committee members, Superintendent, Assistant Superintendent and administrative support staff",
+            "kind": "summary"
+          },
+          {
+            "line": "Members may discuss and act on projected state funding reductions and federal policy changes affecting access to free and reduced-price meals, including data collection, district responses and possible partnerships.",
+            "evidence": "Including Data Collection, District Response Strategies, and Potential Community and State Partnerships",
+            "kind": "summary"
+          },
+          {
+            "line": "A revised policy on coaches gets a first read.",
+            "evidence": "First Read Revised Policy - GCA Coaches Policy",
+            "kind": "summary"
+          },
+          {
+            "line": "XI. New Business — XI.I First Read Revised Policy - GCCAB Investigation and Administrative Leave",
+            "evidence": "XI.I First Read Revised Policy - GCCAB Investigation and Administrative Leave",
+            "kind": "title_only"
+          },
+          {
+            "line": "A revised policy on competitive bidding and purchasing procedures also gets a first read.",
+            "evidence": "First Read Revised Policy DJC Competitive Bidding and Purchasing Procedures",
+            "kind": "summary"
+          },
+          {
+            "line": "The author's name and subject line of correspondence sent to the committee's official email address since its last meeting are read, with no discussion or action.",
+            "evidence": "No discussion will be entertained and no action will be taken.",
+            "kind": "summary"
+          },
+          {
+            "line": "XIII. Adjourn",
+            "evidence": "XIII. Adjourn",
+            "kind": "title_only"
+          }
+        ],
+        "terms": {
+          "redistricting": "The term redistricting means redrawing the boundaries that decide which school a student attends.",
+          "base bid": "A base bid is the price a contractor offers for the main work in a construction project, before any optional extras.",
+          "ad alts list": "An ad alts list, short for add alternates, names optional extras that are priced separately from the main work in a construction project.",
+          "free and reduced-price meals": "These are school meals provided at no cost or at a lower cost to students who qualify, often based on household income.",
+          "first read": "A first read is the initial time a board takes up a new or revised policy."
+        },
+        "tags": [
+          "schools",
+          "budget"
+        ],
+        "generated_on": "2026-12-30",
+        "source_version": "45e5b4b8a638b4cf5e6c04dcc917f2472016ff6bff88127c30caead8af2dbdcc",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575094.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-opus-5-6",
+      "draft": "d72b75030ae09047440f050c6a0305763823837800984bc06b3006a08e95ba19",
+      "review": "reviewed"
     },
     "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010": {
       "town": "North Kingstown",
@@ -1907,9 +2132,88 @@
       },
       "method": "pdf_text",
       "first_posted": "2026-12-30T09:39",
-      "status": "awaiting_draft",
-      "reason": "Awaiting draft",
-      "validated_at": "2026-12-30T13:52:18-05:00"
+      "status": "reviewed",
+      "reason": null,
+      "validated_at": "2026-12-30T20:52:26-05:00",
+      "preview": {
+        "overview": [
+          "A proposed 208-megawatt battery energy storage facility in the Quonset business park is the subject of an advisory opinion the commission may discuss and act on.",
+          "The commission also reviews a request to change the zoning of land on Exeter Road from rural residential to light industrial, for a recommendation to the Town Council.",
+          "Changes to the development rules for the Quonset business park are open to discussion and possible action."
+        ],
+        "evidence": [
+          "for a License to Construct a 208 MW Battery Energy Storage Facility in the Quonset Business Park",
+          "3.a Review and Recommendation to Town Council",
+          "Quonset Business Park Development Package (Uniform Regulations)"
+        ],
+        "items": [
+          {
+            "line": "1 Call to Order",
+            "evidence": "1 Call to Order",
+            "kind": "title_only"
+          },
+          {
+            "line": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
+            "evidence": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
+            "kind": "title_only"
+          },
+          {
+            "line": "The commission reviews a light industrial zoning request for rural residential land on Exeter Road, in the groundwater wellhead protection area, for a recommendation to the Town Council.",
+            "evidence": "from Rural Residential (RR) to Light Industrial (LI) located in the Groundwater Wellhead Protection Area.",
+            "kind": "summary"
+          },
+          {
+            "line": "A proposal for a fast food restaurant and a gas station with a convenience store on Post Road has been removed from this meeting.",
+            "evidence": "Pre-application: Major land development project submission",
+            "kind": "summary"
+          },
+          {
+            "line": "The commission may discuss and act on an advisory opinion in an energy facility siting board case about a license to build a 208-megawatt battery storage facility in the Quonset business park.",
+            "evidence": "Discussion and Possible Action: Advisory Opinion - Energy Facility Siting Board",
+            "kind": "summary"
+          },
+          {
+            "line": "Members may discuss and act on amendments to the Quonset business park's development package, also called its uniform regulations.",
+            "evidence": "3.d Discussion and Possible Action: Amendments to the Quonset Development Corporation Quonset Business Park Development Package (Uniform Regulations).",
+            "kind": "summary"
+          },
+          {
+            "line": "4 Administrative Actions Report",
+            "evidence": "4 Administrative Actions Report",
+            "kind": "title_only"
+          },
+          {
+            "line": "5 Minutes — 5.a December 15, 2026",
+            "evidence": "5.a December 15, 2026",
+            "kind": "title_only"
+          },
+          {
+            "line": "6 Adjournment",
+            "evidence": "6 Adjournment",
+            "kind": "title_only"
+          }
+        ],
+        "terms": {
+          "advisory opinion": "An advisory opinion is a nonbinding recommendation that one public body gives to another body that makes the final decision.",
+          "energy facility siting board": "An energy facility siting board is a public body that reviews applications to build large energy facilities.",
+          "rural residential": "A rural residential zone is generally meant for homes on larger lots in less developed areas.",
+          "light industrial": "A light industrial zone generally allows uses such as warehouses, workshops and small-scale manufacturing.",
+          "groundwater wellhead protection area": "A groundwater wellhead protection area is land around a drinking water well where some uses may be limited to keep the water clean.",
+          "development package": "A development package is a set of rules for how sites in a planned area, such as a business park, may be built on and used."
+        },
+        "tags": [
+          "zoning",
+          "utilities"
+        ],
+        "generated_on": "2026-12-30",
+        "source_version": "7b1832bd66418ec1a0656997329da5f517fd55c78b81c23284c8da2293683349",
+        "document": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "board-v1"
+      },
+      "drafter": "claude-opus-5-6",
+      "draft": "72bdcb811970548e2d2df8e59444b9ac2db07d7b705e00fbd6ab056cce502e60",
+      "review": "reviewed"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097771": {
       "town": "Narragansett",
@@ -1933,8 +2237,36 @@
       },
       "method": "pdf_text",
       "first_posted": "2026-12-30T15:00",
-      "status": "awaiting_draft",
-      "reason": "Awaiting draft"
+      "status": "reviewed",
+      "reason": null,
+      "preview": {
+        "overview": [
+          "Councilors meet with the state representatives for districts 33 and 34 and the state senator for district 36 in a work session."
+        ],
+        "evidence": [
+          "A WORK SESSION with Representative Teresa Tanzi (District 34), Representative Carol Hagan McEntee (District 33), and Senator Alana DiMario (District 36)."
+        ],
+        "items": [
+          {
+            "line": "A work session brings the council together with state legislators from districts 33, 34 and 36.",
+            "evidence": "A WORK SESSION with Representative Teresa Tanzi (District 34), Representative Carol Hagan McEntee (District 33), and Senator Alana DiMario (District 36).",
+            "kind": "summary"
+          }
+        ],
+        "terms": {
+          "work session": "A work session is a meeting held to discuss a subject in depth rather than to conduct regular business."
+        },
+        "tags": [],
+        "generated_on": "2026-12-30",
+        "source_version": "115bb9df7c7059c57461a0ec7c4ad9fb2d41741784c04a025eddf4b645517518",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575111.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "prompt-v3"
+      },
+      "drafter": "claude-opus-5-6",
+      "draft": "916b31e751184cd2162bde5013f8dd9f303db588bc673680f3e0fe78e948b6a3",
+      "validated_at": "2026-12-30T20:52:26-05:00",
+      "review": "reviewed"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097786": {
       "town": "Narragansett",
@@ -1958,8 +2290,145 @@
       },
       "method": "pdf_text",
       "first_posted": "2026-12-30T17:05",
-      "status": "awaiting_draft",
-      "reason": "Awaiting draft"
+      "status": "reviewed",
+      "reason": null,
+      "preview": {
+        "overview": [
+          "Fire stations could be equipped, expanded, improved and renovated with $3,000,000.00 in general obligation bonds under a resolution councilors may vote on.",
+          "Proposed zoning changes on accessory dwelling units could be sent out for review and set for a public hearing on March 1, 2027.",
+          "Councilors may ask the Finance Committee for advice on paying for water and wastewater systems and on the town's budget and capital budget.",
+          "A motion would put $17,650.00 in town money toward 2027 fireworks, along with half the fee for Fire Department officers at the event."
+        ],
+        "evidence": [
+          "A MOTION TO ADOPT a resolution authorizing the issuance of $3,000,000.00 General Obligation Bonds",
+          "for review and recommendation and SCHEDULE the public hearing on March 1, 2027.",
+          "A MOTION TO REFER to the Finance Committee a request to provide the Town Council",
+          "50% of the total fee of the 2027 fireworks display and barge rental"
+        ],
+        "items": [
+          {
+            "line": "The economic development committee's summer shuttle program is up for an announcement or presentation.",
+            "evidence": "A.1 Economic Development Committee Summer Shuttle Program",
+            "kind": "summary"
+          },
+          {
+            "line": "The Town Manager gives an update.",
+            "evidence": "A.2 Town Manager's Update",
+            "kind": "summary"
+          },
+          {
+            "line": "The minutes of the Dec. 21, 2026 regular meeting are up for approval.",
+            "evidence": "A MOTION TO APPROVE the minutes of the December 21, 2026 Regular Meeting.",
+            "kind": "summary"
+          },
+          {
+            "line": "Councilors may reappoint tree wardens for the town under a motion on the consent agenda.",
+            "evidence": "as Tree Wardens for the Town of Narragansett",
+            "kind": "summary"
+          },
+          {
+            "line": "A national organization's request to host a surf therapy event at the town beach on Sept. 11, 2027, subject to state and local regulations, is on the consent agenda.",
+            "evidence": "to host a surf therapy event on Saturday, September 11, 2027, at Narragansett Town Beach, subject to state and local regulations.",
+            "kind": "summary"
+          },
+          {
+            "line": "Also on the consent agenda is a foundation's request to hold a charity 5-kilometer walk on May 30, 2027, from 10:00 a.m. to 2:00 p.m., subject to state and local regulations.",
+            "evidence": "charity 5K Walk on Sunday, May 30, 2027, from 10:00am to 2:00pm",
+            "kind": "summary"
+          },
+          {
+            "line": "An animal rescue group's request to hold its annual town beach fundraiser on Sept. 26, 2027, from 10:00 a.m. to 11:30 a.m., subject to state and local regulations, is on the consent agenda.",
+            "evidence": "fundraiser at the Town Beach on September 26, 2027, from 10:00am to 11:30am",
+            "kind": "summary"
+          },
+          {
+            "line": "Councilors may refer to the Finance Committee a request for input, advice and recommendations on funding for water and wastewater systems and on the town's budget and capital budget.",
+            "evidence": "input, advice and recommendations regarding funding for water and wastewater systems and the town's budget and capital budget.",
+            "kind": "summary"
+          },
+          {
+            "line": "Councilors may send proposed zoning changes on accessory dwelling units to the Town Clerk, planning division and Planning Board for review and a recommendation, and schedule a March 1, 2027 public hearing.",
+            "evidence": "for review and recommendation and SCHEDULE the public hearing on March 1, 2027.",
+            "kind": "summary"
+          },
+          {
+            "line": "A resolution up for a vote would authorize $3,000,000.00 in general obligation bonds to pay for equipping, expanding, improving and renovating fire stations in town.",
+            "evidence": "authorizing the issuance of $3,000,000.00 General Obligation Bonds of the Town of Narragansett to finance the equipping, expansion, improvement and renovation of fire stations",
+            "kind": "summary"
+          },
+          {
+            "line": "A request for a waiver of the town's sewer policy for property on Wolfe Road may be referred to the Sewer Policy Committee for review.",
+            "evidence": "for waiver of the Sewer Policy to the Sewer Policy Committee for review.",
+            "kind": "summary"
+          },
+          {
+            "line": "Councilors may use a state master price agreement to award a two-year, town-wide pest control contract at $75.00 per building per month in year 1 and $80.00 per building per month in year 2.",
+            "evidence": "at the cost of $75.00 per building per month for Year 1 and $80.00 per building per month for Year 2.",
+            "kind": "summary"
+          },
+          {
+            "line": "The annual renewal of the town's email filtering and archiving service is up for approval at $25,153.00.",
+            "evidence": "Email Filtering and Archiving Service",
+            "kind": "summary"
+          },
+          {
+            "line": "Councilors may approve paying a club $17,650.00, half the total fee for the 2027 fireworks display and barge rental, plus half the fee for Fire Department detail officers, a price still to be determined.",
+            "evidence": "represents 50% of the total fee of the 2027 fireworks display and barge rental",
+            "kind": "summary"
+          },
+          {
+            "line": "A company's request to host a triathlon on Sept. 25, 2027, from 8:30 a.m. to 12:00 p.m. is up for approval, subject to state and local regulations.",
+            "evidence": "Triathlon on Saturday, September 25, 2027, 8:30am - 12:00pm, subject to state and local regulations.",
+            "kind": "summary"
+          },
+          {
+            "line": "Councilors may appoint or reappoint four people to the Land Conservancy Trust for 3-year terms set to expire Jan. 1, 2030.",
+            "evidence": "A MOTION TO APPOINT/REAPPOINT four (4) individuals to the Land Conservancy Trust for 3-year terms set to expire on January 1, 2030.",
+            "kind": "summary"
+          },
+          {
+            "line": "Councilors may confirm the appointment of a Planning Board representative to the coastal access improvement committee for a term set to expire March 1, 2028.",
+            "evidence": "to the Coastal Access Improvement Committee as the Planning Board Representative for a term set to expire on March 1, 2028.",
+            "kind": "summary"
+          },
+          {
+            "line": "A motion calls for the council president to make a reappointment to the historic district commission for a 3-year term that would expire Jan. 1, 2030.",
+            "evidence": "to the Historic District Commission for a 3-year term to expire on January 1, 2030.",
+            "kind": "summary"
+          },
+          {
+            "line": "Councilors may schedule a Feb. 1, 2027 public hearing on an application for a new limited alcohol beverage license for a pizza business on Angell Road.",
+            "evidence": "A MOTION TO SCHEDULE a public hearing on February 1, 2027",
+            "kind": "summary"
+          }
+        ],
+        "terms": {
+          "consent agenda": "A consent agenda is a group of items handled in one motion unless a member asks to pull an item for separate discussion.",
+          "general obligation bonds": "A general obligation bond is a way for a government to borrow money, with repayment backed by its power to tax.",
+          "accessory dwelling units": "An accessory dwelling unit is a smaller, separate home on the same property as a main home.",
+          "capital budget": "A capital budget is a plan for spending on large, long-lasting items such as buildings, roads and equipment.",
+          "master price agreement": "A master price agreement is a contract with set prices that several public agencies can buy from.",
+          "tree wardens": "A tree warden is a person responsible for overseeing the care of public trees.",
+          "detail officers": "A detail officer is a firefighter or police officer assigned to work at a particular event or site.",
+          "limited alcohol beverage license": "A limited alcohol beverage license generally allows a business to serve some kinds of alcoholic drinks but not all."
+        },
+        "tags": [
+          "budget",
+          "public-safety",
+          "zoning",
+          "housing",
+          "utilities"
+        ],
+        "generated_on": "2026-12-30",
+        "source_version": "333c5fea7705556d0ac4a9f070bea2b25ac5d29e4e838bf262037b1875ad1835",
+        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575131.pdf",
+        "label": "AI-generated preview. May contain errors.",
+        "prompt": "prompt-v3"
+      },
+      "drafter": "claude-opus-5-6",
+      "draft": "f57d4e81ad27e7b67e459a75c517b7256b8902bd180a74249d77957f4a36de58",
+      "validated_at": "2026-12-30T20:52:26-05:00",
+      "review": "reviewed"
     }
   },
   "towns": {
