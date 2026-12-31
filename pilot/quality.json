@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-30T14:31:20-05:00",
+  "checked": "2026-12-30T19:58:20-05:00",
   "since": "2026-12-14",
   "due": 3,
-  "pending": 2,
+  "pending": 4,
   "missing_times": 0,
   "on_time": 0,
   "percent": 0.0,
-  "previews": 11,
+  "previews": 13,
   "errors": 0,
   "errors_per_100": 0.0,
   "late_corrections": 0,
@@ -50,8 +50,28 @@
       "result": "no preview"
     },
     {
+      "meeting_id": "1097771",
+      "sha256": "115bb9df7c7059c57461a0ec7c4ad9fb2d41741784c04a025eddf4b645517518",
+      "body": "Narragansett Town Council",
+      "date": "2027-01-04",
+      "posted": "2026-12-30T15:00:00-05:00",
+      "live": null,
+      "hours": null,
+      "result": "pending"
+    },
+    {
+      "meeting_id": "1097786",
+      "sha256": "333c5fea7705556d0ac4a9f070bea2b25ac5d29e4e838bf262037b1875ad1835",
+      "body": "Narragansett Town Council",
+      "date": "2027-01-04",
+      "posted": "2026-12-30T17:05:00-05:00",
+      "live": null,
+      "hours": null,
+      "result": "pending"
+    },
+    {
       "meeting_id": "1097729",
-      "sha256": "ba4280143bbfacc9e077dbe747b1e33e210038346a91d0b8ed05463bd7b5576b",
+      "sha256": "7b1832bd66418ec1a0656997329da5f517fd55c78b81c23284c8da2293683349",
       "body": "North Kingstown Planning Commission",
       "date": "2027-01-05",
       "posted": "2026-12-30T09:39:00-05:00",
@@ -61,7 +81,7 @@
     },
     {
       "meeting_id": "1097756",
-      "sha256": "38e44b82c1bb27b2b835a3c92c8b1f41a834166be837300d6500de72af205d78",
+      "sha256": "45e5b4b8a638b4cf5e6c04dcc917f2472016ff6bff88127c30caead8af2dbdcc",
       "body": "North Kingstown School Committee",
       "date": "2027-01-05",
       "posted": "2026-12-30T12:47:00-05:00",

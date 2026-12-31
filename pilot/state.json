@@ -1859,248 +1859,27 @@
         {
           "sha256": "38e44b82c1bb27b2b835a3c92c8b1f41a834166be837300d6500de72af205d78",
           "seen": "2026-12-30T12:56:36-05:00"
+        },
+        {
+          "sha256": "45e5b4b8a638b4cf5e6c04dcc917f2472016ff6bff88127c30caead8af2dbdcc",
+          "seen": "2026-12-30T19:50:37-05:00"
         }
       ],
       "date": "2027-01-05",
       "time": "19:00",
-      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575086.pdf",
-      "posted_at": "2026-12-30T12:47",
-      "sha256": "38e44b82c1bb27b2b835a3c92c8b1f41a834166be837300d6500de72af205d78",
-      "revised": false,
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575094.pdf",
+      "posted_at": "2026-12-30T13:56",
+      "sha256": "45e5b4b8a638b4cf5e6c04dcc917f2472016ff6bff88127c30caead8af2dbdcc",
+      "revised": true,
       "state": {
         "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097756",
         "time": "19:00"
       },
       "method": "pdf_text",
       "first_posted": "2026-12-30T12:47",
-      "status": "reviewed",
-      "reason": null,
-      "preview": {
-        "overview": [
-          "Proposed redistricting scenarios, which deal with the boundaries that determine where students go to school, are up for an update, discussion and possible action.",
-          "A construction contract for the Davisville middle school is open to discussion and possible action.",
-          "Members may also act on a recommendation to include athletic fields in the main construction bid for the new Wickford middle school.",
-          "Also up for discussion and possible action are projected state funding reductions and federal policy changes affecting student access to free and reduced-price meals."
-        ],
-        "evidence": [
-          "X. Unfinished Business (For Discussion and Possible Action) X.A Update on Proposed Redistricting Scenarios and School Attendance Boundaries",
-          "Construction Contract, Davisville Middle School",
-          "from the Ad Alts List to the Base Bid for the Construction of the New Wickford Middle School.",
-          "Projected State Funding Reductions and Federal Policy Changes Impacting Student Access to Free and Reduced-Price Meals"
-        ],
-        "items": [
-          {
-            "line": "I. Meeting Organization — A. Call to Order to Reconvene into Open Session",
-            "evidence": "A. Call to Order to Reconvene into Open Session",
-            "kind": "title_only"
-          },
-          {
-            "line": "I. Meeting Organization — B. Pledge of Allegiance",
-            "evidence": "B. Pledge of Allegiance",
-            "kind": "title_only"
-          },
-          {
-            "line": "I. Meeting Organization — C. Roll Call",
-            "evidence": "C. Roll Call",
-            "kind": "title_only"
-          },
-          {
-            "line": "The committee's calendar includes advisory meetings on budget and finance on Jan. 11 and on redistricting, start times and transportation on Jan. 12, and a presentation covers school attendance boundaries.",
-            "evidence": "School Redistricting, Start Times and Transportation Advisory Committee Meeting",
-            "kind": "summary"
-          },
-          {
-            "line": "Members of the public may speak on matters within the committee's scope and are asked to keep comments to 5 minutes.",
-            "evidence": "individual's comments are respectfully requested to be limited to 5 minutes",
-            "kind": "summary"
-          },
-          {
-            "line": "The superintendent's report includes a construction update on the Wickford middle school, holiday break food support for families and upcoming dates for the fiscal year 28 budget, among other topics.",
-            "evidence": "6. FY28 Budget: Upcoming Dates",
-            "kind": "summary"
-          },
-          {
-            "line": "IV. Routine Items",
-            "evidence": "IV. Routine Items",
-            "kind": "title_only"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "VII. C. Minutes Approval — VII.B Open Session Minutes 12.1.2026",
-            "evidence": "VII.B Open Session Minutes 12.1.2026",
-            "kind": "title_only"
-          },
-          {
-            "line": "VII. C. Minutes Approval — VII.C Biennial Meeting Minutes 12.7.2026",
-            "evidence": "VII.C Biennial Meeting Minutes 12.7.2026",
-            "kind": "title_only"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "VII. C. Minutes Approval — VII.E Open Session Minutes 12.15.2026",
-            "evidence": "VII.E Open Session Minutes 12.15.2026",
-            "kind": "title_only"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "Withheld pending review.",
-            "evidence": "",
-            "kind": "withheld"
-          },
-          {
-            "line": "The building advisory report covers the high school roof, elementary school stabilization, the Wickford and Davisville middle school projects, project budgets and a construction contract, among other topics.",
-            "evidence": "Budgets will be adjusted as project information is updated",
-            "kind": "summary"
-          },
-          {
-            "line": "A policy advisory committee reports on its Dec. 21, 2026 review of several district policies, including those on coaches and use of facilities.",
-            "evidence": "Reviewed proposed revisions to the Facilities Use Policy.",
-            "kind": "summary"
-          },
-          {
-            "line": "Members may discuss and act on an update about proposed redistricting scenarios and school attendance boundaries.",
-            "evidence": "X.A Update on Proposed Redistricting Scenarios and School Attendance Boundaries Per Policy JCAA",
-            "kind": "summary"
-          },
-          {
-            "line": "A budget and finance advisory committee recommends moving the new Wickford middle school's multi-purpose, baseball and softball fields from the ad alts list to the base bid, and members may act on it.",
-            "evidence": "(multi-purpose field, baseball, and softball field) from the Ad Alts List to the Base Bid",
-            "kind": "summary"
-          },
-          {
-            "line": "A request for administrators to report on the effectiveness of educational software and the criteria for evaluating contract renewals is open to discussion and possible action.",
-            "evidence": "Request for Administration to Provide Effectiveness of the Educational Software and Evaluation Criteria for Contract Renewals",
-            "kind": "summary"
-          },
-          {
-            "line": "X. Unfinished Business — X.D Fourth Read Revised Policy JLDBA - Suicide Prevention Policy",
-            "evidence": "X.D Fourth Read Revised Policy JLDBA - Suicide Prevention Policy",
-            "kind": "title_only"
-          },
-          {
-            "line": "XI. New Business — XI.A Diversity, Equity and Inclusion (DEI) Advisory Committee Recommendations Regarding NKSD Hiring Policies (GCF.2 - Personnel Hiring Policy and GBA-AC Equal Opportunity-Affirmative Action) Pertaining to Explicit Commitment to Workforce Diversity, Proactive and Intentional Recruitment and Culturally Competent Hiring Committees.",
-            "evidence": "XI.A Diversity, Equity and Inclusion (DEI) Advisory Committee Recommendations Regarding NKSD Hiring Policies (GCF.2 - Personnel Hiring Policy and GBA-AC Equal Opportunity-Affirmative Action) Pertaining to Explicit Commitment to Workforce Diversity, Proactive and Intentional Recruitment and Culturally Competent Hiring Committees.",
-            "kind": "title_only"
-          },
-          {
-            "line": "The disposal of textbooks from the world language department is up for discussion and possible action.",
-            "evidence": "Property Disposal - Textbooks - World Language Department",
-            "kind": "summary"
-          },
-          {
-            "line": "Members may also discuss and act on the disposal of technology from the careers department.",
-            "evidence": "Property Disposal - Technology- Careers Department",
-            "kind": "summary"
-          },
-          {
-            "line": "The committee may act on buying custom photography banners for athletic events, recognition ceremonies, student-athlete celebrations and other school-sponsored activities.",
-            "evidence": "Purchase of Custom Step-and-Repeat Photography Banners for Athletic Department Events",
-            "kind": "summary"
-          },
-          {
-            "line": "Members may discuss and act on a contract with a construction company for the Davisville middle school.",
-            "evidence": "Construction Contract, Davisville Middle School",
-            "kind": "summary"
-          },
-          {
-            "line": "A request for training on rules of meeting procedure would cover committee members, the superintendent, the assistant superintendent and administrative support staff, and members may act on it.",
-            "evidence": "Request for training of School Committee members, Superintendent, Assistant Superintendent and administrative support staff",
-            "kind": "summary"
-          },
-          {
-            "line": "Members may discuss and act on the effect of projected state funding reductions and federal policy changes on access to free and reduced-price meals, including data collection and district responses.",
-            "evidence": "Including Data Collection, District Response Strategies, and Potential Community and State Partnerships",
-            "kind": "summary"
-          },
-          {
-            "line": "A revised policy on coaches gets a first read.",
-            "evidence": "First Read Revised Policy - GCA Coaches Policy",
-            "kind": "summary"
-          },
-          {
-            "line": "XI. New Business — XI.I First Read Revised Policy - GCCAB Investigation and Administrative Leave",
-            "evidence": "XI.I First Read Revised Policy - GCCAB Investigation and Administrative Leave",
-            "kind": "title_only"
-          },
-          {
-            "line": "A revised policy on competitive bidding and purchasing procedures also gets a first read.",
-            "evidence": "First Read Revised Policy DJC Competitive Bidding and Purchasing Procedures",
-            "kind": "summary"
-          },
-          {
-            "line": "The author's name and subject line of correspondence sent to the committee's official email address since its last meeting are read, with no discussion or action.",
-            "evidence": "No discussion will be entertained and no action will be taken.",
-            "kind": "summary"
-          },
-          {
-            "line": "XIII. Adjourn",
-            "evidence": "XIII. Adjourn",
-            "kind": "title_only"
-          }
-        ],
-        "terms": {
-          "redistricting": "The term redistricting means redrawing the boundaries that decide which school a student attends.",
-          "base bid": "A base bid is the price a contractor offers for the main work in a construction project, before any optional extras.",
-          "ad alts list": "An ad alts list, short for add alternates, names optional extras that are priced separately from the main work in a construction project.",
-          "free and reduced-price meals": "These are school meals provided at no cost or at a lower cost to students who qualify, often based on household income.",
-          "first read": "A first read is the initial time a board takes up a new or revised policy."
-        },
-        "tags": [
-          "schools",
-          "budget"
-        ],
-        "generated_on": "2026-12-30",
-        "source_version": "38e44b82c1bb27b2b835a3c92c8b1f41a834166be837300d6500de72af205d78",
-        "document": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575086.pdf",
-        "label": "AI-generated preview. May contain errors.",
-        "prompt": "board-v1"
-      },
-      "drafter": "claude-opus-5-6",
-      "draft": "24c749e4197b987046fbf143946f19ff077e6fd62fede9cae6df021026673ece",
-      "validated_at": "2026-12-30T13:52:18-05:00",
-      "review": "reviewed"
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft",
+      "validated_at": "2026-12-30T13:52:18-05:00"
     },
     "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010": {
       "town": "North Kingstown",
@@ -2110,106 +1889,77 @@
         {
           "sha256": "ba4280143bbfacc9e077dbe747b1e33e210038346a91d0b8ed05463bd7b5576b",
           "seen": "2026-12-30T12:56:36-05:00"
+        },
+        {
+          "sha256": "7b1832bd66418ec1a0656997329da5f517fd55c78b81c23284c8da2293683349",
+          "seen": "2026-12-30T19:50:37-05:00"
         }
       ],
       "date": "2027-01-05",
       "time": null,
       "url": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010",
       "posted_at": "2026-12-30T09:39",
-      "sha256": "ba4280143bbfacc9e077dbe747b1e33e210038346a91d0b8ed05463bd7b5576b",
-      "revised": false,
+      "sha256": "7b1832bd66418ec1a0656997329da5f517fd55c78b81c23284c8da2293683349",
+      "revised": true,
       "state": {
         "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1097729",
         "time": "18:30"
       },
       "method": "pdf_text",
       "first_posted": "2026-12-30T09:39",
-      "status": "reviewed",
-      "reason": null,
-      "preview": {
-        "overview": [
-          "A proposed 208-megawatt battery energy storage facility in the Quonset business park is the subject of an advisory opinion the commission may discuss and act on.",
-          "A fast food restaurant and a gas station with a convenience store, each with a drive-through, are proposed on Post Road and are at the pre-application stage.",
-          "The commission also reviews a request to change the zoning of land on Exeter Road from rural residential to light industrial, for a recommendation to the Town Council.",
-          "Changes to the development rules for the Quonset business park are open to discussion and possible action."
-        ],
-        "evidence": [
-          "for a License to Construct a 208 MW Battery Energy Storage Facility in the Quonset Business Park",
-          "fast food restaurant with a drive-through",
-          "3.a Review and Recommendation to Town Council",
-          "Quonset Business Park Development Package (Uniform Regulations)"
-        ],
-        "items": [
-          {
-            "line": "1 Call to Order",
-            "evidence": "1 Call to Order",
-            "kind": "title_only"
-          },
-          {
-            "line": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
-            "evidence": "2 Pursuant to RIGL 42-46-6(c), notice of this meeting has been posted on the Secretary of State's website",
-            "kind": "title_only"
-          },
-          {
-            "line": "The commission reviews a light industrial zoning request for rural residential land on Exeter Road, in the groundwater wellhead protection area, for a recommendation to the Town Council.",
-            "evidence": "from Rural Residential (RR) to Light Industrial (LI) located in the Groundwater Wellhead Protection Area.",
-            "kind": "summary"
-          },
-          {
-            "line": "The commission takes up a pre-application for a major land development project on Post Road that includes a fast food restaurant, a gas station and convenience store, and associated improvements.",
-            "evidence": "Pre-application: Major land development project submission",
-            "kind": "summary"
-          },
-          {
-            "line": "The commission may discuss and act on an advisory opinion for an energy facility siting board that has an application for a license to construct the battery energy storage facility.",
-            "evidence": "Discussion and Possible Action: Advisory Opinion - Energy Facility Siting Board",
-            "kind": "summary"
-          },
-          {
-            "line": "Members may discuss and act on amendments to the Quonset business park's development package, also called its uniform regulations.",
-            "evidence": "3.d Discussion and Possible Action: Amendments to the Quonset Development Corporation Quonset Business Park Development Package (Uniform Regulations).",
-            "kind": "summary"
-          },
-          {
-            "line": "4 Administrative Actions Report",
-            "evidence": "4 Administrative Actions Report",
-            "kind": "title_only"
-          },
-          {
-            "line": "5 Minutes — 5.a December 15, 2026",
-            "evidence": "5.a December 15, 2026",
-            "kind": "title_only"
-          },
-          {
-            "line": "6 Adjournment",
-            "evidence": "6 Adjournment",
-            "kind": "title_only"
-          }
-        ],
-        "terms": {
-          "advisory opinion": "An advisory opinion is a nonbinding recommendation that one public body gives to another body that makes the final decision.",
-          "energy facility siting board": "An energy facility siting board is a public body that reviews applications to build large energy facilities.",
-          "pre-application": "A pre-application is an early look by a planning board at a proposed project before a full application is considered.",
-          "major land development project": "A major land development project is a larger building proposal that goes through several stages of planning review.",
-          "rural residential": "A rural residential zone is generally meant for homes on larger lots in less developed areas.",
-          "light industrial": "A light industrial zone generally allows uses such as warehouses, workshops and small-scale manufacturing.",
-          "groundwater wellhead protection area": "A groundwater wellhead protection area is land around a drinking water well where some uses may be limited to keep the water clean.",
-          "uniform regulations": "The term uniform regulations means one set of rules that applies across a whole area."
-        },
-        "tags": [
-          "zoning",
-          "utilities"
-        ],
-        "generated_on": "2026-12-30",
-        "source_version": "ba4280143bbfacc9e077dbe747b1e33e210038346a91d0b8ed05463bd7b5576b",
-        "document": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_01052027-3010",
-        "label": "AI-generated preview. May contain errors.",
-        "prompt": "board-v1"
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft",
+      "validated_at": "2026-12-30T13:52:18-05:00"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097771": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-30T19:50:37-05:00",
+      "versions": [
+        {
+          "sha256": "115bb9df7c7059c57461a0ec7c4ad9fb2d41741784c04a025eddf4b645517518",
+          "seen": "2026-12-30T19:50:37-05:00"
+        }
+      ],
+      "date": "2027-01-04",
+      "time": "17:30",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575111.pdf",
+      "posted_at": "2026-12-30T15:00",
+      "sha256": "115bb9df7c7059c57461a0ec7c4ad9fb2d41741784c04a025eddf4b645517518",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097771",
+        "time": "17:30"
       },
-      "drafter": "claude-opus-5-6",
-      "draft": "ed3c11545ff4d263f0a256c90435ab1c756a80c908a5c21d3432d1424ec548e6",
-      "validated_at": "2026-12-30T13:52:18-05:00",
-      "review": "reviewed"
+      "method": "pdf_text",
+      "first_posted": "2026-12-30T15:00",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097786": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2026-12-30T19:50:37-05:00",
+      "versions": [
+        {
+          "sha256": "333c5fea7705556d0ac4a9f070bea2b25ac5d29e4e838bf262037b1875ad1835",
+          "seen": "2026-12-30T19:50:37-05:00"
+        }
+      ],
+      "date": "2027-01-04",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575131.pdf",
+      "posted_at": "2026-12-30T17:05",
+      "sha256": "333c5fea7705556d0ac4a9f070bea2b25ac5d29e4e838bf262037b1875ad1835",
+      "revised": false,
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097786",
+        "time": "19:00"
+      },
+      "method": "pdf_text",
+      "first_posted": "2026-12-30T17:05",
+      "status": "awaiting_draft",
+      "reason": "Awaiting draft"
     }
   },
   "towns": {
@@ -2223,7 +1973,7 @@
       "last_new": "2026-12-12"
     },
     "Narragansett": {
-      "last_new": "2026-12-18"
+      "last_new": "2026-12-30"
     },
     "South Kingstown": {
       "last_new": "2026-12-23"
