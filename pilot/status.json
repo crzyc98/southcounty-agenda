@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-30T14:29:38-05:00",
-  "seconds": 1.9,
+  "run_at": "2026-12-30T19:50:37-05:00",
+  "seconds": 238.1,
   "towns": {
     "Charlestown": {
       "ok": true,
@@ -13,7 +13,7 @@
       "ok": true,
       "documents": 2,
       "new": 0,
-      "revised": 0,
+      "revised": 2,
       "last_new": "2026-12-30"
     },
     "Westerly": {
@@ -25,10 +25,10 @@
     },
     "Narragansett": {
       "ok": true,
-      "documents": 0,
-      "new": 0,
+      "documents": 2,
+      "new": 2,
       "revised": 0,
-      "last_new": "2026-12-18"
+      "last_new": "2026-12-30"
     },
     "South Kingstown": {
       "ok": true,
@@ -46,16 +46,16 @@
     "South Kingstown Planning Board 2027-01-01: First time in document '6:30 p.m' differs from 00:00"
   ],
   "counts": {
-    "awaiting_draft": 0,
+    "awaiting_draft": 4,
     "awaiting_manual_review": 0,
-    "reviewed": 2,
+    "reviewed": 0,
     "source_only": 1
   },
   "metrics": {
-    "documents": 31,
-    "previews_screened": 13,
+    "documents": 33,
+    "previews_screened": 11,
     "drafts_rejected": 16,
-    "median_hours_posted_to_seen": 71.3,
+    "median_hours_posted_to_seen": 67.6,
     "median_hours_seen_to_preview": 6.0,
     "mean_review_minutes": 2.0,
     "paid_api_cost_usd": 0
