@@ -209,7 +209,7 @@ No permitted, automated path exists to collect council meeting transcripts or vi
 - **Narragansett:** Checked `www.narragansettri.gov/704/Town-Council`, `/674/Agendas-and-Minutes`, `/673/Agenda-Granicus`, `/Faq.aspx?QID=117` and `/Archive.aspx`. FAQ 117 directs residents to YouTube for council meeting video. The Granicus archive (`narragansettri.granicus.com/robots.txt`) disallows all unnamed robots (`Disallow: /`). The Archive Center's Town Council category holds agendas only (none after February 2, 2026) and no written meeting overviews.
 - **North Kingstown:** `/505/Live-Streaming-and-Meeting-Archives` hosts Town Council video only on `northkingstown.granicus.com` (YouTube is linked only for the School Committee). `northkingstown.granicus.com/robots.txt` disallows all unnamed robots (`Disallow: /`). Written [meeting overviews](recaps.md#early-recaps-from-a-towns-overview) via `src/sca/overview.py` remain the permitted early-recap source, without bypassing `robots.txt` or duplicating OpenRhodeIsland.
 
-Automated video-transcript recaps (#155) should stay closed unless a town grants written permission / API access or publishes recordings or transcripts on a robots-allowed host.
+Automated video-transcript recaps (#155) should stay closed unless a town grants written permission / API access or publishes recordings or transcripts on a robots-allowed host. The one exception is a video the owner chooses to download by hand, under the December 31, 2026 decision in [TASKS.md](../TASKS.md).
 
 ### North Kingstown meeting overview timing · December 19, 2026
 

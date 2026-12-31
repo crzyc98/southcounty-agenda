@@ -10,6 +10,8 @@ Owner decision, December 13, 2026: development, testing and merges to `main` can
 
 Owner decision, December 28, 2026: the repository is public, so that GitHub Actions minutes are free. This replaces the December 12 decision to keep it private. Treat everything committed or posted to it as public.
 
+Owner decision, December 31, 2026: the owner may choose to download a council meeting video by hand for transcription with Whisper on the owner's Mac. This is an optional exception to the December 12 decision. Nothing waits for a video, and recaps publish on their usual schedule without one. A transcript may support discussion notes only, after the usual independent review. Decisions, votes and amounts still come from the minutes or town overviews. Automated video downloads still need a source whose robots file and terms allow them.
+
 - Publish council pages only after #19. Release expanded boards after council publication, with the separate recap checks in #30.
 - Publish events and start Sunday delivery only after four live weeks without uncorrected errors (#32). Keep the county rollout for later, after four consecutive automated sends (#36).
 
