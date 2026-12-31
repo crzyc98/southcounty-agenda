@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2026-12-31T13:11:58-05:00",
+    "checked": "2026-12-31T14:55:05-05:00",
     "failed": false,
     "items": [
       {
@@ -470,31 +470,43 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18203325"
+      },
+      {
+        "id": "LibCal-18616-18016944",
+        "title": "The Study Table: Study Working Group",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-01-30T14:00:00-05:00",
+        "ends": "2027-01-30T16:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18016944"
       }
     ]
   },
   "nk-events": {
-    "checked": "2026-12-31T13:11:59-05:00",
+    "checked": "2026-12-31T14:55:05-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2026-12-31T13:12:09-05:00",
+    "checked": "2026-12-31T14:55:16-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2026-12-31T13:12:09-05:00",
+    "checked": "2026-12-31T14:55:16-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2026-12-31T13:12:10-05:00",
+    "checked": "2026-12-31T14:55:16-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2026-12-31T13:12:12-05:00",
+    "checked": "2026-12-31T14:55:19-05:00",
     "failed": false,
     "items": [
       {
