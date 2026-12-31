@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-30T19:50:37-05:00",
-  "seconds": 238.1,
+  "run_at": "2026-12-31T01:16:55-05:00",
+  "seconds": 239.1,
   "towns": {
     "Charlestown": {
       "ok": true,
@@ -13,7 +13,7 @@
       "ok": true,
       "documents": 2,
       "new": 0,
-      "revised": 2,
+      "revised": 0,
       "last_new": "2026-12-30"
     },
     "Westerly": {
@@ -26,7 +26,7 @@
     "Narragansett": {
       "ok": true,
       "documents": 2,
-      "new": 2,
+      "new": 0,
       "revised": 0,
       "last_new": "2026-12-30"
     },
@@ -39,8 +39,8 @@
     }
   },
   "alerts": [
-    "Charlestown: no new council documents for 18 days",
-    "Westerly: no new council documents for 18 days"
+    "Charlestown: no new council documents for 19 days",
+    "Westerly: no new council documents for 19 days"
   ],
   "warnings": [
     "South Kingstown Planning Board 2027-01-01: First time in document '6:30 p.m' differs from 00:00"
