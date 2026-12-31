@@ -132,6 +132,99 @@ def test_inspect_queues_detects_all_four_work_types(tmp_path):
     assert report["queues"]["midweek"][0]["id"] == "1097448"
 
 
+def _queued():
+    draft = {"output": "pilot/drafts/a.json", "body": "Council", "date": "2099-01-05"}
+    recap = {"output": "pilot/recap-drafts/1.json", "body": "Council", "date": None}
+    review = {"token": panel.token({"sha256": "c"}), "body": "Board", "date": None}
+    queues = {
+        "council_drafts": [draft, {**draft, "output": "pilot/drafts/b.json"}],
+        "council_reviews": [review, {**review, "token": "other"}],
+        "recaps": [recap],
+        "midweek": [],
+    }
+    counts = {name: len(items) for name, items in queues.items()}
+    return {"has_work": True, "counts": counts, "queues": queues}
+
+
+def _github(prs, *, reviews=(), paths=()):
+    def run(cmd, **kwargs):
+        if cmd[:3] == ["gh", "pr", "list"]:
+            out = json.dumps(prs)
+        elif "--paginate" in cmd:
+            out = "\n".join(paths)
+        else:
+            assert cmd[2].endswith("pilot/reviews.json?ref=head")
+            out = json.dumps(list(reviews))
+        return subprocess.CompletedProcess(cmd, 0, out, "")
+
+    return run
+
+
+def _pr(*paths, fork=False, changed=None):
+    return {
+        "number": 9,
+        "url": "https://github.com/owner/agenda/pull/9",
+        "headRefOid": "head",
+        "isCrossRepository": fork,
+        "changedFiles": changed or len(paths),
+        "files": [{"path": path} for path in paths],
+    }
+
+
+def test_skip_covered_leaves_only_work_no_open_pr_holds():
+    pr = _pr("pilot/drafts/a.json", "pilot/recap-drafts/1.json", "pilot/reviews.json")
+    before = _queued()
+    report = runner.skip_covered(before, run=_github([pr], reviews=[{"sha256": "c"}]))
+    assert report["counts"] == {
+        "council_drafts": 1,
+        "council_reviews": 1,
+        "recaps": 0,
+        "midweek": 0,
+    }
+    assert report["queues"]["council_drafts"][0]["output"] == "pilot/drafts/b.json"
+    assert report["queues"]["council_reviews"][0]["token"] == "other"
+    assert [item["queue"] for item in report["covered"]] == [
+        "council_drafts",
+        "council_reviews",
+        "recaps",
+    ]
+    assert {item["pr"] for item in report["covered"]} == {pr["url"]}
+    assert report["has_work"] is True
+    assert before == _queued()
+
+
+def test_skip_covered_is_idle_when_a_pr_holds_everything():
+    report = _queued()
+    report["queues"].update(council_drafts=report["queues"]["council_drafts"][:1])
+    report["queues"].update(council_reviews=[], recaps=[])
+    # Files past the first 100 are missing from the PR list.
+    run = _github([_pr("x", changed=101)], paths=["x", "pilot/drafts/a.json"])
+    assert runner.skip_covered(report, run=run)["has_work"] is False
+
+
+def test_skip_covered_ignores_forks_and_shared_state_files():
+    prs = [_pr("pilot/drafts/a.json", fork=True), _pr("pilot/state.json")]
+    report = runner.skip_covered(_queued(), run=_github(prs))
+    assert report["covered"] == []
+    assert report["counts"] == _queued()["counts"]
+
+
+def test_status_stops_when_open_prs_are_unknown(tmp_path, monkeypatch, capsys):
+    entry = {"sha256": "a" * 64, "output": "pilot/drafts/a.json"}
+    (tmp_path / "queue.json").write_text(json.dumps([entry]))
+
+    def offline(*args):
+        raise ValueError("offline")
+
+    monkeypatch.setattr(runner, "_open_prs", offline)
+    args = ["status", "--json", "--root", str(tmp_path), "--data", str(tmp_path)]
+    assert runner.main(args) == 1
+    captured = capsys.readouterr()
+    assert captured.out == "" and "do not start work" in captured.err
+    assert runner.main([*args, "--offline"]) == 0
+    assert json.loads(capsys.readouterr().out)["counts"]["council_drafts"] == 1
+
+
 def test_combine_ballots_validates_models_tokens_and_writes_file(tmp_path):
     tok = "deadbeef" * 8
     files = []
