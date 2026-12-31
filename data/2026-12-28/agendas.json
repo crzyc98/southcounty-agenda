@@ -330,6 +330,17 @@
     "schedule": true
   },
   {
+    "town": "Narragansett",
+    "body": "Narragansett Galilee Advisory Board",
+    "date": "2027-01-01",
+    "time": "17:00",
+    "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2083&MeetingID=1097816",
+    "platform": null,
+    "text_url": null,
+    "errors": [],
+    "schedule": true
+  },
+  {
     "town": "Westerly",
     "body": "Westerly School Committee",
     "date": "2027-01-01",

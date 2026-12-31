@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T07:29:29.187163-05:00",
+  "checked": "2026-12-31T14:03:36.206154-05:00",
   "state": [
     {
       "town": "Richmond",
@@ -52,78 +52,6 @@
       "start": "2027-01-04T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2280&MeetingID=1097534",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4112%5C2026%5C574709.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "New Shoreham",
-      "body": "Town Council",
-      "start": "2027-01-04T19:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097675",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C574985.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "Narragansett",
-      "body": "Town Council",
-      "start": "2027-01-04T19:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097786",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575131.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "New Shoreham",
-      "body": "Board of Tax Assessors",
-      "start": "2027-01-05T08:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2134&MeetingID=1097764",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4275%5C2026%5C575095.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "New Shoreham",
-      "body": "Conservation Commission",
-      "start": "2027-01-05T09:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2138&MeetingID=1097732",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4279%5C2026%5C575054.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "New Shoreham",
-      "body": "Building Committee for Public Safety Complex",
-      "start": "2027-01-05T09:45:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8690&MeetingID=1097558",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C574762.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "New Shoreham",
-      "body": "Coastal Resilience Committee",
-      "start": "2027-01-05T15:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7405&MeetingID=1097652",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7405%5C2026%5C574952.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "Westerly",
-      "body": "Economic Development Commission",
-      "start": "2027-01-05T16:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3934&MeetingID=1097774",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4457%5C2026%5C575114.pdf",
-      "cancelled": false,
-      "date_conflict": false
-    },
-    {
-      "town": "Richmond",
-      "body": "Chariho Building Committee",
-      "start": "2027-01-05T17:00:00-05:00",
-      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=449&MeetingID=1097678",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4507%5C2026%5C574988.pdf",
       "cancelled": false,
       "date_conflict": false
     },
@@ -232,6 +160,15 @@
       "start": "2027-01-06T18:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3336&MeetingID=1097619",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3955%5C2026%5C575019.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Hopkinton",
+      "body": "Planning Board",
+      "start": "2027-01-06T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1476&MeetingID=1097804",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4514%5C2026%5C575151.pdf",
       "cancelled": false,
       "date_conflict": false
     },
