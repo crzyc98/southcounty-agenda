@@ -256,3 +256,87 @@ def test_minutes_come_first_in_the_queue(tmp_path, monkeypatch):
     settings = {"towns": {TOWN: {"enabled": True}}}
     waiting, _ = collect.collect(settings, None, NOW, tmp_path)
     assert [row.get("kind") for row in waiting] == [None]
+
+
+def test_minutes_recap_may_cite_the_overview_for_what_a_decision_does():
+    state = {}
+    recaps.qualify(state, BODY)
+    cases = load(recaps.FIXTURES / "north_kingstown_council.json", {})
+    minutes = {
+        **{k: DOC[k] for k in ("body", "date", "time")},
+        "meeting_id": FILING,
+        "url": "https://opengov.sos.ri.gov/minutes.pdf",
+        "passages": [cases["approval"]],
+        "overview": {"url": URL, "passages": PASSAGES},
+    }
+    item = {
+        "passage": 0,
+        "action": "approval",
+        "summary": "Wilson Park: phase 1 improvements were approved.",
+        "overview": 1,
+    }
+    draft = {"drafter": "writer", "items": [item]}
+    packet, facts = recaps.evaluate(state, minutes, draft)
+    assert {"passage": 0, "field": "overview", "value": 1} in packet["claims"]
+    assert facts == []
+    record = {
+        "status": "posted",
+        "check": {"ok": True, **{k: minutes[k] for k in ("body", "date", "time")}},
+        "source": minutes,
+        "draft": draft,
+        "review": {
+            "id": packet["id"],
+            "reviewer": "judge (automated)",
+            "checks": [dict(c, confirmed=True) for c in packet["claims"]],
+        },
+    }
+    record["check"]["meeting_id"] = FILING
+    shown = recaps.public_recap(DOC, record, state, meeting_id=FILING)
+    assert shown["items"][0]["overview_url"] == URL
+
+    # A citation must exist, and the link must be the town's own site.
+    for bad in (9, -1, True, "1"):
+        with pytest.raises(ValueError, match="Invalid overview citation"):
+            recaps.claims(
+                BODY,
+                minutes["passages"],
+                {"drafter": "writer", "items": [{**item, "overview": bad}]},
+                minutes["overview"],
+            )
+    with pytest.raises(ValueError, match="Invalid overview citation"):
+        recaps.claims(BODY, minutes["passages"], draft)
+    minutes["overview"]["url"] = "https://example.org/overview.pdf"
+    hidden = recaps.public_recap(DOC, record, state, meeting_id=FILING)
+    assert hidden["status"] == "index_only"
+
+
+def test_attach_adds_the_overview_and_queues_the_recap(tmp_path, monkeypatch):
+    monkeypatch.setattr(overview, "paragraphs", lambda data, day: PASSAGES)
+    path = tmp_path / "minutes" / f"{FILING}.json"
+    path.parent.mkdir()
+    minutes = {"body": BODY, "date": DOC["date"], "passages": ["9. An item"]}
+    save(path, {"sha256": "x", "source": minutes})
+    save(tmp_path / "state.json", {"documents": {"a": DOC}})
+
+    def get(url):
+        return PAGE if "/457/" in url else b"%PDF-"
+
+    overview.attach(FILING, get, tmp_path)
+    saved = load(path, {})
+    assert saved["sha256"] == "x"
+    assert saved["source"]["overview"]["passages"] == PASSAGES
+    records = {FILING: {"status": "posted", "source": minutes}}
+    assert [r["filing"] for r in collect.queue(records, tmp_path)] == [FILING]
+    assert load(tmp_path / "recap-queue.json", []) == collect.queue(records, tmp_path)
+
+    other = {**DOC, "state": {"source": "https://opengov.sos.ri.gov/x?MeetingID=2"}}
+    save(tmp_path / "state.json", {"documents": {"a": DOC, "b": other}})
+    with pytest.raises(ValueError, match="one session"):
+        overview.attach(FILING, get, tmp_path)
+
+
+def test_support_uses_only_an_overview_of_the_same_council():
+    entry = {"source": source()}
+    assert overview.support(BODY, entry) == {"url": URL, "passages": PASSAGES}
+    assert overview.support("Narragansett Town Council", entry) is None
+    assert overview.support(BODY, None) is None

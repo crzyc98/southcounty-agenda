@@ -61,6 +61,8 @@ MINUTES_INDEX = {
     "Charlestown": "https://charlestownri.iqm2.com/Citizens/default.aspx",
     "Westerly": "https://clerkshq.com/Westerly-RI",
 }
+# Where a town posts the overview that a minutes recap may cite.
+OVERVIEW_HOSTS = {"www.northkingstownri.gov"}
 ACTION_LABELS = {
     "approval": "Approved",
     "deferral": "Deferred",
@@ -173,7 +175,7 @@ def image_only_numbers(passage, summary):
     return [n for n in re.findall(r"\d[\d,.]*\d|\d", summary) if n not in clerk]
 
 
-def claims(body, passages, draft):
+def claims(body, passages, draft, overview=None):
     if (
         set(draft) != {"drafter", "items"}
         or not isinstance(draft["drafter"], str)
@@ -194,6 +196,7 @@ def claims(body, passages, draft):
             "capped_amount",
             "vote",
             "summary",
+            "overview",
         }:
             raise ValueError("Unexpected claim")
         index = item["passage"]
@@ -218,6 +221,18 @@ def claims(body, passages, draft):
                 or not CAPPED.search(typed(text)[max(0, at - 140) : at])
             ):
                 raise ValueError("A capped amount needs an approved ceiling")
+        if "overview" in item:
+            # The town's own account may explain what a decision does. The
+            # action, amounts and vote still come from the minutes passage.
+            support = item["overview"]
+            paragraphs = overview["passages"] if overview else []
+            if type(support) is not int or not 0 <= support < len(paragraphs):
+                raise ValueError("Invalid overview citation")
+            if not item.get("summary"):
+                raise ValueError("An overview citation needs a summary")
+            if sensitive_item(body, paragraphs[support]):
+                raise ValueError("Unsupported overview paragraph")
+            result.append({"passage": index, "field": "overview", "value": support})
         if "summary" in item:
             summary = item["summary"]
             if (
@@ -319,7 +334,7 @@ def evaluate(state, source, draft, review=None):
         state.pop(body)
         return None, []
     try:
-        facts = claims(body, passages, draft)
+        facts = claims(body, passages, draft, source.get("overview"))
     except (KeyError, TypeError, ValueError):
         return None, []
     key = digest([entry["generation"], source, draft, facts])
@@ -533,6 +548,9 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
     ):
         return fallback
     minutes_url = source["url"]
+    overview = source.get("overview")
+    if overview and not trusted_url(overview.get("url"), OVERVIEW_HOSTS):
+        return fallback
     _, verified = evaluate(gate_state, source, draft, record.get("review"))
     if not verified:
         return fallback
@@ -557,6 +575,7 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
                 "capped_amount": item.get("capped_amount"),
                 "vote": votes.get(item["passage"]),
                 "minutes_url": minutes_url,
+                "overview_url": overview["url"] if "overview" in item else None,
             }
         )
     return {
@@ -636,7 +655,7 @@ def main():
             if source["body"] not in state:
                 raise SystemExit(f"Qualify {source['body']} first")
             # Raises the reason a draft is refused, for the drafter to fix.
-            claims(source["body"], source["passages"], draft)
+            claims(source["body"], source["passages"], draft, source.get("overview"))
             packet, _ = evaluate(state, source, draft)
             print(json.dumps(packet, ensure_ascii=False, indent=2))
             return

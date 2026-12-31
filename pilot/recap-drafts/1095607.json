@@ -1,17 +1,82 @@
-{"drafter": "claude-mythos-5-2", "items": [
-{"passage": 4, "action": "approval", "summary": "Pet sales: after a long public hearing, an amended animal ordinance adds rules on retail sales of dogs, cats and rabbits, effective January 1, 2027."},
-{"passage": 21, "action": "first_reading", "summary": "Data centers: zoning changes to the definitions and land use table had a first reading, with a second reading set for December 14."},
-{"passage": 17, "action": "approval", "summary": "Davisville Middle School: hiring a firm to manage construction of the capital improvement project was approved."},
-{"passage": 16, "action": "approval", "summary": "School projects: the project management contract for the Davisville Middle School and elementary school capital projects was extended through March 31, 2027."},
-{"passage": 22, "action": "approval", "summary": "Debt policy: the Debt Policy and Management/Fiscal Practices Policy was adopted after the council president was told town debt is not expected to increase."},
-{"passage": 23, "action": "approval", "summary": "Next year's budget: rules include building budgets from zero and justifying department requests that rise more than 4 percent."},
-{"passage": 18, "action": "deferral", "summary": "Wickford Middle School: the award for third-party quality and materials testing was postponed to the November 23 meeting."},
-{"passage": 2, "action": "discussion", "summary": "Quonset business park: planning staff described proposed changes to development rules; a councilor raised concerns about review time and unrecorded meetings."},
-{"passage": 5, "action": "discussion", "summary": "Public comment: speakers raised odors and noise from Bitumar, questioned the legal basis for Flock cameras and supported the Natural Forest Protection Act."},
-{"passage": 0, "action": "discussion", "summary": "West Davisville asphalt smell: the council president said Bitumar is trying three things and he would like DEM to add blue smoke recapture to its air rules."},
-{"passage": 19, "action": "first_reading", "summary": "Park Place stop signs: an ordinance change had a first reading, with a second reading set for December 14."},
-{"passage": 20, "action": "first_reading", "summary": "Esker Lane, Kettle Court and Pine Tree Circle stop signs: an ordinance change had a first reading, with a second reading set for December 14."},
-{"passage": 9, "action": "approval", "summary": "Fire Department: buying an inflatable decontamination tent without competitive bidding was approved.", "approved_amount": "$13,398.30"},
-{"passage": 14, "action": "approval", "summary": "Wickford Art Festival: licensed at Wilson Park for July 10 and 11, 2027, with up to 250 vendors, subject to conditions."},
-{"passage": 3, "action": "approval", "summary": "Tower Hill Road club: its alcohol license was changed to a limited class, and its alcohol, food service and dance licenses run through December 1, 2027."}
-]}
+{
+  "drafter": "claude-opus-5-6",
+  "items": [
+    {
+      "passage": 4,
+      "action": "approval",
+      "summary": "Pet sales: an ordinance prohibits the retail sale of dogs, cats and rabbits starting January 1, 2027. It passed after a long public hearing.",
+      "overview": 8
+    },
+    {
+      "passage": 21,
+      "action": "first_reading",
+      "summary": "Data centers: zoning changes to the definitions and land use table had a first reading, with a second reading set for December 14."
+    },
+    {
+      "passage": 17,
+      "action": "approval",
+      "summary": "Davisville Middle School: hiring a firm to manage construction of the capital improvement project was approved."
+    },
+    {
+      "passage": 16,
+      "action": "approval",
+      "summary": "School projects: the project management contract for the Davisville Middle School and elementary school capital projects was extended through March 31, 2027."
+    },
+    {
+      "passage": 22,
+      "action": "approval",
+      "summary": "Debt policy: the Debt Policy and Management/Fiscal Practices Policy was adopted after the council president was told town debt is not expected to increase."
+    },
+    {
+      "passage": 23,
+      "action": "approval",
+      "summary": "Next year's budget: rules include building budgets from zero and justifying department requests that rise more than 4 percent."
+    },
+    {
+      "passage": 18,
+      "action": "deferral",
+      "summary": "Wickford Middle School: the award for third-party quality and materials testing was postponed to the November 23 meeting."
+    },
+    {
+      "passage": 2,
+      "action": "discussion",
+      "summary": "Quonset business park: planning staff described proposed changes to development rules; a councilor raised concerns about review time and unrecorded meetings."
+    },
+    {
+      "passage": 5,
+      "action": "discussion",
+      "summary": "Public comment: speakers raised odors and noise from Bitumar, questioned the legal basis for Flock cameras and supported the Natural Forest Protection Act."
+    },
+    {
+      "passage": 0,
+      "action": "discussion",
+      "summary": "West Davisville asphalt smell: the council president said Bitumar is trying three things and he would like DEM to add blue smoke recapture to its air rules."
+    },
+    {
+      "passage": 19,
+      "action": "first_reading",
+      "summary": "Park Place stop signs: an ordinance change had a first reading, with a second reading set for December 14."
+    },
+    {
+      "passage": 20,
+      "action": "first_reading",
+      "summary": "Esker Lane, Kettle Court and Pine Tree Circle stop signs: an ordinance change had a first reading, with a second reading set for December 14."
+    },
+    {
+      "passage": 9,
+      "action": "approval",
+      "summary": "Fire Department: buying an inflatable decontamination tent without competitive bidding was approved.",
+      "approved_amount": "$13,398.30"
+    },
+    {
+      "passage": 14,
+      "action": "approval",
+      "summary": "Wickford Art Festival: licensed at Wilson Park for July 10 and 11, 2027, with up to 250 vendors, subject to conditions."
+    },
+    {
+      "passage": 3,
+      "action": "approval",
+      "summary": "Tower Hill Road club: its alcohol license was changed to a limited class, and its alcohol, food service and dance licenses run through December 1, 2027."
+    }
+  ]
+}

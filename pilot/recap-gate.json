@@ -908,6 +908,276 @@
             "confirmed": true
           }
         ]
+      },
+      "9208a52a03e6a7a9ef5e15f4b9a8ebebd9412179b428d3995ba9808af50fbe05": {
+        "id": "9208a52a03e6a7a9ef5e15f4b9a8ebebd9412179b428d3995ba9808af50fbe05",
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [
+          {
+            "passage": 4,
+            "field": "overview",
+            "value": 8,
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "summary",
+            "value": "Pet sales: an ordinance prohibits the retail sale of dogs, cats and rabbits starting January 1, 2027. It passed after a long public hearing.",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 4,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: McCoy / Second: Hill Ross",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "summary",
+            "value": "Data centers: zoning changes to the definitions and land use table had a first reading, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 21,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "summary",
+            "value": "Davisville Middle School: hiring a firm to manage construction of the capital improvement project was approved.",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 17,
+            "field": "parsed_vote",
+            "value": "Motion: Drew / Second: McCoy · President Mancini: recused himself from the vote",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "summary",
+            "value": "School projects: the project management contract for the Davisville Middle School and elementary school capital projects was extended through March 31, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 16,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "summary",
+            "value": "Debt policy: the Debt Policy and Management/Fiscal Practices Policy was adopted after the council president was told town debt is not expected to increase.",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 22,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: McCoy",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "summary",
+            "value": "Next year's budget: rules include building budgets from zero and justifying department requests that rise more than 4 percent.",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 23,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "summary",
+            "value": "Wickford Middle School: the award for third-party quality and materials testing was postponed to the November 23 meeting.",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "action",
+            "value": "deferral",
+            "confirmed": true
+          },
+          {
+            "passage": 18,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "summary",
+            "value": "Quonset business park: planning staff described proposed changes to development rules; a councilor raised concerns about review time and unrecorded meetings.",
+            "confirmed": true
+          },
+          {
+            "passage": 2,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "summary",
+            "value": "Public comment: speakers raised odors and noise from Bitumar, questioned the legal basis for Flock cameras and supported the Natural Forest Protection Act.",
+            "confirmed": true
+          },
+          {
+            "passage": 5,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "summary",
+            "value": "West Davisville asphalt smell: the council president said Bitumar is trying three things and he would like DEM to add blue smoke recapture to its air rules.",
+            "confirmed": true
+          },
+          {
+            "passage": 0,
+            "field": "action",
+            "value": "discussion",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "summary",
+            "value": "Park Place stop signs: an ordinance change had a first reading, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 19,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "summary",
+            "value": "Esker Lane, Kettle Court and Pine Tree Circle stop signs: an ordinance change had a first reading, with a second reading set for December 14.",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "action",
+            "value": "first_reading",
+            "confirmed": true
+          },
+          {
+            "passage": 20,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "summary",
+            "value": "Fire Department: buying an inflatable decontamination tent without competitive bidding was approved.",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "approved_amount",
+            "value": "$13,398.30",
+            "confirmed": true
+          },
+          {
+            "passage": 9,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "summary",
+            "value": "Wickford Art Festival: licensed at Wilson Park for July 10 and 11, 2027, with up to 250 vendors, subject to conditions.",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 14,
+            "field": "parsed_vote",
+            "value": "Voted on with the consent agenda · Unanimous · Motion: McCoy / Second: Page",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "summary",
+            "value": "Tower Hill Road club: its alcohol license was changed to a limited class, and its alcohol, food service and dance licenses run through December 1, 2027.",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "action",
+            "value": "approval",
+            "confirmed": true
+          },
+          {
+            "passage": 3,
+            "field": "parsed_vote",
+            "value": "Unanimous · Motion: Page / Second: Drew",
+            "confirmed": true
+          }
+        ]
       }
     }
   },
