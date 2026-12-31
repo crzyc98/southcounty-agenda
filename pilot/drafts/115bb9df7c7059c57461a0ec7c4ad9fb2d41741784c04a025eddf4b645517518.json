@@ -1,0 +1,21 @@
+{
+  "drafter": "claude-opus-5-6",
+  "sha256": "115bb9df7c7059c57461a0ec7c4ad9fb2d41741784c04a025eddf4b645517518",
+  "generated_on": "2026-12-30",
+  "overview": [
+    "Councilors meet with the state representatives for districts 33 and 34 and the state senator for district 36 in a work session."
+  ],
+  "evidence": [
+    "A WORK SESSION with Representative Teresa Tanzi (District 34), Representative Carol Hagan McEntee (District 33), and Senator Alana DiMario (District 36)."
+  ],
+  "items": [
+    {
+      "line": "A work session brings the council together with state legislators from districts 33, 34 and 36.",
+      "evidence": "A WORK SESSION with Representative Teresa Tanzi (District 34), Representative Carol Hagan McEntee (District 33), and Senator Alana DiMario (District 36)."
+    }
+  ],
+  "terms": {
+    "work session": "A work session is a meeting held to discuss a subject in depth rather than to conduct regular business."
+  },
+  "tags": []
+}
