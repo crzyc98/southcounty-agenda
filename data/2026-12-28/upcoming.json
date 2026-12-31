@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T13:46:44.961429-05:00",
+  "checked": "2026-12-31T07:29:29.187163-05:00",
   "state": [
     {
       "town": "Richmond",
@@ -7,6 +7,42 @@
       "start": "2027-01-04T17:30:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3130&MeetingID=1097734",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3924%5C2026%5C575056.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2027-01-04T17:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097771",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575111.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Hopkinton",
+      "body": "Town Council",
+      "start": "2027-01-04T18:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1479&MeetingID=1097770",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4512%5C2026%5C575110.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Exeter",
+      "body": "Town Council",
+      "start": "2027-01-04T18:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1182&MeetingID=1097777",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4390%5C2026%5C575121.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Exeter",
+      "body": "Town Council",
+      "start": "2027-01-04T18:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1182&MeetingID=1097781",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4390%5C2026%5C575126.pdf",
       "cancelled": false,
       "date_conflict": false
     },
@@ -25,6 +61,24 @@
       "start": "2027-01-04T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097675",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C574985.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Narragansett",
+      "body": "Town Council",
+      "start": "2027-01-04T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097786",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575131.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "New Shoreham",
+      "body": "Board of Tax Assessors",
+      "start": "2027-01-05T08:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2134&MeetingID=1097764",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4275%5C2026%5C575095.pdf",
       "cancelled": false,
       "date_conflict": false
     },
@@ -56,6 +110,15 @@
       "date_conflict": false
     },
     {
+      "town": "Westerly",
+      "body": "Economic Development Commission",
+      "start": "2027-01-05T16:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3934&MeetingID=1097774",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4457%5C2026%5C575114.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
       "town": "Richmond",
       "body": "Chariho Building Committee",
       "start": "2027-01-05T17:00:00-05:00",
@@ -70,6 +133,15 @@
       "start": "2027-01-05T17:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8806&MeetingID=1097727",
       "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8806%5C2026%5C575048.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Narragansett",
+      "body": "Conservation Commission - Tree Board",
+      "start": "2027-01-05T17:30:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2080&MeetingID=1097775",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5874%5C2026%5C575115.pdf",
       "cancelled": false,
       "date_conflict": false
     },
@@ -105,7 +177,7 @@
       "body": "Planning Commission",
       "start": "2027-01-05T18:30:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1097729",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4120%5C2026%5C575051.pdf",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4120%5C2026%5C575109.pdf",
       "cancelled": false,
       "date_conflict": false
     },
@@ -123,7 +195,16 @@
       "body": "School Committee",
       "start": "2027-01-05T19:00:00-05:00",
       "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097756",
-      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575086.pdf",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575094.pdf",
+      "cancelled": false,
+      "date_conflict": false
+    },
+    {
+      "town": "Narragansett",
+      "body": "Harbor Management Commission",
+      "start": "2027-01-05T19:00:00-05:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2084&MeetingID=1097773",
+      "agenda": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4253%5C2026%5C575113.pdf",
       "cancelled": false,
       "date_conflict": false
     },
