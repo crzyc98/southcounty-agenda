@@ -1846,10 +1846,10 @@
         "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3343&MeetingID=1097601",
         "time": "00:00"
       },
-      "problem": "First time in document '6:30 p.m' differs from 00:00",
+      "problem": "State agenda could not be confirmed",
       "first_posted": "2026-12-23T14:16",
       "status": "source_only",
-      "reason": "First time in document '6:30 p.m' differs from 00:00"
+      "reason": "State agenda could not be confirmed"
     },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097756": {
       "town": "North Kingstown",
