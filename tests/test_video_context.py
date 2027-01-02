@@ -450,3 +450,321 @@ def test_runner_allowlists_video_context_and_pending_status():
     assert channels["Narragansett Town Council"] == "UCaXrjLKjolyaFtqVXBLwEfg"
     pending = video_context.pending_filings()
     assert all(row["body"] in channels for row in pending)
+
+
+def _nk_source(meeting_id: str = "1096773", meeting_date: str = "2026-12-07") -> dict:
+    return {
+        "body": "North Kingstown Town Council",
+        "date": meeting_date,
+        "time": "18:00",
+        "meeting_id": meeting_id,
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CMinutes%5C4122%5C2026%5C574489.pdf",
+        "passages": [
+            (
+                "11. Remarks by new Town Council President\n"
+                "President Mancini spoke about finances, Quonset Business Park, and climate change."
+            )
+        ],
+    }
+
+
+def test_parse_local_video_filename_and_match_filing(tmp_path):
+    assert video_context.parse_local_video_filename(
+        Path("2027-01-11-nk-council.mp4")
+    ) == {"date": "2027-01-11", "body_hint": "North Kingstown Town Council"}
+    assert video_context.parse_local_video_filename(
+        Path("2026-11-23_south_kingstown.mov")
+    ) == {"date": "2026-11-23", "body_hint": "South Kingstown Town Council"}
+    assert video_context.parse_local_video_filename(Path("2026-11-02-meeting.mp4")) == {
+        "date": "2026-11-02",
+        "body_hint": None,
+    }
+    assert video_context.parse_local_video_filename(Path("council.mp4")) == {
+        "date": None,
+        "body_hint": None,
+    }
+
+    nk_src = _nk_source("1096773", "2026-12-07")
+    sk_src = _sk_source("1096999", "2026-12-07")
+    recaps_map = {
+        "1096773": {
+            "status": "posted",
+            "source": nk_src,
+            "draft": {"drafter": "claude-sonnet-5-6", "items": []},
+        },
+        "1096999": {
+            "status": "posted",
+            "source": sk_src,
+            "draft": {"drafter": "claude-sonnet-5-6", "items": []},
+        },
+    }
+    # Town hint disambiguates two towns meeting on the same date.
+    assert (
+        video_context.match_local_video_filing(
+            tmp_path / "2026-12-07-nk-council.mp4", recaps_map, {}
+        )
+        == "1096773"
+    )
+    # Without a hint, ambiguous same-day meetings are skipped.
+    assert (
+        video_context.match_local_video_filing(
+            tmp_path / "2026-12-07-council.mp4", recaps_map, {}
+        )
+        is None
+    )
+    # Already-staged filings are skipped.
+    assert (
+        video_context.match_local_video_filing(
+            tmp_path / "2026-12-07-nk-council.mp4", recaps_map, {"1096773": {}}
+        )
+        is None
+    )
+
+
+def test_scan_local_videos_transcribes_verifies_stages_and_archives(tmp_path):
+    videos_dir = tmp_path / "South County Agenda Videos"
+    videos_dir.mkdir()
+    mp4 = videos_dir / "2026-12-07-nk-council.mp4"
+    mp4.write_bytes(b"fake-mp4-bytes")
+    unmatched = videos_dir / "2027-02-01-nk-council.mp4"
+    unmatched.write_bytes(b"future-mp4")
+
+    nk_src = _nk_source("1096773", "2026-12-07")
+    recaps_path = tmp_path / "recaps.json"
+    state_path = tmp_path / "video-context.json"
+    private_dir = tmp_path / "private"
+    key_file = tmp_path / "gemini-key"
+    key_file.write_text("fake-gemini-key\n")
+    recaps_path.write_text(
+        json.dumps(
+            {
+                "1096773": {
+                    "status": "posted",
+                    "source": nk_src,
+                    "draft": {
+                        "drafter": "claude-sonnet-5-6",
+                        "items": [
+                            {
+                                "passage": 0,
+                                "action": "discussion",
+                                "summary": "Council priorities: the president named finances, Quonset ties, and climate initiatives.",
+                            }
+                        ],
+                    },
+                }
+            }
+        )
+    )
+
+    def fake_transcriber(path: Path) -> list[tuple[str, str]]:
+        assert path == mp4
+        return [
+            (
+                "00:05-00:20",
+                "Welcome to the December 7, 2026 North Kingstown Town Council meeting.",
+            ),
+            (
+                "12:15-12:50",
+                "The council president emphasized multi-year fiscal planning, Quonset cooperation, and coastal climate resilience.",
+            ),
+        ]
+
+    calls: list[str] = []
+
+    def gemini_handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        if "gemini-3.5-flash:" in request.url.path:
+            payload = {
+                "video_date_iso": "2026-12-07",
+                "video_session_type": "Regular Meeting",
+                "video_title_or_opening": "North Kingstown Town Council",
+                "items": [
+                    {
+                        "passage": 0,
+                        "start_time": "12:15",
+                        "end_time": "12:50",
+                        "discussion_note": "The council president emphasized multi-year fiscal planning, Quonset cooperation, and coastal climate resilience.",
+                        "confidence": "high",
+                    }
+                ],
+            }
+        else:
+            payload = {
+                "passage": 0,
+                "confirmed": True,
+                "timestamp_accurate": True,
+                "privacy_ok": True,
+                "notes": "Matches transcript excerpt.",
+            }
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [{"content": {"parts": [{"text": json.dumps(payload)}]}}],
+                "usageMetadata": {"promptTokenCount": 500, "candidatesTokenCount": 80},
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(gemini_handler)) as client:
+        report = video_context.scan_local_videos(
+            videos_dir=videos_dir,
+            recaps_path=recaps_path,
+            state_path=state_path,
+            private_dir=private_dir,
+            gemini_key_file=key_file,
+            transcriber=fake_transcriber,
+            client=client,
+        )
+
+    assert report["errors"] == []
+    assert len(report["processed"]) == 1
+    assert len(report["skipped"]) == 1
+    assert report["skipped"][0]["filename"] == "2027-02-01-nk-council.mp4"
+    assert not mp4.exists()
+    archived = videos_dir / "processed" / "2026-12-07-nk-council.mp4"
+    assert archived.is_file()
+    assert unmatched.is_file()
+    assert (private_dir / "1096773-transcript.txt").is_file()
+    assert len(calls) == 2
+
+    staged = json.loads(state_path.read_text())
+    assert staged["1096773"]["source_kind"] == "local_video"
+    assert staged["1096773"]["video_url"] is None
+    assert staged["1096773"]["items"][0]["timestamp"] == "12:15"
+
+    # Re-scanning is a no-op and does not need an API key or re-transcribe processed/.
+    second = video_context.scan_local_videos(
+        videos_dir=videos_dir,
+        recaps_path=recaps_path,
+        state_path=state_path,
+        private_dir=private_dir,
+        gemini_key_file=tmp_path / "missing-key",
+    )
+    assert second["processed"] == []
+    assert second["errors"] == []
+
+
+def test_local_video_renders_without_youtube_link_and_runner_scans_idle(
+    tmp_path, capsys
+):
+    root = tmp_path / "pilot"
+    root.mkdir()
+    (root / "text").mkdir()
+
+    nk_src = _nk_source("1096773", "2026-12-07")
+    draft = {
+        "drafter": "claude-sonnet-5-6",
+        "items": [
+            {
+                "passage": 0,
+                "action": "discussion",
+                "summary": "Council priorities: the president named finances, Quonset ties, and climate initiatives.",
+            }
+        ],
+    }
+    gate: dict = {}
+    recaps.qualify(gate, nk_src["body"])
+    packet, _ = recaps.evaluate(gate, nk_src, draft)
+    assert packet is not None
+    review = {
+        "id": packet["id"],
+        "reviewer": "gemini-4-neon (automated)",
+        "checks": [{**fact, "confirmed": True} for fact in packet["claims"]],
+    }
+    _, verified = recaps.evaluate(gate, nk_src, draft, review)
+    assert verified
+
+    (root / "state.json").write_text(
+        json.dumps(
+            {
+                "documents": {
+                    "nk-1": {
+                        "town": "North Kingstown",
+                        "body": nk_src["body"],
+                        "date": nk_src["date"],
+                        "time": nk_src["time"],
+                        "url": "https://www.northkingstownri.gov/AgendaCenter/ViewFile/Agenda/_12072026-1",
+                        "state": {
+                            "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=4122&MeetingID=1096773",
+                            "time": nk_src["time"],
+                        },
+                        "status": "pending",
+                    }
+                }
+            }
+        )
+    )
+    (root / "recap-gate.json").write_text(json.dumps(gate))
+    (root / "recaps.json").write_text(
+        json.dumps(
+            {
+                "1096773": {
+                    "status": "posted",
+                    "check": {
+                        "ok": True,
+                        "body": nk_src["body"],
+                        "date": nk_src["date"],
+                        "time": nk_src["time"],
+                        "meeting_id": "1096773",
+                    },
+                    "source": nk_src,
+                    "draft": draft,
+                }
+            }
+        )
+    )
+    (root / "video-context.json").write_text(
+        json.dumps(
+            {
+                "1096773": {
+                    "body": nk_src["body"],
+                    "date": nk_src["date"],
+                    "meeting_id": "1096773",
+                    "source_kind": "local_video",
+                    "video_url": None,
+                    "video_date": nk_src["date"],
+                    "session_type": "Regular Meeting",
+                    "extractor": "gemini-3.5-flash",
+                    "verifier": "gemini-3.5-flash-lite (automated)",
+                    "items": [
+                        {
+                            "passage": 0,
+                            "start_seconds": 735,
+                            "timestamp": "12:15",
+                            "note": "The council president emphasized multi-year fiscal planning and coastal climate resilience.",
+                        }
+                    ],
+                }
+            }
+        )
+    )
+
+    settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
+    settings["content"]["video_context"] = True
+    out = tmp_path / "site-nk"
+    council.build(
+        root=root,
+        output=out,
+        settings=settings,
+        now=datetime(2026, 12, 10, 12, 0, tzinfo=ZoneInfo("America/New_York")),
+    )
+    html = (out / "north-kingstown/2026-12-07-1800/index.html").read_text()
+    assert "From the meeting recording (not the official record):" in html
+    assert "(at 12:15)" in html
+    assert "Watch the meeting" not in html
+
+    # Runner scan-local-videos exits cleanly offline when videos dir is empty.
+    empty_dir = tmp_path / "empty-videos"
+    empty_dir.mkdir()
+    code = runner.main(
+        [
+            "scan-local-videos",
+            "--root",
+            str(root),
+            "--videos-dir",
+            str(empty_dir),
+            "--json",
+        ]
+    )
+    assert code == 0
+    out_json = json.loads(capsys.readouterr().out)
+    assert out_json == {"processed": [], "skipped": [], "errors": []}

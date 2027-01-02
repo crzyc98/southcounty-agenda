@@ -84,7 +84,7 @@ Merging the PR publishes it: `weekly.yml` runs in `publish_saved` mode when `mai
 
 ## Scheduled T3 tasks
 
-1. **Mac Studio council & recap runner** (hourly interval): fetches `origin/main` in a clean worktree, runs `sca.runner status --json`, exits immediately if `council_drafts`, `council_reviews`, and `recaps` are all `0` (naming any PR listed under `covered`), and otherwise executes [drafting.md](drafting.md), [reviewing.md](reviewing.md), and [recaps.md](recaps.md), opening a PR against protected `main`.
+1. **Mac Studio council & recap runner** (hourly interval): fetches `origin/main` in a clean worktree, runs `sca.runner status --json` and `sca.runner scan-local-videos --json` (exits immediately offline if `~/South County Agenda Videos/` has no matching recordings), exits immediately if `council_drafts`, `council_reviews`, `recaps`, and local video work are all `0` (naming any PR listed under `covered`), and otherwise executes [drafting.md](drafting.md), [reviewing.md](reviewing.md), and [recaps.md](recaps.md), opening a PR against protected `main`.
 2. **Mac Studio midweek previews** (Sunday–Friday at 07:25 Eastern): follows [midweek.md](midweek.md) to draft, validate, PR, and publish queued midweek weekly-list previews.
 3. **Reader reports** (daily at 08:30 Eastern): follows [feedback.md](feedback.md) to check reports in the private inbox and publish confirmed corrections. Stops immediately if none are open.
 
