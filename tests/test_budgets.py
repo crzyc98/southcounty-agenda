@@ -19,9 +19,9 @@ def _settings(*, enabled=True):
     return settings
 
 
-def test_budgets_switch_is_off_by_default():
+def test_budgets_switch_follows_the_owner_decision():
     settings = yaml.safe_load(Path("config/pilot.yaml").read_text())
-    assert settings["content"]["budgets"] is False
+    assert settings["content"]["budgets"] is True
 
 
 def test_distinguishes_proposals_from_adopted_and_exposes_missing_versions():
@@ -143,8 +143,8 @@ def test_council_build_renders_budgets_only_when_enabled(tmp_path):
     council.build(tmp_path, on_out, date(2026, 12, 16), _settings(enabled=True))
     raw = (on_out / "budgets/index.html").read_text()
     page = BeautifulSoup(raw, "html.parser")
-    assert "$115,200,000 (proposed 2026-03-02)" in page.text
-    assert "Adopted figure: not recorded" in page.text
+    version = page.select_one(".items li").text
+    assert "Proposed: $115,200,000" in version and "March 2, 2026" in version
     assert "Adopted budget not recorded yet" in page.text
     assert page.select_one(
         'a[href="https://www.northkingstownri.gov/fy27-proposed.pdf"]'

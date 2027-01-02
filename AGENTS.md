@@ -7,7 +7,7 @@ South County Agenda is an unofficial digest of public meetings in nine Rhode Isl
 - [TASKS.md](TASKS.md): owner decisions, release gates and current status. It wins if anything here disagrees, except on private data.
 - [PRD](South%20County%20Agenda%20PRD.md): product rules, including the twelve content rules.
 - [README.md](README.md): how the weekly and council pipelines work.
-- `docs/`: one runbook per job. Read the matching one before doing that job: [drafting](docs/drafting.md), [reviewing](docs/reviewing.md), [recaps](docs/recaps.md), [midweek](docs/midweek.md), [reader reports](docs/feedback.md), [meeting history](docs/public-history.md), [Mac Studio runner](docs/mac-studio-runner.md).
+- `docs/`: one runbook per job. Read the matching one before doing that job: [drafting](docs/drafting.md), [reviewing](docs/reviewing.md), [recaps](docs/recaps.md), [midweek](docs/midweek.md), [budget pages](docs/budgets.md), [reader reports](docs/feedback.md), [meeting history](docs/public-history.md), [Mac Studio runner](docs/mac-studio-runner.md).
 
 ## Commands
 
@@ -33,7 +33,7 @@ Tests run offline from saved fixtures. Keep it that way.
 
 ## Rules that are easy to break
 
-- **Merging can publish.** A merge that touches `data/*/summaries.json`, `data/history.json`, or `pilot/reviews.json`, `recaps.json` or `corrections.json` deploys the site at once, unless a workflow merged it with its own token. Other changes go live with the next deployment, whatever starts it.
+- **Merging can publish.** A merge that touches `data/*/summaries.json`, `data/history.json`, or `pilot/reviews.json`, `recaps.json`, `corrections.json` or `budget-guides.json` deploys the site at once, unless a workflow merged it with its own token. Other changes go live with the next deployment, whatever starts it.
 - **Running a workflow can publish or send.** Never dispatch one that collects, publishes or sends unless the user asks or the runbook you are following calls for it. That covers `pilot.yml`, `schedule-monitor.yml` (it starts missed runs), `sunday-digest.yml` in `send` mode and every `weekly.yml` mode, because even a `test` run on `main` can start the Sunday email. Never delete a `sunday-digest-*` tag or resend an uncertain edition.
 - **Release gates are automatic.** Don't flip a switch in `config/pilot.yaml`, enable a town or edit accuracy records to release something early. Fixtures and replays never satisfy a live gate.
 - **Nothing may wait on the owner.** Don't add manual review, approval or publishing steps. The owner may supply a meeting video for local transcription, but no job may need or wait for one. Never automate the download from a site that bars it.

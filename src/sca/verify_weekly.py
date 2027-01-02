@@ -27,6 +27,8 @@ def verify_councils(fetch, public):
     index = root / "index.html"
     check(index)
     check(root / "about/index.html")
+    for page in sorted((root / "budgets").glob("**/index.html")):
+        check(page)
     home = BeautifulSoup(index.read_text(), "html.parser")
     for link in home.select("li:has(p.label) h3 a"):
         if link.get_text(strip=True).endswith("Town Council"):

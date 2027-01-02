@@ -41,6 +41,18 @@ test("files a single private issue, with reader text contained inside the body",
   assert.ok(!issue.body.includes(env.GITHUB_TOKEN));
 });
 
+test("accepts a budget page and nothing that only resembles one", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async (url) =>
+    url === repo ? Response.json({ private: true }) : Response.json({ number: 1 }, { status: 201 })
+  );
+  await submit({ page: "/council/budgets/north-kingstown-fy2027/", message }, 204);
+  assert.equal(fetch.mock.callCount(), 2);
+  for (const path of ["/council/budgets/", "/council/budgets/north-kingstown/", "/council/budgets/north-kingstown-fy2027/x/"]) {
+    await submit({ page: path, message }, 400);
+  }
+  assert.equal(fetch.mock.callCount(), 2);
+});
+
 test("rejects invalid input locally and ignores the honeypot", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch", () => assert.fail("unexpected network request"));
   for (const from of [null, "null", "https://other.example", "http://digest.example"]) {

@@ -1,0 +1,22 @@
+[
+  {
+    "town": "North Kingstown",
+    "fiscal_year": "FY2027",
+    "version_id": "nk-fy2027-proposed",
+    "stage": "proposed",
+    "label": "Town manager’s proposed budget",
+    "dated": "2026-03-09",
+    "source_url": "https://www.northkingstownri.gov/DocumentCenter/View/13902/FY2027-TM-Proposed-Budget_final",
+    "total_usd": 129978202
+  },
+  {
+    "town": "North Kingstown",
+    "fiscal_year": "FY2027",
+    "version_id": "nk-fy2027-adopted",
+    "stage": "adopted",
+    "label": "Budget adopted by the Town Council",
+    "dated": "2026-04-27",
+    "source_url": "https://www.northkingstownri.gov/Archive.aspx?ADID=242",
+    "total_usd": 130731848
+  }
+]

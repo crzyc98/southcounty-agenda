@@ -107,6 +107,7 @@ def test_all_councils_render_reviewed_public_fields_only(tmp_path):
     assert set(served) == {
         "council/",
         "council/about/",
+        "council/budgets/",
         *("council/" + path.removesuffix("index.html") for path in published.values()),
     }
     route = "council/" + published["5"].removesuffix("index.html")

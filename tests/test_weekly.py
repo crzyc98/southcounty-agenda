@@ -326,6 +326,7 @@ def test_merged_midweek_previews_publish_without_the_correction_check():
         "pilot/corrections.json",
         "pilot/reviews.json",
         "pilot/recaps.json",
+        "pilot/budget-guides.json",
         "data/*/summaries.json",
         "data/history.json",
     ]
