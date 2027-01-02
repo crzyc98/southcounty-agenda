@@ -14,6 +14,8 @@ Owner decision, December 31, 2026: the owner may choose to download a council me
 
 Owner decision, January 1, 2027: publish town budget pages, starting with North Kingstown's 2026–27 budget. This turns on `content.budgets` ahead of Phase 5 and documented reader demand. Each page needs an independent review of every claim and hides itself if its content changes afterward ([runbook](docs/budgets.md)). Nothing waits for a new page, and towns without one are listed as not covered.
 
+Owner decision, January 2, 2027: allow local-only Google API keys in `~/.sca/` on the Mac Studio (`youtube-api-key` and `gemini-api-key`, never committed and never in GitHub Actions) to attach first-party YouTube discussion context and timestamped links to verified South Kingstown and Narragansett council recaps (`sca.video_context`). Video notes require code-enforced date matching, independent clip verification by a second Gemini model, and strict editorial/privacy checks; minutes remain the sole authority for actions, votes and dollar amounts. Publication stays gated behind `content.video_context: false` in `config/pilot.yaml` until reviewed locally.
+
 - Publish council pages only after #19. Release expanded boards after council publication, with the separate recap checks in #30.
 - Publish events and start Sunday delivery only after four live weeks without uncorrected errors (#32). Keep the county rollout for later, after four consecutive automated sends (#36).
 

@@ -565,6 +565,7 @@ def public_recap(doc, record, gate_state, *, meeting_id=None):
         action = item["action"]
         items.append(
             {
+                "passage": item["passage"],
                 "action": action,
                 "action_label": ACTION_LABELS[action],
                 "summary": " ".join(item["summary"].split())

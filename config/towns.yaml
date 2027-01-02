@@ -22,6 +22,7 @@ Narragansett:
   # The town's Granicus index bars robots, so council agendas come from the state filing.
   council:
     platform: State
+    youtube_channel_id: UCaXrjLKjolyaFtqVXBLwEfg
   # Granicus bars robots for these boards too. Names are as filed with the state.
   boards:
     School Committee:
@@ -70,6 +71,7 @@ South Kingstown:
   council:
     platform: CivicClerk
     agenda_url: https://southkingstownri.api.civicclerk.com
+    youtube_channel_id: UCOz_gL-w5KrVcyoMxojLVmw
   boards:
     School Committee: {platform: State, entity: 3349}
     Planning Board: {platform: State, entity: 3343}
