@@ -1,10 +1,10 @@
 {
-  "checked": "2027-01-01T20:35:24-05:00",
+  "checked": "2027-01-02T01:12:31-05:00",
   "reports_since": "2026-12-28T17:49:37-05:00",
   "inbox_gaps": [],
   "clean_weeks": 0,
   "needed": 4,
-  "unresolved": 1,
+  "unresolved": 0,
   "passed_on": null,
   "weeks": [
     {
@@ -25,11 +25,11 @@
     },
     {
       "week": "2026-12-28",
-      "result": "open report",
+      "result": "no report form",
       "previews": 0,
       "live_check": null,
       "corrections": [],
-      "open_reports": 1
+      "open_reports": 0
     }
   ]
 }

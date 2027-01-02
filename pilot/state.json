@@ -1826,31 +1826,6 @@
       "draft": "0920652e4728dbf897175b169437f1cce8740035d0e546ecf504882a70414d97",
       "review": "reviewed"
     },
-    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3343&MeetingID=1097601": {
-      "town": "South Kingstown",
-      "body": "South Kingstown Planning Board",
-      "first_seen": "2026-12-23T22:39:08-05:00",
-      "versions": [
-        {
-          "sha256": "27635c45472e7dea872fbf0a4e30cbaa71e2ebc99ec63099ee855f70c720194c",
-          "seen": "2026-12-23T22:39:08-05:00"
-        }
-      ],
-      "date": "2027-01-01",
-      "time": "00:00",
-      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3946%5C2026%5C574865.pdf",
-      "posted_at": "2026-12-23T14:16",
-      "sha256": "27635c45472e7dea872fbf0a4e30cbaa71e2ebc99ec63099ee855f70c720194c",
-      "revised": false,
-      "state": {
-        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3343&MeetingID=1097601",
-        "time": "00:00"
-      },
-      "problem": "State agenda could not be confirmed",
-      "first_posted": "2026-12-23T14:16",
-      "status": "source_only",
-      "reason": "State agenda could not be confirmed"
-    },
     "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097756": {
       "town": "North Kingstown",
       "body": "North Kingstown School Committee",
@@ -2429,6 +2404,38 @@
       "draft": "f57d4e81ad27e7b67e459a75c517b7256b8902bd180a74249d77957f4a36de58",
       "validated_at": "2026-12-30T20:52:26-05:00",
       "review": "reviewed"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097051": {
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "first_seen": "2027-01-02T01:11:31-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2027-01-01",
+      "time": "19:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C573659.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097051",
+        "time": "19:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
+    },
+    "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1097520": {
+      "town": "South Kingstown",
+      "body": "South Kingstown Town Council",
+      "first_seen": "2027-01-02T01:11:31-05:00",
+      "versions": [],
+      "backfill": true,
+      "date": "2027-01-01",
+      "time": "12:00",
+      "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3943%5C2026%5C574668.pdf",
+      "state": {
+        "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3354&MeetingID=1097520",
+        "time": "12:00"
+      },
+      "status": "source_only",
+      "reason": "Meeting held before previews began"
     }
   },
   "towns": {

@@ -1,5 +1,5 @@
 {
-  "run_at": "2027-01-01T20:30:20-05:00",
+  "run_at": "2027-01-02T01:07:21-05:00",
   "seconds": 163.8,
   "towns": {
     "Charlestown": {
@@ -39,23 +39,21 @@
     }
   },
   "alerts": [
-    "Charlestown: no new council documents for 20 days",
-    "Westerly: no new council documents for 20 days"
+    "Charlestown: no new council documents for 21 days",
+    "Westerly: no new council documents for 21 days"
   ],
-  "warnings": [
-    "South Kingstown Planning Board 2027-01-01: State agenda could not be confirmed"
-  ],
+  "warnings": [],
   "counts": {
     "awaiting_draft": 0,
     "awaiting_manual_review": 0,
     "reviewed": 4,
-    "source_only": 1
+    "source_only": 0
   },
   "metrics": {
-    "documents": 33,
+    "documents": 32,
     "previews_screened": 15,
     "drafts_rejected": 16,
-    "median_hours_posted_to_seen": 67.6,
+    "median_hours_posted_to_seen": 71.3,
     "median_hours_seen_to_preview": 6.0,
     "mean_review_minutes": 2.0,
     "paid_api_cost_usd": 0
