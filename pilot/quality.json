@@ -1,11 +1,11 @@
 {
-  "checked": "2027-01-01T20:35:30-05:00",
+  "checked": "2027-01-02T01:12:35-05:00",
   "since": "2026-12-14",
-  "due": 7,
+  "due": 6,
   "pending": 0,
   "missing_times": 0,
   "on_time": 4,
-  "percent": 57.1,
+  "percent": 66.7,
   "previews": 15,
   "errors": 0,
   "errors_per_100": 0.0,
@@ -16,7 +16,7 @@
   "owner_work": {
     "minutes": null,
     "recorded_days": 0,
-    "days": 18
+    "days": 19
   },
   "agendas": [
     {
@@ -38,16 +38,6 @@
       "live": "2026-12-19T08:33:35-05:00",
       "hours": 37.7,
       "result": "late"
-    },
-    {
-      "meeting_id": "1097601",
-      "sha256": "27635c45472e7dea872fbf0a4e30cbaa71e2ebc99ec63099ee855f70c720194c",
-      "body": "South Kingstown Planning Board",
-      "date": "2027-01-01",
-      "posted": "2026-12-23T14:16:00-05:00",
-      "live": null,
-      "hours": null,
-      "result": "no preview"
     },
     {
       "meeting_id": "1097771",
