@@ -2,7 +2,8 @@
 
 The accuracy gate records a check only after this passes. It confirms that
 a public meeting page offers the form, the deployed function accepts a report,
-and the report reaches the private inbox. It then closes its own test report.
+and the report reaches the private inbox. It then closes its own test report and
+waits for it to leave the list of open reports, which the gate reads next.
 Output never includes report text or links, because workflow logs are public.
 """
 
@@ -28,6 +29,7 @@ OURS = re.compile(
 )
 PAGES = 5  # meeting pages to try before deciding that the form is missing
 ATTEMPTS = 6
+CLEAR_ATTEMPTS = 13  # GitHub can list a closed issue as open for a while
 WAIT = 5  # seconds between looks at the inbox
 
 
@@ -60,9 +62,20 @@ def close(github, issues):
         github.close_report(issue["number"])
 
 
+def wait_until_cleared(github, issues, sleep):
+    numbers = {issue["number"] for issue in issues}
+    for attempt in range(CLEAR_ATTEMPTS):
+        if attempt:
+            sleep(WAIT)
+        if numbers.isdisjoint(i["number"] for i in github.inbox_issues()):
+            return
+    raise RuntimeError("The closed test report is still listed as open")
+
+
 def check(site, github, sleep=time.sleep):
     # Clear any test an earlier run could not close. An open one holds the gate.
-    close(github, [i for i in github.inbox_issues() if OURS.fullmatch(i["body"] or "")])
+    stale = [i for i in github.inbox_issues() if OURS.fullmatch(i["body"] or "")]
+    close(github, stale)
     page = find_form(site)
     message = MESSAGE.format(uuid.uuid4().hex)
     response = site.post(
@@ -85,6 +98,7 @@ def check(site, github, sleep=time.sleep):
             close(github, arrived)
             if not arrived[0]["body"].startswith(f"Page: {page}\n"):
                 raise RuntimeError("The report arrived with the wrong page")
+            wait_until_cleared(github, stale + arrived, sleep)
             return page
     raise RuntimeError("The form accepted a report that never reached the inbox")
 
