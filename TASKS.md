@@ -93,7 +93,7 @@ Owner decision, December 13, 2026: these use data the weekly site already holds 
 - [x] Look for similar official meeting summaries from Narragansett and South Kingstown. Checked December 16, 2026 ([audit](docs/sources.md#meeting-video-and-transcript-audit--december-16-2026-156)): neither town publishes written meeting overviews, and no robots- and terms-compliant automated transcript path exists for YouTube or Granicus (#156).
 - [x] Verify board and session before saying minutes are pending. Link to the minutes index when verification fails.
 - [x] Count clean live weeks automatically (#32). The council pipeline saves `pilot/accuracy.json` and updates the table on the issue. `content.events` and `content.digest` are on but have no effect until it passes, so both start without an owner step.
-- [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours. The first week is December 14–20, 2026, so the earliest pass is January 11, 2027.
+- [ ] Gate: four live weeks with no uncorrected errors. Log corrections within 48 hours. The report form first worked on December 28, 2026, partway through a week, so the first week that can count is January 4–10, 2027 and the earliest pass is February 1, 2027.
 
 ## 4. Digest and events
 - [x] Filter verified [library, recreation and land trust events](docs/sources.md#community-event-feeds-33) by date, town and category. Link to organizers and drop canceled, expired or stale entries.

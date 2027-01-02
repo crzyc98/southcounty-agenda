@@ -22,16 +22,24 @@ def body(message, page=PAGE):
 
 
 class Inbox:
-    def __init__(self, *bodies):
+    def __init__(self, *bodies, lag=0):
         self.open = dict(enumerate(bodies, 1))
         self.closed = []
+        self.lag = lag  # reads that still list a report after it is closed
+        self.lingering = {}
 
     def inbox_issues(self):
-        return [{"number": n, "body": b} for n, b in self.open.items()]
+        listed = self.open | {n: b for n, (b, _) in self.lingering.items()}
+        self.lingering = {
+            n: (b, left - 1) for n, (b, left) in self.lingering.items() if left > 1
+        }
+        return [{"number": n, "body": b} for n, b in listed.items()]
 
     def close_report(self, number):
         self.closed.append(number)
-        del self.open[number]
+        text = self.open.pop(number, None)
+        if self.lag and text is not None:
+            self.lingering[number] = (text, self.lag)
 
 
 def run(inbox, status=204, html=FORM, delivers=True, page=PAGE):
@@ -72,6 +80,17 @@ def test_test_report_is_delivered_and_only_test_reports_are_closed():
     assert run(inbox) == PAGE
     assert inbox.closed == [5, 99]
     assert list(inbox.open.values()) == readers
+
+
+def test_the_gate_never_sees_a_test_report_that_was_just_closed():
+    inbox = Inbox(body("The date is wrong."), lag=3)
+    assert run(inbox) == PAGE
+    assert [i["number"] for i in inbox.inbox_issues()] == [1]
+
+
+def test_a_test_report_that_stays_listed_fails_the_check():
+    with pytest.raises(RuntimeError, match="still listed as open"):
+        run(Inbox(lag=1000))
 
 
 @pytest.mark.parametrize(
