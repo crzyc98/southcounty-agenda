@@ -1,6 +1,6 @@
 {
   "sk-library-peacedale": {
-    "checked": "2027-01-02T01:11:17-05:00",
+    "checked": "2027-01-02T10:47:25-05:00",
     "failed": false,
     "items": [
       {
@@ -482,31 +482,55 @@
         "all_day": false,
         "location": "CLC Multipurpose Room, Peace Dale Library",
         "url": "https://skpl.libcal.com/event/18016944"
+      },
+      {
+        "id": "LibCal-18616-18171802",
+        "title": "Children's Room Scavenger Hunt",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-02-01T09:00:00-05:00",
+        "ends": "2027-02-01T17:00:00-05:00",
+        "all_day": false,
+        "location": "Peace Dale Children's Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18171802"
+      },
+      {
+        "id": "LibCal-18616-18201236",
+        "title": "Literacy Volunteers of Washington County Drop-In Hours",
+        "town": "South Kingstown",
+        "category": "library",
+        "organizer": "South Kingstown Public Library",
+        "starts": "2027-02-01T10:00:00-05:00",
+        "ends": "2027-02-01T12:00:00-05:00",
+        "all_day": false,
+        "location": "CLC Multipurpose Room, Peace Dale Library",
+        "url": "https://skpl.libcal.com/event/18201236"
       }
     ]
   },
   "nk-events": {
-    "checked": "2027-01-02T01:11:18-05:00",
+    "checked": "2027-01-02T10:47:25-05:00",
     "failed": false,
     "items": []
   },
   "nk-recreation": {
-    "checked": "2027-01-02T01:11:27-05:00",
+    "checked": "2027-01-02T10:47:35-05:00",
     "failed": false,
     "items": []
   },
   "narr-recreation": {
-    "checked": "2027-01-02T01:11:28-05:00",
+    "checked": "2027-01-02T10:47:36-05:00",
     "failed": false,
     "items": []
   },
   "sk-recreation": {
-    "checked": "2027-01-02T01:11:28-05:00",
+    "checked": "2027-01-02T10:47:36-05:00",
     "failed": false,
     "items": []
   },
   "ri-land-trust-council": {
-    "checked": "2027-01-02T01:11:31-05:00",
+    "checked": "2027-01-02T10:47:38-05:00",
     "failed": false,
     "items": [
       {
