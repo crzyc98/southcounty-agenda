@@ -28,6 +28,7 @@ from sca import (
     panel,
     recaps,
     topics,
+    video_context,
     voting,
 )
 from sca.build.site import COLORS, PORTAL, filing_id, listing, place, web_url
@@ -219,6 +220,13 @@ def build(
     )
     path = root / "recap-gate.json"
     gate_state = json.loads(path.read_text()) if recap_enabled and path.exists() else {}
+    video_context_enabled = bool(
+        recap_enabled and settings.get("content", {}).get("video_context")
+    )
+    path = root / "video-context.json"
+    video_records = (
+        json.loads(path.read_text()) if video_context_enabled and path.exists() else {}
+    )
     urls = Counter(doc["url"] for doc in documents.values())
     events_enabled = previews and accuracy.enabled(settings, "events", root)
     path = root / "events.json"
@@ -286,6 +294,27 @@ def build(
             if m["recap"] and m["recap"]["status"] != "verified" and record:
                 doc = {**m, "time": m["clock"], "state": {"source": m["state_url"]}}
                 m["recap"]["early"] = overview.public(doc, record, m["id"])
+            elif (
+                video_context_enabled
+                and m["recap"]
+                and m["recap"]["status"] == "verified"
+                and record
+                and m["id"] in video_records
+            ):
+                doc = {**m, "time": m["clock"], "state": {"source": m["state_url"]}}
+                vctx = video_context.public_context(
+                    doc, record, video_records.get(m["id"]), meeting_id=m["id"]
+                )
+                if vctx:
+                    m["recap"]["video"] = {"url": vctx["url"]}
+                    by_passage = vctx["notes_by_passage"]
+                    for item in m["recap"]["items"]:
+                        if note := by_passage.get(item.get("passage")):
+                            item["video_note"] = note
+                    for group in m["recap"]["groups"]:
+                        for item in group["items"]:
+                            if note := by_passage.get(item.get("passage")):
+                                item["video_note"] = note
     env = Environment(
         loader=FileSystemLoader("templates"),
         autoescape=True,

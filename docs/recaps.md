@@ -69,3 +69,13 @@ The summary rules above apply, with these differences:
 - Say what was decided or discussed, not how well the meeting went. Claims about town progress are the town's: write “The town manager said”.
 
 Run `uv run python -m sca.overview packet <filing>` until it prints a packet. Use the same kind of independent reviewer and the same review format as for minutes. Ask the reviewer to check each claim against the cited paragraph only. Then run `uv run python -m sca.overview publish <filing> --review <file>`. Every claim must be confirmed, with at most three tries. The Sunday email uses minutes recaps only.
+
+## Video discussion context (`sca.video_context`)
+
+For councils with a public YouTube channel configured in `config/towns.yaml` (South Kingstown and Narragansett), the Mac Studio may attach labeled discussion notes and clickable timestamp links to already-verified minutes recaps without downloading or scraping video:
+
+- Check pending posted recaps offline: `uv run python -m sca.video_context status --json`.
+- Run discovery, extraction, independent clip verification and staging locally: `uv run python -m sca.video_context run` (or `--filing <id>`).
+- Keys stay local in `~/.sca/youtube-api-key` and `~/.sca/gemini-api-key` (`chmod 600`), never committed and never placed in GitHub Actions. Raw extraction and clip-verification JSON files stay private under `~/.sca/video-context/`.
+- Every staged entry in `pilot/video-context.json` must pass YouTube Data API v3 regular-meeting matching (excluding Executive Sessions and ambiguous dates), code-enforced `video_date_iso == filing.date` verification, independent clip verification by a second Gemini model (`gemini-3.5-flash` → `gemini-3.5-flash-lite`), and strict local editorial/privacy validation (no votes, outcomes, dollar amounts, jargon, private names, street numbers or sensitive items).
+- Official minutes remain the sole authority for actions, votes and dollar amounts. Rendering on meeting pages is gated behind `content.video_context` in `config/pilot.yaml` (default `false`) and never blocks normal minutes recap publication.

@@ -68,7 +68,7 @@
 <div class="recap-card">
 <p class="recap-label">{{ m.recap.label }}</p>
 {% if m.recap.draft_minutes %}<p class="recap-draft">These are draft minutes. The council has not approved them yet, and this recap will be redone when the final minutes are filed.</p>{% endif %}
-<p class="acts"><a class="btn main" href="{{ m.recap.minutes_url }}">Read the minutes <span aria-hidden="true">↗</span></a></p>
+<p class="acts"><a class="btn main" href="{{ m.recap.minutes_url }}">Read the minutes <span aria-hidden="true">↗</span></a>{% if m.recap.video is defined and m.recap.video %} <a class="btn" href="{{ m.recap.video.url }}">Watch the meeting <span aria-hidden="true">↗</span></a>{% endif %}</p>
 {% if m.recap.groups | length > 1 %}
 <nav class="recap-nav" aria-label="Sections of this recap">
 {% for group in m.recap.groups %}<a class="g-{{ group.key }}" href="#recap-{{ group.key }}"><b>{{ group['items'] | length }}</b><span>{{ {'decided': 'decided', 'consent': 'passed together', 'later': 'postponed or not final', 'talk': 'discussed'}[group.key] }}</span></a>{% endfor %}
@@ -88,6 +88,7 @@
 {% if item.approved_amount %}<div class="recap-meta">Approved spending: <b>{{ item.approved_amount }}</b></div>{% endif %}
 {% if item.capped_amount %}<div class="recap-meta">Approved up to: <b>{{ item.capped_amount }}</b></div>{% endif %}
 {% if item.vote %}<div class="recap-meta">{% if not item.vote.startswith('Motion:') %}Vote: {% endif %}{{ item.vote }}</div>{% endif %}
+{% if item.video_note is defined and item.video_note %}<div class="recap-video"><span class="recap-video-label">From the meeting video (not the official record):</span> {{ item.video_note.note }} <a href="{{ item.video_note.url }}">Watch at {{ item.video_note.timestamp }} <span aria-hidden="true">↗</span></a></div>{% endif %}
 {% if item.overview_url %}<div class="recap-meta">Described with help from the <a href="{{ item.overview_url }}">town’s meeting overview <span aria-hidden="true">↗</span></a></div>{% endif %}
 </li>
 {% endfor %}

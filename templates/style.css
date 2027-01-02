@@ -139,6 +139,9 @@ summary.sum:hover .who{color:var(--accent)}
 .recap-draft{font-size:1.0625rem;margin:0 0 12px;padding:8px 12px;background:var(--well);border:1px solid var(--line);border-left:3px solid var(--pickrule);border-radius:6px}
 .recap-meta{font-size:1rem;color:var(--soft);margin-top:4px}
 .recap-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.recap-video{font-size:0.9375rem;color:var(--soft);margin-top:8px;padding:7px 11px;background:var(--well);border-left:3px solid var(--line);border-radius:4px}
+.recap-video-label{font-style:italic}
+.recap-video a{white-space:nowrap;font-weight:600}
 .recap-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
 .recap-nav a{display:inline-grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px;align-items:baseline;min-height:44px;font-size:1rem;line-height:1.3;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:6px;padding:8px 12px 8px 10px;background:var(--bg)}
 .recap-nav a:hover{border-color:var(--g);background:var(--well)}

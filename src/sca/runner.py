@@ -36,6 +36,7 @@ COUNCIL_FILES = {
         "recaps.json",
         "recap-gate.json",
         "recap-queue.json",
+        "video-context.json",
         "corrections.json",
     )
 }
