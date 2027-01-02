@@ -1,0 +1,307 @@
+{
+  "week": "2027-01-04",
+  "towns": {
+    "Charlestown": "No meetings appeared in this week’s state listings.",
+    "Exeter": "Meeting notices are available, but the agendas need review.",
+    "Hopkinton": "Meeting notices are available, but the agendas need review.",
+    "Narragansett": "Meeting notices are available, but the agendas need review.",
+    "New Shoreham": "Meeting notices are available, but the agendas need review.",
+    "North Kingstown": "Meeting notices are available, but the agendas need review.",
+    "Richmond": "Meeting notices are available, but the agendas need review.",
+    "South Kingstown": "Meeting notices are available, but the agendas need review.",
+    "Westerly": "Meeting notices are available, but the agendas need review."
+  },
+  "worth_watching": [],
+  "meetings": {
+    "1097734": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Richmond",
+      "body": "Richmond Rural Preservation Land Trust",
+      "date": "2027-01-04",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3130&MeetingID=1097734",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3924%5C2026%5C575056.pdf"
+    },
+    "1097771": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "date": "2027-01-04",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097771",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575111.pdf"
+    },
+    "1097770": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Hopkinton",
+      "body": "Hopkinton Town Council",
+      "date": "2027-01-04",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1479&MeetingID=1097770",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4512%5C2026%5C575110.pdf"
+    },
+    "1097777": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Exeter",
+      "body": "Exeter Town Council",
+      "date": "2027-01-04",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1182&MeetingID=1097777",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4390%5C2026%5C575121.pdf"
+    },
+    "1097781": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Exeter",
+      "body": "Exeter Town Council",
+      "date": "2027-01-04",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1182&MeetingID=1097781",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4390%5C2026%5C575126.pdf"
+    },
+    "1097413": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "New Shoreham",
+      "body": "New Shoreham Town Council",
+      "date": "2027-01-04",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097413",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C574423.pdf"
+    },
+    "1097534": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "North Kingstown",
+      "body": "North Kingstown Historic District Commission",
+      "date": "2027-01-04",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2280&MeetingID=1097534",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4112%5C2026%5C574709.pdf"
+    },
+    "1097675": {
+      "status": "duplicate",
+      "duplicate_of": "1097413",
+      "town": "New Shoreham",
+      "body": "New Shoreham Town Council",
+      "date": "2027-01-04",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2160&MeetingID=1097675",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4266%5C2026%5C574985.pdf"
+    },
+    "1097786": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Narragansett",
+      "body": "Narragansett Town Council",
+      "date": "2027-01-04",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2104&MeetingID=1097786",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4815%5C2026%5C575131.pdf"
+    },
+    "1097843": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "South Kingstown",
+      "body": "Union Fire District of South Kingstown",
+      "date": "2027-01-04",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3605&MeetingID=1097843",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4600%5C2026%5C575198.pdf"
+    },
+    "1097764": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "New Shoreham",
+      "body": "New Shoreham Board of Tax Assessors",
+      "date": "2027-01-05",
+      "time": "08:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2134&MeetingID=1097764",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4275%5C2026%5C575095.pdf"
+    },
+    "1097732": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "New Shoreham",
+      "body": "New Shoreham Conservation Commission",
+      "date": "2027-01-05",
+      "time": "09:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2138&MeetingID=1097732",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4279%5C2026%5C575054.pdf"
+    },
+    "1097558": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "New Shoreham",
+      "body": "New Shoreham Building Committee for Public Safety Complex",
+      "date": "2027-01-05",
+      "time": "09:45",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8690&MeetingID=1097558",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8690%5C2026%5C574762.pdf"
+    },
+    "1097652": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "New Shoreham",
+      "body": "New Shoreham Coastal Resilience Committee",
+      "date": "2027-01-05",
+      "time": "15:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=7405&MeetingID=1097652",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C7405%5C2026%5C574952.pdf"
+    },
+    "1097774": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Westerly",
+      "body": "Westerly Economic Development Commission",
+      "date": "2027-01-05",
+      "time": "16:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3934&MeetingID=1097774",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4457%5C2026%5C575114.pdf"
+    },
+    "1097678": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Richmond",
+      "body": "Chariho Building Committee",
+      "date": "2027-01-05",
+      "time": "17:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=449&MeetingID=1097678",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4507%5C2026%5C574988.pdf"
+    },
+    "1097727": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Narragansett",
+      "body": "Jamestown-Narragansett Superintendency Union, Joint Committee of the",
+      "date": "2027-01-05",
+      "time": "17:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=8806&MeetingID=1097727",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C8806%5C2026%5C575048.pdf"
+    },
+    "1097775": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Narragansett",
+      "body": "Narragansett Conservation Commission - Tree Board",
+      "date": "2027-01-05",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2080&MeetingID=1097775",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C5874%5C2026%5C575115.pdf"
+    },
+    "1097710": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Richmond",
+      "body": "Richmond Town Council",
+      "date": "2027-01-05",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3138&MeetingID=1097710",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C6007%5C2026%5C575030.pdf"
+    },
+    "1097725": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Richmond",
+      "body": "Richmond Economic Development Commission",
+      "date": "2027-01-05",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3118&MeetingID=1097725",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3919%5C2026%5C575045.pdf"
+    },
+    "1097759": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Richmond",
+      "body": "Chariho Regional School Committee",
+      "date": "2027-01-05",
+      "time": "18:15",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=455&MeetingID=1097759",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4404%5C2026%5C575089.pdf"
+    },
+    "1097729": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "North Kingstown",
+      "body": "North Kingstown Planning Commission",
+      "date": "2027-01-05",
+      "time": "18:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2287&MeetingID=1097729",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4120%5C2026%5C575109.pdf"
+    },
+    "1095352": {
+      "status": "unavailable",
+      "error": "No verified text. See agendas.json.",
+      "town": "Westerly",
+      "body": "Misquamicut Fire Department",
+      "date": "2027-01-05",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2004&MeetingID=1095352",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4642%5C2026%5C570314.pdf"
+    },
+    "1097756": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "North Kingstown",
+      "body": "North Kingstown School Committee",
+      "date": "2027-01-05",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2290&MeetingID=1097756",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4418%5C2026%5C575094.pdf"
+    },
+    "1097773": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Narragansett",
+      "body": "Narragansett Harbor Management Commission",
+      "date": "2027-01-05",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=2084&MeetingID=1097773",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4253%5C2026%5C575113.pdf"
+    },
+    "1097585": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Westerly",
+      "body": "Westerly Board of Assessment Review",
+      "date": "2027-01-06",
+      "time": "09:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3916&MeetingID=1097585",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4447%5C2026%5C574829.pdf"
+    },
+    "1097699": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Westerly",
+      "body": "Westerly School Committee",
+      "date": "2027-01-06",
+      "time": "17:30",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3972&MeetingID=1097699",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4478%5C2026%5C575014.pdf"
+    },
+    "1097619": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "South Kingstown",
+      "body": "South Kingstown Economic Development Committee",
+      "date": "2027-01-06",
+      "time": "18:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=3336&MeetingID=1097619",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C3955%5C2026%5C575019.pdf"
+    },
+    "1097804": {
+      "status": "review",
+      "error": "Summary pending editorial review.",
+      "town": "Hopkinton",
+      "body": "Hopkinton Planning Board",
+      "date": "2027-01-06",
+      "time": "19:00",
+      "source": "https://opengov.sos.ri.gov/OpenMeetingsPublic/OpenMeetingDashboard?subtopmenuId=201&EntityID=1476&MeetingID=1097804",
+      "agenda_url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CNotices%5C4514%5C2026%5C575151.pdf"
+    }
+  }
+}
