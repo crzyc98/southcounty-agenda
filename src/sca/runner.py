@@ -19,7 +19,7 @@ from datetime import datetime
 from pathlib import Path, PurePosixPath
 from zoneinfo import ZoneInfo
 
-from sca import midweek, panel, summaries
+from sca import midweek, panel, summaries, video_context
 
 EASTERN = ZoneInfo("America/New_York")
 DEFAULT_DRAFTER = "claude-opus-5-6"
@@ -650,6 +650,20 @@ def main(argv: list[str] | None = None) -> int:
     )
     pr.add_argument("--json", action="store_true", dest="as_json")
 
+    scan_local = sub.add_parser(
+        "scan-local-videos",
+        help="Scan ~/South County Agenda Videos/ for dated recordings matching posted recaps",
+    )
+    scan_local.add_argument("--root", type=Path, default=Path("pilot"))
+    scan_local.add_argument(
+        "--videos-dir", type=Path, default=video_context.DEFAULT_VIDEOS_DIR
+    )
+    scan_local.add_argument(
+        "--private-dir", type=Path, default=video_context.DEFAULT_PRIVATE_DIR
+    )
+    scan_local.add_argument("--dry-run", action="store_true")
+    scan_local.add_argument("--json", action="store_true", dest="as_json")
+
     args = parser.parse_args(argv)
     if args.command == "validate-midweek":
         now = datetime.now(EASTERN).isoformat(timespec="minutes")
@@ -716,6 +730,23 @@ def main(argv: list[str] | None = None) -> int:
         args.out.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n")
         print(f"Combined {len(merged)} ballots to {args.out}")
         return 0
+
+    if args.command == "scan-local-videos":
+        report = video_context.scan_local_videos(
+            videos_dir=args.videos_dir,
+            recaps_path=args.root / "recaps.json",
+            state_path=args.root / "video-context.json",
+            private_dir=args.private_dir,
+            dry_run=args.dry_run,
+        )
+        if args.as_json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            print(
+                f"Processed {len(report['processed'])} local video(s); "
+                f"skipped {len(report['skipped'])}; errors {len(report['errors'])}"
+            )
+        return 1 if report["errors"] else 0
 
     if args.command == "panel-plan":
         drafter = validate_drafter(args.drafter)

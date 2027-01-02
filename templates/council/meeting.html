@@ -88,7 +88,7 @@
 {% if item.approved_amount %}<div class="recap-meta">Approved spending: <b>{{ item.approved_amount }}</b></div>{% endif %}
 {% if item.capped_amount %}<div class="recap-meta">Approved up to: <b>{{ item.capped_amount }}</b></div>{% endif %}
 {% if item.vote %}<div class="recap-meta">{% if not item.vote.startswith('Motion:') %}Vote: {% endif %}{{ item.vote }}</div>{% endif %}
-{% if item.video_note is defined and item.video_note %}<div class="recap-video"><span class="recap-video-label">From the meeting video (not the official record):</span> {{ item.video_note.note }} <a href="{{ item.video_note.url }}">Watch at {{ item.video_note.timestamp }} <span aria-hidden="true">↗</span></a></div>{% endif %}
+{% if item.video_note is defined and item.video_note %}<div class="recap-video"><span class="recap-video-label">From the meeting {{ 'video' if item.video_note.url else 'recording' }} (not the official record):</span> {{ item.video_note.note }}{% if item.video_note.url %} <a href="{{ item.video_note.url }}">Watch at {{ item.video_note.timestamp }} <span aria-hidden="true">↗</span></a>{% else %} <span class="recap-video-ts">(at {{ item.video_note.timestamp }})</span>{% endif %}</div>{% endif %}
 {% if item.overview_url %}<div class="recap-meta">Described with help from the <a href="{{ item.overview_url }}">town’s meeting overview <span aria-hidden="true">↗</span></a></div>{% endif %}
 </li>
 {% endfor %}

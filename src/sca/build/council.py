@@ -306,7 +306,8 @@ def build(
                     doc, record, video_records.get(m["id"]), meeting_id=m["id"]
                 )
                 if vctx:
-                    m["recap"]["video"] = {"url": vctx["url"]}
+                    if vctx["url"]:
+                        m["recap"]["video"] = {"url": vctx["url"]}
                     by_passage = vctx["notes_by_passage"]
                     for item in m["recap"]["items"]:
                         if note := by_passage.get(item.get("passage")):
