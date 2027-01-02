@@ -1,6 +1,6 @@
 {
-  "run_at": "2027-01-02T01:07:21-05:00",
-  "seconds": 163.8,
+  "run_at": "2027-01-02T10:43:28-05:00",
+  "seconds": 164.6,
   "towns": {
     "Charlestown": {
       "ok": true,
@@ -50,7 +50,7 @@
     "source_only": 0
   },
   "metrics": {
-    "documents": 32,
+    "documents": 34,
     "previews_screened": 15,
     "drafts_rejected": 16,
     "median_hours_posted_to_seen": 71.3,
