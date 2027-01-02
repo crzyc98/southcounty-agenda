@@ -1,0 +1,130 @@
+{% extends 'council/base.html' %}
+{% block title %}{{ guide.heading }}{% endblock %}
+{% block description %}{{ guide.town }}’s {{ guide.current_label }} budget in plain English: a home tax estimator, tax exemptions, where the money goes and dates to know.{% endblock %}
+{% block index_styles %}{% include 'council/budget_guide.css' %}{% endblock %}
+{% block header %}
+<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Budgets</a></li><li><a href="{{ root }}{{ guide.town|slug }}/index.html">{{ guide.town }}</a></li></ol></nav>
+<h1>{{ guide.heading }}</h1>
+<p class="lede">{{ guide.lede }}</p>
+<p class="stats">{{ guide.adoption }}</p>
+{% endblock %}
+{% macro bars(rows) %}
+<ul class="bars" role="list">
+{% for r in rows %}
+<li><span>{{ r.name }}</span><span class="bar" aria-hidden="true"><i style="width:{{ r.width }}%"></i></span><b>{{ r.amount }}</b></li>
+{% endfor %}
+</ul>
+{% endmacro %}
+{% macro paragraphs(part) %}{% for line in part.text %}<p>{{ line }}</p>{% endfor %}{% endmacro %}
+{% block main %}
+<section class="plain">
+<p class="label">AI summary · written from town documents checked {{ guide.checked_label }} · figures checked by a second AI model {{ guide.reviewed_label }} · may contain errors</p>
+<form class="calc" id="calc" hidden data-prior="{{ guide.calculator.prior_rate }}" data-rate="{{ guide.calculator.rate }}" data-homestead="{{ guide.calculator.homestead_percent }}">
+<h2>Estimate your home’s tax bill</h2>
+<label for="home">Assessed value of your home</label>
+<input type="text" inputmode="numeric" autocomplete="off" id="home" value="{{ guide.median_display }}" aria-describedby="home-note">
+<p class="note" id="home-note">Starts at the town’s {{ guide.prior_label }} median home value.</p>
+<label for="credit">Exemption you receive</label>
+<select id="credit"><option value="" data-prior="0" data-current="0">None</option>{% for e in guide.credits %}<option data-prior="{{ e.prior }}" data-current="{{ e.current }}">{{ e.name }}</option>{% endfor %}</select>
+<label class="check"><input type="checkbox" id="homestead"> Homestead exemption ({{ guide.calculator.homestead_percent }}% off assessed value)</label>
+<div aria-live="polite"><div class="bills"><p>{{ guide.prior_label }} <b id="old"></b></p><p>{{ guide.current_label }} <b id="new"></b></p></div>
+<p id="difference"></p></div>
+<p class="note">{{ guide.calculator.note }}</p>
+</form>
+<noscript><p>The tax estimator needs JavaScript. To estimate a bill by hand, divide the assessed value by 1,000, multiply by ${{ '%.2f'|format(guide.calculator.rate) }} and subtract any exemption below.</p></noscript>
+</section>
+<section>
+<h2>{{ guide.exemption_section.heading }}</h2>
+{{ paragraphs(guide.exemption_section) }}
+<table class="money"><thead><tr><th scope="col">Exemption</th><th scope="col">{{ guide.prior_label }}</th><th scope="col">{{ guide.current_label }}</th></tr></thead><tbody>
+{% for e in guide.credits %}
+<tr><th scope="row">{{ e.name }}</th><td>{{ e.prior_display }}</td><td>{{ e.current_display }}</td></tr>
+{% endfor %}
+</tbody></table>
+</section>
+<section>
+<h2>{{ guide.growth_section.heading }}</h2>
+{{ paragraphs(guide.growth_section) }}
+{{ bars(guide.growth) }}
+</section>
+<section>
+<h2>{{ guide.share_section.heading }}</h2>
+{{ bars(guide.shares) }}
+{{ paragraphs(guide.share_section) }}
+</section>
+<section>
+<h2>{{ guide.table_section.heading }}</h2>
+{{ paragraphs(guide.table_section) }}
+<div class="scroll" tabindex="0" role="region" aria-label="Budget comparison"><table class="money"><thead><tr><th scope="col">Item</th><th scope="col">{{ guide.prior_label }}</th><th scope="col">Proposed</th><th scope="col">Adopted</th></tr></thead><tbody>
+{% for r in guide.table %}
+<tr><th scope="row">{{ r.name }}</th><td>{{ r.prior }}</td><td>{{ r.proposed }}</td><td>{% if r.moved %}<b>{{ r.adopted }}</b>{% else %}{{ r.adopted }}{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+<p class="note">Bold figures changed between the proposal and adoption.</p>
+{% for part in guide.asides %}
+<h3>{{ part.heading }}</h3>
+{{ paragraphs(part) }}
+{% endfor %}
+</section>
+<section>
+<h2>Dates to know</h2>
+<ul class="dates" role="list">
+{% for d in guide.schedule %}
+<li><b>{{ d.label }}</b><span>{{ d.text }}{% if d.next %} <span class="tag">Coming up</span>{% endif %}</span></li>
+{% endfor %}
+</ul>
+</section>
+<section>
+<h2>Sources</h2>
+<ul class="sources">
+{% for s in guide.sources %}
+<li><a href="{{ s.url }}">{{ s.label }} <span aria-hidden="true">↗</span></a>: {{ s.detail }}</li>
+{% endfor %}
+</ul>
+{% for line in guide.source_notes %}
+<p class="note">{{ line }}</p>
+{% endfor %}
+{% if guide.corrections %}
+<h3>Corrections</h3>
+<ul class="corrections">
+{% for c in guide.corrections %}
+<li>{{ c.date }}: {{ c.text }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if digest %}
+<details class="fold"><summary>Report a mistake</summary>
+<p class="note" style="margin-top:10px">An automated reviewer checks every report against the town’s documents. A confirmed error is fixed within 48 hours and noted here. Please do not include personal information.</p>
+{% set report_path = 'budgets/' ~ guide.slug ~ '/' %}{% include 'council/report.html' %}
+{% endif %}
+</section>
+<script>
+(() => {
+  const form = document.getElementById('calc');
+  const [home, credit, homestead, before, after, difference] =
+    ['home', 'credit', 'homestead', 'old', 'new', 'difference'].map((id) => document.getElementById(id));
+  const money = (n) => n.toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+  function estimate() {
+    const value = Number(home.value.replace(/[$,\s]/g, ''));
+    if (!(value > 0) || !Number.isFinite(value)) {
+      before.textContent = after.textContent = '—';
+      difference.textContent = 'Enter the assessed value as a number.';
+      return;
+    }
+    const taxed = value * (homestead.checked ? 1 - form.dataset.homestead / 100 : 1) / 1000;
+    const option = credit.selectedOptions[0].dataset;
+    const cents = (rate, off) => Math.round(Math.max(0, taxed * rate - off) * 100);
+    const prior = cents(form.dataset.prior, option.prior), current = cents(form.dataset.rate, option.current);
+    before.textContent = money(prior / 100);
+    after.textContent = money(current / 100);
+    const change = (current - prior) / 100;
+    difference.textContent = change ? `${money(Math.abs(change))} ${change < 0 ? 'less' : 'more'} than the year before.` : 'No change from the year before.';
+  }
+  form.addEventListener('input', estimate);
+  form.addEventListener('change', estimate);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.hidden = false;
+  estimate();
+})();
+</script>
+{% endblock %}

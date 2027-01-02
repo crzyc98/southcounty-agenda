@@ -18,6 +18,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from sca import (
     accuracy,
     beaches,
+    budget_guides,
     budgets,
     closures,
     developments,
@@ -294,6 +295,7 @@ def build(
     )
     env.filters["listing"] = listing
     env.filters["slug"] = slug
+    env.filters["long_day"] = budget_guides.long_day
     active_towns = [
         town
         for town, cfg in settings["towns"].items()
@@ -323,10 +325,14 @@ def build(
         )
     budgets_enabled = bool(previews and settings.get("content", {}).get("budgets"))
     budget_data = None
+    guides = []
     if budgets_enabled:
         path = root / "budgets.json"
         raw_budgets = json.loads(path.read_text()) if path.exists() else []
         budget_data = budgets.collect(raw_budgets, settings)
+        path = root / "budget-guides.json"
+        raw_guides = json.loads(path.read_text()) if path.exists() else []
+        guides = budget_guides.public(raw_guides, settings, date.fromisoformat(today))
     voting_enabled = bool(previews and settings.get("content", {}).get("voting"))
     voting_data = None
     if voting_enabled:
@@ -409,7 +415,15 @@ def build(
     if developments_enabled:
         write("developments", "developments", "../", dev_data=dev_data)
     if budgets_enabled:
-        write("budgets", "budgets", "../", budget_data=budget_data)
+        write(
+            "budgets",
+            "budgets",
+            "../",
+            budget_data=budget_data,
+            guides={(g["town"], g["fiscal_year"]): g["slug"] for g in guides},
+        )
+        for guide in guides:
+            write(f"budgets/{guide['slug']}", "budget_guide", "../../", guide=guide)
     if voting_enabled:
         write("voting", "voting", "../", voting_data=voting_data)
     if beach_passes_enabled:
@@ -432,6 +446,7 @@ def build(
             town=town,
             boards=boards,
             notices=town_notices[town],
+            guide=next((g for g in guides if g["town"] == town), None),
             **split(local),
         )
     if collected is not None:

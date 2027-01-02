@@ -12,7 +12,8 @@ content:
   # reader demand is documented.
   topics: false
   developments: false
-  budgets: false
+  # On since January 1, 2027 by owner decision. See docs/budgets.md.
+  budgets: true
   voting: false
   beach_passes: false
   closures: false

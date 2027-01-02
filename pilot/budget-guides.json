@@ -1,0 +1,233 @@
+[
+  {
+    "slug": "north-kingstown-fy2027",
+    "town": "North Kingstown",
+    "fiscal_year": "FY2027",
+    "checked": "2026-12-31",
+    "drafter": "claude-opus-5-6",
+    "heading": "North Kingstown town budget, 2026–27",
+    "lede": "The budget for July 1, 2026 to June 30, 2027 keeps the home tax rate at $11.04 per $1,000 of assessed value and raises several tax exemptions. Total spending grows 3.66%, to $130.7 million.",
+    "adoption": "The Town Council approved it 4–1 on April 27, 2026.",
+    "calculator": {
+      "prior_rate": 11.04,
+      "rate": 11.04,
+      "median": 574500,
+      "homestead_percent": 5,
+      "note": "This is an estimate. It assumes the same assessed value both years. It counts one exemption from the list, plus homestead, though some residents qualify for more. It leaves out income-based exemptions, which did not change, and the exemptions for prisoners of war and for disabled veterans in special housing.",
+      "exemptions": [
+        {
+          "name": "Senior (flat)",
+          "prior": 331.2,
+          "current": 450
+        },
+        {
+          "name": "Blind",
+          "prior": 331.2,
+          "current": 450
+        },
+        {
+          "name": "Veteran",
+          "prior": 138,
+          "current": 200
+        },
+        {
+          "name": "Veteran, 100% disabled",
+          "prior": 161.18,
+          "current": 250
+        },
+        {
+          "name": "Gold Star parent",
+          "prior": 121.44,
+          "current": 200
+        }
+      ]
+    },
+    "exemption_section": {
+      "heading": "Larger tax exemptions",
+      "text": [
+        "These five exemptions used to lower a home’s assessed value. Now they come straight off the tax bill, so a change in the tax rate will not change what they are worth.",
+        "To qualify, you must own and live in the home and apply in person with the Tax Assessor. The flat senior exemption also requires 15 years of ownership. Veterans must show an honorable discharge and meet service rules set by the state. Blind residents need a doctor’s certificate. The Gold Star exemption is limited to one per household. Ask the assessor about any other requirements.",
+        "You apply once for the homestead, flat senior, veteran and blind exemptions. The senior income and total disability exemptions need a new application every year.",
+        "Applications are due by March 15, before the year’s first tax bill. That date has passed for 2026–27. Applications filed by March 15, 2027 are for the 2027–28 tax bill."
+      ]
+    },
+    "growth_section": {
+      "heading": "Where the increase goes",
+      "text": [
+        "The budget is $4.6 million larger than the year before. About half of that goes to schools."
+      ]
+    },
+    "share_section": {
+      "heading": "For every $100 in the budget",
+      "text": [
+        "The school and library shares include state aid. Water, sewer, golf, the marina, the transfer station and municipal court run on separate funds and are not counted here. Shares are rounded, so they may not add up to exactly $100."
+      ]
+    },
+    "table_section": {
+      "heading": "What changed before adoption",
+      "text": [
+        "The adopted budget is $753,646 larger than the town manager’s proposal."
+      ]
+    },
+    "spending": [
+      {
+        "name": "Schools",
+        "prior": 77251656,
+        "proposed": 79437278,
+        "adopted": 79571999,
+        "compare": true
+      },
+      {
+        "name": "Fire",
+        "prior": 12281356,
+        "proposed": 13202138,
+        "adopted": 13335898,
+        "compare": true
+      },
+      {
+        "name": "Police",
+        "prior": 10178538,
+        "proposed": 10513497,
+        "adopted": 10598352,
+        "compare": true
+      },
+      {
+        "name": "Public works and utilities",
+        "adopted": 7040465,
+        "compare": false
+      },
+      {
+        "name": "Debt payments",
+        "prior": 5849317,
+        "proposed": 6183256,
+        "adopted": 6183256,
+        "compare": true
+      },
+      {
+        "name": "Library",
+        "prior": 1784574,
+        "proposed": 1833674,
+        "adopted": 1844593,
+        "compare": true
+      }
+    ],
+    "total": {
+      "prior": 126120829,
+      "proposed": 129978202,
+      "adopted": 130731848
+    },
+    "revenue": [
+      {
+        "name": "Home tax rate, per $1,000",
+        "prior": 11.04,
+        "proposed": 11.04,
+        "adopted": 11.04,
+        "cents": true
+      },
+      {
+        "name": "Property tax budgeted, current year",
+        "prior": 89333791,
+        "proposed": 89830137,
+        "adopted": 90466658
+      },
+      {
+        "name": "Town money for schools",
+        "prior": 63789201,
+        "proposed": 66021823,
+        "adopted": 66156544
+      }
+    ],
+    "asides": [
+      {
+        "heading": "Health insurance costs",
+        "text": [
+          "The proposal planned for health premiums to rise 10%. By the April 13 hearing, the town reported a 17.1% increase for both the town and the schools."
+        ]
+      },
+      {
+        "heading": "Commercial tax rate",
+        "text": [
+          "The adopted budget book lists the commercial rate at $14.79 per $1,000, unchanged. At the April 13 hearing, the town described an increase of up to 2%, or $15.09. We could not confirm the final rate. Business owners should check their tax bill."
+        ]
+      }
+    ],
+    "dates": [
+      {
+        "date": "2026-03-09",
+        "text": "The town manager proposed the budget."
+      },
+      {
+        "date": "2026-04-13",
+        "text": "The council held hearings on the town and school budgets."
+      },
+      {
+        "date": "2026-04-27",
+        "text": "The council adopted the budget, 4–1."
+      },
+      {
+        "date": "2026-07-01",
+        "text": "The budget year began."
+      },
+      {
+        "date": "2026-11-23",
+        "text": "The council added $51,275 to the school budget from extra state aid. The figures on this page are from before that change."
+      },
+      {
+        "date": "2027-01-30",
+        "text": "The long-range building and equipment program is due for the next budget."
+      },
+      {
+        "date": "2027-03-15",
+        "text": "Applications are due for exemptions on the 2027–28 tax bill."
+      },
+      {
+        "date": "2027-06-30",
+        "text": "This budget year ends."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Adopted 2026–27 budget",
+        "url": "https://www.northkingstownri.gov/Archive.aspx?ADID=242",
+        "detail": "Tax revenue (page 44), tax rates (page 44), median home value (page 45), spending by department (page 60), and exemption rules and amounts (pages 86 and 180–181). These are the page numbers printed in the book."
+      },
+      {
+        "label": "Town manager’s proposed 2026–27 budget",
+        "url": "https://www.northkingstownri.gov/DocumentCenter/View/13902/FY2027-TM-Proposed-Budget_final",
+        "detail": "The same tables before adoption, and the 10% health premium estimate."
+      },
+      {
+        "label": "Town meeting overview, April 13, 2026",
+        "url": "https://www.northkingstownri.gov/DocumentCenter/View/14080",
+        "detail": "The hearings, health premiums and commercial rate."
+      },
+      {
+        "label": "Town meeting overview, April 27, 2026",
+        "url": "https://www.northkingstownri.gov/DocumentCenter/View/14143",
+        "detail": "The 4–1 vote."
+      },
+      {
+        "label": "Council minutes, November 9, 2026",
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CMinutes%5C4122%5C2026%5C573470.pdf",
+        "detail": "The January 30 deadline."
+      },
+      {
+        "label": "Council minutes, November 23, 2026",
+        "url": "https://opengov.sos.ri.gov/Common/DownloadMeetingFiles?FilePath=%5CMinutes%5C4122%5C2026%5C573471.pdf",
+        "detail": "The adopted school total and the added state aid."
+      }
+    ],
+    "source_notes": [
+      "The adopted book’s school section still lists the proposed town contribution of $66,021,823. This page uses $66,156,544 from the book’s spending summary, which matches the school total in the council’s November 23 minutes.",
+      "The current-year property tax line leaves out late payments from earlier years and interest.",
+      "Tax estimates, dollar changes and shares of $100 are our arithmetic from those tables."
+    ],
+    "corrections": [],
+    "review": {
+      "reviewer": "gemini-4-neon (automated)",
+      "date": "2027-01-01",
+      "sha256": "ef9ca42beb5f9f6c46becfaf9831034e125ecd18bffc266da2e7da8c99a1b0f7",
+      "claims": 66
+    }
+  }
+]

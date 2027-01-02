@@ -22,7 +22,7 @@ By default `--embedder auto` uses `mlx_embeddings` (`mlx-community/all-MiniLM-L6
 
 ## Cited cross-meeting retrieval (Phase 6 prep)
 
-All queries stay offline/research-only while Phase 6 switches (`content.topics`, `content.developments`, `content.budgets`) remain off. Every hit returns official filing citations and explicit coverage gaps:
+All queries stay offline/research-only while Phase 6 switches (`content.topics`, `content.developments`) remain off. `content.budgets` is on, but its [pages](budgets.md) do not use this index. Every hit returns official filing citations and explicit coverage gaps:
 
 ```bash
 # General hybrid search

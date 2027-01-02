@@ -1,8 +1,9 @@
 // Reader reports go only to private issues. Never echo reader text or upstream errors.
 const reply = (status) => new Response(null, { status });
 
-function meetingPath(page) {
+function reportPath(page) {
   if (typeof page !== "string" || page.length > 90) return false;
+  if (/^\/council\/budgets\/[a-z]+(?:-[a-z]+)*-fy20\d{2}\/$/.test(page)) return true;
   // Pages without a confirmed time use "agenda" in place of HHMM. A board
   // other than the council adds its name after the time.
   const match = /^\/council\/[a-z]+(?:-[a-z]+)*\/(\d{4}-\d{2}-\d{2})-(?:(?:[01]\d|2[0-3])[0-5]\d|agenda)(?:-[a-z]+)*\/$/.exec(page);
@@ -22,7 +23,7 @@ export async function onRequestPost({ request, env }) {
   if (!data || typeof data !== "object") return reply(400);
   if (data.website) return reply(204); // hidden field that only bots fill in
   const { page, message } = data;
-  if (!meetingPath(page) || typeof message !== "string" ||
+  if (!reportPath(page) || typeof message !== "string" ||
       message.trim().length < 10 || message.length > 2000) return reply(400);
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return reply(503);
 
