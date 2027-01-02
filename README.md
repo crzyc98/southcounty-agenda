@@ -260,7 +260,8 @@ robots checks, rate limits and conditional requests, hashes the bytes, and
 requires exactly one matching state filing. A new hash is extracted once to
 `pilot/text/<sha256>.json`, with OCR for scans, and split into agenda items.
 An unchanged hash is skipped. A changed hash marks the document revised and
-drops its preview.
+drops its preview. A filing titled as a yearly meeting schedule is not kept, even
+when the state does not mark it as one.
 
 School, planning and zoning previews in North Kingstown, Narragansett
 and South Kingstown use the same pipeline. See [board sources](docs/sources.md)
