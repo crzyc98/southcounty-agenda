@@ -151,6 +151,42 @@ def test_unavailable_board_source_leaves_council_and_links_intact(world):
     ]
 
 
+def test_yearly_schedules_are_not_kept_as_meetings(world, monkeypatch):
+    def unread(data, row):
+        raise ValueError("First time in document '6:30 p.m' differs from 00:00")
+
+    # Saved by an earlier run that could not tell what the filing was.
+    monkeypatch.setattr(daily, "extract", unread)
+    world["run"]()
+    assert world["docs"]()[BOARD]["problem"]
+
+    def read(data, meeting):
+        if URLS[BOARD].encode() in data:
+            return "Town Planning Board\n2027 Work Session & Regular Meeting Schedule"
+        return "Town Council\nDecember 14, 2026\nApprove the 2027 meeting schedule"
+
+    monkeypatch.setattr(daily.pdf, "extract", read)
+    saved = json.loads((world["root"] / "state.json").read_text())
+    for days in (2, 5):  # still ahead, then past and no longer listed
+        daily.save(world["root"] / "state.json", saved)
+        if days == 5:
+            monkeypatch.setattr(daily, "discover", lambda *_, **__: [])
+        status = world["run"](NOW + timedelta(days=days - 1))
+        documents = json.loads((world["root"] / "state.json").read_text())["documents"]
+        assert list(documents) == [URLS[daily.BOARD]]
+        assert not any("Planning" in warning for warning in status["warnings"])
+
+
+def test_a_filing_with_a_preview_is_never_dropped_as_a_schedule(world, monkeypatch):
+    world["run"]()
+    draft(world, BOARD)
+    world["run"](offline=True)
+    monkeypatch.setattr(daily, "is_schedule", lambda *_: True)
+    world["run"](NOW + timedelta(hours=5))
+    saved = json.loads((world["root"] / "state.json").read_text())["documents"]
+    assert "preview" in saved[URLS[BOARD]]
+
+
 def test_board_pages_get_their_own_address(world):
     world["run"]()
     out = world["root"] / "site"

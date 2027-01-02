@@ -25,10 +25,11 @@ from sca.editorial import validate_preview
 from sca.extraction import extract
 from sca.panel import gate
 from sca.pilot_http import AGENT, Fetcher
-from sca.sources import ri
+from sca.sources import docx, pdf, ri
 
 EASTERN = ZoneInfo("America/New_York")
 WINDOW = 21  # days ahead to look for council agendas
+RECENT = 28  # days back to recheck unread filings, as far as sca.quality looks
 SILENT = 14  # days without a new or revised document before alerting
 ATTEMPTS = 3  # rejected drafts per document version before giving up
 ROOT = Path("pilot")
@@ -88,6 +89,23 @@ def fetch_document(doc, get, filings, root, now):
     if not path.exists():  # an unchanged hash is never extracted twice
         save(path, extract(data, {"date": doc["date"], "time": clock}))
     doc["method"] = load(path, {})["method"]
+
+
+def is_schedule(doc, get):
+    """Whether a filing is a year's list of meetings, not an agenda for one.
+
+    Towns do not always set the state's annual calendar mark, so read the title
+    as the weekly list does. A document that cannot be read is not a schedule.
+    """
+    try:
+        data = get(doc["url"])
+        reader = docx.extract if docx.is_docx(data) else pdf.extract
+        text = reader(data, {"date": doc["date"]})
+    except pdf.DateConflict as exc:
+        text = exc.text
+    except Exception:  # noqa: BLE001 - document parsers raise many types
+        return False
+    return pdf.yearly_schedule(text, doc["date"])
 
 
 def note_posting(doc, get):
@@ -338,6 +356,24 @@ def run(settings, towns, get, now, root=ROOT, offline=False):
                     alerts.append(f"{name} discovery failed: {entry['error']}")
                     continue
                 found += [(board, source, row) for row in rows]
+            # Forget schedules, including any saved before this check existed.
+            # Only filings without a preview qualify, so no live page is dropped.
+            found = [
+                (board, source, row)
+                for board, source, row in found
+                if "preview" in documents.get(row.get("key", row["url"]), {})
+                or not is_schedule(row, get)
+            ]
+            oldest = (today - timedelta(days=RECENT)).isoformat()
+            for key, saved in list(documents.items()):
+                if (
+                    saved["town"] == town
+                    and saved.get("problem")
+                    and "preview" not in saved
+                    and saved["date"] >= oldest
+                    and is_schedule(saved, get)
+                ):
+                    del documents[key]
             # A missing or canceled state filing must not leave yesterday's
             # board preview online. Retain the notice for source-only fallback.
             current = {row.get("key", row["url"]) for _, _, row in found}
